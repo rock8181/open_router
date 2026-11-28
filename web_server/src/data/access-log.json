@@ -106,5 +106,155 @@
     "documentPath": "01_apikey.md",
     "accessedAt": "2026-11-28T16:11:12.637Z",
     "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "528ed1e2-579b-4d1a-abdc-7a83b20e1add",
+    "documentPath": "__kilo_test__ (복사).md",
+    "accessedAt": "2026-11-28T16:13:18.087Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "f7782b2f-670d-477e-a6fb-fd4f71c98075",
+    "documentPath": "01_apikey.md",
+    "accessedAt": "2026-11-28T16:13:19.562Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "6a47ed0b-31b5-4c41-a0c4-385fe0277913",
+    "documentPath": "02_aistudiokey.md",
+    "accessedAt": "2026-11-28T16:13:20.263Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "5d121507-5cbe-4869-b40c-478c067ce155",
+    "documentPath": "02_aistudiokey.md",
+    "accessedAt": "2026-11-28T16:13:21.624Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "7eb9f0cf-7b11-49b4-aa41-6320be2a1fb1",
+    "documentPath": "index.md",
+    "accessedAt": "2026-11-28T16:13:25.271Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "3df9e773-da5f-4bda-9a4b-bb69e593628f",
+    "documentPath": "01_분석_freellmapi.md",
+    "accessedAt": "2026-11-28T16:13:30.176Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "fd8ea677-5880-4bfe-94cb-b3b05f362a99",
+    "documentPath": "__kilo_test__ (복사).md",
+    "accessedAt": "2026-11-28T16:13:42.718Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "76cd8b42-c917-4336-b47d-84bc40f69255",
+    "documentPath": "01_apikey.md",
+    "accessedAt": "2026-11-28T16:13:44.051Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "6e23ffcb-0b9e-46b2-b57a-8e7d86968987",
+    "documentPath": "01_분석_freellmapi.md",
+    "accessedAt": "2026-11-28T16:13:48.526Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "7a9abad3-90f4-405f-8e91-687cf2d9a5ba",
+    "documentPath": "01_분석_21st-mcp.md",
+    "accessedAt": "2026-11-28T16:13:51.484Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "e4e1ac72-b38e-448b-9b14-d37e219805ae",
+    "documentPath": "01_분석_claude-code-setup.md",
+    "accessedAt": "2026-11-28T16:13:52.565Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "1e45acac-231a-4d32-9a17-969637d3793d",
+    "documentPath": "01_分析_21st-mcp/components/ui/glass-folder-cards.tsx",
+    "accessedAt": "2026-11-28T16:14:02.299Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "3716657f-f772-4a58-8da3-cb9e7bdfc31d",
+    "documentPath": "01_分析_21st-mcp/components/ui/glass-folder-cards.tsx",
+    "accessedAt": "2026-11-28T16:14:02.731Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "a31b3630-33da-4cc8-9100-bc6eab21af74",
+    "documentPath": "01_分析_21st-mcp/components/ui/glass-folder-cards.tsx",
+    "accessedAt": "2026-11-28T16:16:22.158Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "9186ef4e-3278-4f55-92cc-049eb6fa5181",
+    "documentPath": "01_分析_21st-mcp/components/ui/glass-folder-cards.tsx",
+    "accessedAt": "2026-11-28T16:16:22.308Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "fe7e8af2-c6e6-4cc1-aeae-b8d5a0238b8f",
+    "documentPath": "__kilo_test__ (복사).md",
+    "accessedAt": "2026-11-28T16:16:31.657Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "a7babd76-a91e-431e-b64b-345232fe6adf",
+    "documentPath": "01_apikey.md",
+    "accessedAt": "2026-11-28T16:16:33.167Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "2b6b3d5c-af1a-4c68-ae29-4849b772ddbb",
+    "documentPath": "02_aistudiokey.md",
+    "accessedAt": "2026-11-28T16:16:34.700Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "9896a49c-d5bb-4437-8c26-e9a10596c1a8",
+    "documentPath": "01_apikey.md",
+    "accessedAt": "2026-11-28T16:16:35.061Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "05bf14cb-01eb-4650-b3ef-b060f31f58d1",
+    "documentPath": "01_apikey.md",
+    "accessedAt": "2026-11-28T16:16:35.146Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "42bc4972-3fca-4db9-aefa-c72246f68b2d",
+    "documentPath": "02_aistudiokey.md",
+    "accessedAt": "2026-11-28T16:16:39.685Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "5c49aae7-2730-4ab6-9249-9dbd2eff6538",
+    "documentPath": "__kilo_test__ (복사).md",
+    "accessedAt": "2026-11-28T16:16:41.097Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "66378371-bce3-4280-a65c-17d53c7de0c5",
+    "documentPath": "01_apikey.md",
+    "accessedAt": "2026-11-28T16:16:41.476Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "8abe5d05-14c4-4f49-887b-1c3b7dbf45a1",
+    "documentPath": "__kilo_test__ (복사).md",
+    "accessedAt": "2026-11-28T16:25:11.896Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "d6c63940-f693-4684-b35e-da5a0680ff86",
+    "documentPath": "__kilo_test__ (복사).md",
+    "accessedAt": "2026-11-28T16:25:12.057Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
   }
 ]

@@ -39,10 +39,10 @@
     "createdAt": "2026-11-22T00:50:47.042Z",
     "tags": [],
     "favorite": false,
-    "accessCount": 5,
-    "lastAccessed": "2026-11-28T16:11:12.633Z",
+    "accessCount": 11,
+    "lastAccessed": "2026-11-28T16:16:41.474Z",
     "root": "open_router",
-    "updatedAt": "2026-11-28T16:11:12.626Z"
+    "updatedAt": "2026-11-28T16:16:41.472Z"
   },
   {
     "id": "9b960744-2574-4b8b-b57b-8f1e77b7d288",
@@ -54,10 +54,10 @@
     "createdAt": "2026-11-22T04:33:41.871Z",
     "tags": [],
     "favorite": false,
-    "accessCount": 4,
-    "lastAccessed": "2026-11-22T04:33:49.675Z",
+    "accessCount": 10,
+    "lastAccessed": "2026-11-28T16:25:12.049Z",
     "root": "open_router",
-    "updatedAt": "2026-11-22T04:33:49.672Z"
+    "updatedAt": "2026-11-28T16:25:12.043Z"
   },
   {
     "id": "311ff4bd-e8c4-405d-9cff-8791d4babaa0",
@@ -69,9 +69,10 @@
     "createdAt": "2026-11-22T04:33:43.440Z",
     "tags": [],
     "favorite": false,
-    "accessCount": 1,
-    "lastAccessed": "2026-11-22T04:33:43.442Z",
-    "root": "open_router"
+    "accessCount": 5,
+    "lastAccessed": "2026-11-28T16:16:39.682Z",
+    "root": "open_router",
+    "updatedAt": "2026-11-28T16:16:39.680Z"
   },
   {
     "id": "7547ff84-4b71-4ce2-a06e-1fb4a3391fcc",
@@ -83,10 +84,10 @@
     "createdAt": "2026-11-22T04:33:44.182Z",
     "tags": [],
     "favorite": false,
-    "accessCount": 2,
-    "lastAccessed": "2026-11-28T16:06:39.535Z",
+    "accessCount": 3,
+    "lastAccessed": "2026-11-28T16:13:25.269Z",
     "root": "open_router",
-    "updatedAt": "2026-11-28T16:06:39.530Z"
+    "updatedAt": "2026-11-28T16:13:25.267Z"
   },
   {
     "id": "12833c61-8177-4fd5-ace0-73a830548a30",
@@ -98,9 +99,10 @@
     "createdAt": "2026-11-22T04:33:58.005Z",
     "tags": [],
     "favorite": false,
-    "accessCount": 1,
-    "lastAccessed": "2026-11-22T04:33:58.008Z",
-    "root": "study"
+    "accessCount": 2,
+    "lastAccessed": "2026-11-28T16:13:52.563Z",
+    "root": "study",
+    "updatedAt": "2026-11-28T16:13:52.561Z"
   },
   {
     "id": "6773fd0f-0a6b-4a3d-8d2d-6f1b933e3a0a",
@@ -126,10 +128,10 @@
     "createdAt": "2026-11-22T04:34:00.589Z",
     "tags": [],
     "favorite": false,
-    "accessCount": 2,
-    "lastAccessed": "2026-11-22T04:34:48.138Z",
+    "accessCount": 4,
+    "lastAccessed": "2026-11-28T16:13:48.524Z",
     "root": "study",
-    "updatedAt": "2026-11-22T04:34:48.132Z"
+    "updatedAt": "2026-11-28T16:13:48.521Z"
   },
   {
     "id": "cf56fc77-f2af-4931-bc28-99a1cf798ed4",
@@ -141,8 +143,24 @@
     "createdAt": "2026-11-22T04:34:17.158Z",
     "tags": [],
     "favorite": false,
-    "accessCount": 1,
-    "lastAccessed": "2026-11-22T04:34:17.165Z",
-    "root": "study"
+    "accessCount": 2,
+    "lastAccessed": "2026-11-28T16:13:51.482Z",
+    "root": "study",
+    "updatedAt": "2026-11-28T16:13:51.480Z"
+  },
+  {
+    "id": "a7bcb25e-e680-4343-860f-98642739cea1",
+    "name": "glass-folder-cards.tsx",
+    "path": "01_分析_21st-mcp/components/ui/glass-folder-cards.tsx",
+    "type": "file",
+    "size": 47459,
+    "modifiedAt": "2026-11-21T18:41:10.275Z",
+    "createdAt": "2026-11-28T16:14:02.291Z",
+    "tags": [],
+    "favorite": false,
+    "accessCount": 4,
+    "lastAccessed": "2026-11-28T16:16:22.300Z",
+    "root": "study",
+    "updatedAt": "2026-11-28T16:16:22.298Z"
   }
 ]

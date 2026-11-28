@@ -1,0 +1,898 @@
+/* ============================================================
+   RESPONSIVE_IMPROVEMENTS.css
+   반응형 디자인 개선 스타일시트
+   - 모바일 우선 (Mobile-first): 기본 스타일은 모바일용,
+     min-width 미디어 쿼리로 태블릿/데스크톱을 오버라이드
+   - 브레이크포인트: 모바일 < 768px, 태블릿 768px~1024px, 데스크톱 > 1024px
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. CSS 변수 / Custom properties
+   ------------------------------------------------------------ */
+:root {
+  /* 터치 타겟 최소 크기 (48x48px 권장, 44x44px 최소) */
+  --touch-target-min: 48px;
+  --touch-target-min-small: 44px;
+  --touch-gap: 12px;
+
+  /* 뷰포트 단위 (모바일 주소창 고려) */
+  --layout-height: 100dvh;
+
+  /* 사이드바 너비 */
+  --sidebar-width-mobile: 100%;
+  --sidebar-width-tablet: 280px;
+  --sidebar-width-desktop: 320px;
+
+  /* 브레이크포인트 */
+  --bp-tablet: 768px;
+  --bp-desktop: 1024px;
+}
+
+/* ------------------------------------------------------------
+   2. 베이스 스타일 — 모바일 우선 (기본 = 모바일 < 768px)
+   ------------------------------------------------------------ */
+
+/* 뷰포트 안전한 높이 단위 사용 (dvh) */
+body {
+  height: var(--layout-height);
+  min-height: var(--layout-height);
+}
+
+/* 레이아웃: 모바일에서는 세로 스택 (사이드바가 상단 바로 동작) */
+.layout {
+  display: flex;
+  flex-direction: column;
+  height: var(--layout-height);
+  position: relative;
+}
+
+/* 사이드바: 모바일에서는 전체 너비의 상단 바 */
+.sidebar {
+  width: var(--sidebar-width-mobile);
+  height: auto;
+  min-height: 64px;
+  border-right: none;
+  border-bottom: 1px solid hsl(var(--color-border));
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 12px;
+  position: relative;
+  z-index: 100;
+}
+
+/* 브랜드: 모바일에서는 가로로 축소 */
+.brand {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand h2 {
+  font-size: 1.125rem;
+  margin-bottom: 0;
+}
+
+.brand p {
+  display: none; /* 모바일에서는 설명 텍스트 숨김 */
+}
+
+/* 네비게이션: 모바일에서는 수평 스크롤 행 */
+.nav {
+  margin-bottom: 0;
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+  overflow-x: auto;
+  padding-right: 4px;
+  scrollbar-width: thin;
+}
+
+.nav h3 {
+  display: none;
+}
+
+.nav-item {
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-height: var(--touch-target-min);
+  min-width: var(--touch-target-min);
+  padding: 10px 16px;
+  font-size: 0.875rem;
+}
+
+/* 검색 박스: 모바일에서는 전체 너비 */
+.search-box {
+  margin-bottom: 0;
+  flex: 1;
+  min-width: 0;
+  order: 2;
+}
+
+.search-box input {
+  width: 100%;
+  min-height: var(--touch-target-min);
+  font-size: 1rem; /* iOS 줌 방지 */
+}
+
+.search-box button {
+  width: 100%;
+  min-height: var(--touch-target-min);
+  margin-top: 8px;
+}
+
+/* 상태 텍스트: 모바일에서는 숨김 */
+.status {
+  display: none;
+}
+
+/* 메인 콘텐츠 */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* 헤더/툴바: 모바일에서는 간결하게 */
+.header {
+  flex-shrink: 0;
+}
+
+.header h1 {
+  font-size: 1.25rem;
+}
+
+.toolbar {
+  padding: 12px 16px;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.toolbar button {
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+  padding: 10px 14px;
+  font-size: 0.875rem;
+}
+
+/* 뷰 토글: 모바일에서는 전체 너비 버튼 그룹 */
+.view-toggle {
+  width: 100%;
+  gap: 6px;
+}
+
+.view-btn {
+  flex: 1;
+  min-height: var(--touch-target-min);
+  padding: 10px 12px;
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+/* 정렬 컨트롤: 모바일에서는 전체 너비 */
+.sort-controls {
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.sort-controls select {
+  width: 100%;
+  min-height: var(--touch-target-min);
+  font-size: 1rem;
+}
+
+/* 툴바 액션 버튼들 */
+.toolbar-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.toolbar-actions button {
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+  padding: 10px 14px;
+}
+
+/* 테마 토글: 터치 친화적 크기 */
+.theme-toggle {
+  width: var(--touch-target-min);
+  height: var(--touch-target-min);
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+  font-size: 1.25rem;
+}
+
+/* 그리드: 모바일에서는 1열 세로 스택 */
+.grid {
+  grid-template-columns: 1fr;
+  gap: 16px;
+  padding: 16px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* 카드: 터치 친화적 크기 */
+.gf-root {
+  aspect-ratio: 4 / 5;
+  min-height: 300px;
+  min-height: var(--touch-target-min);
+  touch-action: manipulation;
+}
+
+.gf-card-body {
+  inset: 16px;
+  gap: 8px;
+}
+
+.gf-name {
+  font-size: 1rem;
+  -webkit-line-clamp: 2;
+}
+
+.gf-meta {
+  font-size: 0.75rem;
+}
+
+/* 카드 내 별/액션 버튼: 터치 친화적 */
+.gf-btn-star {
+  width: var(--touch-target-min);
+  height: var(--touch-target-min);
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+  top: 12px;
+  right: 12px;
+  font-size: 1.125rem;
+}
+
+.gf-btn-add,
+.gf-btn-more {
+  width: var(--touch-target-min);
+  height: var(--touch-target-min);
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+  font-size: 1.125rem;
+}
+
+.gf-actions {
+  right: 12px;
+  bottom: 12px;
+  gap: 8px;
+}
+
+/* 최근 문서 섹션 */
+.recent-section {
+  margin: 16px;
+  border-top: 1px solid hsl(var(--color-separator));
+}
+
+.recent-grid {
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.recent-card {
+  padding: 12px;
+  min-height: var(--touch-target-min);
+  touch-action: manipulation;
+}
+
+/* 페이지네이션 */
+.pagination {
+  padding: 12px 16px;
+  gap: 8px;
+  justify-content: center;
+}
+
+.pagination button {
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+  padding: 10px 14px;
+  font-size: 0.875rem;
+}
+
+/* 뷰어 오버레이: 모바일에서는 전체 화면 시트 스타일 */
+.viewer-overlay {
+  position: fixed;
+  inset: 0;
+  background: hsl(var(--color-bg) / 0.95);
+  z-index: 1100;
+  display: none;
+  flex-direction: column;
+  height: var(--layout-height);
+  max-height: var(--layout-height);
+  overscroll-behavior: contain;
+}
+
+.viewer-panel {
+  flex: 1;
+  background: hsl(var(--color-surface));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: var(--layout-height);
+  max-height: var(--layout-height);
+  touch-action: pan-y;
+}
+
+.viewer-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid hsl(var(--color-border));
+  background: hsl(var(--color-surface-elev));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.viewer-header h2 {
+  font-size: 1.25rem;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+}
+
+.viewer-actions {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.viewer-actions button {
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+  padding: 10px 16px;
+  font-size: 0.875rem;
+}
+
+.star-btn {
+  width: var(--touch-target-min);
+  height: var(--touch-target-min);
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+  font-size: 1.25rem;
+}
+
+.viewer-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  line-height: 1.7;
+  max-width: none;
+  min-height: 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+.viewer-content h1,
+.viewer-content h2,
+.viewer-content h3 {
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+.viewer-content pre {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 닫기 버튼: 모바일에서는 더 두드러지게 */
+#closeViewerBtn {
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+}
+
+/* 다이얼로그: 모바일에서는 전체 너비 */
+.dialog-overlay {
+  position: fixed;
+  inset: 0;
+  background: hsl(var(--color-text-primary) / 0.4);
+  z-index: 1500;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+  height: var(--layout-height);
+  max-height: var(--layout-height);
+  overscroll-behavior: contain;
+}
+
+.dialog-overlay[aria-hidden="false"] {
+  display: flex;
+}
+
+.dialog {
+  width: min(92vw, 420px);
+  max-height: 85vh;
+  max-height: 85dvh;
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dialog-btn {
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+  padding: 10px 16px;
+  font-size: 0.875rem;
+}
+
+/* 토스트 컨테이너: 모바일에서는 하단 중앙 */
+.toast-container {
+  position: fixed;
+  inset: auto 16px 16px 16px;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+  width: calc(100% - 32px);
+  max-width: 420px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.toast {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 0.875rem;
+}
+
+/* 키보드 힌트: 모바일에서는 숨김 (터치 기기) */
+.keyboard-hints {
+  display: none;
+}
+
+/* 스킵 링크: 터치 친화적 */
+.skip-link {
+  padding: 10px 16px;
+  font-size: 0.875rem;
+}
+
+/* ------------------------------------------------------------
+   3. 태블릿 (768px <= 너비 <= 1024px)
+   ------------------------------------------------------------ */
+@media (min-width: 768px) {
+  .layout {
+    flex-direction: row;
+    height: var(--layout-height);
+  }
+
+  /* 사이드바: 접을 수 있는 드로어 */
+  .sidebar {
+    width: var(--sidebar-width-tablet);
+    height: var(--layout-height);
+    border-right: 1px solid hsl(var(--color-border));
+    border-bottom: none;
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 24px;
+    position: relative;
+    z-index: 50;
+    transform: translateX(0);
+    transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .sidebar[data-drawer="closed"] {
+    transform: translateX(-100%);
+  }
+
+  .sidebar-toggle {
+    display: flex; /* 태블릿에서도 햄버거 메뉴 유지 */
+  }
+
+  .brand {
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid hsl(var(--color-border));
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .brand p {
+    display: block;
+  }
+
+  .brand h2 {
+    font-size: 1.5rem;
+  }
+
+  .nav {
+    margin-bottom: 32px;
+    display: block;
+    overflow-x: visible;
+  }
+
+  .nav h3 {
+    display: block;
+  }
+
+  .nav-item {
+    white-space: normal;
+    min-height: var(--touch-target-min);
+    padding: 12px 16px;
+  }
+
+  .search-box {
+    margin-bottom: 24px;
+    width: 100%;
+    order: 3;
+  }
+
+  .status {
+    display: block;
+  }
+
+  /* 메인: 사이드바 옆 */
+  .main {
+    flex: 1;
+    overflow: hidden;
+  }
+
+  .header {
+    flex-shrink: 0;
+  }
+
+  .header h1 {
+    font-size: 1.5rem;
+  }
+
+  .toolbar {
+    padding: 16px 32px;
+    gap: 16px;
+    align-items: center;
+    flex-direction: row;
+  }
+
+  .view-toggle {
+    width: auto;
+  }
+
+  .sort-controls {
+    width: auto;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .sort-controls select {
+    width: auto;
+  }
+
+  /* 그리드: 2열 */
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    padding: 24px 32px;
+    flex: 1;
+    overflow-y: auto;
+  }
+
+  .gf-root {
+    min-height: 320px;
+  }
+
+  /* 최근 문서: 2열 */
+  .recent-section {
+    margin: 24px 32px;
+  }
+
+  .recent-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  /* 뷰어 오버레이: 태블릿에서는 패널 스타일 */
+  .viewer-panel {
+    border-left: 1px solid hsl(var(--color-border));
+    border-top: none;
+    height: var(--layout-height);
+    max-height: var(--layout-height);
+  }
+
+  .viewer-content {
+    max-width: 72ch;
+    padding: 32px;
+  }
+
+  .dialog {
+    width: min(90vw, 520px);
+    max-height: 80dvh;
+  }
+
+  .toast-container {
+    inset: auto 32px 32px auto;
+    width: auto;
+    left: auto;
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------------
+   4. 데스크톱 (너비 > 1024px)
+   ------------------------------------------------------------ */
+@media (min-width: 1024px) {
+  .layout {
+    flex-direction: row;
+  }
+
+  .sidebar {
+    width: var(--sidebar-width-desktop);
+    height: var(--layout-height);
+    border-right: 1px solid hsl(var(--color-border));
+    border-bottom: none;
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 24px;
+    position: static;
+    transform: none;
+    z-index: auto;
+  }
+
+  .sidebar-toggle {
+    display: none; /* 데스크톱에서는 사이드바가 항상 보임 */
+  }
+
+  .brand {
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid hsl(var(--color-border));
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav {
+    margin-bottom: 32px;
+    display: block;
+  }
+
+  .nav h3 {
+    display: block;
+  }
+
+  .nav-item {
+    white-space: nowrap;
+    min-height: var(--touch-target-min);
+  }
+
+  .search-box {
+    margin-bottom: 24px;
+    width: 100%;
+  }
+
+  .status {
+    display: block;
+  }
+
+  .main {
+    flex: 1;
+    overflow: hidden;
+  }
+
+  .toolbar {
+    padding: 16px 32px;
+    gap: 16px;
+    align-items: center;
+    flex-direction: row;
+    flex-wrap: nowrap;
+  }
+
+  .view-toggle {
+    width: auto;
+  }
+
+  .sort-controls {
+    width: auto;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    padding: 24px 32px;
+    flex: 1;
+    overflow-y: auto;
+  }
+
+  .recent-section {
+    margin: 24px 32px;
+  }
+
+  .recent-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+  }
+
+  .viewer-panel {
+    border-left: 1px solid hsl(var(--color-border));
+    border-top: none;
+  }
+
+  .viewer-content {
+    max-width: 72ch;
+    padding: 32px;
+  }
+
+  .dialog {
+    width: min(420px, 90vw);
+    max-height: 80vh;
+  }
+
+  .toast-container {
+    inset: auto 24px 24px auto;
+    width: auto;
+    left: auto;
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------------
+   5. 터치 인터랙션 / Touch interactions
+   ------------------------------------------------------------ */
+
+/* 모든 인터랙티브 요소 최소 터치 타겟 */
+button,
+a[role="button"],
+input[type="button"],
+input[type="submit"],
+[role="button"],
+.nav-item,
+.view-btn,
+.theme-toggle,
+.star-btn,
+.gf-btn-star,
+.gf-btn-add,
+.gf-btn-more,
+.dialog-btn,
+.pagination button,
+.toolbar button,
+.search-box button,
+.sidebar-toggle,
+#closeViewerBtn,
+#copyBtn {
+  min-width: var(--touch-target-min-small);
+  min-height: var(--touch-target-min-small);
+}
+
+/* 터치 시 활성 상태 (활성화된 포인터) */
+@media (pointer: coarse) {
+  button,
+  .nav-item,
+  .view-btn,
+  .gf-root,
+  .recent-card,
+  .gf-btn-star,
+  .gf-btn-add,
+  .gf-btn-more {
+    min-height: var(--touch-target-min);
+    min-width: var(--touch-target-min);
+  }
+
+  .gf-root {
+    touch-action: manipulation;
+  }
+
+  .recent-card {
+    touch-action: manipulation;
+  }
+
+  .gf-sheet {
+    touch-action: manipulation;
+  }
+}
+
+/* 호버 효과는 마우스 기기에서만 */
+@media (hover: hover) and (pointer: fine) {
+  .gf-root:hover {
+    transform: translateY(-4px);
+  }
+
+  .recent-card:hover {
+    background: hsl(var(--color-surface-elev));
+    border-color: hsl(var(--color-accent));
+  }
+}
+
+/* 스와이프 제스처 힌트 (CSS로 시각적 안내만, 실제 핸들링은 JS) */
+.swipe-hint,
+[data-swipe-hint] {
+  position: relative;
+  overflow: hidden;
+}
+
+.swipe-hint::after,
+[data-swipe-hint]::after {
+  content: "◀ 좌우로 스와이프";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.75rem;
+  color: hsl(var(--color-text-muted));
+  background: hsl(var(--color-surface) / 0.8);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  border: 1px solid hsl(var(--color-border));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  white-space: nowrap;
+}
+
+@media (pointer: coarse) {
+  .swipe-hint::after,
+  [data-swipe-hint]::after {
+    opacity: 0.6;
+  }
+}
+
+/* 포커스 리ング: 터치 기기에서도 키보드 탐색 보강 */
+button:focus-visible,
+[role="button"]:focus-visible,
+a:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible,
+.nav-item:focus-visible,
+.view-btn:focus-visible {
+  outline: 3px solid hsl(var(--color-focus));
+  outline-offset: 2px;
+}
+
+/* 스크롤바 스타일: 터치 친화적 얇은 스크롤바 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--color-text-muted) / 0.3);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--color-text-muted) / 0.5);
+}
+
+/* 움직임 감소 사용자 존중 */
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .viewer-panel,
+  .dialog {
+    transition-duration: 0.01ms !important;
+  }
+
+  .gf-root:hover {
+    transform: none;
+  }
+}
+
+/* ============================================================
+   끝 / End of RESPONSIVE_IMPROVEMENTS.css
+   ============================================================ */
