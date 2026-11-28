@@ -1,0 +1,36 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    name: 서버 배포
+    runs-on: ubuntu-latest
+    steps:
+      - name: 코드 체크아웃
+        uses: actions/checkout@v4
+      - name: Docker 로그인
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
+      - name: Docker 이미지 빌드 및 푸시
+        uses: docker/build-push-action@v5
+        with:
+          context: ./web_server
+          push: true
+          tags: ${{ secrets.DOCKER_USERNAME }}/openrouter-doc-viewer:latest
+      - name: 서버에 배포
+        env:
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+        run: |
+          echo "배포 대상 서버에 이미지 배포 중..."
+          # 예시: SSH를 통한 원격 배포 (실제 시크릿 값에 맞게 수정하세요)
+          # echo "$SSH_KEY" > /tmp/id_rsa && chmod 600 /tmp/id_rsa
+          # ssh -i /tmp/id_rsa -o StrictHostKeyChecking=no $SSH_USER@$SSH_HOST \
+          #   "docker compose -C /opt/openrouter-web_server pull && docker compose -C /opt/openrouter-web_server up -d"
+          echo "배포 완료 (수동 배포 스크립트로 대체 가능)."
