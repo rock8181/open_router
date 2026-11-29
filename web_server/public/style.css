@@ -630,6 +630,7 @@ body {
   padding: 0;
   height: 100%;
   display: flex;
+  flex: 1;
   flex-direction: column;
 }
 
@@ -737,11 +738,12 @@ body {
   border-right: 1px solid hsl(var(--color-border));
   padding: 24px;
   overflow-y: auto;
-  display: none;
+  display: flex;
+  flex-direction: column;
 }
 
-.reader-toc.visible {
-  display: block;
+.reader-toc.hidden {
+  display: none;
 }
 
 .toc-title {
@@ -955,11 +957,12 @@ body {
   border-left: 1px solid hsl(var(--color-border));
   padding: 24px;
   overflow-y: auto;
-  display: none;
+  display: flex;
+  flex-direction: column;
 }
 
-.reader-assistant.visible {
-  display: block;
+.reader-assistant.hidden {
+  display: none;
 }
 
 .assistant-card {

@@ -115,9 +115,9 @@
         </section>
 
         <!-- 3단 문서 뷰어 (문서 클릭 시 표시) -->
-        <section class="reader-view" id="readerView" hidden aria-label="문서 읽기 뷰어">
+        <section class="reader-view" id="readerView" aria-label="문서 읽기 뷰어" style="display: none;">
           <div class="reader-header">
-            <button type="button" class="reader-back" aria-label="문서 목록으로 돌아가기" title="목록으로">
+            <button type="button" class="reader-back" id="readerBack" aria-label="문서 목록으로 돌아가기" title="목록으로">
               <span class="back-icon">←</span>
               <span class="back-label">목록으로</span>
             </button>
@@ -132,7 +132,7 @@
             </div>
           </div>
 
-          <div class="reader-body">
+          <div class="reader-body" id="readerBody">
             <!-- 1단: 목차(ToC) -->
             <aside class="reader-toc" id="readerToc" aria-label="문서 목차">
               <h3 class="toc-title">목차</h3>

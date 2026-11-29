@@ -465,7 +465,7 @@ function generateToc() {
     tocList.appendChild(li);
   });
 
-  readerToc.classList.toggle('visible', headings.length > 0);
+  readerToc.classList.toggle('hidden', headings.length === 0);
 
   // 스크롤 시 ToC 하이라이트
   const observer = new IntersectionObserver(
@@ -491,6 +491,7 @@ function setupChecklistCheckboxes() {
   if (!currentFile) return;
   const checkboxes = readerContent.querySelectorAll('input[type="checkbox"]');
   checkboxes.forEach(cb => {
+    cb.disabled = false; // marked.js가 disabled로 렌더링하므로 활성화
     const key = `checklist:${currentFile}:${cb.id || cb.textContent.trim()}`;
     const isChecked = completed[key] === true;
     cb.checked = isChecked;

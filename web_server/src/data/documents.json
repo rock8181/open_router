@@ -99,10 +99,10 @@
     "createdAt": "2026-11-22T04:33:58.005Z",
     "tags": [],
     "favorite": false,
-    "accessCount": 4,
-    "lastAccessed": "2026-11-29T11:19:38.872Z",
+    "accessCount": 5,
+    "lastAccessed": "2026-11-29T11:36:36.348Z",
     "root": "study",
-    "updatedAt": "2026-11-29T11:19:38.863Z"
+    "updatedAt": "2026-11-29T11:36:36.343Z"
   },
   {
     "id": "6773fd0f-0a6b-4a3d-8d2d-6f1b933e3a0a",
@@ -144,10 +144,10 @@
     "createdAt": "2026-11-22T04:34:17.158Z",
     "tags": [],
     "favorite": false,
-    "accessCount": 3,
-    "lastAccessed": "2026-11-29T11:13:48.224Z",
+    "accessCount": 10,
+    "lastAccessed": "2026-11-29T11:35:56.013Z",
     "root": "study",
-    "updatedAt": "2026-11-29T11:13:48.221Z"
+    "updatedAt": "2026-11-29T11:35:56.010Z"
   },
   {
     "id": "a7bcb25e-e680-4343-860f-98642739cea1",

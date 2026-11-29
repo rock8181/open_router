@@ -472,5 +472,53 @@
     "documentPath": "01_분석.md",
     "accessedAt": "2026-11-29T11:24:13.196Z",
     "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "c3d883bd-0a06-4a74-9110-85814eb0731d",
+    "documentPath": "01_분석_21st-mcp.md",
+    "accessedAt": "2026-11-29T11:26:42.957Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "04a3954d-cce9-4529-9302-8a6771187859",
+    "documentPath": "01_분석_21st-mcp.md",
+    "accessedAt": "2026-11-29T11:27:34.445Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "32510b82-d6f6-46b6-bd7f-24378e3fc034",
+    "documentPath": "01_분석_21st-mcp.md",
+    "accessedAt": "2026-11-29T11:31:47.009Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "634dd387-40d9-47de-b87e-4a55f3db95b7",
+    "documentPath": "01_분석_21st-mcp.md",
+    "accessedAt": "2026-11-29T11:33:18.716Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "f9555a38-c265-40b3-94a8-cfef8e81357f",
+    "documentPath": "01_분석_21st-mcp.md",
+    "accessedAt": "2026-11-29T11:34:25.590Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "122d8d94-e648-44ac-afd7-7d3e126b9cdc",
+    "documentPath": "01_분석_21st-mcp.md",
+    "accessedAt": "2026-11-29T11:34:49.695Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "1bfac41d-c9ff-47eb-ba17-62b39b6c52c2",
+    "documentPath": "01_분석_21st-mcp.md",
+    "accessedAt": "2026-11-29T11:35:56.016Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "36e59d7e-20d1-4178-83ad-54b3ba271fe0",
+    "documentPath": "01_분석_claude-code-setup.md",
+    "accessedAt": "2026-11-29T11:36:36.350Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
   }
 ]
