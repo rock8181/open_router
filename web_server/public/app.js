@@ -428,9 +428,12 @@ async function openDocument(root, file) {
     // ToC 생성
     generateToc();
 
+    // 체크리스트 체크박스 상태 복원 및 저장
+    setupChecklistCheckboxes();
+
     // 뷰 모드 전환
-    docsView.hidden = true;
-    readerView.hidden = false;
+    docsView.style.display = 'none';
+    readerView.style.display = 'flex';
     readerView.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = '';
 
@@ -482,7 +485,24 @@ function generateToc() {
 }
 
 /* --------------------------------------------------------------
-   Learning Complete Toggle
+   체크리스트 체크박스 상태 저장/복원 (localStorage)
+   -------------------------------------------------------------- */
+function setupChecklistCheckboxes() {
+  if (!currentFile) return;
+  const checkboxes = readerContent.querySelectorAll('input[type="checkbox"]');
+  checkboxes.forEach(cb => {
+    const key = `checklist:${currentFile}:${cb.id || cb.textContent.trim()}`;
+    const isChecked = completed[key] === true;
+    cb.checked = isChecked;
+    cb.onchange = (e) => {
+      completed[key] = e.target.checked;
+      saveJson(LS_COMPLETED, completed);
+    };
+  });
+}
+
+/* --------------------------------------------------------------
+   학습 완료 토글
    -------------------------------------------------------------- */
 readerToggleComplete.addEventListener('click', () => {
   if (!currentFile) return;
@@ -557,8 +577,8 @@ aiQuiz.addEventListener('click', () => {
    Back to List
    -------------------------------------------------------------- */
 readerBack.addEventListener('click', () => {
-  readerView.hidden = true;
-  docsView.hidden = false;
+  readerView.style.display = 'none';
+  docsView.style.display = 'flex';
   readerView.setAttribute('aria-hidden', 'true');
   currentFile = null;
   readerContent.innerHTML = '';
@@ -653,6 +673,16 @@ shortcutModal.addEventListener('click', (e) => {
    Init
    -------------------------------------------------------------- */
 function initApp() {
-  setDarkMode(dark);
+  try {
+    setDarkMode(dark);
+  } catch (e) {
+    console.warn('[workspace] setDarkMode 실패, 기본 모드로 진행', e.message);
+  }
   loadDocuments('study', '');
+}
+
+if (typeof window !== 'undefined' && window.addEventListener) {
+  window.addEventListener('DOMContentLoaded', initApp);
+} else {
+  initApp();
 }

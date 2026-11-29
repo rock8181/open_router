@@ -30,7 +30,7 @@ OpenRouter 순위 3위 서비스. Anthropic 공식 마켓플레이스(claude.com
     ↓
 특정 유형 요청 ("what MCP servers should I use?") → 3~5개 확장 목록 노출
     ↓
-사자가 추천을 적용 (MCP 연결, 스킬 설치, 훅 등록 등) → Claude Code 워크플로우 개선
+사용자가 추천을 적용 (MCP 연결, 스킬 설치, 훅 등록 등) → Claude Code 워크플로우 개선
 ```
 
 1. **코드베이스 스캔** — `package.json`, 언어 파일, 디렉터리 구조를 읽어 프로젝트 유형(React, Node.js, Python 등)과 의존성을 감지한다.
@@ -291,7 +291,7 @@ what hooks should I use?
 
 | 항목 | 내용 |
 |------|------|
-| Claude Code Setup 플러그인 | 무료 (클라우드 마켓플레이스 등록) |
+| Claude Code Setup 플러그인 | 무료 (클로드 마켓플레이스 등록) |
 | Claude Code 사용 | Claude 구독(Pro/Max/Ultra/Team/Enterprise) 또는 Anthropic Console API 키 필요 |
 | OpenRouter 경유 사용 | OpenRouter 크레딧 과금 (Anthropic 구독 불필요, Claude 모델 우선 보장) |
 | 라이선스 | Anthropic verified 플러그인, 공식 마켓플레이스 이용 약관 적용 |
@@ -302,7 +302,7 @@ OpenRouter 비용 구조: 제공자 토큰 가격에 마크업 없음, 크레딧
 
 ## 8. 실습 체크리스트 (이 폴더에서)
 
-- [ ] `irm https://claude.ai/install.ps1 \| iex`로 Claude Code 설치 (Windows PowerShell)
+- [ ] `irm https://claude.ai/install.ps1 | iex`로 Claude Code 설치 (Windows PowerShell)
 - [ ] `claude --version`으로 설치 확인
 - [ ] `claude auth login`으로 Anthropic 로그인 또는 `ANTHROPIC_API_KEY` 설정
 - [ ] OpenRouter 환경 변수 설정 (`ANTHROPIC_BASE_URL`, `ANTHROPIC_AUTH_TOKEN`, `ANTHROPIC_API_KEY=""`)

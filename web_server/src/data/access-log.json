@@ -424,5 +424,23 @@
     "documentPath": "01_분석.md",
     "accessedAt": "2026-11-29T10:51:20.241Z",
     "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "4f978fe8-9d6f-48b8-8453-85a296c283f8",
+    "documentPath": "01_분석_21st-mcp.md",
+    "accessedAt": "2026-11-29T11:13:48.228Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "d00820f0-923a-4ab9-a68d-6bfa89955a86",
+    "documentPath": "01_분석_claude-code-setup.md",
+    "accessedAt": "2026-11-29T11:14:15.255Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "f25be10e-413a-472e-8d19-ae908a516b1d",
+    "documentPath": "01_분석_claude-code-setup.md",
+    "accessedAt": "2026-11-29T11:19:38.875Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
   }
 ]

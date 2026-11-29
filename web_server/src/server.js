@@ -1,7 +1,14 @@
 const express = require('express');
 const path = require('path');
 const fs = require('fs');
-const marked = require('marked');
+const { marked } = require('marked');
+
+// GFM(작업 목록 체크박스 등) 사용 설정
+try {
+  marked.use({ gfm: true });
+} catch (e) {
+  // marked 버전이 use를 지원하지 않으면 기본 파서 사용
+}
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -507,6 +514,25 @@ app.get('/api/tags', (req, res) => {
   res.json({ tags, total: tags.length });
 });
 
+/**
+ * YAML Frontmatter (--- 블록)에서 tags 필드만 파싱한다.
+ * 본문 내 #태그 표기어는 추출하지 않는다.
+ */
+function parseYamlFrontmatterTags(content) {
+  const frontmatterMatch = content.match(/^---\n([\s\S]*?)\n---/);
+  if (!frontmatterMatch) return [];
+  const fm = frontmatterMatch[1];
+  const tagsLine = fm.match(/^tags:\s*(.*)$/m);
+  if (!tagsLine) return [];
+  const raw = tagsLine[1].trim();
+  if (raw.startsWith('[') && raw.endsWith(']')) {
+    // YAML 배열 형태: [tag1, tag2]
+    return raw.slice(1, -1).split(',').map(t => t.trim().replace(/^['"]|['"]$/g, '')).filter(Boolean);
+  }
+  // 공백/콤마 구분 형태: tag1 tag2 또는 tag1, tag2
+  return raw.split(/[\s,]+/).map(t => t.trim()).filter(Boolean);
+}
+
 function indexTagsInDir(dir, rootKey, tagIndex) {
   let entries;
   try {
@@ -521,14 +547,8 @@ function indexTagsInDir(dir, rootKey, tagIndex) {
     } else if (entry.name.endsWith('.md') || entry.name.endsWith('.markdown')) {
       try {
         const content = fs.readFileSync(fullPath, 'utf-8');
-        const tags = new Set();
-        const TAG_REGEX = /#([\w\uAC00-\uD7A3]+)/g;
-        let match;
-        while ((match = TAG_REGEX.exec(content)) !== null) {
-          tags.add(match[1].toLowerCase());
-        }
+        const tags = parseYamlFrontmatterTags(content);
         const relPath = path.relative(dir, fullPath).replace(/\\/g, '/');
-        // dir은 루트이므로 relPath가 루트 기준 상대 경로와 동일하다
         const key = `${rootKey}|${relPath}`;
         for (const tag of tags) {
           if (!tagIndex.has(tag)) tagIndex.set(tag, new Set());
