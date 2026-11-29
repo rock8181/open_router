@@ -11,6 +11,7 @@ const RECENT_LIMIT = 10;
 const LS_COMPLETED = 'workspace:completed';   // { [path]: true }
 const LS_MEMO = 'workspace:memo';             // { [path]: memo text }
 const LS_DARK = 'workspace:darkMode';
+const LS_TAGS = 'workspace:tags';
 
 let currentRoot = 'study';
 let currentDir = '';
@@ -26,6 +27,7 @@ let currentFile = null; // 현재 읽고 있는 문서 경로
 let completed = loadJson(LS_COMPLETED, {});
 let memos = loadJson(LS_MEMO, {});
 let dark = loadJson(LS_DARK, false);
+let tags = loadJson(LS_TAGS, {});
 
 console.log('[workspace] 초기화 완료', { currentRoot });
 
@@ -82,8 +84,8 @@ function getStatus(path) {
 
 function getStatusLabel(status) {
   const labels = {
-    not-started: '미학습',
-    in-progress: '학습 중',
+    'not-started': '미학습',
+    'in-progress': '학습 중',
     completed: '완료',
   };
   return labels[status] || '미학습';
@@ -125,7 +127,6 @@ const aiSummarize = document.getElementById('aiSummarize');
 const aiQuiz = document.getElementById('aiQuiz');
 const themeToggleBtn = document.getElementById('themeToggle');
 const shortcutModal = document.getElementById('shortcutModal');
-const viewerOverlay = document.getElementById('viewerOverlay'); // legacy, not used now
 
 /* --------------------------------------------------------------
    Theme
@@ -324,8 +325,6 @@ function renderDocuments() {
 /* --------------------------------------------------------------
    Load Documents
    -------------------------------------------------------------- */
-let tags = loadJson('workspace:tags', {});
-
 async function loadDocuments(root, dir, tag) {
   currentRoot = root;
   currentDir = dir || '';
@@ -653,7 +652,7 @@ shortcutModal.addEventListener('click', (e) => {
 /* --------------------------------------------------------------
    Init
    -------------------------------------------------------------- */
-document.addEventListener('DOMContentLoaded', () => {
+function initApp() {
   setDarkMode(dark);
   loadDocuments('study', '');
-});
+}
