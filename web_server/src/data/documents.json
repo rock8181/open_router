@@ -114,10 +114,10 @@
     "createdAt": "2026-11-22T04:33:59.454Z",
     "tags": [],
     "favorite": false,
-    "accessCount": 5,
-    "lastAccessed": "2026-11-29T10:51:20.232Z",
+    "accessCount": 6,
+    "lastAccessed": "2026-11-29T11:24:13.180Z",
     "root": "study",
-    "updatedAt": "2026-11-29T10:51:20.228Z"
+    "updatedAt": "2026-11-29T11:24:13.178Z"
   },
   {
     "id": "70b92278-077b-4827-abac-d6abdd5d4dce",
@@ -203,9 +203,24 @@
     "createdAt": "2026-11-29T00:53:16.141Z",
     "tags": [],
     "favorite": false,
-    "accessCount": 2,
-    "lastAccessed": "2026-11-29T01:09:17.244Z",
+    "accessCount": 4,
+    "lastAccessed": "2026-11-29T11:21:56.511Z",
     "root": "study",
-    "updatedAt": "2026-11-29T01:09:17.242Z"
+    "updatedAt": "2026-11-29T11:21:56.508Z"
+  },
+  {
+    "id": "af72a00e-2155-4abf-b9ed-e6e0ebf0cda3",
+    "name": "01_분석_connect_other_agents.md",
+    "path": "01_분석_connect_other_agents.md",
+    "type": "file",
+    "size": 3256,
+    "modifiedAt": "2026-11-29T05:38:22.548Z",
+    "createdAt": "2026-11-29T11:21:27.643Z",
+    "tags": [],
+    "favorite": false,
+    "accessCount": 2,
+    "lastAccessed": "2026-11-29T11:21:57.054Z",
+    "root": "study",
+    "updatedAt": "2026-11-29T11:21:57.051Z"
   }
 ]

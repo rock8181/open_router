@@ -47,6 +47,75 @@ agent-browser --headed click @<ref>
 
 ---
 
+## 0.6. 모든 변경사항 의무 기능 체크리스트 및 브라우저 자동 검증 (필수)
+
+모든 코드/문서/설정 변경사항 적용 후, 반드시 다음 순서를 준수한다.
+
+### 0.6.1 기능 체크리스트 작성
+
+`doc/todo/05_기능_체크리스트_및_자동_검증_가이드.md`에 정의된 14개 검증 항목을 모두 확인한다.
+
+| # | 검증 항목 | 예상 결과 |
+|---|----------|----------|
+| 1 | 서버 기동 및 헬스체크 | `/api/health` → `{"status":"ok"}` |
+| 2 | 문서 목록 표시 | 10개 문서 카드 표시 |
+| 3 | 문서 상태 뱃지 | 미학습/학습 중/완료 표시 |
+| 4 | 진도율 바 | 완료 문서 수에 따라 % 변경 |
+| 5 | 문서 클릭 → 뷰어 | 3단 뷰어 (ToC+본문+메모) 표시 |
+| 6 | ← 목록으로 버튼 | 목록 뷰로 정상 복귀 |
+| 7 | 학습 완료 토글 | 상태 "완료" + 진도율 즉시 반영 |
+| 8 | 다크 모드 전환 | 테마 아이콘/색상 변경 |
+| 9 | 태그 필터링 | 해당 태그 문서만 표시 |
+| 10 | 정렬 변경 | 이름 순/최신 순 변경 |
+| 11 | 메모 저장/복원 | localStorage에 저장, 새로고침 후 유지 |
+| 12 | 체크리스트 체크박스 | 체크 상태 localStorage 저장 |
+| 13 | ToC 자동 생성 | 마크다운 헤딩 기반 목차 표시 |
+| 14 | 코드 블록 복사 | 코드 복사 버튼 동작 |
+
+### 0.6.2 브라우저 자동 검증 (agent-browser --headed)
+
+모든 검증은 반드시 `--headed` 모드로 수행한다.
+
+```bash
+# 1. 서버 기동
+node src/server.js  (또는 기존 프로세스 재시작)
+
+# 2. 문서 뷰어 접속 및 스냅샷
+agent-browser --headed open http://localhost:3000/index.html?root=study
+agent-browser --headed snapshot -i
+
+# 3. API 엔드포인트 개별 검증
+agent-browser --headed open "http://localhost:3000/api/health"
+agent-browser --headed open "http://localhost:3000/api/documents?root=study&dir="
+agent-browser --headed open "http://localhost:3000/api/view?root=study&file=01_분석.md"
+agent-browser --headed open "http://localhost:3000/api/tags"
+
+# 4. 문서 클릭 → 뷰어 → 뒤로가기 전체 플로우 테스트
+agent-browser --headed click @<문서카드요소>
+agent-browser --headed snapshot -i
+agent-browser --headed click @<뒤로가기버튼요소>
+agent-browser --headed snapshot -i
+
+# 5. 학습 완료 토글, 다크 모드, 태그 필터 등 개별 기능 테스트
+agent-browser --headed click @<학습완료버튼>
+agent-browser --headed click @<테마전환버튼>
+agent-browser --headed snapshot -i
+```
+
+### 0.6.3 검증 결과 기록
+
+검증 결과를 `doc/todo/daily/YYYY-MM-DD_주제.md`에 기록한다. 모든 항목 통과 후만 커밋 및 푸시를 진행한다.
+
+### 0.6.4 실패 시 대응
+
+검증 실패 항목이 있으면:
+1. 원인 분석 → 코드 수정
+2. 웹 서버 재시작
+3. 브라우저 재검증 (0.6.2 반복)
+4. 모든 항목 통과 후 커밋 및 푸시
+
+---
+
 ## 1. 웹 검증 방식: 실제 배포된 UI 기능 전체 검증
 
 모든 웹 관련 작업 완료 후, 반드시 **실제 배포된 환경(라이브 URL)**에서 agent-browser를 사용하여 UI 기능을 하나하나 검증합니다.
