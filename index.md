@@ -22,6 +22,7 @@
 | 05 | [FreeLLAMAPI 분석](./study/01_분석_freellmapi.md): 무료 LLM API 프록시/라우터 | 2026-11-29(추가) | 문서 분석 | 완료 | [바로가기](./study/01_분석_freellmapi.md) |
 | 06 | [Orca Bot 분석 및 실습 가이드](./study/01_분석_orca-bot.md): 멀티 에이전트 봇 분석·보안·Windows 실습 | 2026-11-29(추가) | 문서 분석 + Windows 실습 | 문서 완료 / 실습 미검증 | [바로가기](./study/01_분석_orca-bot.md) |
 | 07 | [21st.dev MCP 분석](./study/01_분석_21st-mcp.md): MCP 서버 분석 문서 | 2026-11-29(추가) | 문서 분석 | 완료 | [바로가기](./study/01_분석_21st-mcp.md) |
+| 08 | [Connect Other Coding Agents](./study/01_분석_connect_other_agents.md): Claude Code, Codex, Pi, DeepSeek Harness, Hermes Agent 연동 가이드 | 2026-11-29(추가) | 문서 분석 | 완료 | [바로가기](./study/01_분석_connect_other_agents.md) |
 | - | [캡처 이미지](./study/01_분석image.png): 관련 UI 화면 캡처 | - | - | - | [바로가기](./study/01_분석image.png) |
 
 > 학습일은 현재까지의 git 추가일 기준이며, 실제 공부한 날짜로 수정해 주세요.
@@ -53,9 +54,24 @@
 
 ---
 
+## 4. 프로젝트 관리 및 기록 (`doc/todo/`) — 일일·주간·월간 기록
+
+| 영역 | 링크 | 설명 | 작성 주기 |
+|------|------|------|----------|
+| 관리 체계 개요 | [`./doc/todo/00_프로젝트_관리_개요.md`](./doc/todo/00_프로젝트_관리_개요.md) | 일일·주간·월간 기록 가이드 및 폴더 구조 | - |
+| 일일 학습 기록 템플릿 | [`./doc/todo/01_일일_학습기록_템플릿.md`](./doc/todo/01_일일_학습기록_템플릿.md) | 매일 공부 내용, 실습 코드, 이슈 기록 | 매일 |
+| 주간 리뷰 템플릿 | [`./doc/todo/02_주간_리뷰_템플릿.md`](./doc/todo/02_주간_리뷰_템플릿.md) | 지난 주 완료 항목 정리, 다음 주 계획 | 매주 |
+| 월간 회고 템플릿 | [`./doc/todo/03_월간_회고_템플릿.md`](./doc/todo/03_월간_회고_템플릿.md) | 월간 학습 성과 정리, 다음 달 방향성 | 매월 |
+| 학습 로드맵 및 진행 현황 | [`./doc/todo/04_학습_로드맵_및_진행현황.md`](./doc/todo/04_학습_로드맵_및_진행현황.md) | 중장기 학습 목표 및 진행도 | 분기별 |
+
+> 기록 파일은 `doc/todo/daily/`, `doc/todo/weekly/`, `doc/todo/monthly/` 폴더에 날짜별로 저장합니다.
+
+---
+
 ## 다음 단계 (폴더 재배치 계획)
 
 1. ~~`study/index.md` 정비 및 위 표와 정합성 맞추기~~ (완료)
 2. ~~`practice/` 폴더 생성 후 `study/` 내 실습 코드 이관~~ (완료: `practice/21st-mcp/`)
 3. ~~중복 폴더 정리~~ (완료: 빈 중복 폴더 및 `.next` 빌드 캐시 정리)
 4. 각 하위 폴더 `index.md`에 "학습일/방법/상태" 컬럼 추가 (진행 중)
+5. `doc/todo/` 일일·주간·월간 기록 작성 시작 (진행 중)

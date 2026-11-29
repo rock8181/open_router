@@ -1070,7 +1070,7 @@ async function loadDocuments(root, dir) {
   page = 1;
   updateFilterButtons();
 
-  const label = root === 'open_router' ? 'open_router/doc' : 'study/01_skill_claude';
+  const label = root === 'open_router' ? 'open_router/doc' : root === 'study' ? 'study/01_skill_claude' : 'kilo-cloud';
   pageTitle.textContent = dir ? `${label} / ${dir}` : label;
   renderBreadcrumb();
   docCount.textContent = '';

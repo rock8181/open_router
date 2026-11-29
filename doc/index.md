@@ -15,3 +15,4 @@
   - [04_tech_stack.md](./bonuschip/04_tech_stack.md): 기술 스택 분석
   - [05_implementation_plan.md](./bonuschip/05_implementation_plan.md): 구현 계획
   - [06_deployment_record.md](./bonuschip/06_deployment_record.md): 배포 기록
+- [Kilo Cloud 연동 가이드](./kilo_cloud_연동_가이드.md): https://app.kilo.ai/cloud 에 만든 콘텐츠를 이 문서 뷰어와 연동하여 조정하고 사용하는 방법

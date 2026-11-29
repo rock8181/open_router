@@ -1,0 +1,29 @@
+[
+    {
+        "name": "01_클라우드_개요.md",
+        "type": "file",
+        "path": "01_클라우드_개요.md",
+        "root": "kilo-cloud",
+        "size": 1024,
+        "modifiedAt": "2026-11-29T00:00:00.000Z",
+        "extension": ".md"
+    },
+    {
+        "name": "02_에이전트_설정.md",
+        "type": "file",
+        "path": "02_에이전트_설정.md",
+        "root": "kilo-cloud",
+        "size": 2048,
+        "modifiedAt": "2026-11-29T00:00:00.000Z",
+        "extension": ".md"
+    },
+    {
+        "name": "03_연동_가이드.md",
+        "type": "file",
+        "path": "03_연동_가이드.md",
+        "root": "kilo-cloud",
+        "size": 1536,
+        "modifiedAt": "2026-11-29T00:00:00.000Z",
+        "extension": ".md"
+    }
+]
