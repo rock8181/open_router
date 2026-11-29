@@ -73,13 +73,53 @@ agent-browser --headed click @<ref>
 - `agent-browser --headed press Enter`: 폼 제출
 - `agent-browser --headed read`: 페이지 텍스트 읽기
 
-## 2. 배포 워크플로우
+## 2. 배포 워크플로우 (Vercel)
 
-1. 로컬 개발 서버 (`http://localhost:3000`)에서 기능 검증
-2. `vercel.json` 설정 검토 및 수정
-3. `vercel deploy --prod`로 프로덕션 배포
-4. agent-browser(--headed)로 라이브 URL 전체 UI 검증
-5. 실패 항목이 있으면 수정 → 재배포 → 재검증
+모든 웹 변경 사항은 다음 순서로 배포한다.
+
+### 2.1 배포 전 확인사항
+
+1. 로컬 개발 서버 (`http://localhost:3000`)에서 모든 기능 검증
+2. `vercel.json` 라우트 설정 검토 (모든 `/api/` 요청이 단일 Express 서버로 라우팅되는지 확인)
+3. 빌드 캐시(`.next/`, `node_modules/`, `*.tsbuildinfo`)가 `.gitignore`에 포함되어 있는지 확인
+4. 커밋 및 푸시 완료 (`git push origin master`)
+
+### 2.2 Vercel 배포 절차
+
+```bash
+# 1. Vercel 로그인 (최초 1회)
+vercel login
+
+# 2. 프로덕션 배포
+vercel deploy --prod
+
+# 3. 배포된 URL 확인 및 라이브 검증
+# 예: https://openrouter-ten-sooty.vercel.app/
+```
+
+### 2.3 배포 후 검증 (항상 --headed 모드)
+
+배포 완료 후 반드시 agent-browser로 라이브 URL 전체 UI를 검증한다.
+
+```bash
+agent-browser --headed open https://openrouter-ten-sooty.vercel.app/
+agent-browser --headed snapshot -i
+agent-browser --headed click @
+```
+
+검증 항목:
+- `/` → `/hero.html` 리다이렉트 정상
+- `/index.html?root=study` 문서 뷰어 열기
+- `/api/health`, `/api/documents`, `/api/view` 등 API 엔드포인트 200 OK 반환
+- 학습 완료 체크, 진도율 바, ToC 등 신규 UI 기능 정상 작동
+- 다크/라이트 모드 전환 정상
+
+### 2.4 배포 실패 시
+
+1. 원인 분석 → 코드 수정 → 커밋 및 푸시 → 재배포 → 재검증
+2. `vercel logs`로 배포 로그 확인
+
+---
 
 ## 3. 스킬 설치 위치
 
