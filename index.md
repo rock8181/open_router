@@ -21,7 +21,7 @@
 | 04 | [Elephant-Goldfish 모델 분석](./study/01_분석_elephant-goldfish.md): 설계 맥락 분리 프레임워크 | 2026-11-29(추가) | 문서 분석 | 완료 | [바로가기](./study/01_분석_elephant-goldfish.md) |
 | 05 | [FreeLLAMAPI 분석](./study/01_분석_freellmapi.md): 무료 LLM API 프록시/라우터 | 2026-11-29(추가) | 문서 분석 | 완료 | [바로가기](./study/01_분석_freellmapi.md) |
 | 06 | [Orca Bot 분석 및 실습 가이드](./study/01_분석_orca-bot.md): 멀티 에이전트 봇 분석·보안·Windows 실습 | 2026-11-29(추가) | 문서 분석 + Windows 실습 | 문서 완료 / 실습 미검증 | [바로가기](./study/01_분석_orca-bot.md) |
-| 07 | [21st.dev MCP 분석](./study/01_분석_21st-mcp/): MCP 서버 분석 문서 | 2026-11-29(추가) | 문서 분석 | 완료 | [바로가기](./study/01_분석_21st-mcp/) |
+| 07 | [21st.dev MCP 분석](./study/01_분석_21st-mcp.md): MCP 서버 분석 문서 | 2026-11-29(추가) | 문서 분석 | 완료 | [바로가기](./study/01_분석_21st-mcp.md) |
 | - | [캡처 이미지](./study/01_분석image.png): 관련 UI 화면 캡처 | - | - | - | [바로가기](./study/01_분석image.png) |
 
 > 학습일은 현재까지의 git 추가일 기준이며, 실제 공부한 날짜로 수정해 주세요.
@@ -31,14 +31,13 @@
 
 ---
 
-## 2. 실습 코드 (`practice/`) — 실행·실습 위주 (신규, `study/`에서 이관 예정)
+## 2. 실습 코드 (`practice/`) — 실행·실습 위주
 
 | # | 프로젝트 | 학습일 | 방법 | 상태 | 링크 |
 |---|----------|--------|------|------|------|
-| - | 21st MCP 실습 프로젝트 (Next.js) | 2026-11-29(추가) | 코드 실행/실습 | `study/`에서 이관 예정 | - |
-| - | 01_skill_claude | - | - | `study/`/루트에서 이관 예정 | - |
+| 01 | [21st-mcp 실습 프로젝트 (Next.js)](./practice/21st-mcp/): 로그인 폼 컴포넌트 등 | 2026-11-29(추가) | 코드 실행/실습 | 진행 | [바로가기](./practice/21st-mcp/) |
 
-> `practice/` 폴더는 아직 미생성입니다. 다음 단계(폴더 재배치)에서 `study/01_분석_21st-mcp/` 내 Next.js 코드 등을 이곳으로 이동합니다. 분석 문서만 `study/`에 남깁니다.
+> `practice/` 폴더에는 실행 코드만 두고, 분석 문서와 빌드 캐시(`.next/`)·의존성(`node_modules/`)은 제외합니다. 자세한 내용은 [`practice/index.md`](./practice/index.md)를 참조하세요.
 
 ---
 
@@ -56,7 +55,7 @@
 
 ## 다음 단계 (폴더 재배치 계획)
 
-1. `study/index.md` 정비 및 위 표와 정합성 맞추기
-2. `practice/` 폴더 생성 후 `study/` 내 실습 코드(Next.js 프로젝트 등) 이관
-3. 중복 폴더 정리: `01_분석_21st-mcp/`와 `01_分析_21st-mcp/`, `public/docs/` 미러 중복 검토
-4. 각 하위 폴더 `index.md`에 "학습일/방법/상태" 컬럼 추가
+1. ~~`study/index.md` 정비 및 위 표와 정합성 맞추기~~ (완료)
+2. ~~`practice/` 폴더 생성 후 `study/` 내 실습 코드 이관~~ (완료: `practice/21st-mcp/`)
+3. ~~중복 폴더 정리~~ (완료: 빈 중복 폴더 및 `.next` 빌드 캐시 정리)
+4. 각 하위 폴더 `index.md`에 "학습일/방법/상태" 컬럼 추가 (진행 중)

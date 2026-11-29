@@ -8,3 +8,7 @@ Thumbs.db
 *.log
 
 .vercel
+
+# Next.js build cache
+.next/
+*.tsbuildinfo

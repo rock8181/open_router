@@ -15,7 +15,7 @@ Claude 스터디, MCP(Model Context Protocol) 및 관련 유틸리티 분석 자
 | 04 | [01_분석_elephant-goldfish](./01_분석_elephant-goldfish.md): Elephant-Goldfish 모델 분석 | 2026-11-29(추가) | 문서 분석 | 완료 | [바로가기](./01_분석_elephant-goldfish.md) |
 | 05 | [01_분석_freellmapi](./01_분석_freellmapi.md): FreeLLAMAPI 무료 LLM API 분석 | 2026-11-29(추가) | 문서 분석 | 완료 | [바로가기](./01_분석_freellmapi.md) |
 | 06 | [01_분석_orca-bot](./01_분석_orca-bot.md): Orca Bot 멀티 에이전트 분석 및 보안·Windows 실습 가이드 | 2026-11-29(추가) | 문서 분석 + Windows 실습 | 문서 완료 / 실습 미검증 | [바로가기](./01_분석_orca-bot.md) |
-| 07 | [01_분석_21st-mcp](./01_분석_21st-mcp/): 21st.dev MCP 분석 문서 | 2026-11-29(추가) | 문서 분석 | 완료 | [바로가기](./01_분석_21st-mcp/) |
+| 07 | [01_분석_21st-mcp](./01_분석_21st-mcp.md): 21st.dev MCP 분석 문서 | 2026-11-29(추가) | 문서 분석 | 완료 | [바로가기](./01_분석_21st-mcp.md) |
 | - | [01_분석image.png](./01_분석image.png): 관련 UI 화면 캡처 | - | - | - | [바로가기](./01_분석image.png) |
 
-> 분석 문서에 딸린 실행 코드(예: `01_분석_21st-mcp/` 내 Next.js 프로젝트)는 추후 `practice/` 폴더로 이관하며, 이 폴더에는 분석 문서만 남깁니다.
+> 분석 문서에 딸린 실행 코드(예: 21st MCP Next.js 프로젝트)는 `practice/` 폴더로 이관 완료했으며, 이 폴더에는 분석 문서만 남깁니다. 실습 코드는 [`practice/index.md`](../practice/index.md)를 참조하세요.
