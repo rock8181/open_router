@@ -256,5 +256,71 @@
     "documentPath": "__kilo_test__ (복사).md",
     "accessedAt": "2026-11-28T16:25:12.057Z",
     "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "6b815354-c5cb-4f35-8ab4-ea1888124c98",
+    "documentPath": "__kilo_test__ (복사).md",
+    "accessedAt": "2026-11-28T16:34:06.189Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "6662a64a-79bf-4d16-a141-a237a080bdcd",
+    "documentPath": "__kilo_test__ (복사).md",
+    "accessedAt": "2026-11-28T16:34:06.341Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "0ecbd120-2a35-474d-99c1-d3c4f61207ea",
+    "documentPath": "01_분석_elephant-goldfish.md",
+    "accessedAt": "2026-11-28T16:34:27.547Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "35f13193-09e9-47d6-a061-c7043086b4ba",
+    "documentPath": "01_분석_claude-mem.md",
+    "accessedAt": "2026-11-28T16:34:28.462Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "d1285848-4608-495a-91bc-ccf383304d36",
+    "documentPath": "__kilo_test__ (복사).md",
+    "accessedAt": "2026-11-28T16:34:31.172Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "535a35b0-3f2f-41c1-9bca-4f37e79e31e6",
+    "documentPath": "02_aistudiokey.md",
+    "accessedAt": "2026-11-28T16:34:31.821Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "a0f7f2ca-72e2-47ef-a8c3-a90752528985",
+    "documentPath": "index.md",
+    "accessedAt": "2026-11-28T16:34:32.652Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "e21c98ce-f8a7-42b3-b742-f6abe83d9af9",
+    "documentPath": "index.md",
+    "accessedAt": "2026-11-28T16:34:33.364Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "c9b5a483-c26f-4fa3-91ad-b3bd98333d6d",
+    "documentPath": "index.md",
+    "accessedAt": "2026-11-28T16:34:35.809Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "9ef803c5-515b-44f8-88b3-d7b1ee55c6db",
+    "documentPath": "02_aistudiokey.md",
+    "accessedAt": "2026-11-28T16:34:39.236Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "3ee52fea-b41b-4ead-a177-ce0c509ec2cb",
+    "documentPath": "02_aistudiokey.md",
+    "accessedAt": "2026-11-28T16:34:39.281Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
   }
 ]
