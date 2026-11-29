@@ -520,5 +520,29 @@
     "documentPath": "01_분석_claude-code-setup.md",
     "accessedAt": "2026-11-29T11:36:36.350Z",
     "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "fb9f8059-9581-4af1-8bb8-90d27d7474fa",
+    "documentPath": "index.md",
+    "accessedAt": "2026-11-29T11:37:06.191Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "129a3a32-a667-42bf-a041-73856d533ed0",
+    "documentPath": "01_분석_elephant-goldfish.md",
+    "accessedAt": "2026-11-29T11:37:22.305Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "42cd4230-167a-483e-9dbd-624ffc80931b",
+    "documentPath": "01_분석_21st-mcp.md",
+    "accessedAt": "2026-11-29T11:39:04.022Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "5a5c8e79-e0ab-45a7-97a9-85a2a33b4b58",
+    "documentPath": "01_분석_claude-code-setup.md",
+    "accessedAt": "2026-11-29T11:39:28.749Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
   }
 ]
