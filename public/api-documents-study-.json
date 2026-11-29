@@ -1,0 +1,281 @@
+[
+    {
+        "name":  "01_분석.md",
+        "type":  "file",
+        "path":  "01_분석.md",
+        "root":  "study",
+        "size":  6155,
+        "modifiedAt":  "2026-11-21T23:21:16.7505827+09:00",
+        "extension":  ".md"
+    },
+    {
+        "name":  "01_분석image.png",
+        "type":  "file",
+        "path":  "01_분석image.png",
+        "root":  "study",
+        "size":  174519,
+        "modifiedAt":  "2026-11-21T23:13:32.4305899+09:00",
+        "extension":  ".png"
+    },
+    {
+        "name":  "01_분석_21st-mcp.md",
+        "type":  "file",
+        "path":  "01_분석_21st-mcp.md",
+        "root":  "study",
+        "size":  14339,
+        "modifiedAt":  "2026-11-21T23:29:27.0751780+09:00",
+        "extension":  ".md"
+    },
+    {
+        "name":  "01_분석_claude-code-setup.md",
+        "type":  "file",
+        "path":  "01_분석_claude-code-setup.md",
+        "root":  "study",
+        "size":  15404,
+        "modifiedAt":  "2026-11-21T23:29:29.6424923+09:00",
+        "extension":  ".md"
+    },
+    {
+        "name":  "01_분석_claude-mem.md",
+        "type":  "file",
+        "path":  "01_분석_claude-mem.md",
+        "root":  "study",
+        "size":  13747,
+        "modifiedAt":  "2026-11-21T23:59:23.2918347+09:00",
+        "extension":  ".md"
+    },
+    {
+        "name":  "01_분석_elephant-goldfish.md",
+        "type":  "file",
+        "path":  "01_분석_elephant-goldfish.md",
+        "root":  "study",
+        "size":  19249,
+        "modifiedAt":  "2026-11-21T23:29:46.0077529+09:00",
+        "extension":  ".md"
+    },
+    {
+        "name":  "01_분석_freellmapi.md",
+        "type":  "file",
+        "path":  "01_분석_freellmapi.md",
+        "root":  "study",
+        "size":  17363,
+        "modifiedAt":  "2026-11-21T23:29:20.6982395+09:00",
+        "extension":  ".md"
+    },
+    {
+        "name":  "01_분석_orca-bot.md",
+        "type":  "file",
+        "path":  "01_분석_orca-bot.md",
+        "root":  "study",
+        "size":  27398,
+        "modifiedAt":  "2026-11-29T10:04:37.3900932+09:00",
+        "extension":  ".md"
+    },
+    {
+        "name":  "index.md",
+        "type":  "file",
+        "path":  "index.md",
+        "root":  "study",
+        "size":  821,
+        "modifiedAt":  "2026-11-29T00:59:58.5221088+09:00",
+        "extension":  ".md"
+    },
+    {
+        "name":  "glass-folder-cards.tsx",
+        "type":  "file",
+        "path":  "01_分析_21st-mcp/components/ui/glass-folder-cards.tsx",
+        "root":  "study",
+        "size":  47459,
+        "modifiedAt":  "2026-11-22T03:41:10.2745224+09:00",
+        "extension":  ".tsx"
+    },
+    {
+        "name":  ".mcp.json",
+        "type":  "file",
+        "path":  "01_분석_21st-mcp/.mcp.json",
+        "root":  "study",
+        "size":  214,
+        "modifiedAt":  "2026-11-22T00:26:40.0459479+09:00",
+        "extension":  ".json"
+    },
+    {
+        "name":  "01_로그인폼_컴포넌트_결과.md",
+        "type":  "file",
+        "path":  "01_분석_21st-mcp/01_로그인폼_컴포넌트_결과.md",
+        "root":  "study",
+        "size":  4999,
+        "modifiedAt":  "2026-11-22T00:31:33.0148388+09:00",
+        "extension":  ".md"
+    },
+    {
+        "name":  "01_분석_21st-mcp.md",
+        "type":  "file",
+        "path":  "01_분석_21st-mcp/01_분석_21st-mcp.md",
+        "root":  "study",
+        "size":  14339,
+        "modifiedAt":  "2026-11-21T23:29:27.0751780+09:00",
+        "extension":  ".md"
+    },
+    {
+        "name":  "ACCESSIBILITY_PLAN.md",
+        "type":  "file",
+        "path":  "01_분석_21st-mcp/ACCESSIBILITY_PLAN.md",
+        "root":  "study",
+        "size":  11658,
+        "modifiedAt":  "2026-11-22T03:39:02.0664082+09:00",
+        "extension":  ".md"
+    },
+    {
+        "name":  "COLOR_TYPOGRAPHY_SYSTEM.md",
+        "type":  "file",
+        "path":  "01_분석_21st-mcp/COLOR_TYPOGRAPHY_SYSTEM.md",
+        "root":  "study",
+        "size":  16103,
+        "modifiedAt":  "2026-11-22T03:40:51.7769890+09:00",
+        "extension":  ".md"
+    },
+    {
+        "name":  "INTEGRATION_GUIDE.md",
+        "type":  "file",
+        "path":  "01_분석_21st-mcp/INTEGRATION_GUIDE.md",
+        "root":  "study",
+        "size":  8343,
+        "modifiedAt":  "2026-11-22T00:46:38.7924727+09:00",
+        "extension":  ".md"
+    },
+    {
+        "name":  "MOTION_DESIGN.md",
+        "type":  "file",
+        "path":  "01_분석_21st-mcp/MOTION_DESIGN.md",
+        "root":  "study",
+        "size":  13195,
+        "modifiedAt":  "2026-11-22T03:38:30.0129171+09:00",
+        "extension":  ".md"
+    },
+    {
+        "name":  "next-env.d.ts",
+        "type":  "file",
+        "path":  "01_분석_21st-mcp/next-env.d.ts",
+        "root":  "study",
+        "size":  233,
+        "modifiedAt":  "2026-11-22T00:45:52.9597945+09:00",
+        "extension":  ".ts"
+    },
+    {
+        "name":  "next.config.js",
+        "type":  "file",
+        "path":  "01_분석_21st-mcp/next.config.js",
+        "root":  "study",
+        "size":  118,
+        "modifiedAt":  "2026-11-22T00:42:29.9218637+09:00",
+        "extension":  ".js"
+    },
+    {
+        "name":  "package-lock.json",
+        "type":  "file",
+        "path":  "01_분석_21st-mcp/package-lock.json",
+        "root":  "study",
+        "size":  55697,
+        "modifiedAt":  "2026-11-22T00:42:03.4308163+09:00",
+        "extension":  ".json"
+    },
+    {
+        "name":  "package.json",
+        "type":  "file",
+        "path":  "01_분석_21st-mcp/package.json",
+        "root":  "study",
+        "size":  687,
+        "modifiedAt":  "2026-11-22T00:40:28.3084849+09:00",
+        "extension":  ".json"
+    },
+    {
+        "name":  "PERFORMANCE.md",
+        "type":  "file",
+        "path":  "01_분석_21st-mcp/PERFORMANCE.md",
+        "root":  "study",
+        "size":  14802,
+        "modifiedAt":  "2026-11-22T03:38:51.1673919+09:00",
+        "extension":  ".md"
+    },
+    {
+        "name":  "postcss.config.js",
+        "type":  "file",
+        "path":  "01_분석_21st-mcp/postcss.config.js",
+        "root":  "study",
+        "size":  82,
+        "modifiedAt":  "2026-11-22T00:42:29.3513116+09:00",
+        "extension":  ".js"
+    },
+    {
+        "name":  "tailwind.config.ts",
+        "type":  "file",
+        "path":  "01_분석_21st-mcp/tailwind.config.ts",
+        "root":  "study",
+        "size":  2100,
+        "modifiedAt":  "2026-11-22T00:42:29.0359642+09:00",
+        "extension":  ".ts"
+    },
+    {
+        "name":  "TESTING.md",
+        "type":  "file",
+        "path":  "01_분석_21st-mcp/TESTING.md",
+        "root":  "study",
+        "size":  17624,
+        "modifiedAt":  "2026-11-22T03:39:21.6842422+09:00",
+        "extension":  ".md"
+    },
+    {
+        "name":  "tsconfig.json",
+        "type":  "file",
+        "path":  "01_분석_21st-mcp/tsconfig.json",
+        "root":  "study",
+        "size":  574,
+        "modifiedAt":  "2026-11-22T00:42:22.8539273+09:00",
+        "extension":  ".json"
+    },
+    {
+        "name":  "tsconfig.tsbuildinfo",
+        "type":  "file",
+        "path":  "01_분석_21st-mcp/tsconfig.tsbuildinfo",
+        "root":  "study",
+        "size":  75727,
+        "modifiedAt":  "2026-11-22T03:39:42.5309308+09:00",
+        "extension":  ".tsbuildinfo"
+    },
+    {
+        "name":  "globals.css",
+        "type":  "file",
+        "path":  "01_분석_21st-mcp/app/globals.css",
+        "root":  "study",
+        "size":  3705,
+        "modifiedAt":  "2026-11-22T03:38:29.3567881+09:00",
+        "extension":  ".css"
+    },
+    {
+        "name":  "layout.tsx",
+        "type":  "file",
+        "path":  "01_분석_21st-mcp/app/layout.tsx",
+        "root":  "study",
+        "size":  1770,
+        "modifiedAt":  "2026-11-22T03:39:19.2056387+09:00",
+        "extension":  ".tsx"
+    },
+    {
+        "name":  "page.tsx",
+        "type":  "file",
+        "path":  "01_분석_21st-mcp/app/page.tsx",
+        "root":  "study",
+        "size":  1919,
+        "modifiedAt":  "2026-11-22T03:39:22.6313237+09:00",
+        "extension":  ".tsx"
+    },
+    {
+        "name":  "glass-folder-cards.tsx",
+        "type":  "file",
+        "path":  "01_분석_21st-mcp/components/ui/glass-folder-cards.tsx",
+        "root":  "study",
+        "size":  47068,
+        "modifiedAt":  "2026-11-22T02:35:29.0033380+09:00",
+        "extension":  ".tsx"
+    }
+]

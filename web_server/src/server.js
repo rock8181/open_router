@@ -39,6 +39,10 @@ const ROOTS = {
 
 const ROOT_KEYS = Object.keys(ROOTS);
 
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, '../public/hero.html'));
+});
+
 app.use(express.static(path.join(__dirname, '../public')));
 app.use(express.json());
 

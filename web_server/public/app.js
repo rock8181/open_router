@@ -1122,7 +1122,8 @@ async function openViewer(item) {
     if (!res.ok) throw new Error('파일을 불러오지 못했습니다.');
     const data = await res.json();
     viewerTitle.textContent = data.name;
-    viewerContent.textContent = data.content;
+    viewerContent.innerHTML = window.marked ? marked.parse(data.content) : data.content;
+    viewerContent.dataset.raw = data.content;
     viewerOverlay.setAttribute('aria-hidden', 'false');
     viewerOverlay.style.display = 'flex';
     viewerTrap = trapFocus(viewerOverlay);
@@ -1149,7 +1150,8 @@ function closeViewer() {
   }
   viewerOverlay.setAttribute('aria-hidden', 'true');
   viewerOverlay.style.display = 'none';
-  viewerContent.textContent = '';
+  viewerContent.innerHTML = '';
+  viewerContent.dataset.raw = '';
   viewerTitle.textContent = '';
   history.pushState({ root: currentRoot, dir: currentDir }, '', buildURL({ root: currentRoot, dir: currentDir }));
 }
@@ -1419,7 +1421,7 @@ function attachListeners() {
   closeViewerBtn.addEventListener('click', closeViewer);
 
   copyBtn.addEventListener('click', async () => {
-    const text = viewerContent.textContent || '';
+    const text = viewerContent.dataset.raw || viewerContent.textContent || '';
     try {
       await navigator.clipboard.writeText(text);
       const original = copyBtn.textContent;

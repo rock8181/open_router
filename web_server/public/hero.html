@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko" color-scheme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a">
+  <title>OpenRouter — 학습 문서 뷰어</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="font" href="https://fonts.gstatic.com/s/geistsans/v13/QGY-z_t7JQ6i1lV1jJ1n3Q.woff2" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Sans:wght@400;500;600;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="hero.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <a href="#start" class="skip-link">본문 콘텐츠로 건너뛰기</a>
+
+  <main class="hero" id="start">
+    <header class="hero-bar">
+      <div class="brand" aria-label="OpenRouter 브랜드">
+        <svg class="mark" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="20" height="20" x="2" y="2" rx="4" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 6v12M6 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="name">OpenRouter</span>
+      </div>
+      <nav class="hero-nav">
+        <a href="/index.html" class="nav-link" aria-label="문서 뷰어 앱 열기">문서 뷰어 열기</a>
+      </nav>
+    </header>
+
+    <section class="hero-wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title" data-reveal>공부하는 대로,<br>정리되는 지식.</h1>
+          <p class="hero-lead" data-reveal>OpenRouter 학습 문서 뷰어에서 마크다운 문서를 읽고, 태그로 찾고, 즐겨찾기로 모아보세요.</p>
+          <div class="hero-actions" data-reveal>
+            <a href="/index.html" class="btn btn-primary">문서 뷰어 시작하기</a>
+            <a href="/doc/index.md" class="btn btn-outline">가이드 보기</a>
+          </div>
+        </div>
+
+        <div class="hero-graph" aria-label="문서 연결 그래프" data-reveal>
+          <div class="graph-card">
+            <div class="graph-header">
+              <h2 class="graph-title">문서 연결망</h2>
+              <p class="graph-sub">루트별 문서 수</p>
+            </div>
+            <div class="graph-wrap">
+              <canvas id="docGraph" role="img" aria-label="문서 연결 도넛 그래프"></canvas>
+            </div>
+            <div class="graph-center">
+              <span class="graph-total" id="graphTotal"><span class="num">0</span></span>
+              <span class="graph-unit">문서</span>
+            </div>
+            <div class="graph-legend" id="graphLegend"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="hero-foot">
+      <small class="muted">OpenRouter Study Document Viewer &middot; 포트 3000</small>
+    </footer>
+  </main>
+
+  <script src="hero.js"></script>
+  <script src="hero-graph.js"></script>
+</body>
+</html>

@@ -1,0 +1,958 @@
+/* ============================================================
+   OpenRouter — Micro-interactions (마이크로 인터랙션)
+   모든 사용자 텍스트: 한국어 / CSS + 보조 JS
+   app.js, app.v2.js와 함께 사용. design-tokens.css의 HSL 토큰 참조.
+   ============================================================ */
+
+/* --------------------------------------------------------------
+   0. 모션 토큰 / Motion tokens (앱 전역 재사용)
+   -------------------------------------------------------------- */
+:root {
+  /* 지속시간 / Durations */
+  --mi-duration-press: 100ms;    /* 버튼 누름 */
+  --mi-duration-hover: 150ms;    /* 호버 */
+  --mi-duration-toggle: 220ms;   /* 토글 스위치 */
+  --mi-duration-toast: 250ms;    /* 토스트 입출 */
+  --mi-duration-modal: 300ms;    /* 모달 입출 */
+  --mi-duration-tooltip: 180ms;  /* 툴팁 페이드 */
+  --mi-tooltip-delay: 300ms;     /* 툴팁 표시 지연 */
+
+  /* 이징 / Easings */
+  --mi-ease-press: cubic-bezier(0.2, 0, 0, 1);
+  --mi-ease-lift: cubic-bezier(0.4, 0, 0.2, 1);
+  --mi-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --mi-ease-slide: cubic-bezier(0.16, 1, 0.3, 1);
+  --mi-ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
+
+  /* z-index (design-tokens.css와 일치) */
+  --mi-toast-z: var(--z-toast);
+  --mi-modal-overlay-z: var(--z-dialog-overlay);
+  --mi-modal-z: var(--z-dialog);
+  --mi-tooltip-z: var(--z-tooltip);
+
+  /* 리플 / Ripple */
+  --mi-ripple-color: hsl(var(--color-text-primary) / 0.35);
+}
+
+/* prefers-reduced-motion: 모든 모션 해제 */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --mi-duration-press: 0.01ms;
+    --mi-duration-hover: 0.01ms;
+    --mi-duration-toggle: 0.01ms;
+    --mi-duration-toast: 0.01ms;
+    --mi-duration-modal: 0.01ms;
+    --mi-duration-tooltip: 0.01ms;
+    --mi-tooltip-delay: 0.01ms;
+  }
+  .mi-ripple { animation: none !important; }
+  .mi-spin { animation: none !important; }
+}
+
+/* --------------------------------------------------------------
+   1. 버튼 상호작용 / Button interactions
+      - 누름 스케일 0.95, 호버 리프트 -2px, active 상태, 로딩 스피너
+   -------------------------------------------------------------- */
+
+/* 1.1 공통 버튼 베이스 (기존 .btn, .card-btn, .gf-btn와 병합) */
+.btn-mi,
+.card-btn-mi,
+.gf-btn-mi {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: var(--btn-radius, var(--radius-md));
+  font-size: var(--btn-font-size, var(--text-base));
+  font-weight: var(--btn-font-weight, var(--font-weight-semibold));
+  line-height: var(--btn-line-height, 1.5);
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    transform var(--mi-duration-press) var(--mi-ease-press),
+    box-shadow var(--mi-duration-hover) var(--mi-ease-lift),
+    border-color var(--mi-duration-hover) var(--mi-ease-lift),
+    background-color var(--mi-duration-hover) var(--mi-ease-lift),
+    color var(--mi-duration-hover) var(--mi-ease-lift);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* 1.2 호버 리프트 -2px */
+.btn-mi:hover:not(:disabled):not([disabled]):not([aria-disabled="true"]),
+.card-btn-mi:hover:not(:disabled):not([disabled]):not([aria-disabled="true"]),
+.gf-btn-mi:hover:not(:disabled):not([disabled]):not([aria-disabled="true"]) {
+  transform: translateY(-2px);
+}
+
+/* 1.3 누름 스케일 0.95 + active */
+.btn-mi:active:not(:disabled):not([disabled]):not([aria-disabled="true"]),
+.card-btn-mi:active:not(:disabled):not([disabled]):not([aria-disabled="true"]),
+.gf-btn-mi:active:not(:disabled):not([disabled]):not([aria-disabled="true"]),
+.btn-mi[data-pressed="true"],
+.card-btn-mi[data-pressed="true"],
+.gf-btn-mi[data-pressed="true"] {
+  transform: scale(0.95);
+  box-shadow: inset 0 2px 4px hsl(var(--color-text-primary) / 0.1);
+}
+
+/* 1.4 disabled */
+.btn-mi:disabled,
+.btn-mi[disabled],
+.btn-mi[aria-disabled="true"],
+.card-btn-mi:disabled,
+.card-btn-mi[disabled],
+.card-btn-mi[aria-disabled="true"],
+.gf-btn-mi:disabled,
+.gf-btn-mi[disabled],
+.gf-btn-mi[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* 1.5 로딩 상태 - 내부 스피너 */
+.btn-mi--loading,
+.card-btn-mi--loading,
+.gf-btn-mi--loading {
+  position: relative;
+  color: transparent !important;
+  pointer-events: none;
+}
+
+.btn-mi--loading::after,
+.card-btn-mi--loading::after,
+.gf-btn-mi--loading::after {
+  content: "";
+  position: absolute;
+  inset: 50%;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border: 2px solid hsl(var(--color-border));
+  border-top-color: hsl(var(--color-accent));
+  border-radius: 50%;
+  animation: mi-spin 0.8s linear infinite;
+}
+
+@keyframes mi-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* 로딩 텍스트 숨김 (버튼 안 텍스트가 있을 때) */
+.btn-mi--loading .btn-label,
+.card-btn-mi--loading .btn-label,
+.gf-btn-mi--loading .btn-label {
+  visibility: hidden;
+}
+
+/* --------------------------------------------------------------
+   2. 카드 상호작용 / Card interactions
+      - 호버 리프트 -4px, 회전, 섀도우 확장
+   -------------------------------------------------------------- */
+
+/* 2.1 카드 베이스 (기존 .card, .gf-root와 병합) */
+.card-mi,
+.gf-root-mi {
+  position: relative;
+  transition:
+    transform var(--mi-duration-hover) var(--mi-ease-lift),
+    box-shadow var(--mi-duration-hover) var(--mi-ease-lift),
+    border-color var(--mi-duration-hover) var(--mi-ease-lift),
+    background-color var(--mi-duration-hover) var(--mi-ease-lift);
+  transform-style: preserve-3d;
+}
+
+/* 2.2 호버 리프트 -4px + 회전 1deg + 섀도우 확장 */
+.card-mi:hover:not(.card--disabled):not([aria-disabled="true"]),
+.gf-root-mi:hover:not(.card--disabled):not([aria-disabled="true"]) {
+  transform: translateY(-4px) rotate(1deg);
+  box-shadow: var(--shadow-lg);
+  border-color: hsl(var(--color-border-hover));
+}
+
+/* 2.3 누름 - 눌림 효과 */
+.card-mi:active:not(.card--disabled):not([aria-disabled="true"]),
+.gf-root-mi:active:not(.card--disabled):not([aria-disabled="true"]) {
+  transform: translateY(1px) scale(0.99);
+  box-shadow: var(--shadow-sm);
+}
+
+/* 2.4 포커스-시각 */
+.card-mi:focus-visible,
+.gf-root-mi:focus-visible {
+  outline: 2px solid hsl(var(--color-focus));
+  outline-offset: 4px;
+  outline-radius: var(--radius-lg);
+}
+
+/* 2.5 카드 내부 콘텐츠 마이크로 모션 (이미지/아이콘 살짝 따라감) */
+.card-mi .mi-lift-inner,
+.gf-root-mi .mi-lift-inner {
+  transition: transform var(--mi-duration-hover) var(--mi-ease-lift);
+}
+.card-mi:hover .mi-lift-inner,
+.gf-root-mi:hover .mi-lift-inner {
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------
+   3. 아이콘 버튼 상호작용 / Icon button interactions
+      - 클릭 시 회전, 색상 변경, 리플 효과
+   -------------------------------------------------------------- */
+
+/* 3.1 아이콘 버튼 베이스 */
+.icon-btn-mi,
+.card-icon-btn-mi {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid hsl(var(--color-border));
+  border-radius: 8px;
+  background: hsl(var(--color-surface));
+  color: hsl(var(--color-text-primary));
+  font-size: 1rem;
+  cursor: pointer;
+  line-height: 1;
+  transition:
+    background var(--mi-duration-hover) var(--mi-ease-lift),
+    border-color var(--mi-duration-hover) var(--mi-ease-lift),
+    color var(--mi-duration-hover) var(--mi-ease-lift),
+    transform var(--mi-duration-press) var(--mi-ease-press);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.icon-btn-mi:hover:not(:disabled):not([disabled]),
+.card-icon-btn-mi:hover:not(:disabled):not([disabled]) {
+  background: hsl(var(--color-surface-elev) / 0.8);
+  border-color: hsl(var(--color-accent));
+  color: hsl(var(--color-accent));
+  transform: translateY(-1px);
+}
+
+.icon-btn-mi:active:not(:disabled):not([disabled]),
+.card-icon-btn-mi:active:not(:disabled):not([disabled]) {
+  transform: rotate(15deg) scale(0.92);
+  background: hsl(var(--color-surface-elev));
+  border-color: hsl(var(--color-accent-hover));
+}
+
+/* 토글/선택 상태 */
+.icon-btn-mi[aria-pressed="true"],
+.card-icon-btn-mi[aria-pressed="true"],
+.icon-btn-mi.is-active,
+.card-icon-btn-mi.is-active {
+  background: hsl(var(--color-accent));
+  color: hsl(var(--color-bg));
+  border-color: hsl(var(--color-accent));
+}
+
+/* 3.2 리플 효과 (JS로 mi-ripple 클래스 동적 추가) */
+.mi-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--mi-ripple-color);
+  transform: scale(0);
+  animation: mi-ripple 0.6s ease-out;
+  pointer-events: none;
+}
+
+@keyframes mi-ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* --------------------------------------------------------------
+   4. 토글 상호작용 / Toggle interactions
+      - 스위치 슬라이드 애니메이션, 체크마크 애니메이션
+   -------------------------------------------------------------- */
+
+/* 4.1 토글 컨테이너 */
+.toggle-mi {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: 0.875rem;
+  color: hsl(var(--color-text-primary));
+  line-height: 1;
+  gap: 8px;
+}
+
+/* 4.2 토글 입력 (기존 .card-toggle input과 병합, 애니메이션 강화) */
+.toggle-mi input {
+  appearance: none;
+  width: 44px;
+  height: 24px;
+  border: 1px solid hsl(var(--color-border));
+  border-radius: 9999px;
+  background: hsl(var(--color-surface));
+  cursor: pointer;
+  transition:
+    border-color var(--mi-duration-toggle) var(--mi-ease-slide),
+    background var(--mi-duration-toggle) var(--mi-ease-slide);
+  margin: 0;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.toggle-mi input::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: hsl(var(--color-text-muted));
+  transition:
+    transform var(--mi-duration-toggle) var(--mi-ease-spring),
+    background var(--mi-duration-toggle) var(--mi-ease-slide);
+}
+
+.toggle-mi input:checked {
+  border-color: hsl(var(--color-accent));
+  background: hsl(var(--color-accent));
+}
+
+.toggle-mi input:checked::after {
+  transform: translateX(20px);
+  background: hsl(var(--color-bg));
+}
+
+.toggle-mi input:focus-visible {
+  outline: 2px solid hsl(var(--color-focus));
+  outline-offset: 2px;
+}
+
+.toggle-mi input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* 4.3 체크마크 토글 (체크박스/라디오용 체크 애니메이션) */
+.toggle-check-mi {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: 0.875rem;
+  color: hsl(var(--color-text-primary));
+  gap: 8px;
+}
+
+.toggle-check-mi input {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid hsl(var(--color-border));
+  border-radius: 4px;
+  background: hsl(var(--color-surface));
+  cursor: pointer;
+  transition:
+    border-color var(--mi-duration-toggle) var(--mi-ease-slide),
+    background var(--mi-duration-toggle) var(--mi-ease-slide);
+  margin: 0;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.toggle-check-mi input::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 4px;
+  border: 2px solid hsl(var(--color-bg));
+  border-top: none;
+  border-right: none;
+  transform: translate(-50%, -50%) rotate(-45deg) scale(0);
+  transform-origin: center;
+  transition:
+    transform var(--mi-duration-toggle) var(--mi-ease-spring),
+    opacity var(--mi-duration-toggle) ease;
+  opacity: 0;
+}
+
+.toggle-check-mi input:checked {
+  border-color: hsl(var(--color-accent));
+  background: hsl(var(--color-accent));
+}
+
+.toggle-check-mi input:checked::after {
+  transform: translate(-50%, -50%) rotate(40deg) scale(1);
+  opacity: 1;
+}
+
+.toggle-check-mi input:focus-visible {
+  outline: 2px solid hsl(var(--color-focus));
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------
+   5. 토스트 알림 / Toast notifications
+      - 오른쪽 하단 슬라이드인, 자동 종료, 진행 바
+   -------------------------------------------------------------- */
+
+/* 5.1 토스트 컨테이너 (오른쪽 하단 고정) */
+.mi-toast-container {
+  position: fixed;
+  inset-inline-end: 24px;
+  inset-block-end: 24px;
+  z-index: var(--mi-toast-z);
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 10px;
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .mi-toast-container {
+    inset-inline-end: 16px;
+    inset-block-end: 16px;
+  }
+}
+
+/* 5.2 토스트 베이스 */
+.mi-toast {
+  pointer-events: auto;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: hsl(var(--color-surface));
+  border: 1px solid hsl(var(--color-border));
+  color: hsl(var(--color-text-primary));
+  box-shadow: 0 8px 24px hsl(var(--color-text-primary) / 0.15);
+  min-width: 200px;
+  max-width: 360px;
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow: hidden;
+  position: relative;
+  animation:
+    mi-toast-in var(--mi-duration-toast) var(--ease-smooth) forwards;
+  will-change: transform, opacity;
+}
+
+/* 5.3 입출 애니메이션 */
+@keyframes mi-toast-in {
+  0% { opacity: 0; transform: translateX(120%) translateY(20px); }
+  100% { opacity: 1; transform: translateX(0) translateY(0); }
+}
+
+@keyframes mi-toast-out {
+  0% { opacity: 1; transform: translateX(0) translateY(0); }
+  100% { opacity: 0; transform: translateX(120%) translateY(20px); }
+}
+
+.mi-toast.mi-toast-exit {
+  animation: mi-toast-out var(--mi-duration-toast) var(--ease-smooth) forwards;
+}
+
+/* 5.4 토스트 타입별 색상 */
+.mi-toast--success {
+  background: hsl(var(--color-success-subtle));
+  border-color: hsl(var(--color-success) / 0.3);
+  color: hsl(var(--color-success));
+}
+.mi-toast--error {
+  background: hsl(var(--color-error-subtle));
+  border-color: hsl(var(--color-error) / 0.3);
+  color: hsl(var(--color-error));
+}
+.mi-toast--warning {
+  background: hsl(var(--color-warning-subtle));
+  border-color: hsl(var(--color-warning) / 0.3);
+  color: hsl(var(--color-warning));
+}
+.mi-toast--info {
+  background: hsl(var(--color-info-subtle));
+  border-color: hsl(var(--color-info) / 0.3);
+  color: hsl(var(--color-info));
+}
+
+/* 5.5 진행 바 (자동 종료 시각화) */
+.mi-toast-progress {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  height: 3px;
+  background: hsl(var(--color-text-primary) / 0.3);
+  transform: scaleX(1);
+  transform-origin: left;
+  animation: mi-toast-progress var(--mi-toast-duration, 5000ms) linear forwards;
+  will-change: transform;
+}
+
+@keyframes mi-toast-progress {
+  to { transform: scaleX(0); }
+}
+
+/* 마우스 오버 시 진행 일시정지 */
+.mi-toast:hover .mi-toast-progress {
+  animation-play-state: paused;
+}
+
+/* 5.6 토스트 액션 버튼 (실행 취소 등) */
+.mi-toast-action {
+  margin-inline-start: auto;
+  background: none;
+  border: none;
+  color: hsl(var(--color-accent));
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background var(--mi-duration-hover) ease;
+}
+.mi-toast-action:hover {
+  background: hsl(var(--color-accent) / 0.15);
+}
+
+/* --------------------------------------------------------------
+   6. 모달 상호작용 / Modal interactions
+      - 스케일-페이드 인, 백드롭 블러, 닫기 애니메이션
+   -------------------------------------------------------------- */
+
+/* 6.1 모달 오버레이 */
+.mi-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: hsl(var(--color-text-primary) / 0.45);
+  z-index: var(--mi-modal-overlay-z);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px) saturate(110%);
+  -webkit-backdrop-filter: blur(8px) saturate(110%);
+  opacity: 0;
+  transition:
+    opacity var(--mi-duration-modal) var(--mi-ease-slide),
+    backdrop-filter var(--mi-duration-modal) var(--mi-ease-slide);
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.mi-modal-overlay[aria-hidden="false"] {
+  display: flex;
+  opacity: 1;
+}
+
+.mi-modal-overlay.mi-modal-exit {
+  opacity: 0;
+  backdrop-filter: blur(0);
+  -webkit-backdrop-filter: blur(0);
+}
+
+/* 6.2 모달 패널 */
+.mi-modal {
+  width: min(520px, 92vw);
+  max-height: 85vh;
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  background: hsl(var(--color-surface));
+  border: 1px solid hsl(var(--color-border));
+  color: hsl(var(--color-text-primary));
+  box-shadow: var(--shadow-4);
+  overflow-y: auto;
+  opacity: 0;
+  transform: scale(0.94) translateY(14px);
+  transition:
+    opacity var(--mi-duration-modal) var(--mi-ease-smooth),
+    transform var(--mi-duration-modal) var(--mi-ease-spring);
+  will-change: transform, opacity;
+}
+
+.mi-modal-overlay[aria-hidden="false"] .mi-modal {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.mi-modal-overlay.mi-modal-exit .mi-modal {
+  opacity: 0;
+  transform: scale(0.94) translateY(14px);
+}
+
+/* 6.3 모달 헤더/본문/푸터 */
+.mi-modal-header {
+  margin-bottom: 16px;
+}
+.mi-modal-header h3 {
+  margin: 0 0 4px 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: hsl(var(--color-text-primary));
+}
+.mi-modal-header p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: hsl(var(--color-text-secondary));
+}
+
+.mi-modal-body {
+  margin-bottom: 20px;
+  color: hsl(var(--color-text-primary));
+  line-height: 1.6;
+}
+
+.mi-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid hsl(var(--color-border));
+}
+
+/* 6.4 모달 닫기 버튼 */
+.mi-modal-close {
+  position: absolute;
+  inset-inline-end: 12px;
+  inset-block-start: 12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid hsl(var(--color-border));
+  background: hsl(var(--color-surface));
+  color: hsl(var(--color-text-muted));
+  cursor: pointer;
+  font-size: 1.25rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background var(--mi-duration-hover) ease,
+    color var(--mi-duration-hover) ease,
+    transform var(--mi-duration-press) var(--mi-ease-press);
+}
+.mi-modal-close:hover {
+  background: hsl(var(--color-surface-elev));
+  color: hsl(var(--color-text-primary));
+  border-color: hsl(var(--color-border-hover));
+}
+.mi-modal-close:active {
+  transform: scale(0.92);
+}
+
+/* --------------------------------------------------------------
+   7. 호버 툴팁 / Hover tooltips
+      - 페이드 인, 약간의 지연, 위치 지능
+   -------------------------------------------------------------- */
+
+/* 7.1 툴팁 앵커 */
+.mi-tooltip-anchor {
+  position: relative;
+  display: inline-flex;
+}
+
+/* 7.2 툴팁 베이스 (하단 기본 위치) */
+.mi-tooltip-anchor::after,
+.mi-tooltip {
+  content: attr(data-tooltip);
+  position: absolute;
+  z-index: var(--mi-tooltip-z);
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: hsl(var(--color-text-primary));
+  color: hsl(var(--color-bg));
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--mi-duration-tooltip) ease,
+    transform var(--mi-duration-tooltip) var(--mi-ease-slide),
+    visibility var(--mi-duration-tooltip) ease;
+  will-change: transform, opacity;
+}
+
+.mi-tooltip-anchor:hover::after,
+.mi-tooltip-anchor:hover .mi-tooltip,
+.mi-tooltip-anchor[data-visible="true"]::after,
+.mi-tooltip-anchor[data-visible="true"] .mi-tooltip {
+  opacity: 0.95;
+  visibility: visible;
+}
+
+/* 7.3 위치 지능 - 하단 (기본) */
+.mi-tooltip-anchor[data-placement="bottom"]::after,
+.mi-tooltip-anchor[data-placement="bottom"] .mi-tooltip,
+.mi-tooltip--bottom {
+  inset-block-start: calc(100% + 8px);
+  inset-inline-start: 50%;
+  transform: translateX(-50%) translateY(6px);
+}
+.mi-tooltip-anchor[data-placement="bottom"]:hover::after,
+.mi-tooltip-anchor[data-placement="bottom"]:hover .mi-tooltip,
+.mi-tooltip--bottom.mi-tooltip-visible {
+  transform: translateX(-50%) translateY(0);
+}
+
+/* 위치 지능 - 상단 */
+.mi-tooltip-anchor[data-placement="top"]::after,
+.mi-tooltip-anchor[data-placement="top"] .mi-tooltip,
+.mi-tooltip--top {
+  inset-block-end: calc(100% + 8px);
+  inset-inline-start: 50%;
+  transform: translateX(-50%) translateY(-6px);
+}
+.mi-tooltip-anchor[data-placement="top"]:hover::after,
+.mi-tooltip-anchor[data-placement="top"]:hover .mi-tooltip,
+.mi-tooltip--top.mi-tooltip-visible {
+  transform: translateX(-50%) translateY(0);
+}
+
+/* 위치 지능 - 왼쪽 */
+.mi-tooltip-anchor[data-placement="left"]::after,
+.mi-tooltip-anchor[data-placement="left"] .mi-tooltip,
+.mi-tooltip--left {
+  inset-inline-end: calc(100% + 8px);
+  inset-block-start: 50%;
+  transform: translateY(-50%) translateX(-6px);
+}
+.mi-tooltip-anchor[data-placement="left"]:hover::after,
+.mi-tooltip-anchor[data-placement="left"]:hover .mi-tooltip,
+.mi-tooltip--left.mi-tooltip-visible {
+  transform: translateY(-50%) translateX(0);
+}
+
+/* 위치 지능 - 오른쪽 */
+.mi-tooltip-anchor[data-placement="right"]::after,
+.mi-tooltip-anchor[data-placement="right"] .mi-tooltip,
+.mi-tooltip--right {
+  inset-inline-start: calc(100% + 8px);
+  inset-block-start: 50%;
+  transform: translateY(-50%) translateX(6px);
+}
+.mi-tooltip-anchor[data-placement="right"]:hover::after,
+.mi-tooltip-anchor[data-placement="right"]:hover .mi-tooltip,
+.mi-tooltip--right.mi-tooltip-visible {
+  transform: translateY(-50%) translateX(0);
+}
+
+/* 터치 기기에서는 툴팁 미표시 */
+@media (hover: none) {
+  .mi-tooltip-anchor::after,
+  .mi-tooltip {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* --------------------------------------------------------------
+   8. 모션 감소 모드 / prefers-reduced-motion
+   -------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .btn-mi,
+  .card-btn-mi,
+  .gf-btn-mi,
+  .card-mi,
+  .gf-root-mi,
+  .icon-btn-mi,
+  .card-icon-btn-mi,
+  .toggle-mi input,
+  .toggle-check-mi input,
+  .mi-toast,
+  .mi-modal-overlay,
+  .mi-modal,
+  .mi-tooltip-anchor::after,
+  .mi-tooltip {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0.01ms !important;
+  }
+  .mi-toast.mi-toast-exit,
+  .mi-modal-overlay.mi-modal-exit {
+    animation: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    display: none !important;
+  }
+  .mi-modal-overlay[aria-hidden="false"] {
+    display: flex !important;
+    opacity: 1 !important;
+  }
+  .mi-modal-overlay[aria-hidden="false"] .mi-modal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ============================================================
+   (끝) micro-interactions.css
+   ============================================================ */
+
+/* ============================================================
+   아래는 JS 보조 코드입니다. app.js / app.v2.js에 병합하거나
+   별도 micro-interactions.js로 분리해 사용하세요.
+   ============================================================ */
+
+/*
+ * 1. 버튼 로딩 스피너 토글
+ *    <button class="btn-mi btn-mi--loading">...</button> 로 사용.
+ *    JS 예시:
+ *      btn.classList.add('btn-mi--loading');
+ *      setTimeout(() => btn.classList.remove('btn-mi--loading'), 1500);
+ */
+
+/*
+ * 2. 아이콘 버튼 리플 (클릭 시 동적 생성/제거)
+ */
+function miRipple(e) {
+  const btn = e.currentTarget;
+  const rect = btn.getBoundingClientRect();
+  const size = Math.max(rect.width, rect.height);
+  const x = e.clientX - rect.left - size / 2;
+  const y = e.clientY - rect.top - size / 2;
+
+  const ripple = document.createElement('span');
+  ripple.className = 'mi-ripple';
+  ripple.style.width = size + 'px';
+  ripple.style.height = size + 'px';
+  ripple.style.left = x + 'px';
+  ripple.style.top = y + 'px';
+  ripple.style.background = 'var(--mi-ripple-color)';
+
+  btn.appendChild(ripple);
+  setTimeout(() => ripple.remove(), 600);
+}
+
+// 적용: document.querySelectorAll('.icon-btn-mi, .card-icon-btn-mi').forEach(b => b.addEventListener('click', miRipple));
+
+/*
+ * 3. 토스트 알림 표시 + 자동 종료 + 진행 바
+ */
+function miToast(msg, { kind = 'info', duration = 5000, actionLabel, actionFn } = {}) {
+  const container = document.querySelector('.mi-toast-container')
+    || (() => {
+      const c = document.createElement('div');
+      c.className = 'mi-toast-container';
+      document.body.appendChild(c);
+      return c;
+    })();
+
+  const toast = document.createElement('div');
+  toast.className = `mi-toast mi-toast--${kind}`;
+  toast.setAttribute('role', 'alert');
+  toast.setAttribute('aria-live', 'polite');
+  toast.style.setProperty('--mi-toast-duration', duration + 'ms');
+
+  const progress = document.createElement('div');
+  progress.className = 'mi-toast-progress';
+  toast.appendChild(progress);
+
+  const text = document.createElement('span');
+  text.textContent = msg;
+  toast.appendChild(text);
+
+  if (actionLabel && actionFn) {
+    const btn = document.createElement('button');
+    btn.className = 'mi-toast-action';
+    btn.textContent = actionLabel;
+    btn.type = 'button';
+    btn.addEventListener('click', () => {
+      actionFn();
+      miDismiss(toast);
+    });
+    toast.appendChild(btn);
+  }
+
+  container.appendChild(toast);
+
+  // 소량 지연 후 진행 바 시작 (브라우저 렌더링 동기화)
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      progress.style.transform = 'scaleX(1)';
+    });
+  });
+
+  const timer = setTimeout(() => miDismiss(toast), duration);
+
+  toast.addEventListener('mouseenter', () => clearTimeout(timer));
+  toast.addEventListener('mouseleave', () => {
+    // 잔여 시간 재계산은 미구현(단순화): 마우스 떠나면 바로 닫음
+    miDismiss(toast);
+  });
+
+  return toast;
+}
+
+function miDismiss(toast) {
+  if (!toast || !toast.parentNode) return;
+  toast.classList.add('mi-toast-exit');
+  toast.addEventListener('animationend', () => toast.remove(), { once: true });
+  // 안전 장치: 애니메이션 미지원 브라우저
+  setTimeout(() => toast.remove(), 300);
+}
+
+/*
+ * 4. 모달 표시/닫기 (scale-fade-in, backdrop blur)
+ */
+function miModalOpen(modalId, onClose) {
+  const overlay = document.getElementById(modalId);
+  if (!overlay) return;
+  overlay.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  const firstFocus = overlay.querySelector('[autofocus], button, [href], input') || overlay;
+  firstFocus.focus();
+
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) miModalClose(modalId, onClose);
+  });
+  overlay.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') miModalClose(modalId, onClose);
+  });
+}
+
+function miModalClose(modalId, onClose) {
+  const overlay = document.getElementById(modalId);
+  if (!overlay) return;
+  overlay.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+  setTimeout(() => {
+    if (onClose) onClose();
+  }, 300);
+}
+
+// 사용 예:
+// const modal = document.getElementById('my-modal');
+// miModalOpen('my-modal', () => console.log('closed'));
+// document.querySelector('#my-modal .mi-modal-close').addEventListener('click', () => miModalClose('my-modal'));
+
+/*
+ * 5. 툴팁 위치 지능 (viewport 경계 감지, 선택 사항)
+ *    data-placement를 동적으로 바꿔 화면 밖으로 나가지 않게 함.
+ */
+function miTooltipReposition(anchor) {
+  const tip = anchor.querySelector('.mi-tooltip') || anchor;
+  if (!tip) return;
+  const rect = anchor.getBoundingClientRect();
+  const tipRect = tip.getBoundingClientRect();
+  const viewportW = window.innerWidth;
+  const viewportH = window.innerHeight;
+
+  let placement = anchor.dataset.placement || 'bottom';
+
+  if (placement === 'bottom' && rect.bottom + tipRect.height + 8 > viewportH) placement = 'top';
+  if (placement === 'top' && rect.top - tipRect.height - 8 < 0) placement = 'bottom';
+  if (placement === 'right' && rect.right + tipRect.width + 8 > viewportW) placement = 'left';
+  if (placement === 'left' && rect.left - tipRect.width - 8 < 0) placement = 'right';
+
+  anchor.dataset.placement = placement;
+}
+
+// 적용: 모든 .mi-tooltip-anchor에 mouseenter 시 miTooltipReposition 호출

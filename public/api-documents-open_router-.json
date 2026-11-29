@@ -1,0 +1,38 @@
+[
+    {
+        "name":  "01_apikey.md",
+        "type":  "file",
+        "path":  "01_apikey.md",
+        "root":  "open_router",
+        "size":  490,
+        "modifiedAt":  "2026-11-21T23:59:22.0262583+09:00",
+        "extension":  ".md"
+    },
+    {
+        "name":  "02_aistudiokey.md",
+        "type":  "file",
+        "path":  "02_aistudiokey.md",
+        "root":  "open_router",
+        "size":  127,
+        "modifiedAt":  "2026-11-21T23:59:22.5208979+09:00",
+        "extension":  ".md"
+    },
+    {
+        "name":  "index.md",
+        "type":  "file",
+        "path":  "index.md",
+        "root":  "open_router",
+        "size":  317,
+        "modifiedAt":  "2026-11-22T00:17:28.2593695+09:00",
+        "extension":  ".md"
+    },
+    {
+        "name":  "__kilo_test__ (복사).md",
+        "type":  "file",
+        "path":  "__kilo_test__ (복사).md",
+        "root":  "open_router",
+        "size":  50,
+        "modifiedAt":  "2026-11-22T09:49:28.9524020+09:00",
+        "extension":  ".md"
+    }
+]

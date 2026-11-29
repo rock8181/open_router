@@ -39,10 +39,10 @@
     "createdAt": "2026-11-22T00:50:47.042Z",
     "tags": [],
     "favorite": false,
-    "accessCount": 11,
-    "lastAccessed": "2026-11-28T16:16:41.474Z",
+    "accessCount": 14,
+    "lastAccessed": "2026-11-29T01:39:28.494Z",
     "root": "open_router",
-    "updatedAt": "2026-11-28T16:16:41.472Z"
+    "updatedAt": "2026-11-29T01:39:28.492Z"
   },
   {
     "id": "9b960744-2574-4b8b-b57b-8f1e77b7d288",
@@ -54,10 +54,10 @@
     "createdAt": "2026-11-22T04:33:41.871Z",
     "tags": [],
     "favorite": false,
-    "accessCount": 13,
-    "lastAccessed": "2026-11-28T16:34:31.170Z",
+    "accessCount": 17,
+    "lastAccessed": "2026-11-29T01:44:35.374Z",
     "root": "open_router",
-    "updatedAt": "2026-11-28T16:34:31.168Z"
+    "updatedAt": "2026-11-29T01:44:35.364Z"
   },
   {
     "id": "311ff4bd-e8c4-405d-9cff-8791d4babaa0",
@@ -69,10 +69,10 @@
     "createdAt": "2026-11-22T04:33:43.440Z",
     "tags": [],
     "favorite": false,
-    "accessCount": 8,
-    "lastAccessed": "2026-11-28T16:34:39.276Z",
+    "accessCount": 10,
+    "lastAccessed": "2026-11-29T01:39:31.669Z",
     "root": "open_router",
-    "updatedAt": "2026-11-28T16:34:39.257Z"
+    "updatedAt": "2026-11-29T01:39:31.667Z"
   },
   {
     "id": "7547ff84-4b71-4ce2-a06e-1fb4a3391fcc",
@@ -84,10 +84,10 @@
     "createdAt": "2026-11-22T04:33:44.182Z",
     "tags": [],
     "favorite": false,
-    "accessCount": 6,
-    "lastAccessed": "2026-11-28T16:34:35.807Z",
+    "accessCount": 7,
+    "lastAccessed": "2026-11-29T01:39:30.008Z",
     "root": "open_router",
-    "updatedAt": "2026-11-28T16:34:35.805Z"
+    "updatedAt": "2026-11-29T01:39:30.005Z"
   },
   {
     "id": "12833c61-8177-4fd5-ace0-73a830548a30",
@@ -187,8 +187,24 @@
     "createdAt": "2026-11-28T16:34:28.452Z",
     "tags": [],
     "favorite": false,
-    "accessCount": 1,
-    "lastAccessed": "2026-11-28T16:34:28.458Z",
-    "root": "study"
+    "accessCount": 2,
+    "lastAccessed": "2026-11-29T00:53:15.819Z",
+    "root": "study",
+    "updatedAt": "2026-11-29T00:53:15.792Z"
+  },
+  {
+    "id": "e864b1fb-1c0c-4c1e-bac0-b7aafd88c8c7",
+    "name": "01_분석_orca-bot.md",
+    "path": "01_분석_orca-bot.md",
+    "type": "file",
+    "size": 27398,
+    "modifiedAt": "2026-11-29T01:04:37.390Z",
+    "createdAt": "2026-11-29T00:53:16.141Z",
+    "tags": [],
+    "favorite": false,
+    "accessCount": 2,
+    "lastAccessed": "2026-11-29T01:09:17.244Z",
+    "root": "study",
+    "updatedAt": "2026-11-29T01:09:17.242Z"
   }
 ]

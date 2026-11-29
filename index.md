@@ -1,31 +1,62 @@
-# OpenRouter & Project Index
+# 공부 및 실습 폴더 구성 목차
 
-이 저장소는 다양한 프로젝트, 가이드 및 스터디 자료를 포함하고 있습니다. 각 하위 디렉터리별 문서와 주요 내용을 정리한 인덱스입니다.
+이 저장소는 공부한 내용(분석 문서)과 실습 코드를 명확히 분리해서 관리하는 것을 목표로 합니다. 루트 `index.md`가 전체 목차 역할을 하며, 각 하위 폴더는 자체 `index.md`를 둡니다.
 
-## 📂 디렉터리 구조 및 문서 안내
+## 구성 원칙
 
-### 1. [개발 가이드 및 공통 문서](/doc/)
-- [기본 사용 가이드](/doc/01_기본_사용_가이드.md): 기본적인 사용 방법 및 개발 가이드
+1. **학습 문서(`study/`)**와 **실습 코드(`practice/`)**를 완전히 분리한다.
+2. 각 항목에 **언제(학습일), 어떻게(학습 방법), 현재 상태**를 기록한다.
+3. `NN_한글설명` 접두사 순서로 정렬하고, 하위 폴더는 자체 `index.md`를 둔다.
+4. 루트 `index.md`는 전체 목차만 담당하고 세부 내용은 하위 `index.md`로 위임한다.
 
-### 2. [OpenRouter 관련 문서](/open_router/)
-- [API Key 가이드](/open_router/01_apikey.md): OpenRouter API 키 발급 및 설정 방법
-- [AI Studio Key 가이드](/open_router/02_aistudiokey.md): Google AI Studio API 키 설정 방법
+---
 
-### 3. [스터디 자료](/study/)
-- **Claude 스터디 및 MCP 분석**
-  - [클로드 분석 개요](/study/01_분석.md)
-  - [21st MCP 분석](/study/01_분석_21st-mcp.md)
-  - [Claude Code Setup 분석](/study/01_분석_claude-code-setup.md)
-  - [Claude-Mem 분석](/study/01_분석_claude-mem.md)
-  - [Elephant-Goldfish 모델 분석](/study/01_분석_elephant-goldfish.md)
-  - [FreeLLMAPI 분석](/study/01_분석_freellmapi.md)
+## 1. 학습 문서 (`study/`) — 분석·읽기 위주, 실습 코드 미포함
 
-### 4. [타임랩스 프로젝트 (`timelaps/`)](/timelaps/)
-- [시티 타임랩스 (City Timelapse)](/timelaps/city-timelapse/): Remotion 및 Three.js 기반 도시 타임랩스 렌더링 프로젝트
-- [타임랩스 작업 할일](/timelaps/01_할일.md): 타임랩스 관련 TODO 및 작업 목록
+| # | 문서 | 학습일 | 방법 | 상태 | 링크 |
+|---|------|--------|------|------|------|
+| 01 | [분석 종합 개요](./study/01_분석.md): OpenRouter 상위 5개 서비스 팀 에이전트 관점 분석 | 2026-11-29(추가) | 문서·이미지 분석 | 완료 | [바로가기](./study/01_분석.md) |
+| 02 | [Claude-Mem 분석](./study/01_분석_claude-mem.md): 에이전트 장기 메모리 계층 | 2026-11-29(추가) | 문서 분석 | 완료 | [바로가기](./study/01_분석_claude-mem.md) |
+| 03 | [Claude Code Setup 분석](./study/01_분석_claude-code-setup.md): Claude Code 자동화 추천 플러그인 | 2026-11-29(추가) | 문서 분석 | 완료 | [바로가기](./study/01_분석_claude-code-setup.md) |
+| 04 | [Elephant-Goldfish 모델 분석](./study/01_분석_elephant-goldfish.md): 설계 맥락 분리 프레임워크 | 2026-11-29(추가) | 문서 분석 | 완료 | [바로가기](./study/01_분석_elephant-goldfish.md) |
+| 05 | [FreeLLAMAPI 분석](./study/01_분석_freellmapi.md): 무료 LLM API 프록시/라우터 | 2026-11-29(추가) | 문서 분석 | 완료 | [바로가기](./study/01_분석_freellmapi.md) |
+| 06 | [Orca Bot 분석 및 실습 가이드](./study/01_분석_orca-bot.md): 멀티 에이전트 봇 분석·보안·Windows 실습 | 2026-11-29(추가) | 문서 분석 + Windows 실습 | 문서 완료 / 실습 미검증 | [바로가기](./study/01_분석_orca-bot.md) |
+| 07 | [21st.dev MCP 분석](./study/01_분석_21st-mcp/): MCP 서버 분석 문서 | 2026-11-29(추가) | 문서 분석 | 완료 | [바로가기](./study/01_분석_21st-mcp/) |
+| - | [캡처 이미지](./study/01_분석image.png): 관련 UI 화면 캡처 | - | - | - | [바로가기](./study/01_분석image.png) |
 
-### 5. [웹 서버 프로젝트 (`web_server/`)](/web_server/)
-- [아키텍처 문서](/web_server/01_architecture.md): 시스템 아키텍처 개요
-- [프론트엔드 UI 문서](/web_server/02_frontend-ui.md): 사용자 인터페이스 구성 및 디자인
-- [백엔드 API 문서](/web_server/03_backend-api.md): 백엔드 엔드포인트 및 API 명세
-- [검색 인덱싱 문서](/web_server/04_search-indexing.md): 검색 및 인덱싱 관련 설명
+> 학습일은 현재까지의 git 추가일 기준이며, 실제 공부한 날짜로 수정해 주세요.
+
+### `study/` 내부 목차
+자세한 세부 항목은 [`study/index.md`](./study/index.md)를 참조하세요.
+
+---
+
+## 2. 실습 코드 (`practice/`) — 실행·실습 위주 (신규, `study/`에서 이관 예정)
+
+| # | 프로젝트 | 학습일 | 방법 | 상태 | 링크 |
+|---|----------|--------|------|------|------|
+| - | 21st MCP 실습 프로젝트 (Next.js) | 2026-11-29(추가) | 코드 실행/실습 | `study/`에서 이관 예정 | - |
+| - | 01_skill_claude | - | - | `study/`/루트에서 이관 예정 | - |
+
+> `practice/` 폴더는 아직 미생성입니다. 다음 단계(폴더 재배치)에서 `study/01_분석_21st-mcp/` 내 Next.js 코드 등을 이곳으로 이동합니다. 분석 문서만 `study/`에 남깁니다.
+
+---
+
+## 3. 프로젝트 및 가이드 (기존 유지)
+
+| 영역 | 링크 | 설명 |
+|------|------|------|
+| 개발 가이드 | [`./doc/index.md`](./doc/index.md) | 프로젝트 개발 및 사용 가이드 |
+| OpenRouter | [`./open_router/`](./open_router/) | OpenRouter API 키, AI Studio 키 가이드 |
+| 웹 서버 프로젝트 | [`./web_server/`](./web_server/) | 웹 서버 아키텍처·프론트엔드·백엔드 문서 |
+| 타임랩스 프로젝트 | [`./timelaps/`](./timelaps/) | 도시 타임랩스 렌더링 프로젝트 |
+| 기타 도구 | [`./api/`](./api/), [`./tool/`](./tool/), [`./youtube-transcript/`](./youtube-transcript/) | API, 도구, 유튜브 트랜스크립트 |
+
+---
+
+## 다음 단계 (폴더 재배치 계획)
+
+1. `study/index.md` 정비 및 위 표와 정합성 맞추기
+2. `practice/` 폴더 생성 후 `study/` 내 실습 코드(Next.js 프로젝트 등) 이관
+3. 중복 폴더 정리: `01_분석_21st-mcp/`와 `01_分析_21st-mcp/`, `public/docs/` 미러 중복 검토
+4. 각 하위 폴더 `index.md`에 "학습일/방법/상태" 컬럼 추가

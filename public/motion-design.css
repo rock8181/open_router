@@ -1,0 +1,453 @@
+/* ============================================================
+   모션 디자인 시스템 / Motion Design System
+   ------------------------------------------------------------
+   1. 모션 토큰 / Motion tokens (duration, easing, timing)
+   2. 입장 애니메이션 / Entrance animations
+   3. 상호작용 모션 / Interaction motions
+   4. 페이지 전환 / Page transitions
+   5. 리스트 애니메이션 / List animations
+   6. 모달/다이얼로그 모션 / Modal & dialog motions
+   7. 동작 감소 지원 / prefers-reduced-motion
+   ============================================================ */
+
+/* ============================================================
+   1. 모션 토큰 / Motion tokens
+   모든 애니메이션과 트랜지션은 이 토큰을 참조함.
+   컴포넌트에서 개별 값 대신 토큰을 사용해 모션의 일관성을 확보함.
+   ============================================================ */
+
+:root {
+  /* --- 지속 시간 / Durations --- */
+  --motion-duration-fast: 0.15s;
+  --motion-duration-normal: 0.3s;
+  --motion-duration-slow: 0.5s;
+
+  /* --- 베지어 이징 / Easing functions --- */
+  --motion-ease-ease-out: cubic-bezier(0.25, 1, 0.5, 1);
+  --motion-ease-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --motion-ease-ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+  --motion-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --motion-ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+  /* --- 스태거 간격 / Stagger timings (순차 등장 간격) --- */
+  --motion-stagger-short: 0.06s;
+  --motion-stagger-normal: 0.1s;
+  --motion-stagger-long: 0.15s;
+
+  /* --- 등장 거리 / Entrance distance --- */
+  --motion-distance: 24px;
+
+  /* --- 트랜지션 쇼트핸드 / Transition shorthands --- */
+  --motion-transition-fast: var(--motion-duration-fast) var(--motion-ease-ease-out);
+  --motion-transition-normal: var(--motion-duration-normal) var(--motion-ease-ease-out);
+  --motion-transition-slow: var(--motion-duration-slow) var(--motion-ease-ease-out);
+}
+
+/* ============================================================
+   2. 입장 애니메이션 / Entrance animations
+   페이지 로드 또는 요소 추가 시 순차적으로 등장함.
+   ============================================================ */
+
+/* 공통: 입장 애니메이션 기본 상태 */
+.motion-enter {
+  opacity: 0;
+  animation-fill-mode: both;
+  animation-timing-function: var(--motion-ease-ease-out);
+}
+
+/* --- fade-in-up: 아래에서 위로 서서히 등장 --- */
+@keyframes motion-fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(var(--motion-distance));
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.motion-fade-in-up {
+  animation-name: motion-fade-in-up;
+  animation-duration: var(--motion-duration-normal);
+}
+
+/* --- fade-in-down: 위에서 아래로 서서히 등장 --- */
+@keyframes motion-fade-in-down {
+  0% {
+    opacity: 0;
+    transform: translateY(calc(var(--motion-distance) * -1));
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.motion-fade-in-down {
+  animation-name: motion-fade-in-down;
+  animation-duration: var(--motion-duration-normal);
+}
+
+/* --- scale-in: 축소된 상태에서 커지면서 등장 --- */
+@keyframes motion-scale-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.motion-scale-in {
+  animation-name: motion-scale-in;
+  animation-duration: var(--motion-duration-normal);
+  animation-timing-function: var(--motion-ease-spring);
+}
+
+/* --- slide-in-left: 왼쪽에서 오른쪽으로 미끄러져 등장 --- */
+@keyframes motion-slide-in-left {
+  0% {
+    opacity: 0;
+    transform: translateX(calc(var(--motion-distance) * -1));
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.motion-slide-in-left {
+  animation-name: motion-slide-in-left;
+  animation-duration: var(--motion-duration-normal);
+}
+
+/* --- slide-in-right: 오른쪽에서 왼쪽으로 미끄러져 등장 --- */
+@keyframes motion-slide-in-right {
+  0% {
+    opacity: 0;
+    transform: translateX(var(--motion-distance));
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.motion-slide-in-right {
+  animation-name: motion-slide-in-right;
+  animation-duration: var(--motion-duration-normal);
+}
+
+/* --- 순차 등장 지연 / Staggered delays --- */
+.motion-stagger > * {
+  animation-duration: var(--motion-duration-normal);
+  animation-timing-function: var(--motion-ease-ease-out);
+  animation-fill-mode: both;
+  opacity: 0;
+}
+.motion-stagger > *:nth-child(1)  { animation-delay: 0s; }
+.motion-stagger > *:nth-child(2)  { animation-delay: var(--motion-stagger-short); }
+.motion-stagger > *:nth-child(3)  { animation-delay: calc(var(--motion-stagger-short) * 2); }
+.motion-stagger > *:nth-child(4)  { animation-delay: calc(var(--motion-stagger-short) * 3); }
+.motion-stagger > *:nth-child(5)  { animation-delay: calc(var(--motion-stagger-short) * 4); }
+.motion-stagger > *:nth-child(6)  { animation-delay: calc(var(--motion-stagger-short) * 5); }
+.motion-stagger > *:nth-child(7)  { animation-delay: calc(var(--motion-stagger-short) * 6); }
+.motion-stagger > *:nth-child(8)  { animation-delay: calc(var(--motion-stagger-short) * 7); }
+.motion-stagger > *:nth-child(n + 9) { animation-delay: var(--motion-stagger-long); }
+
+/* ============================================================
+   3. 상호작용 모션 / Interaction motions
+   마우스 호버, 누름, 포커스 시 요소에 피드백을 제공함.
+   ============================================================ */
+
+/* --- hover lift: 호버 시 요소가 위로 살짝 상승 --- */
+.motion-hover-lift {
+  transition: transform var(--motion-transition-fast), box-shadow var(--motion-transition-fast);
+}
+.motion-hover-lift:hover {
+  transform: translateY(-4px);
+}
+
+/* --- press scale: 누름(active) 시 요소가 살짝 축소 --- */
+.motion-press-scale {
+  transition: transform var(--motion-duration-fast) var(--motion-ease-ease-in);
+}
+.motion-press-scale:active {
+  transform: scale(0.96);
+}
+
+/* --- focus ring pulse: 포커스 링이 부드럽게 맥동 --- */
+@keyframes motion-focus-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 hsl(var(--color-focus) / 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 6px hsl(var(--color-focus) / 0.15);
+  }
+}
+.motion-focus-ring:focus-visible {
+  animation: motion-focus-pulse var(--motion-duration-slow) ease-in-out infinite;
+  outline: 2px solid hsl(var(--color-focus));
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   4. 페이지 전환 / Page transitions
+   페이지 진입/퇴장과 섹션 reveal에 적용함.
+   ============================================================ */
+
+/* --- 페이지 진입 / Page enter --- */
+@keyframes motion-page-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.motion-page-enter {
+  animation-name: motion-page-enter;
+  animation-duration: var(--motion-duration-normal);
+  animation-timing-function: var(--motion-ease-spring);
+  animation-fill-mode: both;
+}
+
+/* --- 페이지 퇴장 / Page exit --- */
+@keyframes motion-page-exit {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+.motion-page-exit {
+  animation-name: motion-page-exit;
+  animation-duration: var(--motion-duration-fast);
+  animation-timing-function: var(--motion-ease-ease-in);
+  animation-fill-mode: both;
+}
+
+/* --- 섹션 reveal: 뷰포트 진입 시 요소가 서서히 등장 --- */
+@keyframes motion-section-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.motion-section-reveal {
+  opacity: 0;
+  animation-name: motion-section-reveal;
+  animation-duration: var(--motion-duration-slow);
+  animation-timing-function: var(--motion-ease-ease-out);
+  animation-fill-mode: both;
+}
+
+/* ============================================================
+   5. 리스트 애니메이션 / List animations
+   항목의 순차적 등장과 재정렬(reorder)에 적용함.
+   ============================================================ */
+
+/* --- 리스트 항목 순차 reveal --- */
+.motion-list > .motion-list-item {
+  opacity: 0;
+  animation-name: motion-fade-in-up;
+  animation-duration: var(--motion-duration-normal);
+  animation-timing-function: var(--motion-ease-ease-out);
+  animation-fill-mode: both;
+}
+.motion-list > .motion-list-item:nth-child(1)  { animation-delay: 0s; }
+.motion-list > .motion-list-item:nth-child(2)  { animation-delay: var(--motion-stagger-short); }
+.motion-list > .motion-list-item:nth-child(3)  { animation-delay: calc(var(--motion-stagger-short) * 2); }
+.motion-list > .motion-list-item:nth-child(4)  { animation-delay: calc(var(--motion-stagger-short) * 3); }
+.motion-list > .motion-list-item:nth-child(5)  { animation-delay: calc(var(--motion-stagger-short) * 4); }
+.motion-list > .motion-list-item:nth-child(n + 6) { animation-delay: calc(var(--motion-stagger-short) * 5); }
+
+/* --- 드래그 중인 항목 (reorder 중) --- */
+.motion-drag-item {
+  transition: transform var(--motion-transition-fast), box-shadow var(--motion-transition-fast);
+  z-index: 100;
+  opacity: 0.9;
+}
+.motion-drag-item.is-dragging {
+  transform: rotate(2deg) scale(1.02);
+  box-shadow: var(--shadow-lg);
+  cursor: grabbing;
+}
+
+/* --- 드래그 오버 타깃 (삽입 위치 표시) --- */
+.motion-drag-item.drag-over {
+  outline: 2px dashed hsl(var(--color-accent));
+  outline-offset: -4px;
+  background: hsl(var(--color-accent) / 0.08);
+  border-radius: var(--radius-md);
+}
+
+/* --- 항목 삭제/추가 시 부드러운 높이 변화 --- */
+.motion-list-item {
+  transition: opacity var(--motion-transition-fast), transform var(--motion-transition-fast);
+}
+.motion-list-item.motion-removing {
+  opacity: 0;
+  transform: translateX(calc(var(--motion-distance) * -1));
+  height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* ============================================================
+   6. 모달/다이얼로그 모션 / Modal & dialog motions
+   모달과 백드롭의 등장/퇴장 애니메이션.
+   ============================================================ */
+
+/* --- 백드롭 페이드 / Backdrop fade --- */
+@keyframes motion-backdrop-fade-in {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes motion-backdrop-fade-out {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.motion-backdrop {
+  opacity: 0;
+  transition: opacity var(--motion-transition-normal);
+}
+.motion-backdrop[aria-hidden="false"],
+.motion-backdrop.open {
+  opacity: 1;
+}
+.motion-backdrop.exiting {
+  opacity: 0;
+}
+
+/* --- 모달 스케일-페이드 인 / Scale-fade-in --- */
+@keyframes motion-modal-scale-fade-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+@keyframes motion-modal-scale-fade-out {
+  0% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.92) translateY(12px);
+  }
+}
+
+.motion-modal {
+  opacity: 0;
+  transform: scale(0.92) translateY(12px);
+  transition: opacity var(--motion-transition-normal), transform var(--motion-transition-normal);
+}
+.motion-modal[aria-hidden="false"],
+.motion-modal.open {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+.motion-modal.exiting {
+  opacity: 0;
+  transform: scale(0.92) translateY(12px);
+}
+
+/* ============================================================
+   7. 동작 감소 지원 / prefers-reduced-motion
+   사용자가 동작 감소를 선호하면 모든 애니메이션과 트랜지션을
+   비활성화해 접근성을 확보함.
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .motion-enter,
+  .motion-fade-in-up,
+  .motion-fade-in-down,
+  .motion-scale-in,
+  .motion-slide-in-left,
+  .motion-slide-in-right,
+  .motion-page-enter,
+  .motion-page-exit,
+  .motion-section-reveal,
+  .motion-list > .motion-list-item,
+  .motion-modal,
+  .motion-backdrop {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .motion-hover-lift:hover {
+    transform: none !important;
+  }
+  .motion-press-scale:active {
+    transform: none !important;
+  }
+  .motion-focus-ring:focus-visible {
+    animation: none !important;
+  }
+  .motion-drag-item.is-dragging {
+    transform: none !important;
+  }
+  .motion-drag-item.drag-over {
+    outline: none !important;
+    background: transparent !important;
+  }
+  .motion-list-item.motion-removing {
+    height: auto !important;
+    margin: auto !important;
+    padding: auto !important;
+    overflow: visible !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .motion-stagger > * {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  /* will-change 해제 */
+  .motion-drag-item,
+  .motion-list-item,
+  .motion-modal,
+  .motion-backdrop {
+    will-change: auto !important;
+  }
+}
+
+/* 인쇄 시 애니메이션 제거 */
+@media print {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

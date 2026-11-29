@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko" color-scheme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+  <meta name="description" content="삼성전자 DS와 SK하이닉스 성과급을 연봉으로 환산해 5년 총보상과 지급 시점, 성과급 기반 대출 한도를 보여 주는 계산기입니다.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Sans:wght@400;500;600;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="bonus.css">
+  <title>보너스칩 | 삼성전자·SK하이닉스 성과급·총보상 계산기</title>
+</head>
+<body>
+  <a href="#start" class="skip-link">본문 콘텐츠로 건너뛰기</a>
+
+  <main class="bonus" id="start">
+    <header class="bonus-bar">
+      <div class="brand" aria-label="보너스칩 브랜드">
+        <svg class="mark" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="18" height="18" x="3" y="3" rx="3" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 6v12M6 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="name">보너스칩</span>
+        <span class="name-sub">BonusCHIP</span>
+      </div>
+      <nav class="bonus-nav">
+        <button class="tone-toggle" id="toneToggle" aria-label="테마 전환" aria-pressed="false">테마</button>
+      </nav>
+    </header>
+
+    <section class="bonus-wrap">
+      <div class="bonus-grid">
+        <div class="bonus-copy" data-reveal>
+          <h1 class="bonus-title" data-reveal>반도체 호황 5년,<br>우리 통장엔?</h1>
+          <p class="bonus-lead" data-reveal>성과급을 연봉으로 환산해 삼성전자 DS, SK하이닉스 5년 총보상과 지급 시점을 계산하고, 성과급 기반 대출 한도도 함께 확인하세요.</p>
+          <div class="bonus-actions" data-reveal>
+            <button class="btn btn-primary" id="calcBtn">계산하기</button>
+            <button class="btn btn-outline" id="resetBtn">초기화</button>
+          </div>
+        </div>
+
+        <div class="bonus-form" data-reveal>
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">입력 항목</h2>
+              <p class="card-sub">회사와 연봉, 성과급을 입력하세요.</p>
+            </div>
+            <form id="calcForm" novalidate>
+              <div class="field">
+                <label class="field-label" for="company">회사 <span class="req" aria-hidden="true">*</span></label>
+                <select class="field-select" id="company" required>
+                  <option value="samsung-ds">삼성전자 DS</option>
+                  <option value="sk-hynix">SK하이닉스</option>
+                </select>
+                <p class="field-note">선택한 회사의 성과급 지급 구조를 반영합니다.</p>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="salary">기본 연봉 (원) <span class="req" aria-hidden="true">*</span></label>
+                <div class="field-input-wrap">
+                  <input class="field-input numeric" id="salary" type="text" inputmode="decimal" placeholder="예: 80000000" required min="0">
+                  <span class="field-unit">원</span>
+                </div>
+                <p class="field-note">세전 기본 연봉을 입력하세요.</p>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="bonus">연간 성과급 (원)</label>
+                <div class="field-input-wrap">
+                  <input class="field-input numeric" id="bonus" type="text" inputmode="decimal" placeholder="예: 15000000" min="0">
+                  <span class="field-unit">원</span>
+                </div>
+                <p class="field-note">연간 성과급 예상액입니다. 비워 두면 0으로 계산합니다.</p>
+              </div>
+
+              <div class="field field-toggle">
+                <label class="field-label" for="loan">대출 한도 계산</label>
+                <input class="toggle-checkbox" id="loan" type="checkbox">
+                <span class="toggle-track" aria-hidden="true"></span>
+                <p class="field-note">성과급 반영 대출 가능 한도를 추정합니다.</p>
+              </div>
+
+              <div class="field field-actions">
+                <button class="btn btn-primary" type="submit">계산하기</button>
+                <button class="btn btn-outline" type="button" id="formReset">초기화</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bonus-result" id="result" hidden>
+      <div class="result-grid">
+        <div class="result-card total" data-reveal>
+          <div class="result-label">5년 총보상 (예상)</div>
+          <div class="result-value" id="totalValue">0원</div>
+          <div class="result-note" id="totalNote"></div>
+        </div>
+        <div class="result-card loan" data-reveal>
+          <div class="result-label">추정 대출 한도</div>
+          <div class="result-value" id="loanValue">-원</div>
+          <div class="result-note" id="loanNote">대출 계산 항목을 켜면 표시됩니다.</div>
+        </div>
+      </div>
+
+      <div class="chart-card" data-reveal>
+        <div class="chart-head">
+          <h2 class="chart-title">연도별 누적 총보상</h2>
+          <p class="chart-sub">입력한 연봉과 성과급을 반영한 5년 누적 추이입니다.</p>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="bonusChart" role="img" aria-label="연도별 누적 총보상 그래프"></canvas>
+        </div>
+      </div>
+
+      <div class="schedule-card" data-reveal>
+        <h2 class="schedule-title">지급 내역 (연도별)</h2>
+        <table class="schedule-table">
+          <thead>
+            <tr><th>연도</th><th>기본 연봉</th><th>성과급</th><th>연도 합계</th><th>누적 합계</th></tr>
+          </thead>
+          <tbody id="scheduleBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="bonus-foot">
+      <small class="muted">보너스칩 BonusCHIP &middot; 참고용 추정치이며 실제 지급액과 다를 수 있습니다.</small>
+    </footer>
+  </main>
+
+  <script src="bonus.js"></script>
+</body>
+</html>

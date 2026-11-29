@@ -1,0 +1,110 @@
+:root {
+  --color-background: 14, 14, 15;
+  --color-surface: 24, 24, 26;
+  --color-foreground: 245, 245, 247;
+  --color-card: 24, 24, 26;
+  --color-card-foreground: 245, 245, 247;
+  --color-muted: 44, 44, 48;
+  --color-muted-foreground: 161, 161, 170;
+  --color-border: 44, 44, 48;
+  --color-border-hover: 88, 88, 96;
+  --color-primary: 14, 165, 233;
+  --color-primary-hover: 2, 132, 199;
+  --color-accent: 14, 165, 233;
+  --color-accent-hover: 2, 132, 199;
+  --color-error: 239, 68, 68;
+  --color-success: 34, 197, 94;
+  --color-company-samsung: 14, 165, 233;
+  --color-company-sk: 236, 72, 153;
+  --color-ink: 245, 245, 247;
+  --color-line: 44, 44, 48;
+  --color-line-strong: 88, 88, 96;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --space-xs: 8px;
+  --space-m: 16px;
+  --space-xl: 24px;
+  --space-xxl: 40px;
+  --shadow-ambient: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-direct: 0 1px 1px 0 rgb(0 0 0 / 0.1);
+  --shadow-card: var(--shadow-ambient), var(--shadow-direct);
+  --font-sans: "Geist Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", monospace;
+  --company-accent: var(--color-accent);
+  --nf-height: 2.75rem;
+  --nf-value: 1.125rem;
+  --nf-padding-block: 0.35rem;
+  --nf-padding-inline: 0.08rem;
+}
+
+[data-tone="light"] {
+  --color-background: 248, 250, 252;
+  --color-surface: 255, 255, 255;
+  --color-foreground: 15, 23, 42;
+  --color-card: 255, 255, 255;
+  --color-card-foreground: 15, 23, 42;
+  --color-muted: 226, 232, 240;
+  --color-muted-foreground: 100, 116, 139;
+  --color-border: 226, 232, 240;
+  --color-border-hover: 203, 213, 225;
+  --color-primary: 2, 132, 199;
+  --color-primary-hover: 3, 105, 161;
+  --color-accent: 2, 132, 199;
+  --color-accent-hover: 3, 105, 161;
+  --color-company-samsung: 2, 132, 199;
+  --color-company-sk: 190, 24, 93;
+  --color-ink: 15, 23, 42;
+  --color-line: 226, 232, 240;
+  --color-line-strong: 203, 213, 225;
+}
+
+html {
+  color-scheme: dark;
+  line-height: 1.5;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  scroll-padding-top: 80px;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: rgb(var(--color-background));
+  color: rgb(var(--color-foreground));
+  min-height: 100dvh;
+  overflow-x: hidden;
+  font-size: 1rem;
+  -webkit-font-smoothing: antialiased;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  background: rgb(var(--color-accent));
+  color: rgb(var(--color-background));
+  padding: 8px 16px;
+  z-index: 10000;
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.skip-link:focus {
+  top: var(--space-m);
+  outline: 2px solid rgb(var(--color-accent));
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

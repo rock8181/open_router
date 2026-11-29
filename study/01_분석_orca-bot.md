@@ -444,6 +444,104 @@ Orca Bot은 "LLM에 프롬프트를 보내고 텍스트를 받는 챗봇"을 넘
 
 ---
 
+## 15. Windows 실습 절차 및 실제 테스트 기록
+
+### 15.1 Windows 설치 확인
+
+Windows 11 x64에서 공식 Winget 패키지로 설치할 수 있다.
+
+```powershell
+winget install --id StablyAI.Orca --exact --accept-package-agreements --accept-source-agreements
+
+# 설치 및 버전 확인
+winget list --id StablyAI.Orca --exact
+```
+
+2026-11-29 실습 환경에서 위 패키지 설치를 완료했고, Winget이 공식 GitHub 릴리스 설치 파일의 해시를 검증했다.
+
+```text
+패키지: StablyAI.Orca
+확인 버전: 1.4.281
+실행 파일: %LOCALAPPDATA%\Programs\orca\Orca.exe
+Windows: Windows 11 Pro x64, build 26100
+Git: 2.55.0.windows.3
+```
+
+### 15.2 첫 봇을 안전하게 테스트하는 방법
+
+실제 계정이나 회사 저장소 대신, 별도로 만든 테스트 저장소에서 진행한다.
+
+1. Orca와 사용할 CLI 에이전트를 설치한다. 두 프로그램은 같은 컴퓨터에서 사용할 수 있어야 하며, 에이전트가 자체적으로 로그인되어 있어야 한다.
+2. Orca를 시작하고 **Bots → New bot → Start from scratch**를 연다.
+3. 테스트용 봇을 만들고 실행할 컴퓨터와 에이전트를 선택한다.
+4. 권한을 **Ask for approval**로 설정한다. `Full access`가 기본값일 수 있으므로 현재 값을 직접 확인한다.
+5. 처음에는 Slack, GitHub, Linear, Google, 웹훅을 연결하지 않는다. 로컬 봇 채팅만으로 기본 동작을 검사할 수 있다.
+6. 별도의 Git 저장소를 열고 다음 읽기 전용 요청으로 시작한다.
+
+```text
+이 저장소의 README와 폴더 구조를 확인하고 핵심 구성을 5줄로 요약해 줘.
+아직 파일을 수정하거나 외부 서비스에 접속하지 마.
+```
+
+7. 봇이 요청한 저장소만 읽고 응답하는지 확인한다.
+8. 읽기 전용 테스트가 끝나면 테스트 저장소에서만 다음과 같이 간단한 편집을 요청한다.
+
+```text
+README.md에 실습용 한 줄을 추가하는 변경안을 준비해 줘.
+파일을 수정하기 전에 승인 요청을 하고, 승인 전에는 변경하지 마.
+외부 서비스나 Pull Request는 사용하지 마.
+```
+
+9. 승인 요청 내용을 검토한 뒤에만 승인하고, Orca에서 변경 diff와 Git 상태를 확인한다.
+10. 실행 결과와 남은 작업을 아래 체크리스트에 기록한다.
+
+```powershell
+# 테스트 저장소 안에서 변경 여부를 확인
+git status --short
+git diff -- README.md
+```
+
+이 단계에서는 Pull Request를 만들 필요가 없다. PR 테스트는 별도로 테스트용 GitHub 저장소와 GitHub 커넥터를 연결할 때 진행한다.
+
+### 15.3 실습 체크리스트
+
+- [ ] Orca 데스크톱 창이 정상적으로 열림
+- [ ] Orca 버전 확인
+- [ ] 사용할 에이전트가 Orca에서 감지됨
+- [ ] 봇을 생성하고 `Ask for approval` 권한을 확인함
+- [ ] 로컬 채팅으로 읽기 전용 요약 성공
+- [ ] 테스트 저장소에서 승인 요청이 나타남
+- [ ] 승인 후 변경 diff와 `git status` 확인
+- [ ] 봇의 채팅/실행 기록을 확인함
+- [ ] 테스트가 끝난 뒤 원하지 않는 커넥터나 자동화가 켜져 있지 않음을 확인함
+
+### 15.4 2026-11-29 현재 환경의 테스트 결과
+
+| 확인 항목 | 결과 |
+|-----------|------|
+| Winget 설치 | 성공 |
+| 설치 등록 및 버전 | `StablyAI.Orca` 1.4.281 확인 |
+| 실행 파일 | `%LOCALAPPDATA%\Programs\orca\Orca.exe` 존재, 제품 버전 1.4.281 확인 |
+| UI 실행 | `Orca.exe` 실행 후 즉시 종료 (exit code 9), 메인 창이 표시되지 않음 |
+| Electron 플래그 시도 | `--disable-gpu`, `--no-sandbox`, `--disable-dev-shm-usage`, `--in-process-gpu` 모두 exit code 9로 동일 실패 |
+| 자체 진단 | `%APPDATA%\orca\main-thread-hang.json`에 약 10초 heartbeat stall, `selfRecovered: false` 기록이 있음 (`logs\main.trace.ndjson`은 최초 설치 시 2건의 crash.breadcrumb만 기록, 재실행 시 갱신되지 않음) |
+| Windows 이벤트 로그 | 조회한 시간 범위에서 Orca 관련 Application Error/Hang 이벤트를 찾지 못함 |
+| 에이전트 CLI | `claude`, `codex`, `opencode`, `copilot`, `gemini`, `qwen` 명령을 찾지 못함 |
+| CLI 도구 | 별도의 `orca`/`orca-cli` 명령 없음, `Orca.exe`가 Electron 앱 단일 진입점 |
+| 봇 작업 실행 | UI와 에이전트 CLI가 없어 아직 테스트하지 못함 |
+| 계정/커넥터 | 로그인하거나 외부 서비스를 연결하지 않음 |
+
+설치와 버전 확인은 완료했지만, 실제 봇 실행은 미검증이다. Orca의 main process가 시작 직후 종료(exit code 9)되며 main-thread-hang.json에 기록된 약 10초 heartbeat stall이 원인으로 추정되나, Electron 앱 내부 문제이므로 사용자 측에서 직접 수정할 수 있는 범위는 제한적이다. 다른 컴퓨터에서 이어서 진행할 때는 먼저 Orca를 최신 버전으로 업데이트하고, 창이 뜨는지와 에이전트 CLI가 준비됐는지 확인한 다음 위의 읽기 전용 테스트부터 진행한다. 봇 작업 실행 불가 상태는 문서 섹션 12.4(관련 GitHub 이슈 #45598)와 연동하여 확인이 필요할 수 있다.
+
+Orca가 실행되지 않는 경우 아래 사용자별 진단 파일을 확인해 지원 문의에 첨부할 수 있다. 로그를 공유하기 전에는 계정명, 경로, 세션 정보 등 민감한 내용이 없는지 검토한다.
+
+```text
+%APPDATA%\orca\main-thread-hang.json
+%APPDATA%\orca\logs\main.trace.ndjson
+```
+
+---
+
 ## 참고 링크
 
 - [Orca 공식 홈페이지](https://orca.dev)

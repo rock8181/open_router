@@ -1,0 +1,1149 @@
+/* ============================================================
+   OpenRouter — Components: Cards (glass-folder-cards)
+   모든 사용자 텍스트: 한국어 / CSS (HSL 토큰, prefers-reduced-motion 준수)
+   기존 gf-root, gf-front, gf-back 클래스와 호환되도록 설계됨.
+   ============================================================ */
+
+/* --------------------------------------------------------------
+   0. 카드 토큰 / Card design tokens
+   -------------------------------------------------------------- */
+:root {
+  /* 반경 / Border radius */
+  --card-radius-sm: 8px;
+  --card-radius: 12px;
+  --card-radius-lg: 16px;
+  --card-radius-pill: 9999px;
+
+  /* 그림자 / Shadows */
+  --card-shadow-sm: 0 2px 4px hsl(var(--color-text-primary) / 0.06);
+  --card-shadow: 0 8px 16px hsl(var(--color-text-primary) / 0.1);
+  --card-shadow-lg: 0 16px 32px hsl(var(--color-text-primary) / 0.15);
+
+  /* 테두리 / Borders */
+  --card-border: 1px solid hsl(var(--color-border));
+  --card-border-hover: 1px solid hsl(var(--color-border-hover));
+
+  /* 전환 / Transitions */
+  --card-transition: 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+  --card-transition-fast: 0.15s ease;
+
+  /* 카드 상태 오프셋 / Card state offsets */
+  --card-hover-lift: -4px;
+  --card-active-press: 1px;
+
+  /* 아이콘 버튼 크기 / Icon button sizes */
+  --card-icon-btn-sm: 28px;
+  --card-icon-btn-md: 36px;
+  --card-icon-btn-lg: 44px;
+
+  /* 폼 요소 크기 / Form element sizes */
+  --card-input-height-sm: 32px;
+  --card-input-height-md: 40px;
+  --card-input-height-lg: 48px;
+
+  /* 배지 크기 / Badge sizes */
+  --badge-height-sm: 16px;
+  --badge-height-md: 20px;
+  --badge-height-lg: 24px;
+
+  /* 스켈레톤 / Skeleton */
+  --skeleton-bg: hsl(var(--color-surface-elev));
+  --skeleton-highlight: hsl(var(--color-border-hover));
+  --skeleton-speed: 1.2s;
+}
+
+/* --------------------------------------------------------------
+   1. 카드 변형 / Card variants
+   -------------------------------------------------------------- */
+
+/* 공통 카드 베이스: gf-root와 병합하여 사용 */
+.card,
+.gf-root {
+  position: relative;
+  width: 100%;
+  min-height: 320px;
+  aspect-ratio: 4 / 5;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform var(--card-transition), box-shadow var(--card-transition),
+    border-color var(--card-transition), background-color var(--card-transition);
+}
+
+/* 1.1 default — 기본 유리 카드 (기존 gf-root 스타일 보존) */
+.card--default,
+.gf-root {
+  background: hsl(var(--color-surface));
+  border: var(--card-border);
+  box-shadow: var(--card-shadow);
+}
+
+/* 1.2 elevated — 강조 카드 (더 높은 그림자) */
+.card--elevated {
+  background: hsl(var(--color-surface));
+  border: var(--card-border);
+  box-shadow: var(--card-shadow-lg);
+}
+
+.card--elevated:hover {
+  box-shadow: 0 20px 40px hsl(var(--color-text-primary) / 0.2);
+}
+
+/* 1.3 outline — 외곽선만 있는 카드 */
+.card--outline {
+  background: transparent;
+  border: var(--card-border);
+  box-shadow: none;
+}
+
+.card--outline:hover {
+  border-color: hsl(var(--color-accent));
+  box-shadow: var(--card-shadow);
+}
+
+/* 1.4 ghost — 배경 없는 미니멀 카드 */
+.card--ghost {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.card--ghost:hover {
+  background: hsl(var(--color-surface-elev) / 0.4);
+}
+
+/* 1.5 filled — 채워진 색상 카드 */
+.card--filled {
+  background: hsl(var(--color-accent));
+  border: none;
+  box-shadow: var(--card-shadow);
+  color: hsl(var(--color-bg));
+}
+
+.card--filled .text-primary,
+.card--filled h1,
+.card--filled h2,
+.card--filled h3,
+.card--filled h4,
+.card--filled h5,
+.card--filled h6,
+.card--filled p,
+.card--filled span {
+  color: inherit;
+}
+
+.card--filled:hover {
+  background: hsl(var(--color-accent-hover));
+}
+
+/* 크기 변형 / Size variants */
+.card--sm { min-height: 240px; aspect-ratio: 16 / 9; }
+.card--md { min-height: 320px; aspect-ratio: 4 / 5; }
+.card--lg { min-height: 420px; aspect-ratio: 3 / 4; }
+
+/* --------------------------------------------------------------
+   2. 카드 상태 / Card states (hover, active, focused, selected, disabled)
+   -------------------------------------------------------------- */
+
+/* 2.1 hover */
+.card:hover:not(.card--disabled):not([aria-disabled="true"]),
+.gf-root:hover:not(.card--disabled):not([aria-disabled="true"]) {
+  transform: translateY(var(--card-hover-lift));
+  border-color: hsl(var(--color-border-hover));
+}
+
+/* 2.2 active / pressed */
+.card:active:not(.card--disabled):not([aria-disabled="true"]),
+.gf-root:active:not(.card--disabled):not([aria-disabled="true"]) {
+  transform: translateY(var(--card-active-press));
+  box-shadow: var(--card-shadow-sm);
+}
+
+/* 2.3 focus-visible (키보드 포커스) */
+.card:focus-visible,
+.gf-root:focus-visible {
+  outline: 2px solid hsl(var(--color-focus));
+  outline-offset: 4px;
+  outline-radius: var(--card-radius);
+}
+
+/* 2.4 selected (데이터 속성 또는 클래스로 선택 상태 표시) */
+.card--selected,
+.gf-root.card--selected,
+[aria-selected="true"].card,
+[aria-selected="true"].gf-root {
+  border-color: hsl(var(--color-accent));
+  box-shadow: 0 0 0 3px hsl(var(--color-focus) / 0.15), var(--card-shadow);
+  background: hsl(var(--color-surface-elev));
+}
+
+.card--selected:hover,
+[aria-selected="true"]:hover {
+  transform: translateY(var(--card-hover-lift));
+}
+
+/* 2.5 disabled */
+.card--disabled,
+.card[aria-disabled="true"],
+.gf-root.card--disabled,
+.gf-root[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+  transform: none !important;
+  box-shadow: none !important;
+  border-color: hsl(var(--color-border)) !important;
+}
+
+/* --------------------------------------------------------------
+   3. 카드 해부학 / Card anatomy (header, body, footer, badge, action-zone)
+   -------------------------------------------------------------- */
+
+/* 3.1 스테이지 / Stage (기존 gf-stage와 호환) */
+.card-stage,
+.gf-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* 3.2 헤더 / Card header */
+.card-header,
+.gf-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 16px;
+  border-bottom: 1px solid hsl(var(--color-border));
+  flex-shrink: 0;
+}
+
+.card-header--no-border {
+  border-bottom: none;
+}
+
+.card-header-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: hsl(var(--color-text-primary));
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.card-header-subtitle {
+  font-size: 0.75rem;
+  color: hsl(var(--color-text-secondary));
+  margin: 2px 0 0 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 3.3 바디 / Card body */
+.card-body,
+.gf-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  overflow: hidden;
+}
+
+/* 3.4 푸터 / Card footer */
+.card-footer,
+.gf-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 1px solid hsl(var(--color-border));
+  background: hsl(var(--color-surface-elev) / 0.5);
+  flex-shrink: 0;
+}
+
+/* 3.5 배지 / Card badge */
+.card-badge,
+.gf-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: var(--badge-height-md);
+  padding: 0 8px;
+  border-radius: 6px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  align-self: flex-start;
+}
+
+/* 배지 색상 */
+.card-badge--default { background: hsl(var(--color-accent)); color: hsl(var(--color-bg)); border: 1px solid hsl(var(--color-accent)); }
+.card-badge--primary { background: hsl(var(--color-accent)); color: hsl(var(--color-bg)); border: 1px solid hsl(var(--color-accent)); }
+.card-badge--secondary { background: hsl(var(--color-surface-elev)); color: hsl(var(--color-text-primary)); border: 1px solid hsl(var(--color-border)); }
+.card-badge--outline { background: transparent; color: hsl(var(--color-text-primary)); border: 1px solid hsl(var(--color-border)); }
+.card-badge--success { background: hsl(var(--color-success) / 0.15); color: hsl(var(--color-success)); border: 1px solid hsl(var(--color-success) / 0.3); }
+.card-badge--warning { background: hsl(var(--color-warning) / 0.15); color: hsl(var(--color-warning)); border: 1px solid hsl(var(--color-warning) / 0.3); }
+.card-badge--error { background: hsl(var(--color-error) / 0.15); color: hsl(var(--color-error)); border: 1px solid hsl(var(--color-error) / 0.3); }
+
+/* 배지 크기 */
+.card-badge--sm { height: var(--badge-height-sm); font-size: 0.6rem; padding: 0 6px; }
+.card-badge--lg { height: var(--badge-height-lg); font-size: 0.7rem; padding: 0 10px; }
+
+/* 3.6 액션 존 / Card action zone (오버레이 액션 버튼 영역) */
+.card-action-zone,
+.gf-actions {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 6px;
+  pointer-events: auto;
+  opacity: 0;
+  transition: opacity var(--card-transition-fast), transform var(--card-transition);
+  transform: translateY(8px);
+  z-index: 10;
+}
+
+.card:hover .card-action-zone,
+.card:hover .gf-actions,
+.card:focus-within .card-action-zone,
+.card:focus-within .gf-actions {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------------------
+   4. 인터랙티브 요소 / Interactive elements (buttons, icon buttons)
+   -------------------------------------------------------------- */
+
+/* 4.1 버튼 베이스 */
+.btn,
+.card-btn,
+.gf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--card-transition-fast), border-color var(--card-transition-fast),
+    color var(--card-transition-fast), transform var(--card-transition-fast);
+  text-decoration: none;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* 버튼 크기 */
+.btn--sm,
+.card-btn--sm,
+.gf-btn--sm {
+  padding: 4px 10px;
+  min-height: var(--card-input-height-sm);
+  font-size: 0.75rem;
+  gap: 4px;
+}
+
+.btn--md,
+.card-btn--md,
+.gf-btn--md {
+  padding: 8px 16px;
+  min-height: var(--card-input-height-md);
+  font-size: 0.875rem;
+  gap: 6px;
+}
+
+.btn--lg,
+.card-btn--lg,
+.gf-btn--lg {
+  padding: 10px 20px;
+  min-height: var(--card-input-height-lg);
+  font-size: 1rem;
+  gap: 8px;
+}
+
+/* 버튼 변형 */
+.btn--primary,
+.card-btn--primary {
+  background: hsl(var(--color-accent));
+  color: hsl(var(--color-bg));
+  border-color: hsl(var(--color-accent));
+}
+
+.btn--primary:hover {
+  background: hsl(var(--color-accent-hover));
+  border-color: hsl(var(--color-accent-hover));
+}
+
+.btn--primary:active {
+  transform: translateY(var(--card-active-press));
+}
+
+.btn--secondary,
+.card-btn--secondary {
+  background: hsl(var(--color-surface-elev));
+  color: hsl(var(--color-text-primary));
+  border-color: hsl(var(--color-border));
+}
+
+.btn--secondary:hover {
+  background: hsl(var(--color-surface-elev) / 0.8);
+  border-color: hsl(var(--color-accent));
+}
+
+.btn--outline,
+.card-btn--outline {
+  background: transparent;
+  color: hsl(var(--color-text-primary));
+  border-color: hsl(var(--color-border));
+}
+
+.btn--outline:hover {
+  background: hsl(var(--color-surface-elev));
+  border-color: hsl(var(--color-accent));
+}
+
+.btn--ghost,
+.card-btn--ghost {
+  background: transparent;
+  color: hsl(var(--color-text-secondary));
+  border-color: transparent;
+}
+
+.btn--ghost:hover {
+  background: hsl(var(--color-surface-elev) / 0.4);
+  color: hsl(var(--color-text-primary));
+}
+
+.btn--danger,
+.card-btn--danger {
+  background: hsl(var(--color-error));
+  color: hsl(var(--color-bg));
+  border-color: hsl(var(--color-error));
+}
+
+.btn--danger:hover {
+  background: hsl(var(--color-error) / 0.9);
+  border-color: hsl(var(--color-error));
+}
+
+.btn--danger:active {
+  transform: translateY(var(--card-active-press));
+}
+
+/* disabled */
+.btn--disabled,
+.btn[disabled],
+.card-btn--disabled,
+.card-btn[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* focus-visible */
+.btn:focus-visible,
+.card-btn:focus-visible,
+.gf-btn:focus-visible {
+  outline: 2px solid hsl(var(--color-focus));
+  outline-offset: 2px;
+}
+
+/* 4.2 아이콘 버튼 / Icon buttons */
+.icon-btn,
+.card-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid hsl(var(--color-border));
+  border-radius: 8px;
+  background: hsl(var(--color-surface));
+  color: hsl(var(--color-text-primary));
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background var(--card-transition-fast), border-color var(--card-transition-fast),
+    color var(--card-transition-fast), transform var(--card-transition-fast);
+  line-height: 1;
+}
+
+.icon-btn--sm,
+.card-icon-btn--sm {
+  width: var(--card-icon-btn-sm);
+  height: var(--card-icon-btn-sm);
+  min-width: var(--card-icon-btn-sm);
+  min-height: var(--card-icon-btn-sm);
+  font-size: 0.875rem;
+}
+
+.icon-btn--md,
+.card-icon-btn--md {
+  width: var(--card-icon-btn-md);
+  height: var(--card-icon-btn-md);
+  min-width: var(--card-icon-btn-md);
+  min-height: var(--card-icon-btn-md);
+  font-size: 1rem;
+}
+
+.icon-btn--lg,
+.card-icon-btn--lg {
+  width: var(--card-icon-btn-lg);
+  height: var(--card-icon-btn-lg);
+  min-width: var(--card-icon-btn-lg);
+  min-height: var(--card-icon-btn-lg);
+  font-size: 1.25rem;
+}
+
+.icon-btn:hover:not(:disabled):not([disabled]),
+.card-icon-btn:hover:not(:disabled):not([disabled]) {
+  background: hsl(var(--color-surface-elev) / 0.8);
+  border-color: hsl(var(--color-accent));
+  color: hsl(var(--color-accent));
+}
+
+.icon-btn:active:not(:disabled):not([disabled]),
+.card-icon-btn:active:not(:disabled):not([disabled]) {
+  transform: translateY(var(--card-active-press));
+}
+
+.icon-btn--disabled,
+.icon-btn[disabled],
+.card-icon-btn--disabled,
+.card-icon-btn[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.icon-btn:focus-visible,
+.card-icon-btn:focus-visible {
+  outline: 2px solid hsl(var(--color-focus));
+  outline-offset: 2px;
+}
+
+/* 기존 gf-btn-add, gf-btn-more 호환 */
+.gf-btn-add,
+.gf-btn-more {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 10px;
+  border: 1px solid hsl(var(--color-border));
+  background: hsl(var(--color-surface));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.25rem;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.gf-btn-add:hover,
+.gf-btn-more:hover {
+  background: hsl(var(--color-accent));
+  color: hsl(var(--color-bg));
+  border-color: hsl(var(--color-accent));
+}
+
+.gf-btn-add:focus-visible,
+.gf-btn-more:focus-visible {
+  outline: 2px solid hsl(var(--color-focus));
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------
+   5. 폼 요소 / Form elements (input, select, checkbox, radio, toggle)
+   -------------------------------------------------------------- */
+
+/* 5.1 input, select */
+.card-input,
+.card-select {
+  width: 100%;
+  padding: 0 12px;
+  border: 1px solid hsl(var(--color-border));
+  border-radius: 8px;
+  background: hsl(var(--color-surface));
+  color: hsl(var(--color-text-primary));
+  font-size: 0.875rem;
+  min-height: var(--card-input-height-md);
+  transition: border-color var(--card-transition-fast), box-shadow var(--card-transition-fast);
+}
+
+.card-input--sm { min-height: var(--card-input-height-sm); font-size: 0.75rem; padding: 0 8px; }
+.card-input--lg { min-height: var(--card-input-height-lg); font-size: 1rem; padding: 0 14px; }
+
+.card-input:focus,
+.card-select:focus {
+  outline: none;
+  border-color: hsl(var(--color-accent));
+  box-shadow: 0 0 0 3px hsl(var(--color-focus) / 0.15);
+}
+
+.card-input:focus-visible,
+.card-select:focus-visible {
+  outline: 2px solid hsl(var(--color-focus));
+  outline-offset: 2px;
+}
+
+.card-input--disabled,
+.card-input[disabled],
+.card-select--disabled,
+.card-select[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background: hsl(var(--color-bg));
+}
+
+/* 5.2 checkbox, radio */
+.card-checkbox,
+.card-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  color: hsl(var(--color-text-primary));
+  line-height: 1;
+}
+
+.card-checkbox input,
+.card-radio input {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 1px solid hsl(var(--color-border));
+  border-radius: 4px;
+  background: hsl(var(--color-surface));
+  cursor: pointer;
+  transition: border-color var(--card-transition-fast), background var(--card-transition-fast);
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.card-checkbox input:checked,
+.card-radio input:checked {
+  border-color: hsl(var(--color-accent));
+  background: hsl(var(--color-accent));
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+  background-size: 10px 10px;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.card-radio input {
+  border-radius: 9999px;
+}
+
+.card-radio input:checked {
+  background-image: radial-gradient(circle, #ffffff 30%, transparent 30%);
+}
+
+.card-checkbox input:focus-visible,
+.card-radio input:focus-visible {
+  outline: 2px solid hsl(var(--color-focus));
+  outline-offset: 2px;
+}
+
+.card-checkbox--disabled input,
+.card-radio--disabled input {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* 5.3 토글 스위치 / Toggle switch */
+.card-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: 0.875rem;
+  color: hsl(var(--color-text-primary));
+  line-height: 1;
+}
+
+.card-toggle input {
+  appearance: none;
+  width: 44px;
+  height: 24px;
+  border: 1px solid hsl(var(--color-border));
+  border-radius: 9999px;
+  background: hsl(var(--color-surface));
+  cursor: pointer;
+  transition: border-color var(--card-transition-fast), background var(--card-transition-fast);
+  margin-right: 8px;
+  flex-shrink: 0;
+}
+
+.card-toggle input::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: hsl(var(--color-text-muted));
+  transition: transform var(--card-transition), background var(--card-transition);
+}
+
+.card-toggle input:checked {
+  border-color: hsl(var(--color-accent));
+  background: hsl(var(--color-accent));
+}
+
+.card-toggle input:checked::after {
+  transform: translateX(20px);
+  background: hsl(var(--color-bg));
+}
+
+.card-toggle input:focus-visible {
+  outline: 2px solid hsl(var(--color-focus));
+  outline-offset: 2px;
+}
+
+.card-toggle--disabled input {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* --------------------------------------------------------------
+   6. 배지 & 태그 / Badges & tags (여러 크기, 색상, pill/rounded)
+   -------------------------------------------------------------- */
+
+/* 6.1 베이스 배지 */
+.badge,
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+/* 6.2 크기 */
+.badge--sm,
+.tag--sm {
+  height: var(--badge-height-sm);
+  padding: 0 6px;
+  font-size: 0.65rem;
+}
+
+.badge--md,
+.tag--md {
+  height: var(--badge-height-md);
+  padding: 0 8px;
+  font-size: 0.75rem;
+}
+
+.badge--lg,
+.tag--lg {
+  height: var(--badge-height-lg);
+  padding: 0 10px;
+  font-size: 0.8125rem;
+}
+
+/* 6.3 변형 */
+.badge--default,
+.tag--default {
+  background: hsl(var(--color-accent));
+  color: hsl(var(--color-bg));
+  border: 1px solid hsl(var(--color-accent));
+}
+
+.badge--primary,
+.tag--primary {
+  background: hsl(var(--color-accent));
+  color: hsl(var(--color-bg));
+  border: 1px solid hsl(var(--color-accent));
+}
+
+.badge--secondary,
+.tag--secondary {
+  background: hsl(var(--color-surface-elev));
+  color: hsl(var(--color-text-primary));
+  border: 1px solid hsl(var(--color-border));
+}
+
+.badge--outline,
+.tag--outline {
+  background: transparent;
+  color: hsl(var(--color-text-primary));
+  border: 1px solid hsl(var(--color-border));
+}
+
+.badge--success,
+.tag--success {
+  background: hsl(var(--color-success) / 0.15);
+  color: hsl(var(--color-success));
+  border: 1px solid hsl(var(--color-success) / 0.3);
+}
+
+.badge--warning,
+.tag--warning {
+  background: hsl(var(--color-warning) / 0.15);
+  color: hsl(var(--color-warning));
+  border: 1px solid hsl(var(--color-warning) / 0.3);
+}
+
+.badge--error,
+.tag--error {
+  background: hsl(var(--color-error) / 0.15);
+  color: hsl(var(--color-error));
+  border: 1px solid hsl(var(--color-error) / 0.3);
+}
+
+.badge--info,
+.tag--info {
+  background: hsl(var(--color-accent) / 0.15);
+  color: hsl(var(--color-accent));
+  border: 1px solid hsl(var(--color-accent) / 0.3);
+}
+
+/* 6.4 pill / rounded */
+.badge--pill,
+.tag--pill {
+  border-radius: var(--card-radius-pill);
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+/* 6.5 태그 그룹 */
+.tag-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* 6.6 제거 가능한 태그 */
+.tag--removable {
+  cursor: default;
+  padding-right: 4px;
+}
+
+.tag-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 0.65rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity var(--card-transition-fast), background var(--card-transition-fast);
+}
+
+.tag-remove:hover {
+  opacity: 1;
+  background: hsl(var(--color-text-primary) / 0.15);
+}
+
+.tag-remove:focus-visible {
+  outline: 2px solid hsl(var(--color-focus));
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------
+   7. 로딩 상태 / Loading states (skeleton, spinner, pulse)
+   -------------------------------------------------------------- */
+
+/* 7.1 skeleton */
+.skeleton,
+.card-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: hsl(var(--color-surface-elev));
+  border-radius: 8px;
+  color: transparent;
+}
+
+.skeleton::after,
+.card-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, hsl(var(--color-border-hover)), transparent);
+  animation: skeletonPulse var(--skeleton-speed) ease-in-out infinite;
+}
+
+@keyframes skeletonPulse {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.skeleton--circle,
+.card-skeleton--circle {
+  border-radius: 50%;
+}
+
+.skeleton--text,
+.card-skeleton--text {
+  height: 0.875rem;
+  border-radius: 4px;
+}
+
+.skeleton--title,
+.card-skeleton--title {
+  height: 1.125rem;
+  width: 60%;
+  border-radius: 4px;
+}
+
+.skeleton--avatar,
+.card-skeleton--avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+/* 카드 내 스켈레톤 배치 */
+.card--loading {
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+/* 7.2 spinner */
+.spinner,
+.card-spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2px solid hsl(var(--color-border));
+  border-top-color: hsl(var(--color-accent));
+  border-radius: 50%;
+  animation: spinnerSpin 0.8s linear infinite;
+  vertical-align: middle;
+}
+
+.spinner--sm,
+.card-spinner--sm { width: 16px; height: 16px; border-width: 2px; }
+.spinner--md,
+.card-spinner--md { width: 24px; height: 24px; border-width: 3px; }
+.spinner--lg,
+.card-spinner--lg { width: 32px; height: 32px; border-width: 4px; }
+
+@keyframes spinnerSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* 7.3 pulse */
+.pulse,
+.card-pulse {
+  animation: pulseOpacity 2s ease-in-out infinite;
+}
+
+@keyframes pulseOpacity {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* --------------------------------------------------------------
+   8. empty states / 빈 상태 (illustration placeholder, empty state component)
+   -------------------------------------------------------------- */
+
+/* 8.1 empty state 베이스 */
+.empty-state,
+.card-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  padding: 48px 24px;
+  color: hsl(var(--color-text-muted));
+}
+
+.empty-state--compact {
+  padding: 24px 16px;
+  gap: 8px;
+}
+
+/* 8.2 일러스트레이션 플레이스홀더 / Illustration placeholder */
+.empty-illustration,
+.card-empty-illustration {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  height: 120px;
+  border-radius: 16px;
+  background: hsl(var(--color-surface-elev));
+  border: 1px dashed hsl(var(--color-border));
+  color: hsl(var(--color-text-muted));
+  font-size: 3rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.empty-illustration--sm {
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  font-size: 2rem;
+}
+
+.empty-illustration--lg {
+  width: 160px;
+  height: 160px;
+  border-radius: 20px;
+  font-size: 4rem;
+}
+
+/* 8.3 empty state 타이틀 & 설명 */
+.empty-title,
+.card-empty-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: hsl(var(--color-text-primary));
+  margin: 0;
+}
+
+.empty-description,
+.card-empty-description {
+  font-size: 0.875rem;
+  color: hsl(var(--color-text-secondary));
+  margin: 0;
+  max-width: 280px;
+  line-height: 1.5;
+}
+
+/* 8.4 empty state 액션 */
+.empty-action,
+.card-empty-action {
+  margin-top: 16px;
+}
+
+/* --------------------------------------------------------------
+   9. 기존 gf-root, gf-front, gf-back 호환성 / Compatibility
+   -------------------------------------------------------------- */
+
+/* 기존 gf-root에 카드 상태 클래스 적용 시 스타일 충돌 방지 및 강화 */
+.gf-root.card--default,
+.gf-root.card--elevated,
+.gf-root.card--outline,
+.gf-root.card--ghost,
+.gf-root.card--filled {
+  transition: transform var(--card-transition), box-shadow var(--card-transition),
+    border-color var(--card-transition), background-color var(--card-transition);
+}
+
+/* gf-back, gf-front에 변형 클래스 적용 시 배경 오버라이드 */
+.gf-root.card--filled .gf-back,
+.gf-root.card--filled .gf-front {
+  background: transparent !important;
+}
+
+.gf-root.card--ghost .gf-back,
+.gf-root.card--ghost .gf-front {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.gf-root.card--outline .gf-back,
+.gf-root.card--outline .gf-front {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* gf-root disabled 상태 */
+.gf-root.card--disabled,
+.gf-root[aria-disabled="true"] {
+  opacity: 0.55 !important;
+  cursor: not-allowed !important;
+  pointer-events: none !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* --------------------------------------------------------------
+   10. 모던 리셋 / Modern reset for new card components
+   -------------------------------------------------------------- */
+.card,
+.card-header,
+.card-body,
+.card-footer,
+.card-action-zone,
+.card-badge,
+.btn,
+.card-btn,
+.icon-btn,
+.card-input,
+.card-select,
+.card-checkbox,
+.card-radio,
+.card-toggle,
+.badge,
+.tag,
+.skeleton,
+.spinner,
+.pulse,
+.empty-state,
+.empty-illustration,
+.empty-title,
+.empty-description,
+.empty-action {
+  box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------
+   11. 모션 감소 모드 / prefers-reduced-motion
+   -------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .gf-root,
+  .card-action-zone,
+  .gf-actions,
+  .btn,
+  .card-btn,
+  .gf-btn,
+  .icon-btn,
+  .card-icon-btn,
+  .skeleton,
+  .card-skeleton,
+  .spinner,
+  .card-spinner,
+  .pulse,
+  .card-pulse,
+  .card-toggle input::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0.01ms !important;
+  }
+
+  .spinner,
+  .card-spinner {
+    animation: none;
+    border-top-color: hsl(var(--color-accent));
+  }
+}
+
+/* --------------------------------------------------------------
+   (끝) components-cards.css
+   ============================================================ */
