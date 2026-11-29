@@ -114,9 +114,10 @@
     "createdAt": "2026-11-22T04:33:59.454Z",
     "tags": [],
     "favorite": false,
-    "accessCount": 1,
-    "lastAccessed": "2026-11-22T04:33:59.457Z",
-    "root": "study"
+    "accessCount": 2,
+    "lastAccessed": "2026-11-29T10:08:00.242Z",
+    "root": "study",
+    "updatedAt": "2026-11-29T10:08:00.240Z"
   },
   {
     "id": "70b92278-077b-4827-abac-d6abdd5d4dce",
