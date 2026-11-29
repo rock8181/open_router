@@ -15,8 +15,18 @@
   - `study/01_skill_claude/` 하위 문서들 -> `study/` 루트로 이동
   - `timelaps/doc/01_할일.md` -> `timelaps/01_할일.md`
   - `web_server/doc/` 하위 문서들 -> `web_server/` 루트로 이동
+- 학습 문서(`study/`)와 실습 코드(`practice/`) 분리
+  - `study/01_분석_21st-mcp/` 내 Next.js 실습 프로젝트를 `practice/21st-mcp/`로 이관
+  - 분석 문서(`study/01_분석_21st-mcp.md`)는 `study/`에 유지
+  - `practice/index.md`, `practice/21st-mcp/index.md` 추가
+- 중복/빈 폴더 정리
+  - 루트 `01_분석_21st-mcp/`, `01_分析_21st-mcp/`, `01_skill_claude/`(빈 폴더) 제거
+  - `study/01_分析_21st-mcp/`(중국어 변형 중복) 제거
+- `.next/` 빌드 캐시 및 `*.tsbuildinfo` git 추적 제외 (`.gitignore` 추가)
 
 ### Added
+- `AGENTS.md` — 에이전트 작업 규칙 추가
+  - agent-browser는 항상 `--headed` 모드(사용자 표시)로 실행 (0번 섹션)
 - 각 디렉터리별 `index.md` 문서 추가 및 링크 연결
   - `index.md` (최상위 루트 인덱스)
   - `doc/index.md`
