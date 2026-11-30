@@ -257,6 +257,7 @@ app.get('/api/view', asyncHandler(async (req, res) => {
   try {
     content = fs.readFileSync(filePath, 'utf-8');
   } catch (e) {
+    console.error('[VIEW] readFileSync error:', e.message);
     return sendError(res, 500, 'internal_server_error', '서버 오류가 발생했습니다.', null);
   }
 
@@ -264,34 +265,43 @@ app.get('/api/view', asyncHandler(async (req, res) => {
   try {
     html = marked.parse(content);
   } catch (e) {
+    console.error('[VIEW] marked.parse error:', e.message);
     html = '';
   }
 
   const stat = fs.statSync(filePath);
 
-  // 데이터 계층에 문서 등록/갱신 및 접근 통계 기록 (문서 열람 시 접근 로그 남김)
-  let doc = dataStore.getDocumentByPath(file);
-  if (!doc) {
-    doc = dataStore.createDocument({
-      name: path.basename(filePath),
-      path: file,
-      type: 'file',
-      size: stat.size,
-      modifiedAt: stat.mtime.toISOString(),
-      createdAt: new Date().toISOString(),
-      root
-    });
-  } else {
-    dataStore.updateDocument(doc.id, {
-      name: path.basename(filePath),
-      size: stat.size,
-      modifiedAt: stat.mtime.toISOString(),
-      root
-    });
-    doc = dataStore.getDocumentByPath(file);
+  try {
+    // 데이터 계층에 문서 등록/갱신 및 접근 통계 기록 (문서 열람 시 접근 로그 남김)
+    let doc = dataStore.getDocumentByPath(file);
+    if (!doc) {
+      doc = dataStore.createDocument({
+        name: path.basename(filePath),
+        path: file,
+        type: 'file',
+        size: stat.size,
+        modifiedAt: stat.mtime.toISOString(),
+        createdAt: new Date().toISOString(),
+        root
+      });
+    } else {
+      dataStore.updateDocument(doc.id, {
+        name: path.basename(filePath),
+        size: stat.size,
+        modifiedAt: stat.mtime.toISOString(),
+        root
+      });
+      doc = dataStore.getDocumentByPath(file);
+    }
+    dataStore.incrementAccess(doc.id);
+  } catch (e) {
+    console.error('[VIEW] dataStore error:', e.message);
   }
-  dataStore.incrementAccess(doc.id);
-  dataStore.createAccessLog({ documentPath: file, userAgent: req.get('User-Agent') || '' });
+  try {
+    dataStore.createAccessLog({ documentPath: file, userAgent: req.get('User-Agent') || '' });
+  } catch (e) {
+    console.error('[VIEW] accessLog error:', e.message);
+  }
 
   // 뷰 엔드포인트는 JSON 형태로 원본 콘텐츠와 마크다운 렌더링 HTML을 함께 반환한다.
   res.json({
