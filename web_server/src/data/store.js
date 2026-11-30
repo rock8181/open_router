@@ -29,8 +29,13 @@ let store = {
 };
 
 function ensureDataDirectory() {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
+  try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+  } catch (e) {
+    // 읽기 전용 파일 시스템에서는 디렉터리 생성 실패를 무시한다.
+    if (e.code !== 'EROFS' && e.code !== 'EACCES') throw e;
   }
 }
 
@@ -47,14 +52,27 @@ function readJsonFile(filePath, defaultValue) {
 }
 
 function writeJsonFile(filePath, data) {
-  fs.writeFileSync(filePath, JSON.stringify(data, null, 2) + '\n', 'utf-8');
+  try {
+    fs.writeFileSync(filePath, JSON.stringify(data, null, 2) + '\n', 'utf-8');
+  } catch (e) {
+    // 읽기 전용 파일 시스템(Vercel 등)에서는 쓰기 실패를 무시하고 메모리만 갱신한다.
+    if (e.code !== 'EROFS' && e.code !== 'EACCES') throw e;
+  }
 }
 
 function saveAll() {
-  writeJsonFile(STORE_FILES.documents, store.documents);
-  writeJsonFile(STORE_FILES.tags, store.tags);
-  writeJsonFile(STORE_FILES.favorites, store.favorites);
-  writeJsonFile(STORE_FILES.accessLogs, store.accessLogs);
+  try {
+    writeJsonFile(STORE_FILES.documents, store.documents);
+  } catch (e) { /* ignore */ }
+  try {
+    writeJsonFile(STORE_FILES.tags, store.tags);
+  } catch (e) { /* ignore */ }
+  try {
+    writeJsonFile(STORE_FILES.favorites, store.favorites);
+  } catch (e) { /* ignore */ }
+  try {
+    writeJsonFile(STORE_FILES.accessLogs, store.accessLogs);
+  } catch (e) { /* ignore */ }
 }
 
 function generateId() {
