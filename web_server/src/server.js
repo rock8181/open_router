@@ -40,8 +40,8 @@ dataStore.load();
  * 보안상 이 두 루트 하위 경로에만 파일 시스템 접근을 허용한다.
  */
 const ROOTS = {
-  open_router: path.resolve('C:/work/openrouter/open_router'),
-  study: path.resolve('C:/work/openrouter/study')
+  open_router: path.resolve(__dirname, '../../open_router'),
+  study: path.resolve(__dirname, '../../study')
 };
 
 const ROOT_KEYS = Object.keys(ROOTS);
