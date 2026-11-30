@@ -1,3 +1,11 @@
+---
+tags:
+  - AI
+  - 모델
+  - EGM
+  - 설계
+---
+
 # Elephant-Goldfish Model (egm.dev) — 분석 및 실습 가이드
 
 OpenRouter 순위 4위 추정 서비스. 설계 중심 AI 소프트웨어 개발 프레임워크로, "Elephant(장기 맥락 유지 설계 세션)"과 "Goldfish(무상태 신규 검토 세션)"의 역할 분담을 통해 설계 문서의 품질을 높이는 오픈소스 플러그인이다.

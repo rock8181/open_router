@@ -1,3 +1,12 @@
+---
+tags:
+  - AI
+  - 모델
+  - LLM
+  - API
+  - 무료
+---
+
 # FreeLLAMAPI (freellmapi.co) — 분석 및 실습 가이드
 
 OpenRouter 순위 2위 서비스. 87개 무료 LLM 제공자, 1,313개 무료 모델 엔드포인트를 단일 OpenAI 호환 `/v1` 엔드포인트로 통합하는 무료 LLM API 프록시/라우터이다.

@@ -186,6 +186,7 @@ function renderNavTree() {
   item.innerHTML = `
     <span class="nav-icon">📁</span>
     <span class="nav-label">Study</span>
+    <span class="nav-count">${done}/${total}</span>
     <span class="nav-progress">${percent}%</span>
   `;
   item.addEventListener('click', () => loadDocuments('study', ''));
@@ -199,6 +200,10 @@ function renderNavTree() {
 async function renderTags() {
   try {
     const data = await fetchJson('/api/tags');
+    // 태그를 localStorage에 저장 (영속성)
+    const tagMap = {};
+    data.tags.forEach(({ tag }) => { tagMap[tag] = true; });
+    saveJson(LS_TAGS, tagMap);
     tagList.innerHTML = '';
     data.tags.slice(0, 8).forEach(({ tag, count }) => {
       const el = document.createElement('button');
@@ -259,6 +264,7 @@ function renderDocuments() {
   emptyState.hidden = true;
 
   const filtered = items.filter((item) => {
+    if (item.type !== 'file' || !item.extension || !item.extension.toLowerCase().includes('.md')) return false;
     if (tagFilter && tags[item.path] !== tagFilter) return false;
     if (statusFilter !== 'all' && getStatus(item.path) !== statusFilter) return false;
     return true;
@@ -359,11 +365,6 @@ async function loadDocuments(root, dir, tag) {
       `/api/documents?root=${encodeURIComponent(root)}&dir=${encodeURIComponent(currentDir)}`
     );
     items = data.items || [];
-
-    // 태그 필터 적용
-    if (tagFilter) {
-      items = items.filter((item) => tags[item.path] === tagFilter);
-    }
 
     renderNavTree();
     renderTags();
@@ -683,7 +684,11 @@ function initApp() {
 }
 
 if (typeof window !== 'undefined' && window.addEventListener) {
-  window.addEventListener('DOMContentLoaded', initApp);
+  if (document.readyState === 'loading') {
+    window.addEventListener('DOMContentLoaded', initApp);
+  } else {
+    initApp();
+  }
 } else {
   initApp();
 }

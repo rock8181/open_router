@@ -99,10 +99,10 @@
     "createdAt": "2026-11-22T04:33:58.005Z",
     "tags": [],
     "favorite": false,
-    "accessCount": 7,
-    "lastAccessed": "2026-11-29T15:53:02.054Z",
+    "accessCount": 11,
+    "lastAccessed": "2026-11-29T15:59:26.389Z",
     "root": "study",
-    "updatedAt": "2026-11-29T15:53:02.051Z"
+    "updatedAt": "2026-11-29T15:59:26.386Z"
   },
   {
     "id": "6773fd0f-0a6b-4a3d-8d2d-6f1b933e3a0a",
@@ -114,10 +114,10 @@
     "createdAt": "2026-11-22T04:33:59.454Z",
     "tags": [],
     "favorite": false,
-    "accessCount": 6,
-    "lastAccessed": "2026-11-29T11:24:13.180Z",
+    "accessCount": 8,
+    "lastAccessed": "2026-11-29T15:57:22.289Z",
     "root": "study",
-    "updatedAt": "2026-11-29T11:24:13.178Z"
+    "updatedAt": "2026-11-29T15:57:22.287Z"
   },
   {
     "id": "70b92278-077b-4827-abac-d6abdd5d4dce",
@@ -144,10 +144,10 @@
     "createdAt": "2026-11-22T04:34:17.158Z",
     "tags": [],
     "favorite": false,
-    "accessCount": 12,
-    "lastAccessed": "2026-11-29T15:51:48.428Z",
+    "accessCount": 19,
+    "lastAccessed": "2026-11-29T16:10:19.156Z",
     "root": "study",
-    "updatedAt": "2026-11-29T15:51:48.420Z"
+    "updatedAt": "2026-11-29T16:10:19.153Z"
   },
   {
     "id": "a7bcb25e-e680-4343-860f-98642739cea1",
@@ -174,10 +174,10 @@
     "createdAt": "2026-11-28T16:34:27.539Z",
     "tags": [],
     "favorite": false,
-    "accessCount": 2,
-    "lastAccessed": "2026-11-29T11:37:22.301Z",
+    "accessCount": 3,
+    "lastAccessed": "2026-11-29T15:56:59.552Z",
     "root": "study",
-    "updatedAt": "2026-11-29T11:37:22.298Z"
+    "updatedAt": "2026-11-29T15:56:59.550Z"
   },
   {
     "id": "ad03fbb1-d7e7-44bc-8d59-1e30c189bcc3",
@@ -223,5 +223,64 @@
     "lastAccessed": "2026-11-29T11:21:57.054Z",
     "root": "study",
     "updatedAt": "2026-11-29T11:21:57.051Z"
+  },
+  {
+    "id": "a3bf9d4b-7443-40ad-a5b5-fa1633b675de",
+    "name": "01_분석image.png",
+    "path": "01_분석image.png",
+    "type": "file",
+    "size": 174519,
+    "modifiedAt": "2026-11-21T14:13:32.431Z",
+    "createdAt": "2026-11-29T15:57:07.759Z",
+    "tags": [],
+    "favorite": false,
+    "accessCount": 2,
+    "lastAccessed": "2026-11-29T15:57:23.255Z",
+    "root": "study",
+    "updatedAt": "2026-11-29T15:57:23.241Z"
+  },
+  {
+    "id": "b24cf752-50e0-496a-b0ea-70ff64bceec0",
+    "name": "21st-mcp.md",
+    "path": "mcp/21st-mcp.md",
+    "type": "file",
+    "size": 14390,
+    "modifiedAt": "2026-11-29T17:20:56.101Z",
+    "createdAt": "2026-11-29T16:26:31.326Z",
+    "tags": [],
+    "favorite": false,
+    "accessCount": 3,
+    "lastAccessed": "2026-11-29T17:31:51.482Z",
+    "root": "study",
+    "updatedAt": "2026-11-29T17:31:51.478Z"
+  },
+  {
+    "id": "05d4e3a3-6275-4076-8ce8-8cf040a20f48",
+    "name": "README.md",
+    "path": "README.md",
+    "type": "file",
+    "size": 2615,
+    "modifiedAt": "2026-11-29T17:20:49.103Z",
+    "createdAt": "2026-11-29T17:32:06.146Z",
+    "tags": [],
+    "favorite": false,
+    "accessCount": 2,
+    "lastAccessed": "2026-11-29T17:32:18.192Z",
+    "root": "study",
+    "updatedAt": "2026-11-29T17:32:18.189Z"
+  },
+  {
+    "id": "8d138b56-06c6-49da-a317-ebbf3dd9c8a1",
+    "name": "claude-code-setup.md",
+    "path": "ai-claude/claude-code-setup.md",
+    "type": "file",
+    "size": 15455,
+    "modifiedAt": "2026-11-29T17:20:49.701Z",
+    "createdAt": "2026-11-29T17:32:12.722Z",
+    "tags": [],
+    "favorite": false,
+    "accessCount": 1,
+    "lastAccessed": "2026-11-29T17:32:12.725Z",
+    "root": "study"
   }
 ]

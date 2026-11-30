@@ -1,3 +1,11 @@
+---
+tags:
+  - 자동화
+  - Orca
+  - 에이전트
+  - Slack
+---
+
 # Orca Bot — 분석 및 실습 가이드
 
 오르카 봇은 Slack, Linear, GitHub, 스케줄 또는 웹훅을 통해 요청을 받으면 사용자의 컴퓨터에서 Claude Code, Codex 등의 에이전트를 실행하고, Git worktree와 Pull Request로 작업 결과를 돌려주는 원격 코딩 에이전트 시스템이다.

@@ -136,23 +136,36 @@ function isValidRoot(root) {
 
 /**
  * 디렉토리 항목 목록을 읽어 통일된 아이템 객체 배열로 반환한다.
+ * 마크다운 파일(.md)만 재귀적으로 찾아서 반환한다.
  */
 function listDirectoryItems(targetDir, rootPath, rootKey) {
-  const entries = fs.readdirSync(targetDir, { withFileTypes: true });
-  return entries.map(entry => {
-    const fullPath = path.join(targetDir, entry.name);
-    const stat = fs.statSync(fullPath);
-    const relPath = path.relative(rootPath, fullPath).replace(/\\/g, '/');
-    return {
-      name: entry.name,
-      type: entry.isDirectory() ? 'directory' : 'file',
-      path: relPath,
-      root: rootKey,
-      size: entry.isDirectory() ? 0 : stat.size,
-      modifiedAt: stat.mtime.toISOString(),
-      extension: entry.isDirectory() ? '' : path.extname(entry.name)
-    };
-  });
+  const items = [];
+
+  function walk(dir) {
+    const entries = fs.readdirSync(dir, { withFileTypes: true });
+    for (const entry of entries) {
+      const fullPath = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        walk(fullPath);
+      } else if (entry.isFile() && entry.name.toLowerCase().endsWith('.md')) {
+        const fullPath = path.join(dir, entry.name);
+        const stat = fs.statSync(fullPath);
+        const relPath = path.relative(rootPath, fullPath).replace(/\\/g, '/');
+        items.push({
+          name: entry.name,
+          type: 'file',
+          path: relPath,
+          root: rootKey,
+          size: fs.statSync(fullPath).size,
+          modifiedAt: fs.statSync(fullPath).mtime.toISOString(),
+          extension: '.md'
+        });
+      }
+    }
+  }
+
+  walk(targetDir);
+  return items;
 }
 
 /* ------------------------------------------------------------------ */
@@ -501,7 +514,7 @@ app.get('/api/tags', (req, res) => {
     const rootPath = ROOTS[rootKey];
     if (!fs.existsSync(rootPath)) continue;
     try {
-      indexTagsInDir(rootPath, rootKey, tagIndex);
+      indexTagsInDir(rootPath, rootPath, rootKey, tagIndex);
     } catch (e) {
       continue;
     }
@@ -515,25 +528,72 @@ app.get('/api/tags', (req, res) => {
 });
 
 /**
- * YAML Frontmatter (--- 블록)에서 tags 필드만 파싱한다.
- * 본문 내 #태그 표기어는 추출하지 않는다.
+ * YAML Frontmatter (--- 블록)에서 tags 필드를 파싱한다.
+ * 인라인 형태(tags: a, b)와 블록 형태(tags:\n  - a\n  - b) 모두 지원한다.
  */
-function parseYamlFrontmatterTags(content) {
+function extractTagsFromFrontmatter(content) {
   const frontmatterMatch = content.match(/^---\n([\s\S]*?)\n---/);
   if (!frontmatterMatch) return [];
   const fm = frontmatterMatch[1];
-  const tagsLine = fm.match(/^tags:\s*(.*)$/m);
+  const tagsLine = fm.match(/^tags:/m);
   if (!tagsLine) return [];
-  const raw = tagsLine[1].trim();
-  if (raw.startsWith('[') && raw.endsWith(']')) {
-    // YAML 배열 형태: [tag1, tag2]
-    return raw.slice(1, -1).split(',').map(t => t.trim().replace(/^['"]|['"]$/g, '')).filter(Boolean);
+
+  // 블록 형태: tags:\n  - tag1\n  - tag2
+  const blockMatch = fm.match(/^tags:\s*\n((?:\s*-\s*.+\n?)+)/m);
+  if (blockMatch) {
+    const block = blockMatch[1];
+    return block
+      .split('\n')
+      .map(line => line.replace(/^\s*-\s*/, '').trim())
+      .filter(t => t && t !== '-');
   }
-  // 공백/콤마 구분 형태: tag1 tag2 또는 tag1, tag2
-  return raw.split(/[\s,]+/).map(t => t.trim()).filter(Boolean);
+
+  // 인라인 형태: tags: tag1, tag2 또는 tags: [tag1, tag2]
+  const inlineMatch = fm.match(/^tags:\s*(.*)$/m);
+  if (!inlineMatch) return [];
+  const raw = inlineMatch[1].trim();
+  if (!raw) return [];
+  if (raw.startsWith('[') && raw.endsWith(']')) {
+    return raw.slice(1, -1).split(',').map(t => t.trim().replace(/^['"]|['"]$/g, '')).filter(t => t && t !== '-');
+  }
+  return raw.split(/[\s,]+/).map(t => t.trim()).filter(t => t && t !== '-');
 }
 
-function indexTagsInDir(dir, rootKey, tagIndex) {
+/**
+ * 본문에서 #태그 표기어를 추출한다. 코드 블록 내부는 제외한다.
+ */
+function extractTagsFromBody(content) {
+  const tags = [];
+  const lines = content.split('\n');
+  let inCodeBlock = false;
+  for (const line of lines) {
+    if (line.trim().startsWith('```')) {
+      inCodeBlock = !inCodeBlock;
+      continue;
+    }
+    if (inCodeBlock) continue;
+    const matches = line.match(/#([\w가-힣_]+)/g);
+    if (matches) {
+      for (const m of matches) {
+        const tag = m.slice(1);
+        // 순수 숫자나 숫자로 시작하는 태그는 이슈/PR 참조이므로 제외
+        if (!tags.includes(tag) && !/^\d/.test(tag)) tags.push(tag);
+      }
+    }
+  }
+  return tags;
+}
+
+/**
+ * 문서에서 모든 태그를 추출한다 (YAML Frontmatter + 본문 #태그).
+ */
+function extractAllTags(content) {
+  const fmTags = extractTagsFromFrontmatter(content);
+  const bodyTags = extractTagsFromBody(content);
+  return [...new Set([...fmTags, ...bodyTags])];
+}
+
+function indexTagsInDir(dir, rootPath, rootKey, tagIndex) {
   let entries;
   try {
     entries = fs.readdirSync(dir, { withFileTypes: true });
@@ -543,12 +603,12 @@ function indexTagsInDir(dir, rootKey, tagIndex) {
   for (const entry of entries) {
     const fullPath = path.join(dir, entry.name);
     if (entry.isDirectory()) {
-      indexTagsInDir(fullPath, rootKey, tagIndex);
+      indexTagsInDir(fullPath, rootPath, rootKey, tagIndex);
     } else if (entry.name.endsWith('.md') || entry.name.endsWith('.markdown')) {
       try {
         const content = fs.readFileSync(fullPath, 'utf-8');
-        const tags = parseYamlFrontmatterTags(content);
-        const relPath = path.relative(dir, fullPath).replace(/\\/g, '/');
+        const tags = extractAllTags(content);
+        const relPath = path.relative(rootPath, fullPath).replace(/\\/g, '/');
         const key = `${rootKey}|${relPath}`;
         for (const tag of tags) {
           if (!tagIndex.has(tag)) tagIndex.set(tag, new Set());
@@ -573,13 +633,13 @@ app.get('/api/tags/:tag', (req, res) => {
     const rootPath = ROOTS[rootKey];
     if (!fs.existsSync(rootPath)) continue;
     try {
-      indexTagsInDir(rootPath, rootKey, tagIndex);
+      indexTagsInDir(rootPath, rootPath, rootKey, tagIndex);
     } catch (e) {
       continue;
     }
   }
 
-  const docs = tagIndex.get(tag.toLowerCase()) || [];
+  const docs = tagIndex.get(tag) || [];
   const items = [];
   for (const key of docs) {
     const [root, ...rest] = key.split('|');

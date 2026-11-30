@@ -1,3 +1,10 @@
+---
+tags:
+  - 자동화
+  - 에이전트
+  - 연동
+---
+
 # Connect Other Coding Agents 분석 및 가이드
 
 One command sets up Claude Code, Codex, Pi, DeepSeek Harness or Hermes Agent to use your workspace's models and follow its policies.

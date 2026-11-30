@@ -340,6 +340,14 @@ body {
   color: hsl(var(--color-accent-hover));
 }
 
+.nav-count {
+  margin-left: auto;
+  margin-right: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: hsl(var(--color-text-muted));
+}
+
 .tag-list,
 .recent-list {
   display: flex;

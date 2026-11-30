@@ -7,7 +7,8 @@
     "start": "node src/server.js",
     "dev": "node src/server.js",
     "lint": "eslint src",
-    "changelog": "node ../changelog.js view"
+    "changelog": "node ../changelog.js view",
+    "parallel": "node ../parallel-cli.js"
   },
   "dependencies": {
     "express": "^4.19.2",

@@ -1,3 +1,10 @@
+---
+tags:
+  - 학습
+  - 목차
+  - 전체
+---
+
 # 학습 자료 목차 (study/)
 
 Claude 스터디, MCP(Model Context Protocol) 및 관련 유틸리티 분석 자료 모음입니다.

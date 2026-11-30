@@ -1,0 +1,32 @@
+{
+  "name": "openrouter-parallel-workflow",
+  "version": "1.0.0",
+  "description": "Parallel workflow system with Google advice and parallel agent execution",
+  "main": "parallel-cli.js",
+  "bin": {
+    "parallel": "./parallel-cli.js"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/server.js",
+    "lint": "eslint src",
+    "changelog": "node changelog.js view",
+    "parallel": "node parallel-cli.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "marked": "^12.0.2"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.0"
+  },
+  "keywords": [
+    "parallel",
+    "workflow",
+    "automation",
+    "ai",
+    "google-advice"
+  ],
+  "author": "",
+  "license": "MIT"
+}

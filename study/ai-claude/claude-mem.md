@@ -1,3 +1,10 @@
+---
+tags:
+  - AI
+  - Claude
+  - 메모리
+---
+
 # Claude-Mem (cmem.ai) — 분석 및 실습 가이드
 
 OpenRouter 순위 1위 서비스. Claude 에이전트에게 세션 간 지속적 기억(long-term memory)을 부여하는 AI 메모리 계층이다.

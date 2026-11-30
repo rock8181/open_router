@@ -1,3 +1,11 @@
+---
+tags:
+  - AI
+  - Claude
+  - 설정
+  - MCP
+---
+
 # Claude Code Setup — 분석 및 실습 가이드
 
 OpenRouter 순위 3위 서비스. Anthropic 공식 마켓플레이스(claude.com/marketplace)에 등록된 Claude Code 설치/설정 플러그인으로, 개발자의 코드베이스를 분석해 맞춤형 Claude Code 자동화(훅, 스킬, MCP 서브에이전트, 슬래시 명령 등)를 추천한다.
