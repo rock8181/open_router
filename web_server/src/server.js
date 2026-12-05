@@ -404,15 +404,23 @@ function createApp(options = {}) {
     }
   });
 
-  // Individual report document - POST with JSON body for reliable Unicode handling
+  // Individual report document - accepts base64 encoded filename for reliable Unicode handling
   app.post('/api/reports/:category/view', (req, res) => {
     const fs = require('fs');
     const path = require('path');
     const { category } = req.params;
-    const { filename } = req.body || {};
+    const { filename, filename_b64 } = req.body || {};
     const validCategories = ['ndvia', 'google-news'];
     if (!validCategories.includes(category)) {
       return res.status(400).json(buildError('invalid_category', '유효하지 않은 카테고리입니다.'));
+    }
+    let filename = filename;
+    if (filename_b64) {
+      try {
+        filename = Buffer.from(filename_b64, 'base64').toString('utf-8');
+      } catch (e) {
+        return res.status(400).json(buildError('invalid_filename', 'base64 디코딩 실패'));
+      }
     }
     if (!filename || !filename.toLowerCase().endsWith('.md')) {
       return res.status(400).json(buildError('invalid_filename', '마크다운 파일만 조회 가능합니다.'));
