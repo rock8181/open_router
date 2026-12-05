@@ -1,0 +1,682 @@
+/* ============================================================
+   OpenRouter Learning Workspace — app.js
+   능동적 학습 워크스페이스 (학습 완료 체크, ToC, 메모, 검색)
+   ============================================================ */
+
+const BASE = '';
+const PAGE_SIZE = 20;
+const RECENT_LIMIT = 10;
+
+const LS_COMPLETED = 'workspace:completed';
+const LS_MEMO = 'workspace:memo';
+const LS_DARK = 'workspace:darkMode';
+const LS_TAGS = 'workspace:tags';
+const LS_RECENT = 'workspace:recent';
+const LS_CHECKLIST = 'workspace:checklist';
+
+let currentRoot = 'study';
+let currentDir = '';
+let items = [];
+let sortBy = 'name';
+let sortDir = 'asc';
+let viewMode = 'list';
+let tagFilter = null;
+let statusFilter = 'all';
+let darkMode = false;
+let currentFile = null;
+let searchDebounce = null;
+let currentSearchQuery = '';
+
+let completed = loadJson(LS_COMPLETED, {});
+let memos = loadJson(LS_MEMO, {});
+let dark = loadJson(LS_DARK, false);
+let tags = loadJson(LS_TAGS, {});
+let recent = loadJson(LS_RECENT, []);
+let checklist = loadJson(LS_CHECKLIST, {});
+
+console.log('[workspace] 초기화 완료', { currentRoot });
+
+function loadJson(key, def) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw === null ? def : JSON.parse(raw);
+  } catch (e) {
+    return def;
+  }
+}
+
+function saveJson(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch (e) {
+    /* ignore */
+  }
+}
+
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+function highlightSearchTerms(text, query) {
+  if (!query || !text) return escapeHtml(text);
+  const escaped = escapeHtml(text);
+  const terms = query.trim().split(/\s+/).filter(t => t.length > 0);
+  if (terms.length === 0) return escaped;
+  const regex = new RegExp('(' + terms.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'gi');
+  return escaped.replace(regex, '<mark class="search-highlight">$1</mark>');
+}
+
+function formatDate(iso) {
+  if (!iso) return '';
+  return new Date(iso).toLocaleDateString('ko-KR', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
+}
+
+function summaryFromContent(content, maxChars = 180) {
+  if (!content) return '';
+  const text = content
+    .replace(/#{1,6}\s+/g, '')
+    .replace(/\[\]\(.*?\)/g, '')
+    .replace(/[`*_~]/g, '')
+    .trim();
+  return text.length > maxChars ? text.slice(0, maxChars).trim() + '…' : text;
+}
+
+function getStatus(path) {
+  if (completed[path]) return 'completed';
+  if (memos[path]) return 'in-progress';
+  return 'not-started';
+}
+
+function getStatusLabel(status) {
+  const labels = {
+    'not-started': '미학습',
+    'in-progress': '학습 중',
+    completed: '완료',
+  };
+  return labels[status] || '미학습';
+}
+
+function getChecklistKey(root, path) {
+  return `${root}|${path}`;
+}
+
+function getSavedChecklist(key) {
+  return checklist[key] || {};
+}
+
+function saveChecklist(key, value) {
+  checklist[key] = value;
+  saveJson(LS_CHECKLIST, checklist);
+}
+
+const navTree = document.getElementById('navTree');
+const tagList = document.getElementById('tagList');
+const recentList = document.getElementById('recentList');
+const docsGrid = document.getElementById('docsGrid');
+const emptyState = document.getElementById('emptyState');
+const docsTitle = document.getElementById('docsTitle');
+const docCountNum = document.getElementById('docCountNum');
+const completedCountNum = document.getElementById('completedCountNum');
+const overallProgress = document.getElementById('overallProgress');
+const overallProgressFill = document.getElementById('overallProgressFill');
+const doneCount = document.getElementById('doneCount');
+const totalCount = document.getElementById('totalCount');
+const statusFilterEl = document.getElementById('statusFilter');
+const sortSelect = document.getElementById('sortSelect');
+const readerView = document.getElementById('readerView');
+const docsView = document.getElementById('docsView');
+const readerBack = document.getElementById('readerBack');
+const readerTitle = document.getElementById('readerTitle');
+const readerStatusBadge = document.getElementById('readerStatusBadge');
+const readerDate = document.getElementById('readerDate');
+const readerToggleComplete = document.getElementById('readerToggleComplete');
+const readerContent = document.getElementById('readerContent');
+const readerToc = document.getElementById('readerToc');
+const tocList = document.getElementById('tocList');
+const memoTextarea = document.getElementById('memoTextarea');
+const memoSave = document.getElementById('memoSave');
+const memoClear = document.getElementById('memoClear');
+const memoStatus = document.getElementById('memoStatus');
+const themeToggleBtn = document.getElementById('themeToggle');
+const shortcutModal = document.getElementById('shortcutModal');
+const searchInput = document.getElementById('searchInput');
+const searchClear = document.getElementById('searchClear');
+const copyDocumentBtn = document.getElementById('copyDocument');
+
+function setDarkMode(on) {
+  darkMode = on;
+  document.documentElement.dataset.tone = darkMode ? 'dark' : '';
+  saveJson(LS_DARK, darkMode);
+  const symbol = themeToggleBtn?.querySelector('.theme-symbol');
+  if (symbol) symbol.style.color = darkMode ? '#fff' : '#000';
+  if (themeToggleBtn) {
+    themeToggleBtn.setAttribute('aria-pressed', darkMode ? 'true' : 'false');
+    themeToggleBtn.setAttribute('aria-label', darkMode ? '라이트 모드로 전환' : '다크 모드로 전환');
+    const iconText = themeToggleBtn.querySelector('.theme-icon');
+    if (iconText) iconText.textContent = darkMode ? '다크' : '라이트';
+  }
+}
+
+themeToggleBtn?.addEventListener('click', () => setDarkMode(!darkMode));
+
+async function fetchJson(url) {
+  const res = await fetch(`${BASE}${url}`);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
+}
+
+function calculateProgress(items) {
+  const total = items.length;
+  let done = 0;
+  items.forEach((item) => {
+    if (completed[item.path]) done++;
+  });
+  const percent = total === 0 ? 0 : Math.round((done / total) * 100);
+  return { total, done, percent };
+}
+
+function renderProgressBar() {
+  const { total, done, percent } = calculateProgress(items);
+  totalCount.textContent = total;
+  doneCount.textContent = done;
+  completedCountNum.textContent = done;
+  overallProgress.textContent = percent + '%';
+  overallProgressFill.style.width = percent + '%';
+  if (overallProgressFill) overallProgressFill.setAttribute('aria-valuenow', percent);
+}
+
+function renderNavTree() {
+  navTree.innerHTML = '';
+  const { total, done, percent } = calculateProgress(items);
+  const item = document.createElement('button');
+  item.className = `nav-item ${currentRoot === 'study' ? 'active' : ''}`;
+  item.setAttribute('type', 'button');
+  item.dataset.root = 'study';
+  item.dataset.dir = '';
+  item.innerHTML = `
+    <span class="nav-icon" aria-hidden="true"></span>
+    <span class="nav-label">Study</span>
+    <span class="nav-count">${done}/${total}</span>
+    <span class="nav-progress">${percent}%</span>
+  `;
+  item.addEventListener('click', () => loadDocuments('study', ''));
+  navTree.appendChild(item);
+  renderProgressBar();
+}
+
+async function renderTags() {
+  try {
+    const data = await fetchJson('/api/tags');
+    const tagMap = {};
+    data.tags.forEach(({ tag }) => { tagMap[tag] = true; });
+    saveJson(LS_TAGS, tagMap);
+    tagList.innerHTML = '';
+    data.tags.slice(0, 8).forEach(({ tag, count }) => {
+      const el = document.createElement('button');
+      const isActive = tagFilter === tag;
+      el.className = `tag-item ${isActive ? 'active' : ''}`;
+      el.type = 'button';
+      el.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      el.innerHTML = `
+        <span class="tag-dot" style="background:hsl(var(--color-accent))"></span>
+        <span>#${escapeHtml(tag)}</span>
+        <span style="font-size:0.7rem;color:hsl(var(--color-text-muted));margin-left:auto">${count}</span>
+      `;
+      el.addEventListener('click', () => {
+        tagFilter = tagFilter === tag ? null : tag;
+        loadDocuments(currentRoot, currentDir, tagFilter);
+      });
+      tagList.appendChild(el);
+    });
+  } catch (e) {
+    console.warn('[workspace] 태그 로드 실패', e);
+  }
+}
+
+function renderRecent() {
+  recentList.innerHTML = '';
+  recent.slice(0, 5).forEach((item) => {
+    const el = document.createElement('button');
+    el.className = 'recent-item';
+    el.type = 'button';
+    el.innerHTML = `
+      <span class="tag-dot" style="background:hsl(var(--color-text-muted))"></span>
+      <span>${escapeHtml(item.name)}</span>
+    `;
+    el.addEventListener('click', () => {
+      loadDocuments(item.root, item.path.replace(/\\/[^/]*$/, ''));
+      openDocument(item.root, item.path);
+    });
+    recentList.appendChild(el);
+  });
+}
+
+function addRecent(item) {
+  recent = recent.filter((r) => r.path !== item.path);
+  recent.unshift(item);
+  recent = recent.slice(0, RECENT_LIMIT);
+  saveJson(LS_RECENT, recent);
+  renderRecent();
+}
+
+function renderDocuments() {
+  docsGrid.innerHTML = '';
+  emptyState.hidden = true;
+
+  const filtered = items.filter((item) => {
+    if (item.type !== 'file' || !item.extension || !item.extension.toLowerCase().includes('.md')) return false;
+    if (tagFilter && tags[item.path] !== tagFilter) return false;
+    if (statusFilter !== 'all' && getStatus(item.path) !== statusFilter) return false;
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    emptyState.hidden = false;
+    docCountNum.textContent = '0';
+    return;
+  }
+
+  const sorted = [...filtered].sort((a, b) => {
+    if (sortBy === 'name') {
+      return sortDir === 'asc'
+        ? a.name.localeCompare(b.name)
+        : b.name.localeCompare(a.name);
+    }
+    return sortDir === 'asc'
+      ? new Date(a.modifiedAt || 0) - new Date(b.modifiedAt || 0)
+      : new Date(b.modifiedAt || 0) - new Date(a.modifiedAt || 0);
+  });
+
+  const end = Math.min(PAGE_SIZE, sorted.length);
+
+  for (let i = 0; i < end; i++) {
+    const item = sorted[i];
+    const status = getStatus(item.path);
+    const statusClass = `status-${status}`;
+    const statusLabel = getStatusLabel(status);
+    const tagsHtml = (tags[item.path] || []).map(t => `<span class="doc-tag">#${escapeHtml(t)}</span>`).join(' ');
+    const highlightedTitle = highlightSearchTerms(item.name, currentSearchQuery);
+    const highlightedSummary = highlightSearchTerms(summaryFromContent(item.content || item.summary || ''), currentSearchQuery);
+
+    const card = document.createElement('article');
+    card.className = 'doc-card';
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', escapeHtml(item.name));
+    card.innerHTML = `
+      <div class="doc-card-meta">
+        ${tagsHtml ? `<div>${tagsHtml}</div>` : ''}
+        <span class="doc-date">${formatDate(item.modifiedAt)}</span>
+      </div>
+      <h3 class="doc-title">${highlightedTitle}</h3>
+      <p class="doc-summary">${highlightedSummary}</p>
+      <div class="doc-footer">
+        <span class="doc-root">${item.root}</span>
+        <span class="status-badge ${statusClass}">${statusLabel}</span>
+      </div>
+    `;
+    card.addEventListener('click', () => openDocument(item.root, item.path));
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openDocument(item.root, item.path);
+      }
+    });
+    docsGrid.appendChild(card);
+  }
+
+  docCountNum.textContent = filtered.length;
+}
+
+async function loadDocuments(root, dir, tag) {
+  currentRoot = root;
+  currentDir = dir;
+  tagFilter = tag || null;
+  
+  // 로딩 스켈레톤 표시
+  docsGrid.innerHTML = '';
+  for (let i = 0; i < 4; i++) {
+    const skeleton = document.createElement('article');
+    skeleton.className = 'doc-card skeleton';
+    skeleton.setAttribute('aria-hidden', 'true');
+    skeleton.innerHTML = `
+      <div class="doc-card-meta">
+        <div class="skeleton skeleton-text" style="width: 40%"></div>
+      </div>
+      <div class="skeleton skeleton-title"></div>
+      <div class="skeleton skeleton-summary"></div>
+      <div class="skeleton skeleton-summary" style="width: 60%"></div>
+      <div class="doc-footer">
+        <div class="skeleton" style="width: 80px; height: 18px"></div>
+        <div class="skeleton" style="width: 70px; height: 22px"></div>
+      </div>
+    `;
+    docsGrid.appendChild(skeleton);
+  }
+  emptyState.hidden = true;
+  docCountNum.textContent = '…';
+
+  try {
+    const data = await fetchJson(`/api/documents?root=${encodeURIComponent(root)}&dir=${encodeURIComponent(dir)}`);
+    items = data.items || [];
+    renderDocuments();
+    renderProgressBar();
+    docsTitle.textContent = root === 'study' ? '학습 문서' : root;
+  } catch (e) {
+    console.error('[workspace] 문서 로드 실패', e);
+    docsGrid.innerHTML = '';
+    emptyState.hidden = false;
+    emptyState.querySelector('.empty-title').textContent = '문서를 불러오지 못했습니다.';
+    emptyState.querySelector('.empty-desc').textContent = '잠시 후 다시 시도해 주세요.';
+  }
+}
+
+async function openDocument(root, file) {
+  try {
+    currentFile = { root, file };
+    const data = await fetchJson(
+      `/api/view?root=${encodeURIComponent(root)}&file=${encodeURIComponent(file)}`
+    );
+
+    const key = `${root}|${file}`;
+
+    docsView.hidden = true;
+    docsView.setAttribute('aria-hidden', 'true');
+    readerView.hidden = false;
+    readerView.setAttribute('aria-hidden', 'false');
+
+    readerTitle.textContent = data.name;
+    readerStatusBadge.textContent = getStatusLabel(data.favorite ? 'completed' : getStatus(key));
+    readerStatusBadge.className = `status-badge status-${getStatus(key)}`;
+    readerDate.textContent = formatDate(data.modifiedAt);
+    readerToggleComplete.setAttribute('aria-pressed', completed[key] ? 'true' : 'false');
+    readerToggleComplete.classList.toggle('completed', completed[key]);
+
+    readerContent.innerHTML = '';
+
+    if (typeof marked !== 'undefined' && typeof DOMPurify !== 'undefined') {
+      readerContent.innerHTML = DOMPurify.sanitize(marked.parse(data.content, { gfm: true }));
+    } else if (typeof marked !== 'undefined') {
+      readerContent.innerHTML = marked.parse(data.content, { gfm: true });
+    } else {
+      readerContent.textContent = data.content;
+    }
+
+    generateToc();
+
+    const checklistKey = getChecklistKey(root, file);
+    const saved = getSavedChecklist(checklistKey);
+    readerContent.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+      const label = cb.closest('label') || cb.parentElement;
+      const text = label?.textContent?.trim() || '';
+      if (saved[text]) cb.checked = true;
+      cb.addEventListener('change', () => {
+        saved[text] = cb.checked;
+        saveChecklist(checklistKey, saved);
+      });
+    });
+
+    memoTextarea.value = memos[key] || '';
+    memoStatus.textContent = '';
+
+    addRecent({ root, file, name: data.name });
+
+    history.pushState({ root, file }, '', `?root=${encodeURIComponent(root)}&file=${encodeURIComponent(file)}`);
+  } catch (e) {
+    console.error('[workspace] 문서 열기 실패', e);
+  }
+}
+
+function generateToc() {
+  tocList.innerHTML = '';
+  const headings = readerContent.querySelectorAll('h1, h2, h3, h4, h5, h6');
+  headings.forEach((h, idx) => {
+    if (!h.id) h.id = `heading-${idx}`;
+    const li = document.createElement('li');
+    li.className = `toc-item level-${h.tagName.slice(1)}`;
+    li.textContent = h.textContent;
+    li.addEventListener('click', () => h.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    tocList.appendChild(li);
+  });
+}
+
+readerBack?.addEventListener('click', () => {
+  readerView.hidden = true;
+  readerView.setAttribute('aria-hidden', 'true');
+  docsView.hidden = false;
+  docsView.setAttribute('aria-hidden', 'false');
+  currentFile = null;
+  history.pushState({}, '', '?');
+});
+
+readerToggleComplete?.addEventListener('click', () => {
+  if (!currentFile) return;
+  const key = `${currentFile.root}|${currentFile.file}`;
+  completed[key] = !completed[key];
+  saveJson(LS_COMPLETED, completed);
+  const status = getStatus(key);
+  readerStatusBadge.textContent = getStatusLabel(status);
+  readerStatusBadge.className = `status-badge status-${status}`;
+  readerToggleComplete.setAttribute('aria-pressed', completed[key] ? 'true' : 'false');
+  readerToggleComplete.classList.toggle('completed', completed[key]);
+  renderProgressBar();
+  renderDocuments();
+  renderNavTree();
+});
+
+memoSave?.addEventListener('click', () => {
+  if (!currentFile) return;
+  const key = `${currentFile.root}|${currentFile.file}`;
+  memos[key] = memoTextarea.value;
+  saveJson(LS_MEMO, memos);
+  memoStatus.textContent = '저장되었습니다.';
+  setTimeout(() => { memoStatus.textContent = ''; }, 2000);
+});
+
+memoClear?.addEventListener('click', () => {
+  if (!currentFile) return;
+  const key = `${currentFile.root}|${currentFile.file}`;
+  memoTextarea.value = '';
+  delete memos[key];
+  saveJson(LS_MEMO, memos);
+  memoStatus.textContent = '초기화되었습니다.';
+  setTimeout(() => { memoStatus.textContent = ''; }, 2000);
+});
+
+memoTextarea?.addEventListener('input', () => {
+  if (!currentFile) return;
+  const key = `${currentFile.root}|${currentFile.file}`;
+  memos[key] = memoTextarea.value;
+  saveJson(LS_MEMO, memos);
+});
+
+async function copyDocument() {
+  if (!currentFile) return;
+  try {
+    const data = await fetchJson(
+      `/api/view?root=${encodeURIComponent(currentFile.root)}&file=${encodeURIComponent(currentFile.file)}`
+    );
+    if (navigator.clipboard) {
+      await navigator.clipboard.writeText(data.content);
+    } else {
+      const textarea = document.createElement('textarea');
+      textarea.value = data.content;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+    }
+    const feedback = document.createElement('div');
+    feedback.className = 'copy-feedback';
+    feedback.textContent = '문서 전체가 복사되었습니다.';
+    document.body.appendChild(feedback);
+    setTimeout(() => feedback.remove(), 2000);
+  } catch (e) {
+    console.error('[workspace] 문서 복사 실패', e);
+  }
+}
+
+copyDocumentBtn?.addEventListener('click', copyDocument);
+
+function setupCodeCopy() {
+  readerContent.querySelectorAll('pre').forEach(pre => {
+    if (pre.querySelector('.code-copy-btn')) return;
+    const btn = document.createElement('button');
+    btn.className = 'code-copy-btn';
+    btn.textContent = '복사';
+    btn.setAttribute('type', 'button');
+    btn.setAttribute('aria-label', '코드 복사');
+    btn.addEventListener('click', async () => {
+      const code = pre.querySelector('code');
+      if (!code) return;
+      try {
+        if (navigator.clipboard) {
+          await navigator.clipboard.writeText(code.textContent);
+        } else {
+          const textarea = document.createElement('textarea');
+          textarea.value = code.textContent;
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand('copy');
+          document.body.removeChild(textarea);
+        }
+        btn.textContent = '복사됨';
+        setTimeout(() => { btn.textContent = '복사'; }, 1500);
+      } catch (e) {
+        console.error('[workspace] 코드 복사 실패', e);
+      }
+    });
+    pre.appendChild(btn);
+  });
+}
+
+function copyDocument() {
+  if (!currentFile) return;
+  fetchJson(
+    `/api/view?root=${encodeURIComponent(currentFile.root)}&file=${encodeURIComponent(currentFile.file)}`
+  ).then(data => {
+    if (navigator.clipboard) {
+      return navigator.clipboard.writeText(data.content);
+    }
+    const textarea = document.createElement('textarea');
+    textarea.value = data.content;
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand('copy');
+    document.body.removeChild(textarea);
+  }).then(() => {
+    const feedback = document.createElement('div');
+    feedback.className = 'copy-feedback';
+    feedback.textContent = '문서 전체가 복사되었습니다.';
+    document.body.appendChild(feedback);
+    setTimeout(() => feedback.remove(), 2000);
+  }).catch(e => console.error('[workspace] 문서 복사 실패', e));
+}
+
+function toggleShortcutModal() {
+  const isHidden = shortcutModal.getAttribute('aria-hidden') === 'true';
+  shortcutModal.setAttribute('aria-hidden', !isHidden);
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable) return;
+  if (e.key === '?') {
+    e.preventDefault();
+    toggleShortcutModal();
+  } else if (e.key === 'Escape') {
+    if (shortcutModal.getAttribute('aria-hidden') === 'false') {
+      toggleShortcutModal();
+    } else if (!readerView.hidden) {
+      readerBack.click();
+    }
+  } else if (e.key === '/') {
+    e.preventDefault();
+    searchInput?.focus();
+  } else if (e.key === 'Enter') {
+    const focused = document.activeElement;
+    if (focused.classList?.contains('doc-card')) {
+      focused.click();
+    }
+  } else if (e.key === 'c' || e.key === 'C') {
+    if (e.ctrlKey || e.metaKey) return;
+    if (!readerView.hidden && currentFile) {
+      readerToggleComplete.click();
+    }
+  }
+});
+
+shortcutModal?.querySelector('.modal-close')?.addEventListener('click', toggleShortcutModal);
+shortcutModal?.addEventListener('click', (e) => {
+  if (e.target === shortcutModal) toggleShortcutModal();
+});
+
+searchInput?.addEventListener('input', () => {
+  clearTimeout(searchDebounce);
+  searchDebounce = setTimeout(() => {
+    const query = searchInput.value.trim();
+    currentSearchQuery = query;
+    searchClear.hidden = !query;
+    if (!query) {
+      loadDocuments(currentRoot, currentDir, tagFilter);
+      return;
+    }
+    fetchJson(`/api/search?q=${encodeURIComponent(query)}&root=${encodeURIComponent(currentRoot)}`)
+      .then(data => {
+        items = data.results || [];
+        renderDocuments();
+      })
+      .catch(e => console.error('[workspace] 검색 실패', e));
+  }, 300);
+});
+
+searchClear?.addEventListener('click', () => {
+  searchInput.value = '';
+  currentSearchQuery = '';
+  searchClear.hidden = true;
+  loadDocuments(currentRoot, currentDir, tagFilter);
+});
+
+statusFilterEl?.addEventListener('change', (e) => {
+  statusFilter = e.target.value;
+  renderDocuments();
+});
+
+sortSelect?.addEventListener('change', (e) => {
+  sortBy = e.target.value;
+  renderDocuments();
+});
+
+document.querySelectorAll('.view-btn')?.forEach(btn => {
+  btn.addEventListener('click', () => {
+    viewMode = btn.dataset.view;
+    document.querySelectorAll('.view-btn').forEach(b => {
+      b.classList.toggle('active', b === btn);
+      b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+    });
+    docsGrid.dataset.view = viewMode;
+  });
+});
+
+function initApp() {
+  setDarkMode(dark);
+  renderNavTree();
+  renderTags();
+  renderRecent();
+  loadDocuments('study', '');
+
+  const params = new URLSearchParams(window.location.search);
+  if (params.has('root') && params.has('file')) {
+    setTimeout(() => openDocument(params.get('root'), params.get('file')), 200);
+  }
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('DOMContentLoaded', initApp);
+  window.copyDocument = copyDocument;
+}

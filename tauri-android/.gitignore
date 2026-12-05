@@ -50,7 +50,6 @@ src-tauri/.tauri/
 src-tauri/target/
 
 # Dist
-dist/
 
 # Backup
 *.bak

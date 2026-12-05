@@ -1,0 +1,461 @@
+/*
+ * OpenRouter 디자인 시스템 토큰
+ * ---------------------------------------------------------------
+ * 의미 체계 색상, 고도 그림자, 글래스모피즘, 컴포넌트 토큰을
+ * HSL CSS 커스텀 프로퍼티로 정의합니다.
+ * 라이트 모드(:root) / 다크 모드([data-tone="dark"])를 모두 지원합니다.
+ *
+ * 사용법:
+ *   <link rel="stylesheet" href="design-tokens.css">
+ *   <link rel="stylesheet" href="style.css">
+ *
+ * 다크 모드 적용:
+ *   document.documentElement.dataset.tone = "dark";
+ */
+
+:root {
+  /* ============================================================
+     1. 의미 체계 색상 팔레트 (라이트 모드)
+     모든 값은 hsl() 함수에 전달할 HSL 컴포넌트입니다.
+     ============================================================ */
+
+  /* ---- 브랜드 색상 ---- */
+  --color-primary: 250, 72%, 56%;        /* 블루바이올렛 - 브랜드 기본 */
+  --color-primary-hover: 250, 72%, 46%;
+  --color-primary-active: 250, 72%, 38%;
+  --color-primary-inverse: 0, 0%, 100%;
+  --color-primary-subtle: 250, 60%, 94%;
+
+  --color-secondary: 210, 32%, 48%;      /* 슬레이트 - 보조 */
+  --color-secondary-hover: 210, 32%, 38%;
+  --color-secondary-inverse: 0, 0%, 100%;
+  --color-secondary-subtle: 210, 25%, 94%;
+
+  --color-accent: 42, 92%, 58%;          /* 앰버 - 강조 */
+  --color-accent-hover: 42, 92%, 48%;
+  --color-accent-active: 42, 92%, 40%;
+  --color-accent-inverse: 0, 0%, 100%;
+  --color-accent-subtle: 42, 92%, 94%;
+
+  --color-emerald: 152, 70%, 46%;        /* 에메랄드 - 보조 브랜드 */
+  --color-emerald-hover: 152, 70%, 36%;
+  --color-emerald-inverse: 0, 0%, 100%;
+
+  /* ---- 표면 색상 ---- */
+  --color-bg: 216, 22%, 98%;             /* 페이지 배경 */
+  --color-bg-elevated: 0, 0%, 100%;      /* 카드/모달 배경 */
+  --color-surface: 0, 0%, 100%;          /* 기본 표면 */
+  --color-surface-elevated: 216, 18%, 95%; /* 고도 표면 */
+  --color-surface-hover: 216, 15%, 92%;  /* 표면 호버 */
+  --color-surface-disabled: 216, 12%, 88%; /* 비활성 표면 */
+
+  /* ---- 테두리 색상 ---- */
+  --color-border: 214, 24%, 88%;
+  --color-border-hover: 250, 72%, 56%;
+  --color-border-focus: 250, 72%, 56%;
+  --color-border-inverted: 216, 20%, 70%;
+
+  /* ---- 텍스트 색상 ---- */
+  --color-text-primary: 220, 18%, 12%;       /* 본문 / 중요 텍스트 */
+  --color-text-secondary: 220, 14%, 46%;     /* 보조 텍스트 */
+  --color-text-muted: 220, 10%, 58%;         /* 흐린 텍스트 / 플레이스홀더 */
+  --color-text-inverse: 0, 0%, 100%;         /* 어두운 배경 위의 텍스트 */
+  --color-text-on-primary: 0, 0%, 100%;      /* 기본 색상 위의 텍스트 */
+  --color-text-on-accent: 0, 0%, 100%;       /* 강조 색상 위의 텍스트 */
+  --color-text-on-surface: 220, 18%, 12%;    /* 표면 위의 텍스트 */
+
+  /* ---- 상태 색상 ---- */
+  --color-success: 140, 72%, 44%;
+  --color-success-hover: 140, 72%, 34%;
+  --color-success-inverse: 0, 0%, 100%;
+  --color-success-subtle: 140, 70%, 94%;
+
+  --color-warning: 34, 96%, 56%;
+  --color-warning-hover: 34, 96%, 46%;
+  --color-warning-inverse: 0, 0%, 100%;
+  --color-warning-subtle: 34, 96%, 94%;
+
+  --color-error: 0, 84%, 52%;
+  --color-error-hover: 0, 84%, 42%;
+  --color-error-inverse: 0, 0%, 100%;
+  --color-error-subtle: 0, 84%, 94%;
+
+  --color-info: 204, 92%, 56%;
+  --color-info-hover: 204, 92%, 46%;
+  --color-info-inverse: 0, 0%, 100%;
+  --color-info-subtle: 204, 92%, 94%;
+
+  /* ---- 그림자 베이스 색상 ---- */
+  --shadow-color: 220, 20%, 10%;
+
+  /* 포커스 링 */
+  --color-focus: 250, 72%, 56%;
+  --focus-ring: 0 0 0 3px hsl(var(--color-focus) / 0.4);
+
+  /* ============================================================
+     2. 타이포그래피 스케일
+     ============================================================ */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans KR', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Consolas, 'Liberation Mono', monospace;
+
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: 2.25rem;
+  --text-4xl: 2.25rem;
+  --text-4xl--line-height: 2.5rem;
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* ============================================================
+     3. 간격 스케일
+     ============================================================ */
+  --space-0: 0;
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+
+  /* ============================================================
+     4. 반경 스케일
+     ============================================================ */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* ============================================================
+     5. 고도 그림자 (0~4 단계)
+     ============================================================ */
+  --shadow-0: none;
+  --shadow-1: 0 1px 3px 0 hsl(var(--shadow-color) / 0.08), 0 1px 2px -1px hsl(var(--shadow-color) / 0.06);
+  --shadow-2: 0 4px 6px -1px hsl(var(--shadow-color) / 0.1), 0 2px 4px -2px hsl(var(--shadow-color) / 0.06);
+  --shadow-3: 0 10px 15px -3px hsl(var(--shadow-color) / 0.12), 0 4px 6px -4px hsl(var(--shadow-color) / 0.08);
+  --shadow-4: 0 20px 25px -5px hsl(var(--shadow-color) / 0.14), 0 8px 10px -6px hsl(var(--shadow-color) / 0.1);
+
+  /* ============================================================
+     6. 글래스모피즘 변형
+     ============================================================ */
+  --glass-bg: 0, 0%, 100% / 0.62;
+  --glass-border: 0, 0%, 100% / 0.35;
+  --glass-shadow: 0 8px 32px hsl(var(--shadow-color) / 0.12);
+  --glass-blur-light: blur(8px) saturate(110%);
+  --glass-blur-medium: blur(16px) saturate(120%);
+  --glass-blur-heavy: blur(24px) saturate(130%);
+
+  /* ============================================================
+     7. 모션 / 트랜지션
+     ============================================================ */
+  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --transition-fast: 150ms var(--ease-default);
+  --transition-base: 250ms var(--ease-default);
+  --transition-slow: 350ms var(--ease-default);
+  --transition-motion: 500ms var(--ease-spring);
+
+  /* ============================================================
+     8. 컴포넌트 토큰 - 버튼
+     ============================================================ */
+  --btn-font-size: var(--text-base);
+  --btn-font-weight: var(--font-weight-semibold);
+  --btn-line-height: 1.5;
+  --btn-radius: var(--radius-md);
+
+  --btn-height-sm: 32px;
+  --btn-px-sm: 10px;
+  --btn-py-sm: 6px;
+
+  --btn-height-md: 44px;
+  --btn-px-md: 16px;
+  --btn-py-md: 10px;
+
+  --btn-height-lg: 48px;
+  --btn-px-lg: 20px;
+  --btn-py-lg: 12px;
+
+  --btn-transition: background var(--transition-base), border-color var(--transition-base), color var(--transition-base), transform var(--transition-fast);
+  --btn-active-transform: scale(0.98);
+
+  /* ============================================================
+     9. 컴포넌트 토큰 - 카드
+     ============================================================ */
+  --card-radius: var(--radius-lg);
+  --card-bg: hsl(var(--color-surface));
+  --card-border: 1px solid hsl(var(--color-border));
+  --card-shadow: var(--shadow-1);
+  --card-shadow-hover: var(--shadow-3);
+  --card-padding-sm: var(--space-4);
+  --card-padding-md: var(--space-6);
+  --card-padding-lg: var(--space-8);
+  --card-transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+
+  /* ============================================================
+     10. 컴포넌트 토큰 - 입력 필드
+     ============================================================ */
+  --input-font-size: var(--text-base);
+  --input-radius: var(--radius-md);
+  --input-bg: hsl(var(--color-surface));
+  --input-border: 1px solid hsl(var(--color-border));
+  --input-border-focus: 1px solid hsl(var(--color-border-focus));
+  --input-text-color: hsl(var(--color-text-primary));
+  --input-placeholder-color: hsl(var(--color-text-muted));
+
+  --input-height-sm: 32px;
+  --input-px-sm: var(--space-3);
+  --input-py-sm: var(--space-1);
+
+  --input-height-md: 44px;
+  --input-px-md: var(--space-4);
+  --input-py-md: var(--space-2);
+
+  --input-height-lg: 48px;
+  --input-px-lg: var(--space-4);
+  --input-py-lg: var(--space-3);
+
+  --input-transition: border-color var(--transition-base), box-shadow var(--transition-base);
+
+  /* ============================================================
+     11. 컴포넌트 토큰 - 배지
+     ============================================================ */
+  --badge-font-size: var(--text-xs);
+  --badge-font-weight: var(--font-weight-semibold);
+  --badge-radius: var(--radius-sm);
+  --badge-px: var(--space-2);
+  --badge-py: 0.125rem;
+  --badge-line-height: 1;
+
+  /* ============================================================
+     12. 컴포넌트 토큰 - 태그
+     ============================================================ */
+  --tag-font-size: var(--text-sm);
+  --tag-font-weight: var(--font-weight-medium);
+  --tag-radius: var(--radius-full);
+  --tag-px: var(--space-3);
+  --tag-py: var(--space-1);
+  --tag-line-height: 1.5;
+  --tag-gap: var(--space-2);
+
+  /* ============================================================
+     13. 유틸리티 토큰
+     ============================================================ */
+  --z-toast: 2000;
+  --z-dialog-overlay: 1500;
+  --z-dialog: 1600;
+  --z-viewer-overlay: 1100;
+  --z-viewer-panel: 1150;
+  --z-tooltip: 900;
+}
+
+/* ---------------------------------------------------------------
+   다크 모드 토큰 ([data-tone="dark"])
+   --------------------------------------------------------------- */
+[data-tone="dark"] {
+  /* 브랜드 */
+  --color-primary: 250, 85%, 64%;
+  --color-primary-hover: 250, 85%, 74%;
+  --color-primary-active: 250, 85%, 82%;
+  --color-primary-inverse: 250, 40%, 15%;
+  --color-primary-subtle: 250, 40%, 12%;
+
+  --color-secondary: 210, 35%, 62%;
+  --color-secondary-hover: 210, 35%, 72%;
+  --color-secondary-active: 210, 35%, 82%;
+  --color-secondary-inverse: 210, 40%, 12%;
+  --color-secondary-subtle: 210, 25%, 18%;
+
+  --color-accent: 42, 100%, 66%;
+  --color-accent-hover: 42, 100%, 76%;
+  --color-accent-active: 42, 100%, 84%;
+  --color-accent-inverse: 42, 40%, 10%;
+  --color-accent-subtle: 42, 60%, 14%;
+
+  --color-emerald: 152, 85%, 54%;
+  --color-emerald-hover: 152, 85%, 64%;
+  --color-emerald-active: 152, 85%, 72%;
+  --color-emerald-inverse: 152, 40%, 10%;
+
+  /* 표면 */
+  --color-bg: 220, 30%, 7%;
+  --color-bg-elevated: 220, 25%, 11%;
+  --color-surface: 220, 25%, 12%;
+  --color-surface-elevated: 220, 22%, 17%;
+  --color-surface-hover: 220, 20%, 21%;
+  --color-surface-disabled: 220, 20%, 14%;
+
+  /* 테두리 */
+  --color-border: 220, 20%, 26%;
+  --color-border-hover: 250, 85%, 64%;
+  --color-border-focus: 250, 85%, 64%;
+  --color-border-inverted: 220, 15%, 40%;
+
+  /* 텍스트 */
+  --color-text-primary: 200, 15%, 96%;
+  --color-text-secondary: 200, 10%, 68%;
+  --color-text-muted: 200, 8%, 48%;
+  --color-text-inverse: 220, 30%, 10%;
+  --color-text-on-primary: 250, 40%, 12%;
+  --color-text-on-accent: 42, 40%, 8%;
+  --color-text-on-surface: 200, 15%, 96%;
+
+  /* 상태 */
+  --color-success: 140, 82%, 54%;
+  --color-success-hover: 140, 82%, 64%;
+  --color-success-inverse: 140, 40%, 10%;
+  --color-success-subtle: 140, 60%, 10%;
+
+  --color-warning: 34, 100%, 64%;
+  --color-warning-hover: 34, 100%, 74%;
+  --color-warning-inverse: 34, 40%, 10%;
+  --color-warning-subtle: 34, 80%, 10%;
+
+  --color-error: 0, 85%, 66%;
+  --color-error-hover: 0, 85%, 74%;
+  --color-error-inverse: 0, 40%, 10%;
+  --color-error-subtle: 0, 70%, 10%;
+
+  --color-info: 204, 100%, 66%;
+  --color-info-hover: 204, 100%, 74%;
+  --color-info-inverse: 204, 40%, 10%;
+  --color-info-subtle: 204, 80%, 10%;
+
+  /* 그림자 베이스 (다크 모드에서는 더 불투명하게) */
+  --shadow-color: 220, 30%, 0%;
+
+  /* 포커스 */
+  --color-focus: 250, 85%, 64%;
+
+  /* 글래스모피즘 (다크) */
+  --glass-bg: 220, 25%, 12% / 0.55;
+  --glass-border: 220, 20%, 30% / 0.45;
+  --glass-shadow: 0 8px 32px hsl(var(--shadow-color) / 0.35);
+}
+
+/* ---------------------------------------------------------------
+   시스템 다크 모드 폴백 (data-tone 속성이 없을 때)
+   --------------------------------------------------------------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tone="light"]) {
+    --color-primary: 250, 85%, 64%;
+    --color-primary-hover: 250, 85%, 74%;
+    --color-primary-active: 250, 85%, 82%;
+    --color-primary-inverse: 250, 40%, 15%;
+    --color-primary-subtle: 250, 40%, 12%;
+
+    --color-secondary: 210, 35%, 62%;
+    --color-secondary-hover: 210, 35%, 72%;
+    --color-secondary-active: 210, 35%, 82%;
+    --color-secondary-inverse: 210, 40%, 12%;
+    --color-secondary-subtle: 210, 25%, 18%;
+
+    --color-accent: 42, 100%, 66%;
+    --color-accent-hover: 42, 100%, 76%;
+    --color-accent-active: 42, 100%, 84%;
+    --color-accent-inverse: 42, 40%, 10%;
+    --color-accent-subtle: 42, 60%, 14%;
+
+    --color-emerald: 152, 85%, 54%;
+    --color-emerald-hover: 152, 85%, 64%;
+    --color-emerald-active: 152, 85%, 72%;
+    --color-emerald-inverse: 152, 40%, 10%;
+
+    --color-bg: 220, 30%, 7%;
+    --color-bg-elevated: 220, 25%, 11%;
+    --color-surface: 220, 25%, 12%;
+    --color-surface-elevated: 220, 22%, 17%;
+    --color-surface-hover: 220, 20%, 21%;
+    --color-surface-disabled: 220, 20%, 14%;
+
+    --color-border: 220, 20%, 26%;
+    --color-border-hover: 250, 85%, 64%;
+    --color-border-focus: 250, 85%, 64%;
+    --color-border-inverted: 220, 15%, 40%;
+
+    --color-text-primary: 200, 15%, 96%;
+    --color-text-secondary: 200, 10%, 68%;
+    --color-text-muted: 200, 8%, 48%;
+    --color-text-inverse: 220, 30%, 10%;
+    --color-text-on-primary: 250, 40%, 12%;
+    --color-text-on-accent: 42, 40%, 8%;
+    --color-text-on-surface: 200, 15%, 96%;
+
+    --color-success: 140, 82%, 54%;
+    --color-success-hover: 140, 82%, 64%;
+    --color-success-inverse: 140, 40%, 10%;
+    --color-success-subtle: 140, 60%, 10%;
+
+    --color-warning: 34, 100%, 64%;
+    --color-warning-hover: 34, 100%, 74%;
+    --color-warning-inverse: 34, 40%, 10%;
+    --color-warning-subtle: 34, 80%, 10%;
+
+    --color-error: 0, 85%, 66%;
+    --color-error-hover: 0, 85%, 74%;
+    --color-error-inverse: 0, 40%, 10%;
+    --color-error-subtle: 0, 70%, 10%;
+
+    --color-info: 204, 100%, 66%;
+    --color-info-hover: 204, 100%, 74%;
+    --color-info-inverse: 204, 40%, 10%;
+    --color-info-subtle: 204, 80%, 10%;
+
+    --shadow-color: 220, 30%, 0%;
+    --color-focus: 250, 85%, 64%;
+
+    --glass-bg: 220, 25%, 12% / 0.55;
+    --glass-border: 220, 20%, 30% / 0.45;
+    --glass-shadow: 0 8px 32px hsl(var(--shadow-color) / 0.35);
+  }
+}
+
+/* ---------------------------------------------------------------
+   고도 그림자 유틸리티 클래스
+   --------------------------------------------------------------- */
+.elev-0 { box-shadow: var(--shadow-0); }
+.elev-1 { box-shadow: var(--shadow-1); }
+.elev-2 { box-shadow: var(--shadow-2); }
+.elev-3 { box-shadow: var(--shadow-3); }
+.elev-4 { box-shadow: var(--shadow-4); }
+
+/* ---------------------------------------------------------------
+   글래스모피즘 유틸리티 클래스
+   --------------------------------------------------------------- */
+.glass {
+  position: relative;
+  background: hsl(var(--glass-bg));
+  border: 1px solid hsl(var(--glass-border));
+  box-shadow: var(--glass-shadow);
+}
+.glass--light {
+  backdrop-filter: var(--glass-blur-light);
+  -webkit-backdrop-filter: var(--glass-blur-light);
+}
+.glass--medium {
+  backdrop-filter: var(--glass-blur-medium);
+  -webkit-backdrop-filter: var(--glass-blur-medium);
+}
+.glass--heavy {
+  backdrop-filter: var(--glass-blur-heavy);
+  -webkit-backdrop-filter: var(--glass-blur-heavy);
+}
