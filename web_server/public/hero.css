@@ -17,6 +17,22 @@
 }
 html { scroll-behavior: smooth; }
 body { margin: 0; min-width: 320px; background: var(--bg); color: var(--ink); font-family: var(--font-ui); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+
+[data-tone="dark"] {
+  --bg: #10161d;
+  --surface: #171f28;
+  --subtle: #202a35;
+  --ink: #edf2f7;
+  --ink-soft: #cbd5df;
+  --muted: #9aa9b8;
+  --accent: #8cafff;
+  --accent-strong: #b4c9ff;
+  --teal: #72d5bb;
+  --border: #2d3946;
+  --border-strong: #485868;
+  --focus: #c0a5ff;
+}
+html { scroll-behavior: smooth; }
 a { color: inherit; }
 button, input { font: inherit; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }

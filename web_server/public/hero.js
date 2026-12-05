@@ -2,6 +2,14 @@
   var target = document.getElementById('heroDocCount');
   if (!target || typeof fetch !== 'function') return;
 
+  // 테마 동기화 (로컬스토리지에서 다크 모드 읽어 적용)
+  try {
+    var saved = localStorage.getItem('workspace:darkMode');
+    if (saved === 'true') document.documentElement.dataset.tone = 'dark';
+  } catch (e) {}
+
+  target.textContent = '문서 수를 불러오는 중…';
+
   Promise.all([
     fetch('/api/documents?root=study&dir=').then(function (response) {
       if (!response.ok) throw new Error('study documents unavailable');
