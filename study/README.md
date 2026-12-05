@@ -24,6 +24,11 @@ Claude 스터디, MCP(Model Context Protocol) 및 관련 유틸리티 분석 자
 | 06 | [01_분석_orca-bot](./01_분석_orca-bot.md): Orca Bot 멀티 에이전트 분석 및 보안·Windows 실습 가이드 | 2026-11-29(추가) | 문서 분석 + Windows 실습 | 문서 완료 / 실습 미검증 | [바로가기](./01_분석_orca-bot.md) |
 | 07 | [01_분석_21st-mcp](./01_분석_21st-mcp.md): 21st.dev MCP 분석 문서 | 2026-11-29(추가) | 문서 분석 | 완료 | [바로가기](./01_분석_21st-mcp.md) |
 | 08 | [01_분석_connect_other_agents](./01_분석_connect_other_agents.md): Connect other coding agents (Claude Code, Codex, Pi, DeepSeek Harness, Hermes) 연동 가이드 | 2026-11-29(추가) | 문서 분석 | 완료 | [바로가기](./01_분석_connect_other_agents.md) |
+| 09 | [09_supabase_인증_가이드](./09_supabase_인증_가이드.md): Supabase Auth(이메일/비밀번호 로그인, 소셜 로그인 계획) | 2026-12-05 | 문서 분석 + 직접 구현·배포 | 완료 | [바로가기](./09_supabase_인증_가이드.md) |
+| 10 | [10_supabase_데이터베이스_RLS_가이드](./10_supabase_데이터베이스_RLS_가이드.md): Supabase Postgres + RLS(행 수준 보안), 문서 동기화 | 2026-12-05 | 문서 분석 + 직접 구현·배포 | 완료 | [바로가기](./10_supabase_데이터베이스_RLS_가이드.md) |
+| 11 | [11_vercel_배포_환경변수_가이드](./11_vercel_배포_환경변수_가이드.md): Vercel 프로덕션 배포 + Supabase 환경변수 등록 | 2026-12-05 | 직접 배포 | 완료 | [바로가기](./11_vercel_배포_환경변수_가이드.md) |
+| 12 | [12_전체_아키텍처_요약](./12_전체_아키텍처_요약.md): Supabase+Vercel 전체 아키텍처, 데이터 흐름, 보안 설계, 검증 결과 | 2026-12-05 | 문서 분석 + 직접 구현·배포 | 완료 | [바로가기](./12_전체_아키텍처_요약.md) |
+| 13 | [app-build-deploy/](./app-build-deploy/index.md): 웹앱 전면개편·Vercel 배포·Tauri 2(Rust) 안드로이드 APK 빌드·CI 디버깅 7회·ego-browser 자동화 (6편) | 2026-12-05 | 실전 리팩터링 + CI 디버깅 | 완료 (APK 빌드 성공) | [바로가기](./app-build-deploy/index.md) |
 | - | [01_분석image.png](./01_분석image.png): 관련 UI 화면 캡처 | - | - | - | [바로가기](./01_분석image.png) |
 
 > 분석 문서에 딸린 실행 코드(예: 21st MCP Next.js 프로젝트)는 `practice/` 폴더로 이관 완료했으며, 이 폴더에는 분석 문서만 남깁니다. 실습 코드는 [`practice/index.md`](../practice/index.md)를 참조하세요.

@@ -24,6 +24,11 @@
 | 07 | [21st.dev MCP 분석](./study/01_분석_21st-mcp.md): MCP 서버 분석 문서 | 2026-11-29(추가) | 문서 분석 | 완료 | [바로가기](./study/01_분석_21st-mcp.md) |
 | 08 | [Connect Other Coding Agents](./study/01_분석_connect_other_agents.md): Claude Code, Codex, Pi, DeepSeek Harness, Hermes Agent 연동 가이드 | 2026-11-29(추가) | 문서 분석 | 완료 | [바로가기](./study/01_분석_connect_other_agents.md) |
 | - | [캡처 이미지](./study/01_분석image.png): 관련 UI 화면 캡처 | - | - | - | [바로가기](./study/01_분석image.png) |
+| 09 | [Supabase 인증 가이드](./study/09_supabase_인증_가이드.md): Supabase Auth(이메일/비밀번호 로그인, 소셜 로그인 계획) | 2026-12-05 | 문서 분석 + 직접 구현·배포 | 완료 | [바로가기](./study/09_supabase_인증_가이드.md) |
+| 10 | [Supabase DB + RLS 가이드](./study/10_supabase_데이터베이스_RLS_가이드.md): Supabase Postgres + RLS, 문서 동기화 | 2026-12-05 | 문서 분석 + 직접 구현·배포 | 완료 | [바로가기](./study/10_supabase_데이터베이스_RLS_가이드.md) |
+| 11 | [Vercel 배포 가이드](./study/11_vercel_배포_환경변수_가이드.md): Vercel 프로덕션 배포 + Supabase 환경변수 등록 | 2026-12-05 | 직접 배포 | 완료 | [바로가기](./study/11_vercel_배포_환경변수_가이드.md) |
+| 12 | [전체 아키텍처 요약](./study/12_전체_아키텍처_요약.md): Supabase+Vercel 전체 아키텍처, 데이터 흐름, 보안 설계, 검증 결과 | 2026-12-05 | 문서 분석 + 직접 구현·배포 | 완료 | [바로가기](./study/12_전체_아키텍처_요약.md) |
+| 13 | [앱 빌드·배포 실전 기록](./study/app-build-deploy/index.md): 웹앱 전면개편 → Vercel 배포 → Tauri 2(Rust) 안드로이드 APK → CI 디버깅 7회 → ego-browser 자동화 (6편) | 2026-12-05(추가) | 실전 리팩터링 + CI 디버깅 | 완료 (APK 빌드 성공) | [바로가기](./study/app-build-deploy/index.md) |
 
 > 학습일은 현재까지의 git 추가일 기준이며, 실제 공부한 날짜로 수정해 주세요.
 
