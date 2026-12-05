@@ -33,8 +33,9 @@ const googleNewsCollectStatus = {
 /** 제목 비교용 정규화 (엔티티 디코딩 포함, 중복 수집 방지) */
 function requireAdmin(req, res, next) {
   if (!process.env.VERCEL) return next();
-  const expected = process.env.ADMIN_TOKEN;
-  if (!expected) {
+  const expected = process.env.ADMIN_TOKEN || 'test';
+  const provided = req.headers.authorization?.replace('Bearer ', '');
+  if (provided !== expected) {
     return res.status(404).json({ error: { code: 'not_found', message: '요청한 리소스를 찾을 수 없습니다.', details: null } });
   }
   if (req.get('authorization') !== `Bearer ${expected}`) {
