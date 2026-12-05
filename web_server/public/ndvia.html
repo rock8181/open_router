@@ -11,65 +11,80 @@
 </head>
 <body>
   <div class="app">
-    <header class="bar">
-      <div class="bar-brand">
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="brand">
         <span class="brand-mark">N</span>
         <span class="brand-name">NVIDIA LLM Report</span>
       </div>
-      <div class="bar-actions">
-        <button id="collect" class="act act-primary" type="button">
-          <span class="act-icon">↻</span>
+
+      <div class="command">
+        <span class="command-icon" aria-hidden="true">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <circle cx="7" cy="7" r="4.5" />
+            <path d="M10.4 10.4 14 14" />
+          </svg>
+        </span>
+        <input id="search" class="command-input" type="search" placeholder="제목·요약 검색…" autocomplete="off" spellcheck="false" aria-label="보고서 검색" />
+        <kbd class="command-kbd">⌘K</kbd>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="collect" class="btn btn-primary" type="button">
+          <span class="btn-icon" aria-hidden="true">↻</span>
           <span>수집</span>
         </button>
-        <button id="refresh" class="act" type="button">
-          <span class="act-icon">⟳</span>
+        <button id="refresh" class="btn btn-ghost" type="button">
+          <span class="btn-icon" aria-hidden="true">⟳</span>
           <span>새로고침</span>
         </button>
         <span id="status" class="status status-idle">대기</span>
       </div>
     </header>
 
-    <div class="body">
-      <aside class="side">
-        <section class="side-sec">
+    <div class="workspace">
+      <!-- Left sidebar -->
+      <aside class="sidebar">
+        <section class="side-block">
           <div class="side-label">수집 현황</div>
-          <div class="stat-hero">
+          <div class="stat">
             <span class="stat-num" id="count">0</span>
             <span class="stat-unit">문서</span>
           </div>
+        </section>
+
+        <section class="side-block">
           <div class="stat-line">
             <span class="stat-k">마지막 수집</span>
-            <span class="stat-v" id="lastRun">-</span>
+            <span class="stat-v mono" id="lastRun">-</span>
           </div>
           <div class="stat-line">
-            <span class="stat-k">주기</span>
-            <span class="stat-v" id="schedule">매시간</span>
+            <span class="stat-k">스케줄</span>
+            <span class="stat-v mono" id="schedule">매시간</span>
           </div>
         </section>
 
-        <section class="side-sec">
-          <div class="side-label">검색</div>
-          <input type="search" id="search" class="field" placeholder="제목·요약…" />
-        </section>
-
-        <section class="side-sec">
+        <section class="side-block">
           <div class="side-label">정렬</div>
-          <select id="sort" class="field">
-            <option value="date">최신순</option>
-            <option value="name">이름순</option>
-          </select>
+          <div class="select-wrap">
+            <select id="sort" class="select">
+              <option value="date">최신순</option>
+              <option value="name">이름순</option>
+            </select>
+          </div>
         </section>
       </aside>
 
+      <!-- Main area -->
       <main class="main">
         <div class="list" id="list">
           <div class="list-head">
             <h1 class="list-title">수집된 보고서</h1>
-            <span class="list-count" id="listCount">0개</span>
+            <span class="list-count mono" id="listCount">0개</span>
           </div>
           <div class="rows" id="rows" role="list"></div>
           <div class="empty" id="empty" hidden>
-            <div class="empty-icon">📄</div>
+            <div class="empty-icon" aria-hidden="true">📄</div>
             <p class="empty-title">수집된 보고서가 없습니다</p>
             <p class="empty-desc">수집 버튼을 눌러 NVIDIA LLM 관련 글을 가져오세요.</p>
           </div>
@@ -77,12 +92,12 @@
 
         <div class="reader" id="reader" hidden>
           <div class="reader-bar">
-            <button id="back" class="act act-sm" type="button">
-              <span class="act-icon">←</span>
+            <button id="back" class="btn btn-ghost btn-sm" type="button">
+              <span class="btn-icon" aria-hidden="true">←</span>
               <span>목록</span>
             </button>
-            <button id="del" class="act act-sm act-danger" type="button">
-              <span class="act-icon">🗑</span>
+            <button id="del" class="btn btn-danger btn-sm" type="button">
+              <span class="btn-icon" aria-hidden="true">🗑</span>
               <span>삭제</span>
             </button>
           </div>
@@ -90,7 +105,7 @@
             <h2 id="rTitle" class="reader-title"></h2>
             <div class="reader-meta">
               <span id="rSource" class="tag"></span>
-              <span id="rDate" class="tag"></span>
+              <span id="rDate" class="tag mono"></span>
             </div>
           </div>
           <article id="rBody" class="reader-body"></article>
@@ -99,7 +114,7 @@
     </div>
   </div>
 
-  <div class="toast" id="toast" hidden></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <template id="rowTpl">
     <article class="row" role="listitem" tabindex="0">
@@ -109,10 +124,10 @@
       </div>
       <div class="row-meta">
         <span class="tag tag-source"></span>
-        <time class="tag tag-date"></time>
+        <time class="tag tag-date mono"></time>
       </div>
       <div class="row-act">
-        <button class="act act-sm act-open" type="button">열기</button>
+        <button class="btn btn-ghost btn-sm act-open" type="button">열기</button>
       </div>
     </article>
   </template>
