@@ -65,7 +65,11 @@ button, input { font: inherit; }
 .button-secondary { border-color: var(--border-strong); background: transparent; color: var(--ink-soft); }
 .button-secondary:hover { background: var(--surface); border-color: var(--ink-soft); }
 .storage-note { margin: 14px 0 0; color: var(--muted); font-size: 11px; }
-.document-count { display: inline-block; margin: 28px 0 0; padding-top: 16px; border-top: 1px solid var(--border); color: var(--ink-soft); font-size: 12px; }
+.document-count-wrapper { display: flex; align-items: center; gap: 10px; margin: 28px 0 0; padding-top: 16px; border-top: 1px solid var(--border); }
+.document-count { display: inline-block; color: var(--ink-soft); font-size: 12px; }
+.button-ghost { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; min-height: 40px; padding: 8px; border: 1px solid var(--border); border-radius: 5px; background: transparent; color: var(--ink-soft); transition: all 0.2s; }
+.button-ghost:hover { background: var(--surface-subtle); border-color: var(--border-strong); color: var(--ink); }
+.button-ghost:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .reading-desk { position: relative; min-width: 0; padding: 16px 0 0 16px; }
 .reading-desk::before { content: ""; position: absolute; inset: 0 20px 22px 0; border: 1px solid var(--border-strong); background: var(--subtle); }
 .desk-topline { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding: 13px 18px; border: 1px solid var(--border); border-bottom: 0; background: var(--surface); }

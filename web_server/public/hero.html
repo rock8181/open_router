@@ -41,7 +41,16 @@
           <a class="button button-secondary" href="#workflow">어떻게 쓰는지 보기</a>
         </div>
         <p class="storage-note">완료 상태·메모·체크리스트는 사용 중인 브라우저에만 저장됩니다.</p>
-        <p class="document-count" id="heroDocCount" aria-live="polite">학습 문서를 불러오는 중입니다.</p>
+        <div class="document-count-wrapper">
+          <p class="document-count" id="heroDocCount" aria-live="polite">학습 문서를 불러오는 중입니다.</p>
+          <button type="button" class="button button-ghost" id="heroDocRefresh" aria-label="문서 수 새로고침" title="문서 수 새로고침">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M23 4v6h-6"></path>
+              <path d="M1 20v-6h6"></path>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
+          </button>
+        </div>
       </div>
 
       <div class="reading-desk" aria-label="학습 문서 읽기 화면 미리보기">
