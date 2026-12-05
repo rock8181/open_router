@@ -14,7 +14,14 @@ const LS_TAGS = 'workspace:tags';
 const LS_RECENT = 'workspace:recent';
 const LS_CHECKLIST = 'workspace:checklist';
 
-let currentRoot = 'study';
+const ROOTS = [
+  { key: 'doc', label: '문서 가이드' },
+  { key: 'study', label: '학습 문서' },
+  { key: 'open_router', label: 'OpenRouter' }
+];
+const ROOT_LABELS = Object.fromEntries(ROOTS.map(r => [r.key, r.label]));
+
+let currentRoot = 'doc';
 let currentDir = '';
 let items = [];
 let sortBy = 'name';
@@ -193,20 +200,24 @@ function renderProgressBar() {
 
 function renderNavTree() {
   navTree.innerHTML = '';
-  const { total, done, percent } = calculateProgress(items);
-  const item = document.createElement('button');
-  item.className = `nav-item ${currentRoot === 'study' ? 'active' : ''}`;
-  item.setAttribute('type', 'button');
-  item.dataset.root = 'study';
-  item.dataset.dir = '';
-  item.innerHTML = `
-    <span class="nav-icon" aria-hidden="true"></span>
-    <span class="nav-label">Study</span>
-    <span class="nav-count">${done}/${total}</span>
-    <span class="nav-progress">${percent}%</span>
-  `;
-  item.addEventListener('click', () => loadDocuments('study', ''));
-  navTree.appendChild(item);
+  ROOTS.forEach((root) => {
+    const isActive = currentRoot === root.key;
+    const rootItems = items.filter((i) => i.root === root.key);
+    const { total, done, percent } = calculateProgress(rootItems);
+    const item = document.createElement('button');
+    item.className = `nav-item ${isActive ? 'active' : ''}`;
+    item.setAttribute('type', 'button');
+    item.dataset.root = root.key;
+    item.dataset.dir = '';
+    item.innerHTML = `
+      <span class="nav-icon" aria-hidden="true"></span>
+      <span class="nav-label">${escapeHtml(root.label)}</span>
+      <span class="nav-count">${done}/${total}</span>
+      <span class="nav-progress">${percent}%</span>
+    `;
+    item.addEventListener('click', () => loadDocuments(root.key, ''));
+    navTree.appendChild(item);
+  });
   renderProgressBar();
 }
 
@@ -668,11 +679,17 @@ function initApp() {
   renderNavTree();
   renderTags();
   renderRecent();
-  loadDocuments('study', '');
+  loadDocuments(currentRoot, currentDir);
 
   const params = new URLSearchParams(window.location.search);
-  if (params.has('root') && params.has('file')) {
-    setTimeout(() => openDocument(params.get('root'), params.get('file')), 200);
+  if (params.has('root')) {
+    const root = params.get('root');
+    const file = params.get('file');
+    if (file) {
+      setTimeout(() => openDocument(root, file), 200);
+    } else {
+      loadDocuments(root, '');
+    }
   }
 }
 

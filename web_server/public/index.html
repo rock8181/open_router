@@ -16,6 +16,10 @@
   <link rel="stylesheet" href="style.css">
   <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="config.js"></script>
+  <script defer src="auth.js"></script>
+  <script defer src="notes.js"></script>
 </head>
 <body>
   <a href="#main" class="skip-link">본문으로 걸어너뛰기</a>
@@ -43,6 +47,19 @@
             <span class="theme-icon visually-hidden" aria-hidden="true">라이트</span>
             <span class="theme-toggle-text">테마</span>
           </button>
+          <div class="auth-area" id="authArea">
+            <a class="meta-btn auth-login" id="authLogin" href="login.html">로그인</a>
+            <div class="auth-user" id="authUser" hidden>
+              <button type="button" class="meta-btn auth-user-btn" id="authUserBtn" aria-haspopup="true" aria-expanded="false">
+                <span class="auth-avatar" id="authAvatar" aria-hidden="true">U</span>
+                <span class="auth-user-name" id="authUserName">내 계정</span>
+              </button>
+              <div class="auth-menu" id="authMenu" hidden>
+                <button type="button" class="auth-menu-item" id="openNotesBtn">내 메모</button>
+                <button type="button" class="auth-menu-item" id="signOutBtn">로그아웃</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </header>
@@ -272,6 +289,31 @@
           <div class="shortcut-item"><kbd>Enter</kbd><span>선택한 문서 열기</span></div>
           <div class="shortcut-item"><kbd>C</kbd><span>학습 완료 상태 바꾸기</span></div>
         </div>
+      </div>
+    </div>
+
+    <div class="modal-overlay notes-overlay" id="notesModal" role="dialog" aria-modal="true" aria-labelledby="notesTitle" aria-hidden="true">
+      <div class="modal-panel notes-panel" tabindex="-1">
+        <div class="modal-heading">
+          <div>
+            <p class="section-kicker">클라우드 저장</p>
+            <h2 class="modal-title" id="notesTitle">내 메모</h2>
+          </div>
+          <button type="button" class="modal-close" id="notesClose" aria-label="내 메모 닫기" title="닫기">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false">
+              <path d="m5 5 10 10M15 5 5 15"></path>
+            </svg>
+          </button>
+        </div>
+        <p class="modal-description">로그인한 계정에 Supabase로 저장됩니다. 다른 기기에서도 이어서 볼 수 있습니다.</p>
+        <form class="notes-form" id="notesForm">
+          <label class="visually-hidden" for="noteTitle">제목</label>
+          <input type="text" id="noteTitle" placeholder="제목" required>
+          <label class="visually-hidden" for="noteContent">내용</label>
+          <textarea id="noteContent" rows="3" placeholder="내용을 입력하세요." required></textarea>
+          <button type="submit" class="memo-save" id="noteAddBtn">추가</button>
+        </form>
+        <div class="notes-list" id="notesList" role="list" aria-live="polite"></div>
       </div>
     </div>
   </div>

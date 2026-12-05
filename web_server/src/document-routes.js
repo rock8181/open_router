@@ -2,10 +2,12 @@ const express = require('express');
 const fs = require('fs');
 const path = require('path');
 const { marked } = require('marked');
+const { extractTags, listDocumentsFromSupabase, getDocumentFromSupabase } = require('./supabase-docs');
 
 const ROOTS = {
   open_router: path.resolve(__dirname, '../../open_router'),
-  study: path.resolve(__dirname, '../../study')
+  study: path.resolve(__dirname, '../../study'),
+  doc: path.resolve(__dirname, '../../doc')
 };
 const ROOT_KEYS = Object.keys(ROOTS);
 const MAX_FILE_SIZE = 2 * 1024 * 1024;
@@ -142,40 +144,6 @@ function readDocument(rootKey, relativePath) {
   };
 }
 
-function extractTags(content) {
-  const tags = new Set();
-  const frontmatter = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
-  if (frontmatter) {
-    const inline = frontmatter[1].match(/^tags:[ \t]*\[?([^\]\n]+)\]?[ \t]*$/m);
-    if (inline) {
-      inline[1].split(/[\s,]+/).forEach(tag => tags.add(tag.replace(/^['"]|['"]$/g, '')));
-    }
-    const block = frontmatter[1].match(/^tags:\s*\n((?:\s*-\s*.+\r?\n?)+)/m);
-    if (block) {
-      block[1].split(/\r?\n/).forEach(line => {
-        const tag = line.replace(/^\s*-\s*/, '').trim();
-        if (tag) tags.add(tag);
-      });
-    }
-  }
-
-  let inCode = false;
-  content.split(/\r?\n/).forEach(line => {
-    if (line.trim().startsWith('```')) {
-      inCode = !inCode;
-      return;
-    }
-    if (inCode) return;
-    const matches = line.match(/#([\w가-힣_]+)/g) || [];
-    matches.forEach(match => {
-      const tag = match.slice(1);
-      if (!/^\d/.test(tag)) tags.add(tag);
-    });
-  });
-  tags.delete('');
-  return [...tags];
-}
-
 function scanContent(rootKey, query, results) {
   const rootPath = ROOTS[rootKey];
   if (!fs.existsSync(rootPath)) return;
@@ -209,6 +177,12 @@ function createDocumentRouter() {
 
   router.get('/documents', (req, res) => {
     const { root, dir = '' } = req.query;
+    if (root === 'doc') {
+      return listDocumentsFromSupabase(root).then(({ items, total, error }) => {
+        if (error) return sendError(res, 500, 'supabase_error', error);
+        return res.json({ root, dir, items, total });
+      });
+    }
     try {
       const { rootPath, resolved } = resolveExisting(root, dir);
       if (!fs.statSync(resolved).isDirectory()) {
@@ -223,6 +197,17 @@ function createDocumentRouter() {
 
   router.get('/view', (req, res) => {
     const { root, file } = req.query;
+    if (root === 'doc') {
+      if (!file) return sendError(res, 400, 'invalid_parameter', 'file이 필요합니다.');
+      return getDocumentFromSupabase(root, file).then(doc => {
+        if (doc.error) {
+          const code = doc.error === 'not_found' ? 'not_found' : 'supabase_error';
+          const status = code === 'not_found' ? 404 : 500;
+          return sendError(res, status, code, doc.error);
+        }
+        return res.json(doc);
+      });
+    }
     try {
       if (!file) return sendError(res, 400, 'invalid_parameter', 'file이 필요합니다.');
       const document = readDocument(root, file);
