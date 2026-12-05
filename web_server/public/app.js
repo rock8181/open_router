@@ -261,7 +261,7 @@ function renderRecent() {
       <span>${escapeHtml(item.name)}</span>
     `;
     el.addEventListener('click', () => {
-      loadDocuments(item.root, item.path.replace(/\\/[^/]*$/, ''));
+      loadDocuments(item.root, item.path.replace(/\/[^/]*$/, ''));
       openDocument(item.root, item.path);
     });
     recentList.appendChild(el);
