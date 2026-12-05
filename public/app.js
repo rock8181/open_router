@@ -378,7 +378,7 @@ async function loadDocuments(root, dir, tag) {
     items = data.items || [];
     renderDocuments();
     renderProgressBar();
-    docsTitle.textContent = root === 'study' ? '학습 문서' : root;
+    docsTitle.textContent = ROOT_LABELS[root] || root;
   } catch (e) {
     console.error('[workspace] 문서 로드 실패', e);
     docsGrid.innerHTML = '';
