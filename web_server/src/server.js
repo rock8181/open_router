@@ -326,6 +326,8 @@ function createApp(options = {}) {
 
   // Report documents API (served as static files via /doc/report/)
   app.get('/api/reports', (req, res) => {
+    const fs = require('fs');
+    const path = require('path');
     const { category } = req.query; // 'ndvia' or 'google-news'
     const validCategories = ['ndvia', 'google-news'];
     const cat = validCategories.includes(category) ? category : 'ndvia';
@@ -365,6 +367,8 @@ function createApp(options = {}) {
   });
 
   app.get('/api/reports/:category/:filename', (req, res) => {
+    const fs = require('fs');
+    const path = require('path');
     const { category, filename } = req.params;
     const validCategories = ['ndvia', 'google-news'];
     if (!validCategories.includes(category)) {
