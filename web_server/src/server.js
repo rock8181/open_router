@@ -369,7 +369,7 @@ function createApp(options = {}) {
   app.get('/api/reports/:category/:filename', (req, res) => {
     const fs = require('fs');
     const path = require('path');
-    const { category, filename } = req.params;
+    let { category, filename } = req.params;
     const validCategories = ['ndvia', 'google-news'];
     if (!validCategories.includes(category)) {
       return res.status(400).json(buildError('invalid_category', '유효하지 않은 카테고리입니다.'));
@@ -377,12 +377,21 @@ function createApp(options = {}) {
     if (!filename || !filename.toLowerCase().endsWith('.md')) {
       return res.status(400).json(buildError('invalid_filename', '마크다운 파일만 조회 가능합니다.'));
     }
+    // Normalize filename for Unicode consistency (NFC)
+    filename = filename.normalize('NFC');
     const reportDir = path.resolve(__dirname, '../../doc/report', category);
     const filePath = path.join(reportDir, filename);
     
     try {
       if (!fs.existsSync(filePath)) {
-        return res.status(404).json(buildError('not_found', '문서를 찾을 수 없습니다.'));
+        // Try NFD normalization as fallback
+        const filenameNFD = filename.normalize('NFD');
+        const filePathNFD = path.join(reportDir, filenameNFD);
+        if (fs.existsSync(filePathNFD)) {
+          filename = filenameNFD;
+        } else {
+          return res.status(404).json(buildError('not_found', '문서를 찾을 수 없습니다.'));
+        }
       }
       const content = fs.readFileSync(filePath, 'utf-8');
       const titleMatch = content.match(/^#\s+(.+)$/m);
