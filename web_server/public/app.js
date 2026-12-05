@@ -145,6 +145,12 @@ function setDarkMode(on) {
   saveJson(LS_DARK, darkMode);
   const symbol = themeToggleBtn?.querySelector('.theme-symbol');
   if (symbol) symbol.style.color = darkMode ? '#fff' : '#000';
+  if (themeToggleBtn) {
+    themeToggleBtn.setAttribute('aria-pressed', darkMode ? 'true' : 'false');
+    themeToggleBtn.setAttribute('aria-label', darkMode ? '라이트 모드로 전환' : '다크 모드로 전환');
+    const iconText = themeToggleBtn.querySelector('.theme-icon');
+    if (iconText) iconText.textContent = darkMode ? '다크' : '라이트';
+  }
 }
 
 themeToggleBtn?.addEventListener('click', () => setDarkMode(!darkMode));
@@ -172,6 +178,7 @@ function renderProgressBar() {
   completedCountNum.textContent = done;
   overallProgress.textContent = percent + '%';
   overallProgressFill.style.width = percent + '%';
+  if (overallProgressFill) overallProgressFill.setAttribute('aria-valuenow', percent);
 }
 
 function renderNavTree() {
@@ -202,8 +209,10 @@ async function renderTags() {
     tagList.innerHTML = '';
     data.tags.slice(0, 8).forEach(({ tag, count }) => {
       const el = document.createElement('button');
-      el.className = `tag-item ${tagFilter === tag ? 'active' : ''}`;
+      const isActive = tagFilter === tag;
+      el.className = `tag-item ${isActive ? 'active' : ''}`;
       el.type = 'button';
+      el.setAttribute('aria-pressed', isActive ? 'true' : 'false');
       el.innerHTML = `
         <span class="tag-dot" style="background:hsl(var(--color-accent))"></span>
         <span>#${escapeHtml(tag)}</span>
@@ -608,7 +617,10 @@ sortSelect?.addEventListener('change', (e) => {
 document.querySelectorAll('.view-btn')?.forEach(btn => {
   btn.addEventListener('click', () => {
     viewMode = btn.dataset.view;
-    document.querySelectorAll('.view-btn').forEach(b => b.classList.toggle('active', b === btn));
+    document.querySelectorAll('.view-btn').forEach(b => {
+      b.classList.toggle('active', b === btn);
+      b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+    });
     docsGrid.dataset.view = viewMode;
   });
 });

@@ -3,80 +3,72 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NVIDIA LLM 보고서 · 수집기</title>
+  <title>NVIDIA LLM Report</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/ndvia.css" />
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <div class="topbar-left">
-        <div class="logo-mark">
-          <span class="logo-glyph">N</span>
-          <span class="logo-text">NVIDIA LLM Report</span>
-        </div>
-        <span class="topbar-sep">·</span>
-        <span class="topbar-sub">자동 수집기</span>
+  <div class="app">
+    <header class="bar">
+      <div class="bar-brand">
+        <span class="brand-mark">N</span>
+        <span class="brand-name">NVIDIA LLM Report</span>
       </div>
-      <div class="topbar-right">
-        <button id="btnCollect" class="btn btn-primary">
-          <span class="btn-icon">↻</span>
-          <span class="btn-label">수집</span>
+      <div class="bar-actions">
+        <button id="collect" class="act act-primary" type="button">
+          <span class="act-icon">↻</span>
+          <span>수집</span>
         </button>
-        <button id="btnRefresh" class="btn btn-ghost">
-          <span class="btn-icon">⟳</span>
-          <span class="btn-label">새로고침</span>
+        <button id="refresh" class="act" type="button">
+          <span class="act-icon">⟳</span>
+          <span>새로고침</span>
         </button>
-        <span id="statusBadge" class="status-pill status-idle">대기</span>
+        <span id="status" class="status status-idle">대기</span>
       </div>
     </header>
 
-    <div class="workspace">
-      <aside class="sidebar">
-        <section class="sidebar-block">
-          <div class="sidebar-label">수집 현황</div>
-          <div class="hero-stat">
-            <span class="hero-number" id="statCount">0</span>
-            <span class="hero-label">문서</span>
+    <div class="body">
+      <aside class="side">
+        <section class="side-sec">
+          <div class="side-label">수집 현황</div>
+          <div class="stat-hero">
+            <span class="stat-num" id="count">0</span>
+            <span class="stat-unit">문서</span>
           </div>
-          <div class="stat-row">
-            <span class="stat-key">마지막 수집</span>
-            <span class="stat-val" id="statLast">-</span>
+          <div class="stat-line">
+            <span class="stat-k">마지막 수집</span>
+            <span class="stat-v" id="lastRun">-</span>
+          </div>
+          <div class="stat-line">
+            <span class="stat-k">주기</span>
+            <span class="stat-v" id="schedule">매시간</span>
           </div>
         </section>
 
-        <section class="sidebar-block">
-          <div class="sidebar-label">검색</div>
-          <input type="search" id="searchInput" class="search-field" placeholder="제목·요약…" />
+        <section class="side-sec">
+          <div class="side-label">검색</div>
+          <input type="search" id="search" class="field" placeholder="제목·요약…" />
         </section>
 
-        <section class="sidebar-block">
-          <div class="sidebar-label">정렬</div>
-          <select id="sortSelect" class="select-field">
+        <section class="side-sec">
+          <div class="side-label">정렬</div>
+          <select id="sort" class="field">
             <option value="date">최신순</option>
             <option value="name">이름순</option>
           </select>
         </section>
-
-        <section class="sidebar-block">
-          <div class="sidebar-label">스케줄</div>
-          <div class="stat-row">
-            <span class="stat-key">주기</span>
-            <span class="stat-val" id="statSchedule">매시간</span>
-          </div>
-        </section>
       </aside>
 
-      <main class="main-panel">
-        <div class="list-view" id="listView">
-          <div class="list-header">
+      <main class="main">
+        <div class="list" id="list">
+          <div class="list-head">
             <h1 class="list-title">수집된 보고서</h1>
             <span class="list-count" id="listCount">0개</span>
           </div>
-          <div class="doc-list" id="docsGrid" role="list"></div>
-          <div class="empty-state" id="emptyState" hidden>
+          <div class="rows" id="rows" role="list"></div>
+          <div class="empty" id="empty" hidden>
             <div class="empty-icon">📄</div>
             <p class="empty-title">수집된 보고서가 없습니다</p>
             <p class="empty-desc">수집 버튼을 눌러 NVIDIA LLM 관련 글을 가져오세요.</p>
@@ -84,26 +76,24 @@
         </div>
 
         <div class="reader" id="reader" hidden>
-          <div class="reader-topbar">
-            <button id="btnBack" class="btn btn-ghost btn-sm">
-              <span class="btn-icon">←</span>
-              <span class="btn-label">목록</span>
+          <div class="reader-bar">
+            <button id="back" class="act act-sm" type="button">
+              <span class="act-icon">←</span>
+              <span>목록</span>
             </button>
-            <div class="reader-actions">
-              <button id="btnDelete" class="btn btn-danger btn-sm">
-                <span class="btn-icon">🗑</span>
-                <span class="btn-label">삭제</span>
-              </button>
-            </div>
+            <button id="del" class="act act-sm act-danger" type="button">
+              <span class="act-icon">🗑</span>
+              <span>삭제</span>
+            </button>
           </div>
-          <div class="reader-header">
-            <h2 id="readerTitle" class="reader-title"></h2>
+          <div class="reader-head">
+            <h2 id="rTitle" class="reader-title"></h2>
             <div class="reader-meta">
-              <span id="readerSource" class="meta-tag"></span>
-              <span id="readerDate" class="meta-tag"></span>
+              <span id="rSource" class="tag"></span>
+              <span id="rDate" class="tag"></span>
             </div>
           </div>
-          <article id="readerContent" class="reader-body"></article>
+          <article id="rBody" class="reader-body"></article>
         </div>
       </main>
     </div>
@@ -111,18 +101,18 @@
 
   <div class="toast" id="toast" hidden></div>
 
-  <template id="docCardTpl">
-    <article class="doc-row" role="listitem" tabindex="0">
-      <div class="doc-row-main">
-        <h3 class="doc-row-title"></h3>
-        <p class="doc-row-summary"></p>
+  <template id="rowTpl">
+    <article class="row" role="listitem" tabindex="0">
+      <div class="row-main">
+        <h3 class="row-title"></h3>
+        <p class="row-summary"></p>
       </div>
-      <div class="doc-row-meta">
-        <span class="meta-tag meta-source"></span>
-        <time class="meta-tag meta-date"></time>
+      <div class="row-meta">
+        <span class="tag tag-source"></span>
+        <time class="tag tag-date"></time>
       </div>
-      <div class="doc-row-action">
-        <button class="btn btn-ghost btn-sm btn-open">열기</button>
+      <div class="row-act">
+        <button class="act act-sm act-open" type="button">열기</button>
       </div>
     </article>
   </template>
