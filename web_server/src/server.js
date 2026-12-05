@@ -409,12 +409,12 @@ function createApp(options = {}) {
     const fs = require('fs');
     const path = require('path');
     const { category } = req.params;
-    const { filename, filename_b64 } = req.body || {};
+    const { filename: filenameRaw, filename_b64 } = req.body || {};
     const validCategories = ['ndvia', 'google-news'];
     if (!validCategories.includes(category)) {
       return res.status(400).json(buildError('invalid_category', '유효하지 않은 카테고리입니다.'));
     }
-    let filename = filename;
+    let filename = filenameRaw;
     if (filename_b64) {
       try {
         filename = Buffer.from(filename_b64, 'base64').toString('utf-8');
