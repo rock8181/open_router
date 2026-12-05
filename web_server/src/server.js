@@ -11,9 +11,6 @@ const docManager = require('./doc-manager');
 const { createDocumentRouter } = require('./document-routes');
 const { getGoogleNewsDocDir, getNvidiaDocDir } = require('./doc-manager');
 
-// Force inclusion of google-news directory in Vercel bundle
-const _forceGoogleNewsInclusion = require('fs').readdirSync(path.resolve(__dirname, '../../doc/report/google-news'));
-
 let serpapiFetcher = null;
 try { serpapiFetcher = require('./serpapi-fetcher'); } catch (e) { console.warn('serpapi-fetcher not available'); }
 
@@ -325,6 +322,72 @@ function createApp(options = {}) {
       return res.status(404).json(buildError('not_found', '문서를 찾을 수 없습니다.', { filename }));
     }
     res.json({ success: true, filename });
+  });
+
+  // Report documents API (served as static files via /doc/report/)
+  app.get('/api/reports', (req, res) => {
+    const { category } = req.query; // 'ndvia' or 'google-news'
+    const validCategories = ['ndvia', 'google-news'];
+    const cat = validCategories.includes(category) ? category : 'ndvia';
+    const reportDir = path.resolve(__dirname, '../../doc/report', cat);
+    
+    try {
+      if (!fs.existsSync(reportDir)) {
+        return res.json({ category: cat, items: [], total: 0 });
+      }
+      const files = fs.readdirSync(reportDir)
+        .filter(name => name.toLowerCase().endsWith('.md'))
+        .map(name => {
+          const fullPath = path.join(reportDir, name);
+          const stat = fs.statSync(fullPath);
+          let title = '';
+          try {
+            const content = fs.readFileSync(fullPath, 'utf-8');
+            const match = content.match(/^#\s+(.+)$/m);
+            title = match ? match[1].trim() : name.replace(/\.md$/i, '');
+          } catch (e) {
+            title = name.replace(/\.md$/i, '');
+          }
+          return {
+            filename: name,
+            category: cat,
+            url: `/doc/report/${cat}/${encodeURIComponent(name)}`,
+            size: stat.size,
+            modifiedAt: stat.mtime.toISOString(),
+            title
+          };
+        })
+        .sort((a, b) => new Date(b.modifiedAt) - new Date(a.modifiedAt));
+      res.json({ category: cat, items: files, total: files.length });
+    } catch (e) {
+      res.status(500).json(buildError('list_failed', e.message));
+    }
+  });
+
+  app.get('/api/reports/:category/:filename', (req, res) => {
+    const { category, filename } = req.params;
+    const validCategories = ['ndvia', 'google-news'];
+    if (!validCategories.includes(category)) {
+      return res.status(400).json(buildError('invalid_category', '유효하지 않은 카테고리입니다.'));
+    }
+    if (!filename || !filename.toLowerCase().endsWith('.md')) {
+      return res.status(400).json(buildError('invalid_filename', '마크다운 파일만 조회 가능합니다.'));
+    }
+    const reportDir = path.resolve(__dirname, '../../doc/report', category);
+    const filePath = path.join(reportDir, filename);
+    
+    try {
+      if (!fs.existsSync(filePath)) {
+        return res.status(404).json(buildError('not_found', '문서를 찾을 수 없습니다.'));
+      }
+      const content = fs.readFileSync(filePath, 'utf-8');
+      const titleMatch = content.match(/^#\s+(.+)$/m);
+      const title = titleMatch ? titleMatch[1].trim() : filename.replace(/\.md$/i, '');
+      const html = marked.parse(content);
+      res.json({ filename, title, html, raw: content });
+    } catch (e) {
+      res.status(500).json(buildError('read_failed', e.message));
+    }
   });
 
   // NVIDIA 보고서 뷰어

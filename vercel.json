@@ -3,16 +3,18 @@
   "version": 2,
   "builds": [
     { "src": "public/**", "use": "@vercel/static" },
+    { "src": "doc/report/**", "use": "@vercel/static" },
     {
       "src": "web_server/src/server.js",
       "use": "@vercel/node",
-      "config": { "includeFiles": ["study/**", "open_router/**", "doc/report/**"] }
+      "config": { "includeFiles": ["study/**", "open_router/**"] }
     }
   ],
   "routes": [
     { "src": "/", "status": 302, "headers": { "location": "/hero.html" } },
     { "src": "/bonus", "status": 302, "headers": { "location": "/bonus/index.html" } },
     { "src": "/bonus/(.*)", "dest": "/public/bonus/$1", "check": true },
+    { "src": "/doc/report/(.*)", "dest": "/doc/report/$1" },
     { "src": "/api/(.*)", "dest": "/web_server/src/server.js" },
     { "src": "/(.+)", "dest": "/public/$1", "check": true }
   ],

@@ -5,9 +5,7 @@ const { marked } = require('marked');
 
 const ROOTS = {
   open_router: path.resolve(__dirname, '../../open_router'),
-  study: path.resolve(__dirname, '../../study'),
-  'google-news': path.resolve(__dirname, '../../doc/report/google-news'),
-  ndvia: path.resolve(__dirname, '../../doc/report/ndvia')
+  study: path.resolve(__dirname, '../../study')
 };
 const ROOT_KEYS = Object.keys(ROOTS);
 const MAX_FILE_SIZE = 2 * 1024 * 1024;
