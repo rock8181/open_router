@@ -286,6 +286,11 @@ function createApp(options = {}) {
     res.json({ filename, title, html, raw: content });
   });
 
+  // Test route to verify POST routing works
+  app.post('/api/test-collect', (req, res) => {
+    res.json({ success: true, message: 'test collect route works' });
+  });
+
   app.post('/api/collect', requireAdmin, async (req, res) => {
     try {
       const result = await collectNvidiaDocs({ fetcher: options.fetcher });
