@@ -1,0 +1,54 @@
+{
+  "videoId": "NDyzH0aPioc",
+  "title": "코드 탐색 토큰 94% 절감? AI에게 코드 지도를 쥐여 주는 오픈소스",
+  "channel": "AI학과 민둥이 | 요즘 AI 사용법",
+  "channelId": "UCOzOcpGK6w8RM4bGnEI2e5g",
+  "description": "AI 코딩 에이전트가 코드를 찾느라 쓰는 토큰을 줄여 주는 오픈소스, Gortex를 정리했습니다.\n프로젝트 전체를 '코드 지도'로 만들어 AI가 필요한 부분만 가져가게 하는 방식입니다.\n설치·사용법과 저장소 링크는 고정 댓글에 있습니다.\n\n00:00 도입\n00:45 Gortex란?\n01:33 얼마나 효과적일까?\n02:29 어떻게 작동할까?\n03:29 기존 도구와 무엇이 다를까?\n04:28 실제 활용 사례\n05:59 한계와 평가",
+  "duration": 427,
+  "publishDate": "",
+  "url": "https://www.youtube.com/watch?v=NDyzH0aPioc",
+  "coverImage": "imgs/cover.jpg",
+  "thumbnailUrl": "https://i.ytimg.com/vi/NDyzH0aPioc/maxresdefault.jpg",
+  "language": {
+    "code": "ko",
+    "name": "Korean (auto-generated)",
+    "isGenerated": true
+  },
+  "chapters": [
+    {
+      "title": "도입",
+      "start": 0,
+      "end": 45
+    },
+    {
+      "title": "Gortex란?",
+      "start": 45,
+      "end": 93
+    },
+    {
+      "title": "얼마나 효과적일까?",
+      "start": 93,
+      "end": 149
+    },
+    {
+      "title": "어떻게 작동할까?",
+      "start": 149,
+      "end": 209
+    },
+    {
+      "title": "기존 도구와 무엇이 다를까?",
+      "start": 209,
+      "end": 268
+    },
+    {
+      "title": "실제 활용 사례",
+      "start": 268,
+      "end": 359
+    },
+    {
+      "title": "한계와 평가",
+      "start": 359,
+      "end": 427
+    }
+  ]
+}

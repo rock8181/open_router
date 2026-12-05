@@ -7,6 +7,15 @@
 
 ## [Unreleased]
 
+### Added
+- NVIDIA API LLM 수집 웹 서버 재구축 (`web_server/`, 포트 3001)
+  - `POST /api/collect` 등 수동 수집 + `node-cron` 정기 수집 (기본 매시간, `NVIDIA_CRON` 환경변수로 변경, `off`로 비활성화)
+  - 제목 기준 중복 수집 방지 (HTML 엔티티 디코딩 후 정규화)
+  - `doc-manager.js` — 경로 탐색 차단, HTML 엔티티 디코딩, 파일명 sanitize
+  - `nvidia-fetcher.js` — NVIDIA 개발자 블로그/Nemotron 페이지에서 LLM 관련 글 수집
+  - `/ndvia` 뷰어 (다크 테마 SPA, marked 서버 렌더링)
+  - `node --test` 기반 테스트 43개 전부 통과 (`npm test`)
+
 ### Changed
 - 프로젝트 폴더 구조 정리 및 문서 경로 변경
   - `doc/개발가이드/01_기본_사용_가이드.md` -> `doc/01_기본_사용_가이드.md`

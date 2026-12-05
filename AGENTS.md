@@ -2,17 +2,46 @@
 
 이 문서는 Kilo 에이전트의 작업 방식과 검증 절차를 정의합니다.
 
-## 0. 에이전트 브라우저 실행 규칙 (필수)
+## 0. 브라우저 검증 도구: VS Code AI Browser 확장 (필수)
 
-agent-browser는 **항상 `--headed` 모드(사용자가 볼 수 있는 창)**로 실행한다. 백그라운드/headless 모드 금지.
+`agent-browser` CLI는 사용하지 않는다 (2026-12-04 삭제). 모든 브라우저 검증은 VS Code 확장 **AI Browser**(`DenysDavydov.tab-browser-ultimate`)가 제공하는 VS Code 내장 브라우저로 수행한다. 사용자가 브라우저 작업을 VS Code 안에서 실시간으로 확인할 수 있어야 한다.
 
-```bash
-agent-browser --headed open <URL>
-agent-browser --headed snapshot -i
-agent-browser --headed click @<ref>
+### 0.1 최초 설정 (1회)
+
+1. VS Code **1.112+** 필요. 마켓플레이스가 아닌 VSIX 수동 설치 (`AI Browser` 확장 페이지에서 다운로드 → `Extensions: Install from VSIX...`).
+2. 상태 표시줄의 주황색 **Enable Browser API** 버튼 클릭 (또는 Command Palette → `AI Browser: Enable Integrated Browser API`).
+   - 확장이 `argv.json`의 `enable-proposed-api`에 `DenysDavydov.tab-browser-ultimate`를 추가한다.
+3. VS Code를 **완전 종료 후 재실행**. `Reload Window`로는 부족하다 (`argv.json`은 시작 시에만 읽힘).
+
+### 0.2 Kilo 연결 (MCP)
+
+AI Browser 확장은 로컬 MCP 서버(기본 `127.0.0.1:43110`, Streamable HTTP, `/mcp`)를 실행한다. Kilo에 연결하려면:
+
+1. AI Browser 상태 표시줄 메뉴 → **Connect Other Agent** → **Copy MCP connection settings**
+2. 복사된 JSON을 `C:\Users\rock8\.config\kilo\kilo.jsonc`의 `mcp`에 아래처럼 반영한다 (토큰은 커밋 금지 — 전역 설정에만):
+
+```jsonc
+"mcp": {
+  "servers": {
+    "ai-browser": {
+      "type": "remote",
+      "url": "http://127.0.0.1:43110/mcp",
+      "headers": { "Authorization": "Bearer <복사한 토큰>" }
+    }
+  }
+}
 ```
 
-이 규칙은 사용자가 에이전트의 브라우저 작업을 실시간으로 확인할 수 있도록 하기 위함이다.
+3. Kilo 재시작 → `ai-browser` MCP 도구(snapshot / navigate / click / fill / screenshot / console 등) 사용 가능.
+
+토큰은 워크스페이스별로 다르다. `.mcp.json` 등을 저장소에 커밋하지 않는다.
+
+### 0.3 검증 절차
+
+1. 개발 서버 기동 (`node src/server.js` 등)
+2. Command Palette → `AI Browser: Show` → `http://localhost:3000/...` 입력하여 VS Code 내장 브라우저로 연다.
+3. 에이전트에게 검증을 요청하면 Kilo가 AI Browser MCP 도구로 스냅샷 → 클릭/입력 → 결과 확인을 수행한다.
+4. API 엔드포인트는 브라우저 대신 HTTP 클라이언트로 확인한다 (예: `curl http://localhost:3000/api/health`).
 
 ## 0.5. 공부·실습 폴더 관리 및 일일 기록 규칙 (필수)
 
@@ -72,35 +101,27 @@ agent-browser --headed click @<ref>
 | 13 | ToC 자동 생성 | 마크다운 헤딩 기반 목차 표시 |
 | 14 | 코드 블록 복사 | 코드 복사 버튼 동작 |
 
-### 0.6.2 브라우저 자동 검증 (agent-browser --headed)
+### 0.6.2 브라우저 검증 (AI Browser 확장)
 
-모든 검증은 반드시 `--headed` 모드로 수행한다.
+모든 검증은 VS Code 내장 브라우저(AI Browser 확장)에서 수행한다. 사용자가 브라우저 탭에서 실시간으로 확인할 수 있어야 한다.
 
 ```bash
 # 1. 서버 기동
 node src/server.js  (또는 기존 프로세스 재시작)
 
-# 2. 문서 뷰어 접속 및 스냅샷
-agent-browser --headed open http://localhost:3000/index.html?root=study
-agent-browser --headed snapshot -i
-
-# 3. API 엔드포인트 개별 검증
-agent-browser --headed open "http://localhost:3000/api/health"
-agent-browser --headed open "http://localhost:3000/api/documents?root=study&dir="
-agent-browser --headed open "http://localhost:3000/api/view?root=study&file=01_분석.md"
-agent-browser --headed open "http://localhost:3000/api/tags"
-
-# 4. 문서 클릭 → 뷰어 → 뒤로가기 전체 플로우 테스트
-agent-browser --headed click @<문서카드요소>
-agent-browser --headed snapshot -i
-agent-browser --headed click @<뒤로가기버튼요소>
-agent-browser --headed snapshot -i
-
-# 5. 학습 완료 토글, 다크 모드, 태그 필터 등 개별 기능 테스트
-agent-browser --headed click @<학습완료버튼>
-agent-browser --headed click @<테마전환버튼>
-agent-browser --headed snapshot -i
+# 2. API 엔드포인트는 HTTP 클라이언트로 검증
+curl http://localhost:3000/api/health
+curl "http://localhost:3000/api/documents?root=study&dir="
+curl "http://localhost:3000/api/view?root=study&file=01_분석.md"
+curl http://localhost:3000/api/tags
 ```
+
+3. VS Code에서 `AI Browser: Show` → `http://localhost:3000/index.html?root=study` 열기
+4. Kilo에게 검증을 요청하면 AI Browser MCP 도구로 다음을 수행:
+   - 스냅샷으로 문서 카드·버튼 등 인터랙티브 요소 확인
+   - 문서 카드 클릭 → 뷰어 표시 → 뒤로가기 버튼으로 목록 복귀 확인
+   - 학습 완료 토글, 다크 모드 전환, 태그 필터 등 개별 기능 테스트
+   - 콘솔 에러 확인
 
 ### 0.6.3 검증 결과 기록
 
@@ -118,29 +139,26 @@ agent-browser --headed snapshot -i
 
 ## 1. 웹 검증 방식: 실제 배포된 UI 기능 전체 검증
 
-모든 웹 관련 작업 완료 후, 반드시 **실제 배포된 환경(라이브 URL)**에서 agent-browser를 사용하여 UI 기능을 하나하나 검증합니다.
+모든 웹 관련 작업 완료 후, 반드시 **실제 배포된 환경(라이브 URL)**에서 AI Browser 확장(VS Code 내장 브라우저)을 사용하여 UI 기능을 하나하나 검증합니다.
 
 ### 검증 단계
 
 1. **페이지 접속 검증**: 모든 URL이 200 OK를 반환하는지 확인
-2. **UI 요소 검증**: agent-browser의 `snapshot -i`로 인터랙티브 요소 확인 (링크, 버튼, 검색, 필터, 정렬 등)
-3. **기능 동작 검증**: `click`, `fill`, `press`로 실제 사용자 시나리오 테스트
+2. **UI 요소 검증**: AI Browser MCP의 `snapshot`으로 인터랙티브 요소 확인 (링크, 버튼, 검색, 필터, 정렬 등)
+3. **기능 동작 검증**: `click`, `fill` 등 MCP 도구로 실제 사용자 시나리오 테스트
    - 문서 목록 로드
    - 문서 클릭 → 뷰어 열기
    - 검색 실행
    - 정렬/필터 변경
    - 테마 전환
-4. **API 엔드포인트 검증**: `/api/documents`, `/api/view` 등 백엔드 엔드포인트 응답 확인
+4. **API 엔드포인트 검증**: `/api/documents`, `/api/view` 등 백엔드 엔드포인트 응답 확인 (HTTP 클라이언트 사용)
 5. **에러 시 즉시 수정**: 검증 실패 시 원인 분석 → 코드 수정 → 재배포 → 재검증
 
 ### 도구 사용
 
-- `agent-browser --headed open <URL>`: 페이지 접속 (항상 --headed)
-- `agent-browser --headed snapshot -i`: 인터랙티브 요소 스냅샷
-- `agent-browser --headed click @<ref>`: 요소 클릭
-- `agent-browser --headed fill @<ref> <값>`: 입력값 채우기
-- `agent-browser --headed press Enter`: 폼 제출
-- `agent-browser --headed read`: 페이지 텍스트 읽기
+- `AI Browser: Show` → URL 입력: VS Code 내장 브라우저에서 페이지 열기
+- AI Browser MCP 도구: `snapshot`(페이지 스냅샷), `navigate`(페이지 이동), `click`(요소 클릭), `fill`(입력값 채우기), `screenshot`, `read console`(콘솔 로그 확인)
+- API 응답 확인: `curl` 등 HTTP 클라이언트
 
 ## 2. 배포 워크플로우 (Vercel)
 
@@ -166,14 +184,12 @@ vercel deploy --prod
 # 예: https://openrouter-ten-sooty.vercel.app/
 ```
 
-### 2.3 배포 후 검증 (항상 --headed 모드)
+### 2.3 배포 후 검증
 
-배포 완료 후 반드시 agent-browser로 라이브 URL 전체 UI를 검증한다.
+배포 완료 후 반드시 AI Browser 확장(VS Code 내장 브라우저)으로 라이브 URL 전체 UI를 검증한다.
 
-```bash
-agent-browser --headed open https://openrouter-ten-sooty.vercel.app/
-agent-browser --headed snapshot -i
-agent-browser --headed click @
+```
+AI Browser: Show → https://openrouter-ten-sooty.vercel.app/
 ```
 
 검증 항목:

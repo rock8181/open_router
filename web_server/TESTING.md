@@ -62,118 +62,87 @@ UI: Vanilla HTML/CSS/JS (`public/index.html`, `public/style.css`, `public/app.js
 
 ---
 
-## 2. agent-browser 테스트 시나리오
+## 2. AI Browser (VS Code 내장 브라우저) 테스트 시나리오
 
-아래 명령어는 agent-browser 인터페이스를 사용한 UI 테스트 시나리오입니다. 실제 명령어 형식은 환경에 따라 조정하십시오.
+VS Code 확장 **AI Browser**(`DenysDavydov.tab-browser-ultimate`)가 제공하는 내장 브라우저와 MCP 도구를 사용한다.
+Kilo에 연결된 AI Browser MCP 도구(`browser_navigate`, `browser_snapshot`, `browser_click`, `browser_fill`, `browser_wait_for`, `browser_console` 등)로 시나리오를 실행한다. 연결 방법은 `AGENTS.md` 0.2절 참조.
+
+사전 준비:
+
+1. `node src/server.js` 실행
+2. Command Palette → `AI Browser: Show` → `http://localhost:3000` 입력
+3. Kilo에게 "AI Browser로 http://localhost:3000 열고 ... 검증해줘"라고 요청
 
 ### 2.1 공통 — 앱 오픈 및 상태 확인
 
 ```
-agent-browser open http://localhost:3000
-agent-browser wait .status 5000
-agent-browser extract .status textContent
+AI Browser: Show → http://localhost:3000
+browser_snapshot                       # 인터랙티브 요소 확인
+browser_wait_for (text: "준비")          # .status가 "준비"로 바뀔 때까지 대기
+browser_snapshot                       # 상태 확인
 ```
 
-예상 결과: `.status` 텍스트가 "준비"
+예상 결과: 상태 텍스트가 "준비"
 
 ### 2.2 사이드바 폴더 네비게이션
 
 ```
-# 앱 오픈
-agent-browser open http://localhost:3000
+AI Browser: Show → http://localhost:3000
 
-# 스냅샷: 초기 상태 (사이드바 + 그리드)
-agent-browser snapshot .layout
+# 사이드바 첫 번째 폴더 버튼 클릭 (예: #nav-open_router)
+snapshot → browser_click (요소 ref)
 
-# 사이드바 첫 번째 버튼 클릭 (open_router/doc)
-agent-browser click #nav-open_router
+# 폴더 진입 후 그리드 확인
+browser_wait_for (text: "준비")
+snapshot → #grid 확인
 
-# 로딩 대기
-agent-browser wait .status 5000
-agent-browser extract .status textContent
+# 첫 번째 문서 카드 클릭
+snapshot → browser_click (첫 번째 카드 ref)
 
-# 스냅샷: 폴더 진입 후 그리드
-agent-browser snapshot #grid
-
-# 문서 카드 클릭 (첫 번째 카드)
-agent-browser click .gf-root:first-child
-
-# 뷰어 오버레이 대기
-agent-browser wait [aria-hidden="false"] 5000
-
-# 스냅샷: 뷰어 오픈 상태
-agent-browser snapshot #viewerOverlay
+# 뷰어 오버레이 열림 확인
+browser_wait_for (text: "닫기")
+snapshot → #viewerOverlay 확인
 
 # 뷰어 닫기 (Escape 또는 닫기 버튼)
-agent-browser click #closeViewerBtn
-
-# 스냅샷: 뷰어 닫힘 상태
-agent-browser snapshot #viewerOverlay
+browser_press (Escape)
+snapshot → #viewerOverlay 닫힘 확인
 ```
 
 ### 2.3 검색 기능
 
 ```
-agent-browser open http://localhost:3000
-
-# 검색 입력에 텍스트 입력 (agent-browser의 입력 명령어 사용)
-agent-browser click #searchInput
-agent-browser extract #searchInput value  # 값이 비어있어야 함
-
-# 검색어 입력 (예시: agent-browser에 텍스트 입력 명령이 있다면)
-# agent-browser type #searchInput claude
-# agent-browser click #searchBtn
-
-# 또는 Enter 키 입력 후 대기
-agent-browser wait [role="alert"] 5000
-agent-browser snapshot #grid
-
-# 검색 결과 추출
-agent-browser extract #grid innerHTML
-
-# 검색 취소 (빈 검색어로 되돌리기)
-agent-browser extract #docCount textContent
+AI Browser: Show → http://localhost:3000
+browser_snapshot
+browser_fill (검색 입력 ref, "검색어")
+browser_click (검색 버튼 ref)  또는  browser_press (Enter)
+browser_wait_for (text: "검색 결과")
+browser_snapshot → #grid에 검색 결과 카드 표시 확인
+# 검색어를 지우고 전체 목록으로 복귀 확인
 ```
 
 ### 2.4 문서 뷰어 (복사, 닫기)
 
 ```
-agent-browser open http://localhost:3000
-agent-browser click .gf-root:first-child
-agent-browser wait #viewerOverlay 5000
-
-# 뷰어 제목 추출
-agent-browser extract #viewerTitle textContent
-
-# 뷰어 콘텐츠 추출
-agent-browser extract #viewerContent textContent
-
-# 복사 버튼 클릭
-agent-browser click #copyBtn
-
-# 복사 피드백 대기 ("복사됨")
-agent-browser wait [aria-checked="true"] 3000
-
-# 뷰어 닫기
-agent-browser click #closeViewerBtn
-agent-browser wait [aria-hidden="true"] 3000
+AI Browser: Show → http://localhost:3000
+snapshot → browser_click (첫 번째 카드)
+browser_wait_for (text: "닫기")
+browser_text → #viewerTitle, #viewerContent 확인
+browser_click (복사 버튼 ref)
+# "복사됨" 상태 확인
+browser_click (닫기 버튼 ref)
+browser_snapshot → 뷰어 닫힘 확인
 ```
 
 ### 2.5 새로고침 및 툴바
 
 ```
-agent-browser open http://localhost:3000
-agent-browser click #refreshBtn
-agent-browser wait .status 5000
-agent-browser extract .status textContent  # "로드 중..." → "준비"
-
-agent-browser click #addBtn
-# prompt() 다이얼로그가 뜨므로 수동 확인 필요 (접근성 이슈)
-agent-browser snapshot .layout
+AI Browser: Show → http://localhost:3000
+browser_click (새로고침 버튼 ref)
+browser_wait_for (text: "준비")
+browser_snapshot → 상태 "로드 중..." → "준비" 전환 확인
 ```
 
 ---
-
 ## 3. 브라우저 호환성 매트릭스
 
 | 브라우저 | 버전 | OS | 사이드바 네비게이션 | 문서 그리드 | 뷰어 오버레이 | 검색 | 키보드 네비 | 스크린 리더 | 비고 |
@@ -209,12 +178,12 @@ agent-browser snapshot .layout
 | P7 | 메모리 사용량 (뷰어 반복 열기/닫기 10회) | 누적 증가 없음 | Chrome DevTools Memory | QA |
 | P8 | Lighthouse 접근성 점수 | ≥ 90 | Lighthouse 감사 | QA |
 
-**agent-browser 성능 측정 예시:**
+**성능 측정 예시:**
 
 ```
-agent-browser open http://localhost:3000
-agent-browser wait .status 5000
-agent-browser snapshot .layout  # 로드 완료 시점 기록
+# 브라우저 Network/Performance 패널 사용 (F12)
+# 또는 curl로 API 응답 시간 측정
+curl -w "time_total=%{time_total}\n" -o /dev/null -s "http://localhost:3000/api/documents?root=study&dir="
 ```
 
 ---
@@ -234,24 +203,20 @@ agent-browser snapshot .layout  # 로드 완료 시점 기록
 | E9 | 페이지 새로고침 (뷰어 오픈 상태) | 뷰어 오픈 중 F5 | 뷰어 닫히고 초기 목록 상태로 초기화 | QA |
 | E10 | JavaScript 비활성화 | 브라우저 설정에서 JS 비활성화 | 정적 HTML만 표시, 상호작용 불가 | QA |
 
-**agent-browser 오류 테스트 예시:**
+**API 오류 응답 확인 (HTTP 클라이언트 사용):**
 
-```
+```bash
 # E2: 잘못된 루트
-agent-browser open http://localhost:3000/api/documents?root=invalid
-agent-browser extract body textContent  # "Invalid root" JSON 예상
+curl "http://localhost:3000/api/documents?root=invalid"          # "Invalid root" JSON 예상
 
 # E3: 존재하지 않는 문서
-agent-browser open http://localhost:3000/api/view?root=open_router&file=nonexistent.md
-agent-browser extract body textContent  # "File not found" JSON 예상
+curl "http://localhost:3000/api/view?root=open_router&file=nonexistent.md"  # "File not found" JSON 예상
 
 # E4: 경로 traversal
-agent-browser open http://localhost:3000/api/view?root=open_router&file=../../etc/passwd
-agent-browser extract body textContent  # "Access denied" JSON 예상
+curl "http://localhost:3000/api/view?root=open_router&file=../../etc/passwd" # "Access denied" JSON 예상
 
 # E1: 헬스체크
-agent-browser open http://localhost:3000/api/health
-agent-browser extract body textContent  # {"status":"ok",...} 예상
+curl http://localhost:3000/api/health                            # {"status":"ok",...} 예상
 ```
 
 ---
@@ -260,55 +225,57 @@ agent-browser extract body textContent  # {"status":"ok",...} 예상
 
 | ID | 테스트 케이스 | 사전 조건 | 실행 단계 | 예상 결과 | 자동화 여부 |
 |----|--------------|-----------|-----------|-----------|-------------|
-| R1 | 사이드바 폴더 전환 | 서버 실행 중 | 1. 앱 오픈 2. `#nav-study` 클릭 3. 제목 확인 | 페이지 제목이 "study/01_skill_claude"로 변경 | agent-browser |
-| R2 | 문서 카드 클릭 → 뷰어 오픈 | 서버 실행 중, 문서 존재 | 1. 앱 오픈 2. 카드 클릭 3. 뷰어 오버레이 확인 | 뷰어 오버레이 표시, 문서 내용 렌더링 | agent-browser |
-| R3 | 뷰어 닫기 → 목록 복귀 | 뷰어 오픈 상태 | 1. `#closeViewerBtn` 클릭 2. 오버레이 확인 | `aria-hidden="true"`, 그리드 표시 | agent-browser |
-| R4 | 검색 기능 | 서버 실행 중 | 1. 검색어 입력 2. 검색 버튼 클릭 3. 결과 확인 | 일치하는 문서 결과 표시 | agent-browser |
-| R5 | 검색 초기화 | 검색 결과 표시 중 | 1. 검색 입력 비움 2. 목록 뷰로 복귀 | 전체 문서 목록 재표시 | agent-browser |
-| R6 | 새로고침 버튼 | 서버 실행 중 | 1. `#refreshBtn` 클릭 2. 상태 메시지 확인 | "로드 중..." → "준비", 그리드 재렌더링 | agent-browser |
+| R1 | 사이드바 폴더 전환 | 서버 실행 중 | 1. 앱 오픈 2. `#nav-study` 클릭 3. 제목 확인 | 페이지 제목이 "study/01_skill_claude"로 변경 | AI Browser |
+| R2 | 문서 카드 클릭 → 뷰어 오픈 | 서버 실행 중, 문서 존재 | 1. 앱 오픈 2. 카드 클릭 3. 뷰어 오버레이 확인 | 뷰어 오버레이 표시, 문서 내용 렌더링 | AI Browser |
+| R3 | 뷰어 닫기 → 목록 복귀 | 뷰어 오픈 상태 | 1. `#closeViewerBtn` 클릭 2. 오버레이 확인 | `aria-hidden="true"`, 그리드 표시 | AI Browser |
+| R4 | 검색 기능 | 서버 실행 중 | 1. 검색어 입력 2. 검색 버튼 클릭 3. 결과 확인 | 일치하는 문서 결과 표시 | AI Browser |
+| R5 | 검색 초기화 | 검색 결과 표시 중 | 1. 검색 입력 비움 2. 목록 뷰로 복귀 | 전체 문서 목록 재표시 | AI Browser |
+| R6 | 새로고침 버튼 | 서버 실행 중 | 1. `#refreshBtn` 클릭 2. 상태 메시지 확인 | "로드 중..." → "준비", 그리드 재렌더링 | AI Browser |
 | R7 | 키보드 Enter로 카드 오픈 | 서버 실행 중 | 1. 카드에 Tab으로 포커스 2. Enter 키 입력 | 뷰어 오픈 | 수동 |
 | R8 | Escape로 뷰어 닫기 | 뷰어 오픈 상태 | 1. Escape 키 입력 | 뷰어 닫힘, 포커스 복원 | 수동 |
 | R9 | 스킵 링크 동작 | 페이지 로드 후 | 1. Tab으로 스킵 링크 도달 2. Enter 입력 | 본문 콘텐츠로 포커스 이동 | 수동 |
-| R10 | 뷰어 복사 버튼 | 뷰어 오픈 상태 | 1. `#copyBtn` 클릭 2. 피드백 확인 | "복사됨" 표시, `aria-checked="true"` | agent-browser |
-| R11 | 문서 수 표시 | 서버 실행 중 | 1. 폴더 진입 2. `#docCount` 확인 | 문서 수 텍스트 표시 ("N개 항목") | agent-browser |
-| R12 | 모바일 그리드 레이아웃 | 뷰포트 < 768px | 1. 모바일 뷰포트 설정 2. 그리드 확인 | 단일 컬럼 레이아웃 | agent-browser / 수동 |
-| R13 | 경로 traversal 차단 | 서버 실행 중 | 1. traversal 경로 요청 2. 응답 코드 확인 | HTTP 403 | agent-browser (API 직접 호출) |
-| R14 | 헬스체크 엔드포인트 | 서버 실행 중 | 1. `/api/health` 요청 2. 응답 확인 | `{"status":"ok"}` | agent-browser |
+| R10 | 뷰어 복사 버튼 | 뷰어 오픈 상태 | 1. `#copyBtn` 클릭 2. 피드백 확인 | "복사됨" 표시, `aria-checked="true"` | AI Browser |
+| R11 | 문서 수 표시 | 서버 실행 중 | 1. 폴더 진입 2. `#docCount` 확인 | 문서 수 텍스트 표시 ("N개 항목") | AI Browser |
+| R12 | 모바일 그리드 레이아웃 | 뷰포트 < 768px | 1. 모바일 뷰포트 설정 2. 그리드 확인 | 단일 컬럼 레이아웃 | AI Browser / 수동 |
+| R13 | 경로 traversal 차단 | 서버 실행 중 | 1. traversal 경로 요청 2. 응답 코드 확인 | HTTP 403 | curl (API 직접 호출) |
+| R14 | 헬스체크 엔드포인트 | 서버 실행 중 | 1. `/api/health` 요청 2. 응답 확인 | `{"status":"ok"}` | AI Browser |
 | R15 | aria-expanded 오용 확인 | 앱 오픈 | 1. 카드 요소 검사 2. 속성 확인 | `aria-expanded` 속성 없음 | 수동 |
 
 ---
 
-## 7. 테스트 실행 명령어 요약 (agent-browser)
+## 7. 테스트 실행 명령어 요약 (AI Browser)
 
-```bash
+VS Code 확장 **AI Browser**(`DenysDavydov.tab-browser-ultimate`)의 MCP 도구를 Kilo 에이전트에 연결하여 실행한다 (연결 방법: `AGENTS.md` 0.2절 참조). UI 테스트는 AI Browser 내장 브라우저에서, API 테스트는 curl 등 HTTP 클라이언트로 수행한다.
+
+```
 # 1. 앱 오픈 및 초기 상태 확인
-agent-browser open http://localhost:3000
-agent-browser wait .status 5000
+AI Browser: Show → http://localhost:3000
+browser_snapshot                        # 인터랙티브 요소 확인
+browser_wait_for (text: "준비")          # .status가 "준비"로 바뀔 때까지 대기
 
 # 2. 사이드바 폴더 전환 테스트
-agent-browser click #nav-study
-agent-browser wait #pageTitle 3000
-agent-browser extract #pageTitle textContent
+browser_snapshot                        # #nav-study ref 확인
+browser_click (#nav-study ref)
+browser_wait_for (text: "study/01_skill_claude")
 
 # 3. 문서 뷰어 오픈/닫기 테스트
-agent-browser click .gf-root:first-child
-agent-browser wait #viewerOverlay 5000
-agent-browser snapshot #viewerOverlay
-agent-browser click #closeViewerBtn
-agent-browser wait [aria-hidden="true"] 3000
+snapshot → browser_click (첫 번째 카드 ref)
+browser_wait_for (text: "닫기")
+browser_snapshot                        # 뷰어 오버레이 확인
+browser_click (#closeViewerBtn ref)
+browser_snapshot                        # 뷰어 닫힘 확인
 
 # 4. 검색 테스트
-agent-browser click #searchInput
-agent-browser click #searchBtn
-agent-browser wait [role="alert"] 5000
-agent-browser snapshot #grid
+browser_fill (#searchInput ref, "검색어")
+browser_click (#searchBtn ref)   # 또는 browser_press (key: "Enter")
+browser_wait_for (role: "alert")
+browser_snapshot                        # #grid 결과 확인
 
 # 5. API 헬스체크
-agent-browser open http://localhost:3000/api/health
-agent-browser extract body textContent
+curl http://localhost:3000/api/health   # {"status":"ok",...} 예상
 
 # 6. 스냅샷 비교 (회귀 테스트)
-agent-browser snapshot .layout  # 기준 스냅샷 저장 후 비교
+browser_screenshot                      # 기준 스크린샷 저장 후 비교
 ```
 
 ---

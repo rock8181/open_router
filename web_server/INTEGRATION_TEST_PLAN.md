@@ -1,7 +1,7 @@
 # OpenRouter 학습 문서 뷰어 — 통합 테스트 계획
 
 대상: `web_server` (Express + 정적 프론트엔드)
-테스트 도구: **agent-browser** CLI
+테스트 도구: **AI Browser** (VS Code 확장, VS Code 내장 브라우저)
 테스트 언어: 한국어
 서버 URL: `http://localhost:3000` (기본 포트, `PORT` 환경변수로 변경 가능)
 
@@ -9,20 +9,20 @@
 
 ## 1. 테스트 개요
 
-OpenRouter 학습 문서 뷰어 웹 애플리케이션의 주요 사용자 시나리오를 agent-browser로 검증한다.
+OpenRouter 학습 문서 뷰어 웹 애플리케이션의 주요 사용자 시나리오를 AI Browser MCP 도구로 검증한다.
 
 각 테스트 세션은 별도 브라우저 인스턴스로 실행하며, 세션 간 상태는 공유하지 않는다.
 
-### agent-browser 주요 명령어
+### AI Browser MCP 도구
 
-| 명령어 | 설명 | 예시 |
-|--------|------|------|
-| `agent-browser open <url>` | 지정된 URL을 연다 | `agent-browser open http://localhost:3000` |
-| `agent-browser snapshot -i` | 현재 페이지 DOM 스냅샷을 찍고 요소 인덱스(eN)를 출력한다 | `agent-browser snapshot -i` |
-| `agent-browser click @eN` | 인덱스 N인 요소를 클릭한다 | `agent-browser click @e3` |
-| `agent-browser wait --text "텍스트"` | 지정한 텍스트가 나타날 때까지 기다린다 | `agent-browser wait --text "준비"` |
-| `agent-browser fill @eN "텍스트"` | 인덱스 N인 입력 필드에 텍스트를 입력한다 | `agent-browser fill @e1 "claude"` |
-| `agent-browser press Enter` | Enter 키를 누른다 | `agent-browser press Enter` |
+| MCP 도구 | 설명 | 예시 |
+|----------|------|------|
+| `browser_navigate` | 지정된 URL을 VS Code 내장 브라우저에서 연다 | `browser_navigate (url: "http://localhost:3000")` |
+| `browser_snapshot` | 현재 페이지의 접근성 트리 스냅샷 (요소 ref 반환) | `browser_snapshot` |
+| `browser_click` | 스냅샷 ref의 요소를 클릭한다 | `browser_click (ref: "e3")` |
+| `browser_wait_for` | 텍스트가 나타날 때까지 기다린다 | `browser_wait_for (text: "준비")` |
+| `browser_fill` | 입력 필드에 텍스트를 입력한다 | `browser_fill (ref: "e1", text: "claude")` |
+| `browser_press` | 키보드 키를 누른다 | `browser_press (key: "Enter")` |
 
 ---
 
@@ -51,7 +51,7 @@ OpenRouter 학습 문서 뷰어 웹 애플리케이션의 주요 사용자 시�
 
 **목표**: 애플리케이션이 정상 로드되고, 페이지 제목과 스킵 링크가 화면에 노출되는지 확인한다.
 
-**agent-browser 명령어 예시**
+**AI Browser MCP 도구 예시**
 
 ```bash
 # 서버 시작 (별도 터미널)
@@ -59,10 +59,10 @@ cd C:\work\openrouter\web_server
 npm start
 
 # 테스트 세션 1 실행
-agent-browser open http://localhost:3000
-agent-browser snapshot -i
-agent-browser wait --text "OpenRouter"
-agent-browser wait --text "본문 콘텐츠로 건너뛰기"
+browser_navigate (url: "http://localhost:3000")
+browser_snapshot
+browser_wait_for (text: "OpenRouter")
+browser_wait_for (text: "본문 콘텐츠로 건너뛰기")
 ```
 
 **기대 결과**
@@ -88,18 +88,18 @@ agent-browser wait --text "본문 콘텐츠로 건너뛰기"
 
 **목표**: 사이드바 폴더 버튼 클릭 시 문서 목록과 빵부럼이 올바르게 업데이트되는지 확인한다.
 
-**agent-browser 명령어 예시**
+**AI Browser MCP 도구 예시**
 
 ```bash
-agent-browser open http://localhost:3000
-agent-browser wait --text "준비"
-agent-browser snapshot -i
+browser_navigate (url: "http://localhost:3000")
+browser_wait_for (text: "준비")
+browser_snapshot
 # 사이드바 폴더 버튼 클릭 (예: @e3 = study/01_skill_claude)
-agent-browser click @e3
-agent-browser wait --text "study/01_skill_claude"
-agent-browser snapshot -i
+browser_click (ref: "e3")
+browser_wait_for (text: "study/01_skill_claude")
+browser_snapshot
 # 빵부럼 업데이트 확인
-agent-browser wait --text "study/01_skill_claude > "
+browser_wait_for (text: "study/01_skill_claude > ")
 ```
 
 **기대 결과**
@@ -113,7 +113,7 @@ agent-browser wait --text "study/01_skill_claude > "
 
 | 항목 | 합격 기준 |
 |------|-----------|
-| 폴더 클릭 | `agent-browser click @eN`로 사이드바 폴더 버튼 클릭 성공 |
+| 폴더 클릭 | `browser_click (ref: "eN")`로 사이드바 폴더 버튼 클릭 성공 |
 | 빵부럼 변경 | 스냅샷에 새로운 폴더 경로 포함 (`> ` 구분자) |
 | 목록 렌더링 | 그리드에 카드 하나 이상 노출 |
 | 상태 | 상태 텍스트가 `준비`로 변경 |
@@ -126,18 +126,18 @@ agent-browser wait --text "study/01_skill_claude > "
 
 **목표**: 문서 카드를 클릭하면 문서 뷰어 오버레이가 열리고 내용이 올바르게 표시되는지 확인한다.
 
-**agent-browser 명령어 예시**
+**AI Browser MCP 도구 예시**
 
 ```bash
-agent-browser open http://localhost:3000
-agent-browser wait --text "준비"
-agent-browser snapshot -i
+browser_navigate (url: "http://localhost:3000")
+browser_wait_for (text: "준비")
+browser_snapshot
 # 문서 카드 클릭 (예: @e5)
-agent-browser click @e5
-agent-browser wait --text "닫기"
-agent-browser snapshot -i
+browser_click (ref: "e5")
+browser_wait_for (text: "닫기")
+browser_snapshot
 # 뷰어 콘텐츠 확인
-agent-browser wait --text "OpenRouter"
+browser_wait_for (text: "OpenRouter")
 ```
 
 **기대 결과**
@@ -164,20 +164,20 @@ agent-browser wait --text "OpenRouter"
 
 **목표**: 뷰어를 닫았을 때 이전에 포커스된 요소로 포커스가 복원되는지 확인한다.
 
-**agent-browser 명령어 예시**
+**AI Browser MCP 도구 예시**
 
 ```bash
-agent-browser open http://localhost:3000
-agent-browser wait --text "준비"
-agent-browser snapshot -i
+browser_navigate (url: "http://localhost:3000")
+browser_wait_for (text: "준비")
+browser_snapshot
 # 문서 카드에 포커스 후 뷰어 오픈
-agent-browser click @e5
-agent-browser wait --text "닫기"
-agent-browser snapshot -i
+browser_click (ref: "e5")
+browser_wait_for (text: "닫기")
+browser_snapshot
 # 뷰어 닫기 버튼 클릭
-agent-browser click @eN  # @eN = 닫기 버튼
-agent-browser wait --text "준비"
-agent-browser snapshot -i
+browser_click (ref: "eN")  # @eN = 닫기 버튼
+browser_wait_for (text: "준비")
+browser_snapshot
 # 포커스 복원 확인 (스냅샷에서 activeElement 확인)
 ```
 
@@ -204,21 +204,21 @@ agent-browser snapshot -i
 
 **목표**: 검색 입력 필드에 단어를 입력하고 검색 실행 시 검색 결과가 표시되는지 확인한다.
 
-**agent-browser 명령어 예시**
+**AI Browser MCP 도구 예시**
 
 ```bash
-agent-browser open http://localhost:3000
-agent-browser wait --text "준비"
-agent-browser snapshot -i
+browser_navigate (url: "http://localhost:3000")
+browser_wait_for (text: "준비")
+browser_snapshot
 # 검색 입력 필드에 텍스트 입력 (예: @e4 = searchInput)
-agent-browser fill @e4 "claude"
-agent-browser press Enter
+browser_fill (ref: "e4", text: "claude")
+browser_press (key: "Enter")
 # 또는 검색 버튼 클릭
-# agent-browser click @e5  # 검색 버튼
-agent-browser wait --text "검색 결과"
-agent-browser snapshot -i
+# browser_click (ref: "e5")  # 검색 버튼
+browser_wait_for (text: "검색 결과")
+browser_snapshot
 # 결과 카드 확인
-agent-browser wait --text "claude"
+browser_wait_for (text: "claude")
 ```
 
 **기대 결과**
@@ -233,7 +233,7 @@ agent-browser wait --text "claude"
 
 | 항목 | 합격 기준 |
 |------|-----------|
-| 검색 입력 | `agent-browser fill @eN "claude"` 성공 |
+| 검색 입력 | `browser_fill (ref: "eN", text: "claude")` 성공 |
 | 검색 실행 | Enter 또는 검색 버튼으로 검색 트리거 |
 | 제목 변경 | 페이지 제목에 `검색: "claude"` 포함 |
 | 결과 노출 | 그리드에 검색 결과 카드 하나 이상 |
@@ -247,24 +247,24 @@ agent-browser wait --text "claude"
 
 **목표**: 마우스 없이 키보드만으로 탐색·문서 열기·뷰어 닫기가 가능한지 확인한다.
 
-**agent-browser 명령어 예시**
+**AI Browser MCP 도구 예시**
 
 ```bash
-agent-browser open http://localhost:3000
-agent-browser wait --text "준비"
+browser_navigate (url: "http://localhost:3000")
+browser_wait_for (text: "준비")
 # 사이드바 폴더로 Tab 이동
-agent-browser press Tab
-agent-browser snapshot -i
+browser_press (key: "Tab")
+browser_snapshot
 # Enter로 폴더 열기
-agent-browser press Enter
-agent-browser wait --text "준비"
+browser_press (key: "Enter")
+browser_wait_for (text: "준비")
 # 문서 카드로 Tab 이동 후 Enter로 뷰어 오픈
-agent-browser press Tab
-agent-browser press Enter
-agent-browser wait --text "닫기"
+browser_press (key: "Tab")
+browser_press (key: "Enter")
+browser_wait_for (text: "닫기")
 # Escape로 뷰어 닫기
-agent-browser press Escape
-agent-browser wait --text "준비"
+browser_press (key: "Escape")
+browser_wait_for (text: "준비")
 ```
 
 **기대 결과**
@@ -293,17 +293,17 @@ agent-browser wait --text "준비"
 
 > 해당 UI 요소가 구현되지 않은 경우 이 세션은 스킵하고 "기능 미구현"으로 기록한다.
 
-**agent-browser 명령어 예시**
+**AI Browser MCP 도구 예시**
 
 ```bash
-agent-browser open http://localhost:3000
-agent-browser wait --text "준비"
-agent-browser snapshot -i
+browser_navigate (url: "http://localhost:3000")
+browser_wait_for (text: "준비")
+browser_snapshot
 # 테마 토글 버튼 클릭 (예: @eN)
-agent-browser click @eN
-agent-browser snapshot -i
+browser_click (ref: "eN")
+browser_snapshot
 # 다크 모드 클래스/속성 확인 (예: [data-theme="dark"] 또는 .dark)
-agent-browser wait --text "다크"  # 또는 다크 모드 관련 텍스트
+browser_wait_for (text: "다크")  # 또는 다크 모드 관련 텍스트
 ```
 
 **기대 결과**
@@ -332,21 +332,21 @@ agent-browser wait --text "다크"  # 또는 다크 모드 관련 텍스트
 
 > 페이지네이션이 구현되지 않은 경우 이 세션은 스킵하고 "기능 미구현"으로 기록한다.
 
-**agent-browser 명령어 예시**
+**AI Browser MCP 도구 예시**
 
 ```bash
-agent-browser open http://localhost:3000
-agent-browser wait --text "준비"
-agent-browser snapshot -i
+browser_navigate (url: "http://localhost:3000")
+browser_wait_for (text: "준비")
+browser_snapshot
 # 정렬 버튼 클릭 (예: 이름/날짜/크기 정렬)
-agent-browser click @eN
-agent-browser wait --text "준비"
-agent-browser snapshot -i
+browser_click (ref: "eN")
+browser_wait_for (text: "준비")
+browser_snapshot
 # 정렬 순서 확인 (카드 순서 변경)
 # 페이지네이션 버튼 클릭 (예: 다음 페이지)
-agent-browser click @eM
-agent-browser wait --text "준비"
-agent-browser snapshot -i
+browser_click (ref: "eM")
+browser_wait_for (text: "준비")
+browser_snapshot
 ```
 
 **기대 결과**
@@ -375,20 +375,20 @@ agent-browser snapshot -i
 
 > 스타 기능이 구현되지 않은 경우 이 세션은 스킵하고 "기능 미구현"으로 기록한다.
 
-**agent-browser 명령어 예시**
+**AI Browser MCP 도구 예시**
 
 ```bash
-agent-browser open http://localhost:3000
-agent-browser wait --text "준비"
-agent-browser snapshot -i
+browser_navigate (url: "http://localhost:3000")
+browser_wait_for (text: "준비")
+browser_snapshot
 # 문서 카드의 스타 버튼 클릭 (예: @eN)
-agent-browser click @eN
-agent-browser snapshot -i
+browser_click (ref: "eN")
+browser_snapshot
 # 스타 추가 상태 확인 (예: aria-checked="true" 또는 스타 채움 아이콘)
-agent-browser wait --text "추가"  # 또는 스타 관련 상태 텍스트
+browser_wait_for (text: "추가")  # 또는 스타 관련 상태 텍스트
 # 다시 클릭하여 제거
-agent-browser click @eN
-agent-browser snapshot -i
+browser_click (ref: "eN")
+browser_snapshot
 ```
 
 **기대 결과**
@@ -417,18 +417,18 @@ agent-browser snapshot -i
 
 > 내보내기 기능이 구현되지 않은 경우 이 세션은 스킵하고 "기능 미구현"으로 기록한다.
 
-**agent-browser 명령어 예시**
+**AI Browser MCP 도구 예시**
 
 ```bash
-agent-browser open http://localhost:3000
-agent-browser wait --text "준비"
-agent-browser snapshot -i
+browser_navigate (url: "http://localhost:3000")
+browser_wait_for (text: "준비")
+browser_snapshot
 # 내보내기 버튼 클릭 (예: @eN)
-agent-browser click @eN
+browser_click (ref: "eN")
 # 내보내기 형식 선택 (CSV/JSON) 후 다운로드
-agent-browser click @eM  # CSV 내보내기 또는 JSON 내보내기
-agent-browser wait --text "다운로드"  # 또는 내보내기 완료 텍스트
-agent-browser snapshot -i
+browser_click (ref: "eM")  # CSV 내보내기 또는 JSON 내보내기
+browser_wait_for (text: "다운로드")  # 또는 내보내기 완료 텍스트
+browser_snapshot
 ```
 
 **기대 결과**
@@ -461,9 +461,9 @@ cd C:\work\openrouter\web_server
 npm start
 
 # 2. 각 세션 실행 (별도 터미널 또는 순차 실행)
-agent-browser open http://localhost:3000
-agent-browser snapshot -i
-agent-browser wait --text "준비"
+browser_navigate (url: "http://localhost:3000")
+browser_snapshot
+browser_wait_for (text: "준비")
 # ... (위 세션별 명령어 순차 실행)
 ```
 
@@ -477,14 +477,14 @@ agent-browser wait --text "준비"
 | Node.js | `node -v` 확인 |
 | 서버 실행 | `cd web_server && npm start` |
 | 서버 URL | `http://localhost:3000` |
-| 테스트 도구 | agent-browser CLI |
-| 브라우저 | agent-browser 기본 내장 브라우저 |
+| 테스트 도구 | AI Browser 확장 (VS Code 내장 브라우저) |
+| 브라우저 | VS Code 내장 브라우저 (AI Browser 확장) |
 
 **실행 전 확인 사항**
 
 1. `C:\work\openrouter\web_server` 디렉터리에 `package.json` 및 `node_modules` 존재
 2. `npm start`로 서버가 `http://localhost:3000`에 기동되는지 확인
-3. `agent-browser` CLI가 설치되고 PATH에 등록되어 있는지 확인
+3. VS Code에 AI Browser 확장이 설치되고 `AI Browser: Show`가 동작하는지 확인 (AGENTS.md 0장 참조)
 4. 테스트 대상 문서(`open_router/doc`, `study/01_skill_claude`)가 존재하여 목록이 비어 있지 않은지 확인
 
 ---

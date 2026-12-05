@@ -694,5 +694,17 @@
     "documentPath": "README.md",
     "accessedAt": "2026-11-29T17:32:18.194Z",
     "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "ce5bc664-8f48-49f9-8bd7-00ba86be7a0e",
+    "documentPath": "ai-claude/claude-code-setup.md",
+    "accessedAt": "2026-11-30T02:45:11.007Z",
+    "userAgent": "curl/8.21.0"
+  },
+  {
+    "id": "51ee178e-3225-41f4-bb26-80ca618d1be8",
+    "documentPath": "analysis/overview.md",
+    "accessedAt": "2026-11-30T02:47:53.270Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
   }
 ]

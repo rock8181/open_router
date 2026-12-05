@@ -70,17 +70,24 @@ UI: Next.js 14 + React 18 + Tailwind CSS + Glass Folder Cards 컴포넌트 (`app
 
 ---
 
-## 2. agent-browser 테스트 시나리오
+## 2. AI Browser (VS Code 내장 브라우저) 테스트 시나리오
 
-아래 명령어는 agent-browser 인터페이스를 사용한 UI 테스트 시나리오입니다.
+VS Code 확장 **AI Browser**(`DenysDavydov.tab-browser-ultimate`)가 제공하는 내장 브라우저와 MCP 도구를 사용한다.
+Kilo에 연결된 AI Browser MCP 도구(`browser_navigate`, `browser_snapshot`, `browser_click`, `browser_fill`, `browser_wait_for` 등)로 시나리오를 실행한다. 연결 방법은 `AGENTS.md` 0.2절 참조.
+
+사전 준비:
+
+1. `npm start` (또는 `node server.js`)로 개발 서버 실행
+2. Command Palette → `AI Browser: Show` → `http://localhost:3000` 입력
+3. Kilo에게 "AI Browser로 http://localhost:3000 열고 ... 검증해줘"라고 요청
 
 ### 2.1 앱 오픈 및 초기 상태 확인
 
 ```
-agent-browser open http://localhost:3000
-agent-browser wait main 5000
-agent-browser snapshot main
-agent-browser extract h1.sr-only textContent  # "Glass Folder Cards Demo" (sr-only)
+AI Browser: Show → http://localhost:3000
+browser_snapshot                       # 인터랙티브 요소 확인
+browser_wait_for (text: "Glass")        # 콘텐츠 로딩 대기
+browser_snapshot                        # 3개 GlassFolder 카드 표시 확인
 ```
 
 예상 결과: 3개의 GlassFolder 카드 ("My Files", "Archives", "Personal Documents")가 그리드에 표시됨
@@ -88,130 +95,62 @@ agent-browser extract h1.sr-only textContent  # "Glass Folder Cards Demo" (sr-on
 ### 2.2 폴더 열기/닫기 (My Files)
 
 ```
-agent-browser open http://localhost:3000
-
-# 첫 번째 폴더("My Files") 클릭
-agent-browser click [aria-label*="Open My Files"]:first-child
-# 또는 .gf-root:first-child 클릭
-
-# 폴더 오픈 상태 대기
-agent-browser wait [data-open] 3000
-
-# 스냅샷: 폴더 오픈 상태
-agent-browser snapshot .gf-root:first-child
-
-# 파일 시트 클릭 (첫 번째 파일)
-agent-browser click .gf-root:first-child .gf-sheet:first-child
-
-# 폴더 닫기 (다시 클릭 또는 Escape)
-agent-browser click [aria-label*="Close My Files"]:first-child
-
-# 스냅샷: 폴더 닫힘 상태
-agent-browser snapshot .gf-root:first-child
+snapshot → browser_click (첫 번째 폴더 ref)
+browser_wait_for (attr: data-open)
+browser_snapshot → 폴더 오픈 상태 확인
+snapshot → browser_click (첫 번째 파일 시트 ref)
+browser_click (폴더 닫기 버튼 ref)  또는  browser_press (Escape)
+browser_snapshot → 폴더 닫힘 확인
 ```
 
 ### 2.3 더보기 메뉴 (Archives 폴더)
 
 ```
-agent-browser open http://localhost:3000
-
-# 두 번째 폴더("Archives")의 더보기 버튼 클릭
-agent-browser click .gf-root:nth-child(2) .gf-key--more
-
-# 메뉴 오픈 대기
-agent-browser wait [role="menu"][data-open] 3000
-
-# 스냅샷: 메뉴 오픈 상태
-agent-browser snapshot .gf-root:nth-child(2) .gf-menu
-
-# 메뉴 항목 클릭 ("Rename")
-agent-browser click [role="menuitem"]:first-child
-
-# 메뉴 닫힘 확인
-agent-browser wait [role="menu"]:not([data-open]) 3000
+snapshot → browser_click (두 번째 폴더의 더보기 버튼 ref)
+browser_wait_for (role: menu 열림)
+browser_snapshot → 메뉴 오픈 상태 확인
+browser_click (첫 번째 메뉴 항목 ref, 예: "Rename")
+browser_wait_for (role: menu 닫힘)
 ```
 
 ### 2.4 새 파일 추가 (My Files 폴더, action="add")
 
 ```
-agent-browser open http://localhost:3000
-
-# 첫 번째 폴더("My Files")의 추가 버튼(`+`) 클릭
-agent-browser click .gf-root:first-child .gf-key--add
-
-# 새 파일 추가 대기 (애니메이션 + 상태 업데이트)
-agent-browser wait .gf-sheet--drop 3000
-
-# 스냅샷: 파일 추가 후
-agent-browser snapshot .gf-root:first-child
-
-# 파일 수 증가 확인 (metaLine)
-agent-browser extract .gf-root:first-child .gf-meta textContent
+snapshot → browser_click (첫 번째 폴더의 추가 버튼 `+` ref)
+browser_wait_for (text: 새 파일 추가 애니메이션 완료)
+browser_snapshot → 파일 추가 후 상태 확인
+browser_text → .gf-meta 텍스트에서 파일 수 증가 확인
 ```
 
-### 2.5 키보드 네비게이션 (수동/agent-browser 조합)
+### 2.5 키보드 네비게이션
 
 ```
-agent-browser open http://localhost:3000
-
-# 폴더에 Tab으로 포커스 이동 (agent-browser는 키보드 이벤트 시뮬레이션 지원 시)
-# agent-browser keypress Tab  # 환경에 따라 다름
-
-# Enter로 폴더 열기
-# agent-browser keypress Enter
-
-# Escape로 폴더 닫기
-# agent-browser keypress Escape
-
-# 스냅샷으로 상태 확인
-agent-browser snapshot main
+browser_press (Tab)                    # 폴더로 포커스 이동
+browser_press (Enter)                  # 폴더 열기
+browser_press (Escape)                 # 폴더 닫기
+browser_snapshot                       # 상태 확인
 ```
 
 ### 2.6 캔버스 아트워크 로딩
 
 ```
-agent-browser open http://localhost:3000
-
-# 아트워크 캔버스 로딩 대기 (data-ready 속성)
-agent-browser wait canvas[data-ready] 10000
-
-# 스냅샷: 아트워크 로드 완료
-agent-browser snapshot .gf-art
-
-# 캔버스에 픽셀이 그려졌는지 확인
-agent-browser extract canvas.gf-art[data-ready] width
-agent-browser extract canvas.gf-art[data-ready] height
+AI Browser: Show → http://localhost:3000
+browser_wait_for (canvas[data-ready])
+browser_snapshot → 아트워크 로드 완료 확인
 ```
 
 ### 2.7 인터랙션 조합 시나리오
 
 ```
-agent-browser open http://localhost:3000
-
-# 1. 폴더 열기
-agent-browser click .gf-root:first-child
-agent-browser wait [data-open] 3000
-
-# 2. 파일 선택
-agent-browser click .gf-root:first-child .gf-sheet:first-child
-
-# 3. 폴더 닫기
-agent-browser click [aria-label*="Close"]:first-child
-
-# 4. 더보기 메뉴 오픈
-agent-browser click .gf-root:first-child .gf-key--more
-agent-browser wait [role="menu"][data-open] 3000
-
-# 5. 메뉴 항목 선택 후 닫힘 확인
-agent-browser click [role="menuitem"]:nth-child(2)
-agent-browser wait [role="menu"]:not([data-open]) 3000
-
-# 6. 최종 상태 스냅샷
-agent-browser snapshot main
+1. snapshot → browser_click (첫 번째 폴더 ref)   # 폴더 열기
+2. browser_click (첫 번째 파일 ref)               # 파일 선택
+3. browser_click (폴더 닫기 버튼 ref)             # 폴더 닫기
+4. browser_click (더보기 버튼 ref)                # 더보기 메뉴 오픈
+5. browser_click (두 번째 메뉴 항목 ref)          # 메뉴 항목 선택
+6. browser_snapshot                            # 최종 상태 확인
 ```
 
 ---
-
 ## 3. 브라우저 호환성 매트릭스
 
 | 브라우저 | 버전 | OS | 폴더 열기/닫기 | 파일 시트 클릭 | 더보기 메뉴 | 새 파일 추가 | 캔버스 아트워크 | 키보드 네비 | 스크린 리더 | 비고 |
@@ -249,13 +188,13 @@ agent-browser snapshot main
 | P8 | Lighthouse 접근성 점수 | ≥ 90 | Lighthouse 감사 | QA |
 | P9 | Lighthouse 성능 점수 | ≥ 90 | Lighthouse 감사 | QA |
 
-**agent-browser 성능 측정 예시:**
+**성능 측정 예시:**
 
 ```
-agent-browser open http://localhost:3000
-agent-browser wait main 5000
-agent-browser snapshot main  # 로드 완료 시점 기록
-agent-browser wait canvas[data-ready] 10000  # 모든 캔버스 로드 대기
+# VS Code 내장 브라우저(AI Browser)에서 대상 페이지 열기 후
+# 브라우저 DevTools → Performance 패널에서 녹화
+# 또는 curl로 API 응답 시간 측정
+curl -w "time_total=%{time_total}\n" -o /dev/null -s "http://localhost:3000/api/documents?root=study&dir="
 ```
 
 ---
@@ -275,16 +214,14 @@ agent-browser wait canvas[data-ready] 10000  # 모든 캔버스 로드 대기
 | E9 | 파일이 0개인 폴더 | `files={[]}` | 빈 폴더 표시, 키 버튼만 작동 | QA |
 | E10 | `appearDelay` 매우 큰 값 | `appearDelay={5000}` | 폴더 입장이 지연되어 표시 | QA |
 
-**agent-browser 오류 테스트 예시:**
+**오류 테스트 예시:**
 
 ```
 # 헬스체크 (Next.js 기본)
-agent-browser open http://localhost:3000
-agent-browser wait main 5000
+curl -s -o /dev/null -w "%{http_code}\n" http://localhost:3000
 
 # 잘못된 경로 (404)
-agent-browser open http://localhost:3000/nonexistent
-agent-browser extract body textContent  # Next.js 404 페이지 예상
+curl -s -o /dev/null -w "%{http_code}\n" http://localhost:3000/nonexistent  # 404 예상
 ```
 
 ---
@@ -293,58 +230,57 @@ agent-browser extract body textContent  # Next.js 404 페이지 예상
 
 | ID | 테스트 케이스 | 사전 조건 | 실행 단계 | 예상 결과 | 자동화 여부 |
 |----|--------------|-----------|-----------|-----------|-------------|
-| R1 | 폴더 열기/닫기 토글 | 서버 실행 중 | 1. 앱 오픈 2. 폴더 히트 클릭 3. `data-open` 확인 4. 다시 클릭 | 폴더 상태 전환 (`data-open` 추가/제거) | agent-browser |
-| R2 | 파일 시트 선택 | 폴더 오픈 상태 | 1. 폴더 열기 2. 파일 시트 클릭 3. `onFileSelect` 확인 | 파일 선택 이벤트 발생 | agent-browser / 수동 |
-| R3 | 새 파일 추가 | `action="add"` 폴더 | 1. `+` 버튼 클릭 2. 파일 추가 대기 | 새 시트 추가, 카운트 증가 | agent-browser |
-| R4 | 더보기 메뉴 오픈/닫기 | `action="more"` 폴더 | 1. `···` 버튼 클릭 2. 메뉴 항목 클릭 | 메뉴 표시 → 선택 후 닫힘 | agent-browser |
+| R1 | 폴더 열기/닫기 토글 | 서버 실행 중 | 1. 앱 오픈 2. 폴더 히트 클릭 3. `data-open` 확인 4. 다시 클릭 | 폴더 상태 전환 (`data-open` 추가/제거) | AI Browser |
+| R2 | 파일 시트 선택 | 폴더 오픈 상태 | 1. 폴더 열기 2. 파일 시트 클릭 3. `onFileSelect` 확인 | 파일 선택 이벤트 발생 | AI Browser / 수동 |
+| R3 | 새 파일 추가 | `action="add"` 폴더 | 1. `+` 버튼 클릭 2. 파일 추가 대기 | 새 시트 추가, 카운트 증가 | AI Browser |
+| R4 | 더보기 메뉴 오픈/닫기 | `action="more"` 폴더 | 1. `···` 버튼 클릭 2. 메뉴 항목 클릭 | 메뉴 표시 → 선택 후 닫힘 | AI Browser |
 | R5 | 메뉴 키보드 탐색 | 메뉴 오픈 상태 | 1. ArrowDown으로 이동 2. Enter로 선택 | 항목 간 포커스 이동, 선택 실행 | 수동 |
 | R6 | Escape로 폴더/메뉴 닫기 | 폴더 오픈 또는 메뉴 오픈 | 1. Escape 키 입력 | 닫힘, 포커스 복원 | 수동 |
-| R7 | 외부 클릭으로 닫기 | 폴더 오픈 상태 | 1. 폴더 외부 클릭 | 폴더 닫힘 | 수동 / agent-browser |
-| R8 | 캔버스 아트워크 로딩 | 서버 실행 중 | 1. 앱 오픈 2. `canvas[data-ready]` 확인 | 모든 캔버스에 `data-ready` 속성 | agent-browser |
-| R9 | 그리드 레이아웃 (1/2/3열) | 뷰포트 크기 변경 | 1. 모바일 → 태블릿 → 데스크톱 뷰포트 전환 | 각각 1/2/3컬럼 그리드 | agent-browser / 수동 |
-| R10 | `aria-expanded` 상태 변경 | 폴더 오픈/닫기 | 1. 폴더 히트 요소 검사 2. 상태 확인 | `aria-expanded="true/false"` 정확 | agent-browser |
-| R11 | `aria-haspopup="menu"` | 더보기 버튼 | 1. `gf-key--more` 요소 검사 | `aria-haspopup="menu"` 속성 존재 | agent-browser |
-| R12 | `role="menuitem"` | 메뉴 항목 | 1. 메뉴 오픈 2. 항목 요소 검사 | `role="menuitem"` 존재 | agent-browser |
-| R13 | 파일 `role="listitem"` | 폴더 내용물 | 1. 폴더 오픈 2. 시트 요소 검사 | `role="listitem"` 존재 | agent-browser |
+| R7 | 외부 클릭으로 닫기 | 폴더 오픈 상태 | 1. 폴더 외부 클릭 | 폴더 닫힘 | 수동 / AI Browser |
+| R8 | 캔버스 아트워크 로딩 | 서버 실행 중 | 1. 앱 오픈 2. `canvas[data-ready]` 확인 | 모든 캔버스에 `data-ready` 속성 | AI Browser |
+| R9 | 그리드 레이아웃 (1/2/3열) | 뷰포트 크기 변경 | 1. 모바일 → 태블릿 → 데스크톱 뷰포트 전환 | 각각 1/2/3컬럼 그리드 | AI Browser / 수동 |
+| R10 | `aria-expanded` 상태 변경 | 폴더 오픈/닫기 | 1. 폴더 히트 요소 검사 2. 상태 확인 | `aria-expanded="true/false"` 정확 | AI Browser |
+| R11 | `aria-haspopup="menu"` | 더보기 버튼 | 1. `gf-key--more` 요소 검사 | `aria-haspopup="menu"` 속성 존재 | AI Browser |
+| R12 | `role="menuitem"` | 메뉴 항목 | 1. 메뉴 오픈 2. 항목 요소 검사 | `role="menuitem"` 존재 | AI Browser |
+| R13 | 파일 `role="listitem"` | 폴더 내용물 | 1. 폴더 오픈 2. 시트 요소 검사 | `role="listitem"` 존재 | AI Browser |
 | R14 | 포커스 복원 (폴더 닫기) | 폴더 오픈 상태 | 1. 폴더 닫기 2. 포커스 요소 확인 | 히트 영역(`gf-hit`)으로 포커스 복원 | 수동 |
 | R15 | 포커스 복원 (메뉴 닫기) | 메뉴 오픈 상태 | 1. 메뉴 항목 선택 2. 포커스 확인 | 키 버튼(`gf-key`)으로 포커스 복원 | 수동 |
 
 ---
 
-## 7. 테스트 실행 명령어 요약 (agent-browser)
+## 7. 테스트 실행 명령어 요약 (AI Browser)
 
-```bash
+VS Code 확장 **AI Browser**(`DenysDavydov.tab-browser-ultimate`)의 MCP 도구를 Kilo 에이전트에 연결하여 실행한다 (연결 방법: `AGENTS.md` 0.2절 참조). UI 테스트는 AI Browser 내장 브라우저에서, API 테스트는 curl 등 HTTP 클라이언트로 수행한다.
+
+```
 # 1. 앱 오픈 및 초기 상태 확인
-agent-browser open http://localhost:3000
-agent-browser wait main 5000
-agent-browser snapshot main
+AI Browser: Show → http://localhost:3000
+browser_snapshot                        # 인터랙티브 요소 확인
+browser_wait_for (text: "Glass")
 
 # 2. 폴더 열기/닫기 (첫 번째 폴더)
-agent-browser click .gf-root:first-child
-agent-browser wait [data-open] 3000
-agent-browser snapshot .gf-root:first-child
-agent-browser click [aria-label*="Close"]:first-child
+snapshot → browser_click (첫 번째 폴더 ref)
+browser_wait_for (attr: data-open)
+browser_click (폴더 닫기 버튼 ref)
 
 # 3. 파일 선택
-agent-browser click .gf-root:first-child .gf-sheet:first-child
+browser_click (첫 번째 파일 시트 ref)
 
 # 4. 더보기 메뉴 (두 번째 폴더)
-agent-browser click .gf-root:nth-child(2) .gf-key--more
-agent-browser wait [role="menu"][data-open] 3000
-agent-browser snapshot .gf-root:nth-child(2) .gf-menu
-agent-browser click [role="menuitem"]:first-child
+browser_click (두 번째 폴더의 더보기 버튼 ref)
+browser_wait_for (role: "menu")
+browser_click (첫 번째 메뉴 항목 ref)
 
 # 5. 새 파일 추가 (첫 번째 폴더)
-agent-browser click .gf-root:first-child .gf-key--add
-agent-browser wait .gf-sheet--drop 3000
-agent-browser snapshot .gf-root:first-child
+browser_click (첫 번째 폴더의 + 버튼 ref)
+browser_wait_for (text: 새 파일 추가 애니메이션 완료)
+browser_snapshot                        # 파일 추가 후 상태 확인
 
 # 6. 캔버스 아트워크 로딩 확인
-agent-browser wait canvas[data-ready] 10000
-agent-browser extract canvas.gf-art[data-ready] width
+browser_wait_for (canvas[data-ready])
 
-# 7. 스냅샷 비교 (회귀 테스트)
-agent-browser snapshot main  # 기준 스냅샷 저장 후 비교
+# 7. 스크린샷 비교 (회귀 테스트)
+browser_screenshot                      # 기준 스크린샷 저장 후 비교
 ```
 
 ---

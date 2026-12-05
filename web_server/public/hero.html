@@ -1,70 +1,113 @@
 <!DOCTYPE html>
-<html lang="ko" color-scheme="dark">
+<html lang="ko">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0f172a">
-  <title>OpenRouter — 학습 문서 뷰어</title>
+  <meta name="theme-color" content="#f4f6f8">
+  <meta name="description" content="AI와 OpenRouter 학습 문서를 읽고 진도, 메모, 체크리스트를 기록하는 개인 독서실입니다.">
+  <title>조용한 독서실 · OpenRouter 학습 기록</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="font" href="https://fonts.gstatic.com/s/geistsans/v13/QGY-z_t7JQ6i1lV1jJ1n3Q.woff2" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Sans:wght@400;500;600;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="hero.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script defer src="hero.js"></script>
 </head>
 <body>
-  <a href="#start" class="skip-link">본문 콘텐츠로 건너뛰기</a>
+  <a class="skip-link" href="#main">본문으로 걸어너뛰기</a>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="조용한 독서실 홈">
+      <span class="brand-mark" aria-hidden="true">OR</span>
+      <span class="brand-copy"><strong>조용한 독서실</strong><span>OpenRouter study archive</span></span>
+    </a>
+    <nav class="topnav" aria-label="주요 메뉴">
+      <a href="#workflow">사용 방법</a>
+      <a class="nav-cta" href="/index.html?root=study">학습 문서 열기</a>
+    </nav>
+  </header>
 
-  <main class="hero" id="start">
-    <header class="hero-bar">
-      <div class="brand" aria-label="OpenRouter 브랜드">
-        <svg class="mark" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect width="20" height="20" x="2" y="2" rx="4" stroke="currentColor" stroke-width="2"/>
-          <path d="M12 6v12M6 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-        <span class="name">OpenRouter</span>
+  <main id="main">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow">읽기에서 기억까지, 한 곳에서</p>
+        <h1 id="heroTitle">공부한 페이지가<br>기억으로 남도록.</h1>
+        <p class="hero-lead">흩어진 AI·OpenRouter 마크다운 노트를 찾아 읽고, 완료한 만큼 진도를 채우고, 생각을 메모로 남기는 개인 학습 공간입니다.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="/index.html?root=study">학습 문서 열기</a>
+          <a class="button button-secondary" href="#workflow">어떻게 쓰는지 보기</a>
+        </div>
+        <p class="storage-note">완료 상태·메모·체크리스트는 사용 중인 브라우저에만 저장됩니다.</p>
+        <p class="document-count" id="heroDocCount" aria-live="polite">학습 문서를 불러오는 중입니다.</p>
       </div>
-      <nav class="hero-nav">
-        <a href="/index.html" class="nav-link" aria-label="문서 뷰어 앱 열기">문서 뷰어 열기</a>
-      </nav>
-    </header>
 
-    <section class="hero-wrap">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <h1 class="hero-title" data-reveal>공부하는 대로,<br>정리되는 지식.</h1>
-          <p class="hero-lead" data-reveal>OpenRouter 학습 문서 뷰어에서 마크다운 문서를 읽고, 태그로 찾고, 즐겨찾기로 모아보세요.</p>
-          <div class="hero-actions" data-reveal>
-            <a href="/index.html" class="btn btn-primary">문서 뷰어 시작하기</a>
-            <a href="/doc/index.md" class="btn btn-outline">가이드 보기</a>
-          </div>
+      <div class="reading-desk" aria-label="학습 문서 읽기 화면 미리보기">
+        <div class="desk-topline">
+          <span class="preview-label">읽기 화면 미리보기</span>
+          <span class="preview-status">학습 중</span>
         </div>
-
-        <div class="hero-graph" aria-label="문서 연결 그래프" data-reveal>
-          <div class="graph-card">
-            <div class="graph-header">
-              <h2 class="graph-title">문서 연결망</h2>
-              <p class="graph-sub">루트별 문서 수</p>
+        <article class="reading-sheet">
+          <header class="sheet-header">
+            <div>
+              <p class="sheet-category">AI MEMORY · DOCUMENT</p>
+              <h2>Claude-Mem 분석</h2>
             </div>
-            <div class="graph-wrap">
-              <canvas id="docGraph" role="img" aria-label="문서 연결 도넛 그래프"></canvas>
+            <span class="sheet-progress">68%</span>
+          </header>
+          <div class="sheet-rule"></div>
+          <div class="sheet-layout">
+            <aside class="sheet-toc" aria-label="미리보기 목차">
+              <p>이 문서 안에서</p>
+              <ol>
+                <li class="active">장기 메모리 계층</li>
+                <li>관찰과 요약</li>
+                <li>검색과 주입</li>
+                <li>적용할 점</li>
+              </ol>
+            </aside>
+            <div class="sheet-content">
+              <h3>읽은 내용을 다음 학습으로</h3>
+              <p>문서를 읽는 데서 끝내지 않고, 중요한 문장과 다음에 확인할 점을 바로 기록합니다.</p>
+              <div class="memo-preview">
+                <span>나만의 메모</span>
+                <p>검색 도구보다 저장 시점의 맥락을 먼저 이해하기. 실제 프로젝트에 적용할 때는 메모 보존 주기도 확인할 것.</p>
+              </div>
+              <label class="check-preview"><input type="checkbox" checked tabindex="-1" aria-label="완료된 예시 항목"> 핵심 구조를 직접 설명해 보기</label>
+              <label class="check-preview"><input type="checkbox" tabindex="-1" aria-label="미완료 예시 항목"> 내 문서에 적용할 항목 고르기</label>
             </div>
-            <div class="graph-center">
-              <span class="graph-total" id="graphTotal"><span class="num">0</span></span>
-              <span class="graph-unit">문서</span>
-            </div>
-            <div class="graph-legend" id="graphLegend"></div>
           </div>
-        </div>
+        </article>
+        <div class="desk-caption"><span>목차</span><span>본문</span><span>메모와 체크리스트</span></div>
       </div>
     </section>
 
-    <footer class="hero-foot">
-      <small class="muted">OpenRouter Study Document Viewer &middot; 포트 3000</small>
-    </footer>
+    <section class="workflow" id="workflow" aria-labelledby="workflowTitle">
+      <div class="workflow-intro">
+        <p class="eyebrow">간단한 학습 흐름</p>
+        <h2 id="workflowTitle">다시 읽을수록<br>내 것이 되는 세 단계.</h2>
+      </div>
+      <ol class="workflow-list">
+        <li>
+          <span class="step-number">01</span>
+          <div><h3>필요한 문서를 찾기</h3><p>제목·본문 검색과 태그, 학습 상태 필터로 지금 읽을 노트를 바로 좁힙니다.</p></div>
+        </li>
+        <li>
+          <span class="step-number">02</span>
+          <div><h3>구조를 따라 읽기</h3><p>자동 목차와 편안한 읽기 폭, 코드 복사, 체크리스트로 긴 문서도 차례대로 읽습니다.</p></div>
+        </li>
+        <li>
+          <span class="step-number">03</span>
+          <div><h3>다음 학습을 남기기</h3><p>완료 상태와 메모가 진도율에 즉시 반영되어 다음에는 남은 곳부터 시작합니다.</p></div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="start-panel" aria-labelledby="startTitle">
+      <div><p class="eyebrow">지금 이어서</p><h2 id="startTitle">첫 문서를 열고,<br>한 줄의 메모를 남겨 보세요.</h2></div>
+      <a class="button button-primary" href="/index.html?root=study">조용한 독서실 시작하기</a>
+    </section>
   </main>
 
-  <script src="hero.js"></script>
-  <script src="hero-graph.js"></script>
+  <footer class="footer"><span>OpenRouter Learning Workspace</span><span>읽기 · 진도 · 메모 · 체크리스트</span></footer>
 </body>
 </html>

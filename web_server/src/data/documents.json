@@ -279,8 +279,23 @@
     "createdAt": "2026-11-29T17:32:12.722Z",
     "tags": [],
     "favorite": false,
+    "accessCount": 2,
+    "lastAccessed": "2026-11-30T02:45:11.003Z",
+    "root": "study",
+    "updatedAt": "2026-11-30T02:45:10.996Z"
+  },
+  {
+    "id": "60361262-43bd-4bf4-b5dd-27ba0d502cf5",
+    "name": "overview.md",
+    "path": "analysis/overview.md",
+    "type": "file",
+    "size": 6207,
+    "modifiedAt": "2026-11-29T17:20:52.841Z",
+    "createdAt": "2026-11-30T02:47:53.259Z",
+    "tags": [],
+    "favorite": false,
     "accessCount": 1,
-    "lastAccessed": "2026-11-29T17:32:12.725Z",
+    "lastAccessed": "2026-11-30T02:47:53.263Z",
     "root": "study"
   }
 ]

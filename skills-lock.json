@@ -1,13 +1,6 @@
 {
   "version": 2,
   "skills": {
-    "agent-browser": {
-      "source": "vercel-labs/agent-browser",
-      "commit": "d2dfc782ccdd79d25a9b4f0acced9321789cecb8",
-      "sourceType": "github",
-      "skillPath": "skills/agent-browser/SKILL.md",
-      "computedHash": "a0dfac7503f69bcf529b2660fc79964064c4f179eb65695904ddc45fc0d99d20"
-    },
     "find-skills": {
       "source": "vercel-labs/skills",
       "commit": "57217cf86ba38148a57af9e90d14a4c049558330",
@@ -21,13 +14,6 @@
       "sourceType": "github",
       "skillPath": "skills/frontend-design/SKILL.md",
       "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c"
-    },
-    "ui-review-loop": {
-      "source": "amElnagdy/ui-review-loop",
-      "commit": "de1854621ac067d1cf9a81953813e217061af0c7",
-      "sourceType": "github",
-      "skillPath": "SKILL.md",
-      "computedHash": "39872da3276f1fb158dc539cf717af882b9b19ec36ba074a557bd635bfcdd292"
     },
     "ui-ux-pro-max": {
       "source": "nextlevelbuilder/ui-ux-pro-max-skill",

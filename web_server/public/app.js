@@ -1,39 +1,40 @@
 /* ============================================================
    OpenRouter Learning Workspace — app.js
-   능동적 학습 워크스페이스 (학습 완료 체크, ToC, 메모)
+   능동적 학습 워크스페이스 (학습 완료 체크, ToC, 메모, 검색)
    ============================================================ */
 
 const BASE = '';
 const PAGE_SIZE = 20;
 const RECENT_LIMIT = 10;
 
-/* localStorage keys */
-const LS_COMPLETED = 'workspace:completed';   // { [path]: true }
-const LS_MEMO = 'workspace:memo';             // { [path]: memo text }
+const LS_COMPLETED = 'workspace:completed';
+const LS_MEMO = 'workspace:memo';
 const LS_DARK = 'workspace:darkMode';
 const LS_TAGS = 'workspace:tags';
+const LS_RECENT = 'workspace:recent';
+const LS_CHECKLIST = 'workspace:checklist';
 
 let currentRoot = 'study';
 let currentDir = '';
 let items = [];
 let sortBy = 'name';
 let sortDir = 'asc';
-let viewMode = 'grid';
+let viewMode = 'list';
 let tagFilter = null;
 let statusFilter = 'all';
 let darkMode = false;
-let currentFile = null; // 현재 읽고 있는 문서 경로
+let currentFile = null;
+let searchDebounce = null;
 
 let completed = loadJson(LS_COMPLETED, {});
 let memos = loadJson(LS_MEMO, {});
 let dark = loadJson(LS_DARK, false);
 let tags = loadJson(LS_TAGS, {});
+let recent = loadJson(LS_RECENT, []);
+let checklist = loadJson(LS_CHECKLIST, {});
 
 console.log('[workspace] 초기화 완료', { currentRoot });
 
-/* --------------------------------------------------------------
-   Utils
-   -------------------------------------------------------------- */
 function loadJson(key, def) {
   try {
     const raw = localStorage.getItem(key);
@@ -91,9 +92,19 @@ function getStatusLabel(status) {
   return labels[status] || '미학습';
 }
 
-/* --------------------------------------------------------------
-   DOM Refs
-   -------------------------------------------------------------- */
+function getChecklistKey(root, path) {
+  return `${root}|${path}`;
+}
+
+function getSavedChecklist(key) {
+  return checklist[key] || {};
+}
+
+function saveChecklist(key, value) {
+  checklist[key] = value;
+  saveJson(LS_CHECKLIST, checklist);
+}
+
 const navTree = document.getElementById('navTree');
 const tagList = document.getElementById('tagList');
 const recentList = document.getElementById('recentList');
@@ -122,37 +133,28 @@ const memoTextarea = document.getElementById('memoTextarea');
 const memoSave = document.getElementById('memoSave');
 const memoClear = document.getElementById('memoClear');
 const memoStatus = document.getElementById('memoStatus');
-const aiResult = document.getElementById('aiResult');
-const aiSummarize = document.getElementById('aiSummarize');
-const aiQuiz = document.getElementById('aiQuiz');
 const themeToggleBtn = document.getElementById('themeToggle');
 const shortcutModal = document.getElementById('shortcutModal');
+const searchInput = document.getElementById('searchInput');
+const searchClear = document.getElementById('searchClear');
+const copyDocumentBtn = document.getElementById('copyDocument');
 
-/* --------------------------------------------------------------
-   Theme
-   -------------------------------------------------------------- */
 function setDarkMode(on) {
   darkMode = on;
   document.documentElement.dataset.tone = darkMode ? 'dark' : '';
   saveJson(LS_DARK, darkMode);
-  themeToggleBtn.querySelector('.theme-icon').textContent = darkMode ? '☀️' : '🌙';
-  themeToggleBtn.title = darkMode ? '라이트 모드' : '다크 모드';
+  const symbol = themeToggleBtn?.querySelector('.theme-symbol');
+  if (symbol) symbol.style.color = darkMode ? '#fff' : '#000';
 }
 
-themeToggleBtn.addEventListener('click', () => setDarkMode(!darkMode));
+themeToggleBtn?.addEventListener('click', () => setDarkMode(!darkMode));
 
-/* --------------------------------------------------------------
-   API Helpers
-   -------------------------------------------------------------- */
 async function fetchJson(url) {
   const res = await fetch(`${BASE}${url}`);
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return res.json();
 }
 
-/* --------------------------------------------------------------
-   Progress Calculation
-   -------------------------------------------------------------- */
 function calculateProgress(items) {
   const total = items.length;
   let done = 0;
@@ -172,9 +174,6 @@ function renderProgressBar() {
   overallProgressFill.style.width = percent + '%';
 }
 
-/* --------------------------------------------------------------
-   Render: Sidebar Nav + Progress
-   -------------------------------------------------------------- */
 function renderNavTree() {
   navTree.innerHTML = '';
   const { total, done, percent } = calculateProgress(items);
@@ -184,7 +183,7 @@ function renderNavTree() {
   item.dataset.root = 'study';
   item.dataset.dir = '';
   item.innerHTML = `
-    <span class="nav-icon">📁</span>
+    <span class="nav-icon" aria-hidden="true"></span>
     <span class="nav-label">Study</span>
     <span class="nav-count">${done}/${total}</span>
     <span class="nav-progress">${percent}%</span>
@@ -194,13 +193,9 @@ function renderNavTree() {
   renderProgressBar();
 }
 
-/* --------------------------------------------------------------
-   Render: Tags
-   -------------------------------------------------------------- */
 async function renderTags() {
   try {
     const data = await fetchJson('/api/tags');
-    // 태그를 localStorage에 저장 (영속성)
     const tagMap = {};
     data.tags.forEach(({ tag }) => { tagMap[tag] = true; });
     saveJson(LS_TAGS, tagMap);
@@ -225,11 +220,6 @@ async function renderTags() {
   }
 }
 
-/* --------------------------------------------------------------
-   Render: Recent
-   -------------------------------------------------------------- */
-let recent = loadJson('workspace:recent', []);
-
 function renderRecent() {
   recentList.innerHTML = '';
   recent.slice(0, 5).forEach((item) => {
@@ -241,7 +231,7 @@ function renderRecent() {
       <span>${escapeHtml(item.name)}</span>
     `;
     el.addEventListener('click', () => {
-      loadDocuments(item.root, item.path.replace(/\/[^/]*$/, ''));
+      loadDocuments(item.root, item.path.replace(/\\/[^/]*$/, ''));
       openDocument(item.root, item.path);
     });
     recentList.appendChild(el);
@@ -252,13 +242,10 @@ function addRecent(item) {
   recent = recent.filter((r) => r.path !== item.path);
   recent.unshift(item);
   recent = recent.slice(0, RECENT_LIMIT);
-  saveJson('workspace:recent', recent);
+  saveJson(LS_RECENT, recent);
   renderRecent();
 }
 
-/* --------------------------------------------------------------
-   Render: Document Cards
-   -------------------------------------------------------------- */
 function renderDocuments() {
   docsGrid.innerHTML = '';
   emptyState.hidden = true;
@@ -292,29 +279,27 @@ function renderDocuments() {
   for (let i = 0; i < end; i++) {
     const item = sorted[i];
     const status = getStatus(item.path);
-    const tagHtml = tags[item.path]
-      ? `<span class="doc-tag">#${escapeHtml(tags[item.path])}</span>`
-      : '';
-    const dateHtml = formatDate(item.modifiedAt);
+    const statusClass = `status-${status}`;
+    const statusLabel = getStatusLabel(status);
+    const tagsHtml = (tags[item.path] || []).map(t => `<span class="doc-tag">#${escapeHtml(t)}</span>`).join(' ');
 
     const card = document.createElement('article');
     card.className = 'doc-card';
-    card.setAttribute('role', 'button');
     card.setAttribute('tabindex', '0');
+    card.setAttribute('role', 'button');
     card.setAttribute('aria-label', escapeHtml(item.name));
     card.innerHTML = `
       <div class="doc-card-meta">
-        ${tagHtml}
-        <span class="status-badge status-${status}">${getStatusLabel(status)}</span>
-        <time class="doc-date">${dateHtml}</time>
+        ${tagsHtml ? `<div>${tagsHtml}</div>` : ''}
+        <span class="doc-date">${formatDate(item.modifiedAt)}</span>
       </div>
       <h3 class="doc-title">${escapeHtml(item.name)}</h3>
-      <p class="doc-summary">${escapeHtml(summaryFromContent(item.content || '', 180))}</p>
+      <p class="doc-summary">${summaryFromContent(item.content || item.summary || '')}</p>
       <div class="doc-footer">
-        <span class="doc-root">${escapeHtml(item.root)}</span>
+        <span class="doc-root">${item.root}</span>
+        <span class="status-badge ${statusClass}">${statusLabel}</span>
       </div>
     `;
-
     card.addEventListener('click', () => openDocument(item.root, item.path));
     card.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
@@ -328,367 +313,320 @@ function renderDocuments() {
   docCountNum.textContent = filtered.length;
 }
 
-/* --------------------------------------------------------------
-   Load Documents
-   -------------------------------------------------------------- */
 async function loadDocuments(root, dir, tag) {
   currentRoot = root;
-  currentDir = dir || '';
+  currentDir = dir;
   tagFilter = tag || null;
-
-  docsTitle.textContent = root === 'study' ? 'Study' : root;
-  docCountNum.textContent = '0';
-  docsGrid.innerHTML = '';
-  emptyState.hidden = true;
-
-  // 스켈레톤 표시
-  for (let i = 0; i < 4; i++) {
-    const skel = document.createElement('div');
-    skel.className = 'doc-card';
-    skel.innerHTML = `
-      <div class="doc-card-meta">
-        <span class="skeleton skeleton-title" style="width:40%"></span>
-        <span class="status-badge status-not-started" style="font-size:0.7rem">미학습</span>
-        <time class="skeleton skeleton-text" style="width:30%"></time>
-      </div>
-      <h3 class="skeleton skeleton-title" style="width:70%"></h3>
-      <p class="skeleton skeleton-summary" style="width:100%"></p>
-      <div class="doc-footer">
-        <span class="skeleton skeleton-text" style="width:20%"></span>
-      </div>
-    `;
-    docsGrid.appendChild(skel);
-  }
-
   try {
-    const data = await fetchJson(
-      `/api/documents?root=${encodeURIComponent(root)}&dir=${encodeURIComponent(currentDir)}`
-    );
+    const data = await fetchJson(`/api/documents?root=${encodeURIComponent(root)}&dir=${encodeURIComponent(dir)}`);
     items = data.items || [];
-
-    renderNavTree();
-    renderTags();
-    renderRecent();
     renderDocuments();
-    updateBreadcrumb();
+    renderProgressBar();
+    docsTitle.textContent = root === 'study' ? '학습 문서' : root;
   } catch (e) {
     console.error('[workspace] 문서 로드 실패', e);
     docsGrid.innerHTML = '';
+    emptyState.hidden = false;
     emptyState.querySelector('.empty-title').textContent = '문서를 불러오지 못했습니다.';
     emptyState.querySelector('.empty-desc').textContent = '잠시 후 다시 시도해 주세요.';
-    emptyState.hidden = false;
   }
 }
 
-/* --------------------------------------------------------------
-   Open Document (3-Panel Reader)
-   -------------------------------------------------------------- */
 async function openDocument(root, file) {
-  currentFile = file;
-
   try {
+    currentFile = { root, file };
     const data = await fetchJson(
       `/api/view?root=${encodeURIComponent(root)}&file=${encodeURIComponent(file)}`
     );
 
-    readerTitle.textContent = data.name || file;
+    const key = `${root}|${file}`;
+
+    docsView.hidden = true;
+    docsView.setAttribute('aria-hidden', 'true');
+    readerView.hidden = false;
+    readerView.setAttribute('aria-hidden', 'false');
+
+    readerTitle.textContent = data.name;
+    readerStatusBadge.textContent = getStatusLabel(data.favorite ? 'completed' : getStatus(key));
+    readerStatusBadge.className = `status-badge status-${getStatus(key)}`;
     readerDate.textContent = formatDate(data.modifiedAt);
+    readerToggleComplete.setAttribute('aria-pressed', completed[key] ? 'true' : 'false');
+    readerToggleComplete.classList.toggle('completed', completed[key]);
 
-    const status = getStatus(file);
-    readerStatusBadge.className = `status-badge status-${status}`;
-    readerStatusBadge.textContent = getStatusLabel(status);
+    readerContent.innerHTML = '';
 
-    // 메모 로드
-    const memo = memos[file] || '';
-    memoTextarea.value = memo;
-    memoStatus.textContent = memo ? '저장된 메모가 있습니다.' : '';
+    if (typeof marked !== 'undefined' && typeof DOMPurify !== 'undefined') {
+      readerContent.innerHTML = DOMPurify.sanitize(marked.parse(data.content, { gfm: true }));
+    } else if (typeof marked !== 'undefined') {
+      readerContent.innerHTML = marked.parse(data.content, { gfm: true });
+    } else {
+      readerContent.textContent = data.content;
+    }
 
-    // 본문 렌더링 (marked)
-    readerContent.innerHTML = data.html || `<p>${escapeHtml(data.content || '')}</p>`;
-
-    // 코드 블록에 복사 버튼 추가
-    readerContent.querySelectorAll('pre').forEach((pre) => {
-      const btn = document.createElement('button');
-      btn.className = 'code-copy-btn';
-      btn.type = 'button';
-      btn.textContent = '복사';
-      btn.addEventListener('click', async () => {
-        const code = pre.querySelector('code');
-        if (!code) return;
-        try {
-          await navigator.clipboard.writeText(code.textContent);
-          btn.textContent = '복사됨';
-          setTimeout(() => (btn.textContent = '복사'), 1500);
-        } catch (e) {
-          console.warn('[workspace] 코드 복사 실패', e);
-        }
-      });
-      pre.appendChild(btn);
-    });
-
-    // ToC 생성
     generateToc();
 
-    // 체크리스트 체크박스 상태 복원 및 저장
-    setupChecklistCheckboxes();
+    const checklistKey = getChecklistKey(root, file);
+    const saved = getSavedChecklist(checklistKey);
+    readerContent.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+      const label = cb.closest('label') || cb.parentElement;
+      const text = label?.textContent?.trim() || '';
+      if (saved[text]) cb.checked = true;
+      cb.addEventListener('change', () => {
+        saved[text] = cb.checked;
+        saveChecklist(checklistKey, saved);
+      });
+    });
 
-    // 뷰 모드 전환
-    docsView.style.display = 'none';
-    readerView.style.display = 'flex';
-    readerView.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = '';
+    memoTextarea.value = memos[key] || '';
+    memoStatus.textContent = '';
 
-    addRecent({ name: data.name || file, path: file, root });
+    addRecent({ root, file, name: data.name });
+
+    history.pushState({ root, file }, '', `?root=${encodeURIComponent(root)}&file=${encodeURIComponent(file)}`);
   } catch (e) {
     console.error('[workspace] 문서 열기 실패', e);
   }
 }
 
-/* --------------------------------------------------------------
-   Table of Contents Auto-Generation
-   -------------------------------------------------------------- */
 function generateToc() {
   tocList.innerHTML = '';
   const headings = readerContent.querySelectorAll('h1, h2, h3, h4, h5, h6');
-
-  headings.forEach((heading, index) => {
-    const level = parseInt(heading.tagName.charAt(1), 10);
-    const text = heading.textContent.trim();
-    const id = `toc-${index}`;
-    heading.id = id;
-
+  headings.forEach((h, idx) => {
+    if (!h.id) h.id = `heading-${idx}`;
     const li = document.createElement('li');
-    li.className = `toc-item level-${level}`;
-    li.textContent = text;
-    li.addEventListener('click', () => {
-      heading.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
+    li.className = `toc-item level-${h.tagName.slice(1)}`;
+    li.textContent = h.textContent;
+    li.addEventListener('click', () => h.scrollIntoView({ behavior: 'smooth', block: 'start' }));
     tocList.appendChild(li);
   });
-
-  readerToc.classList.toggle('hidden', headings.length === 0);
-
-  // 스크롤 시 ToC 하이라이트
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          tocList.querySelectorAll('.toc-item').forEach((item) => {
-            item.classList.toggle('active', item.textContent === entry.target.textContent.trim());
-          });
-        }
-      });
-    },
-    { threshold: 0.3, rootMargin: '-100px 0% -70% 0%' }
-  );
-
-  headings.forEach((h) => observer.observe(h));
 }
 
-/* --------------------------------------------------------------
-   체크리스트 체크박스 상태 저장/복원 (localStorage)
-   -------------------------------------------------------------- */
-function setupChecklistCheckboxes() {
-  if (!currentFile) return;
-  const checkboxes = readerContent.querySelectorAll('input[type="checkbox"]');
-  checkboxes.forEach(cb => {
-    cb.disabled = false; // marked.js가 disabled로 렌더링하므로 활성화
-    const key = `checklist:${currentFile}:${cb.id || cb.textContent.trim()}`;
-    const isChecked = completed[key] === true;
-    cb.checked = isChecked;
-    cb.onchange = (e) => {
-      completed[key] = e.target.checked;
-      saveJson(LS_COMPLETED, completed);
-    };
-  });
-}
-
-/* --------------------------------------------------------------
-   학습 완료 토글
-   -------------------------------------------------------------- */
-readerToggleComplete.addEventListener('click', () => {
-  if (!currentFile) return;
-  const newStatus = !completed[currentFile];
-  completed[currentFile] = newStatus;
-  saveJson(LS_COMPLETED, completed);
-
-  const status = getStatus(currentFile);
-  readerStatusBadge.className = `status-badge status-${status}`;
-  readerStatusBadge.textContent = getStatusLabel(status);
-  readerToggleComplete.classList.toggle('completed', status === 'completed');
-  readerToggleComplete.querySelector('.toggle-icon').textContent =
-    status === 'completed' ? '✔' : '⭕';
-  readerToggleComplete.querySelector('.toggle-text').textContent =
-    status === 'completed' ? '학습 완료' : '학습 완료';
-
-  renderDocuments();
-  renderNavTree();
-});
-
-/* --------------------------------------------------------------
-   Memo Save / Clear
-   -------------------------------------------------------------- */
-memoSave.addEventListener('click', () => {
-  if (!currentFile) return;
-  memos[currentFile] = memoTextarea.value;
-  saveJson(LS_MEMO, memos);
-  memoStatus.textContent = '메모가 저장되었습니다.';
-  memoStatus.style.color = 'hsl(var(--color-success))';
-  setTimeout(() => {
-    memoStatus.textContent = '';
-  }, 2000);
-  renderDocuments();
-  renderNavTree();
-});
-
-memoClear.addEventListener('click', () => {
-  if (!currentFile) return;
-  memoTextarea.value = '';
-  delete memos[currentFile];
-  saveJson(LS_MEMO, memos);
-  memoStatus.textContent = '메모가 초기화되었습니다.';
-  memoStatus.style.color = 'hsl(var(--color-text-muted))';
-  setTimeout(() => {
-    memoStatus.textContent = '';
-  }, 2000);
-  renderDocuments();
-  renderNavTree();
-});
-
-memoTextarea.addEventListener('input', () => {
-  if (!currentFile) return;
-  const hasMemo = memoTextarea.value.trim().length > 0;
-  memoStatus.textContent = hasMemo ? '미저장 변경 사항이 있습니다.' : '';
-  memoStatus.style.color = 'hsl(var(--color-warning))';
-});
-
-/* --------------------------------------------------------------
-   AI Features (Stub - OpenRouter API 연동 준비)
-   -------------------------------------------------------------- */
-aiSummarize.addEventListener('click', () => {
-  aiResult.textContent = 'AI 요약 기능은 OpenRouter API 키 설정 후 사용할 수 있습니다.';
-  aiResult.style.background = 'hsl(var(--color-surface-elev))';
-});
-
-aiQuiz.addEventListener('click', () => {
-  aiResult.textContent = '퀴즈 생성 기능은 OpenRouter API 키 설정 후 사용할 수 있습니다.';
-  aiResult.style.background = 'hsl(var(--color-surface-elev))';
-});
-
-/* --------------------------------------------------------------
-   Back to List
-   -------------------------------------------------------------- */
-readerBack.addEventListener('click', () => {
-  readerView.style.display = 'none';
-  docsView.style.display = 'flex';
+readerBack?.addEventListener('click', () => {
+  readerView.hidden = true;
   readerView.setAttribute('aria-hidden', 'true');
+  docsView.hidden = false;
+  docsView.setAttribute('aria-hidden', 'false');
   currentFile = null;
-  readerContent.innerHTML = '';
-  tocList.innerHTML = '';
-  memoTextarea.value = '';
-  memoStatus.textContent = '';
-  renderDocuments();
+  history.pushState({}, '', '?');
 });
 
-/* --------------------------------------------------------------
-   Breadcrumb
-   -------------------------------------------------------------- */
-function updateBreadcrumb() {
-  // Breadcrumb is static in HTML for now
+readerToggleComplete?.addEventListener('click', () => {
+  if (!currentFile) return;
+  const key = `${currentFile.root}|${currentFile.file}`;
+  completed[key] = !completed[key];
+  saveJson(LS_COMPLETED, completed);
+  const status = getStatus(key);
+  readerStatusBadge.textContent = getStatusLabel(status);
+  readerStatusBadge.className = `status-badge status-${status}`;
+  readerToggleComplete.setAttribute('aria-pressed', completed[key] ? 'true' : 'false');
+  readerToggleComplete.classList.toggle('completed', completed[key]);
+  renderProgressBar();
+  renderDocuments();
+  renderNavTree();
+});
+
+memoSave?.addEventListener('click', () => {
+  if (!currentFile) return;
+  const key = `${currentFile.root}|${currentFile.file}`;
+  memos[key] = memoTextarea.value;
+  saveJson(LS_MEMO, memos);
+  memoStatus.textContent = '저장되었습니다.';
+  setTimeout(() => { memoStatus.textContent = ''; }, 2000);
+});
+
+memoClear?.addEventListener('click', () => {
+  if (!currentFile) return;
+  const key = `${currentFile.root}|${currentFile.file}`;
+  memoTextarea.value = '';
+  delete memos[key];
+  saveJson(LS_MEMO, memos);
+  memoStatus.textContent = '초기화되었습니다.';
+  setTimeout(() => { memoStatus.textContent = ''; }, 2000);
+});
+
+memoTextarea?.addEventListener('input', () => {
+  if (!currentFile) return;
+  const key = `${currentFile.root}|${currentFile.file}`;
+  memos[key] = memoTextarea.value;
+  saveJson(LS_MEMO, memos);
+});
+
+async function copyDocument() {
+  if (!currentFile) return;
+  try {
+    const data = await fetchJson(
+      `/api/view?root=${encodeURIComponent(currentFile.root)}&file=${encodeURIComponent(currentFile.file)}`
+    );
+    if (navigator.clipboard) {
+      await navigator.clipboard.writeText(data.content);
+    } else {
+      const textarea = document.createElement('textarea');
+      textarea.value = data.content;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+    }
+    const feedback = document.createElement('div');
+    feedback.className = 'copy-feedback';
+    feedback.textContent = '문서 전체가 복사되었습니다.';
+    document.body.appendChild(feedback);
+    setTimeout(() => feedback.remove(), 2000);
+  } catch (e) {
+    console.error('[workspace] 문서 복사 실패', e);
+  }
 }
 
-/* --------------------------------------------------------------
-   Sort / View Mode
-   -------------------------------------------------------------- */
-sortSelect.addEventListener('change', (e) => {
-  sortBy = e.target.value;
-  renderDocuments();
-});
+copyDocumentBtn?.addEventListener('click', copyDocument);
 
-document.querySelectorAll('.view-btn').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.view-btn').forEach((b) => {
-      b.classList.remove('active');
-      b.setAttribute('aria-pressed', 'false');
+function setupCodeCopy() {
+  readerContent.querySelectorAll('pre').forEach(pre => {
+    if (pre.querySelector('.code-copy-btn')) return;
+    const btn = document.createElement('button');
+    btn.className = 'code-copy-btn';
+    btn.textContent = '복사';
+    btn.setAttribute('type', 'button');
+    btn.setAttribute('aria-label', '코드 복사');
+    btn.addEventListener('click', async () => {
+      const code = pre.querySelector('code');
+      if (!code) return;
+      try {
+        if (navigator.clipboard) {
+          await navigator.clipboard.writeText(code.textContent);
+        } else {
+          const textarea = document.createElement('textarea');
+          textarea.value = code.textContent;
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand('copy');
+          document.body.removeChild(textarea);
+        }
+        btn.textContent = '복사됨';
+        setTimeout(() => { btn.textContent = '복사'; }, 1500);
+      } catch (e) {
+        console.error('[workspace] 코드 복사 실패', e);
+      }
     });
-    btn.classList.add('active');
-    btn.setAttribute('aria-pressed', 'true');
-    viewMode = btn.dataset.view;
-    docsGrid.style.display = viewMode === 'list' ? 'block' : 'grid';
-    docsGrid.style.gridTemplateColumns = viewMode === 'list' ? '1fr' : 'repeat(auto-fill, minmax(300px, 1fr))';
-    docsGrid.style.gap = viewMode === 'list' ? '12px' : '16px';
-    renderDocuments();
+    pre.appendChild(btn);
   });
-});
+}
 
-statusFilterEl.addEventListener('change', (e) => {
-  statusFilter = e.target.value;
-  renderDocuments();
-});
+function copyDocument() {
+  if (!currentFile) return;
+  fetchJson(
+    `/api/view?root=${encodeURIComponent(currentFile.root)}&file=${encodeURIComponent(currentFile.file)}`
+  ).then(data => {
+    if (navigator.clipboard) {
+      return navigator.clipboard.writeText(data.content);
+    }
+    const textarea = document.createElement('textarea');
+    textarea.value = data.content;
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand('copy');
+    document.body.removeChild(textarea);
+  }).then(() => {
+    const feedback = document.createElement('div');
+    feedback.className = 'copy-feedback';
+    feedback.textContent = '문서 전체가 복사되었습니다.';
+    document.body.appendChild(feedback);
+    setTimeout(() => feedback.remove(), 2000);
+  }).catch(e => console.error('[workspace] 문서 복사 실패', e));
+}
 
-/* --------------------------------------------------------------
-   Shortcut Modal
-   -------------------------------------------------------------- */
 function toggleShortcutModal() {
-  const hidden = shortcutModal.getAttribute('aria-hidden') === 'true';
-  shortcutModal.setAttribute('aria-hidden', hidden ? 'false' : 'true');
-  if (hidden) {
-    document.body.style.overflow = 'hidden';
-  } else {
-    document.body.style.overflow = '';
-  }
+  const isHidden = shortcutModal.getAttribute('aria-hidden') === 'true';
+  shortcutModal.setAttribute('aria-hidden', !isHidden);
 }
 
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    if (!readerView.hidden) {
-      readerBack.click();
-    } else if (shortcutModal.getAttribute('aria-hidden') === 'false') {
-      shortcutModal.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-    }
-  }
-  if (e.key === '?' && !e.target.closest('input, textarea')) {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable) return;
+  if (e.key === '?') {
     e.preventDefault();
     toggleShortcutModal();
-  }
-  if (e.key === 'c' || e.key === 'C') {
+  } else if (e.key === 'Escape') {
+    if (shortcutModal.getAttribute('aria-hidden') === 'false') {
+      toggleShortcutModal();
+    } else if (!readerView.hidden) {
+      readerBack.click();
+    }
+  } else if (e.key === '/') {
+    e.preventDefault();
+    searchInput?.focus();
+  } else if (e.key === 'Enter') {
+    const focused = document.activeElement;
+    if (focused.classList?.contains('doc-card')) {
+      focused.click();
+    }
+  } else if (e.key === 'c' || e.key === 'C') {
+    if (e.ctrlKey || e.metaKey) return;
     if (!readerView.hidden && currentFile) {
       readerToggleComplete.click();
     }
   }
 });
 
-shortcutModal.querySelector('.modal-close').addEventListener('click', () => {
-  shortcutModal.setAttribute('aria-hidden', 'true');
-  document.body.style.overflow = '';
+shortcutModal?.querySelector('.modal-close')?.addEventListener('click', toggleShortcutModal);
+shortcutModal?.addEventListener('click', (e) => {
+  if (e.target === shortcutModal) toggleShortcutModal();
 });
 
-shortcutModal.addEventListener('click', (e) => {
-  if (e.target === shortcutModal) {
-    shortcutModal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  }
+searchInput?.addEventListener('input', () => {
+  clearTimeout(searchDebounce);
+  searchDebounce = setTimeout(() => {
+    const query = searchInput.value.trim();
+    searchClear.hidden = !query;
+    if (!query) {
+      loadDocuments(currentRoot, currentDir, tagFilter);
+      return;
+    }
+    fetchJson(`/api/search?q=${encodeURIComponent(query)}&root=${encodeURIComponent(currentRoot)}`)
+      .then(data => {
+        items = data.results || [];
+        renderDocuments();
+      })
+      .catch(e => console.error('[workspace] 검색 실패', e));
+  }, 300);
 });
 
-/* --------------------------------------------------------------
-   Init
-   -------------------------------------------------------------- */
+searchClear?.addEventListener('click', () => {
+  searchInput.value = '';
+  searchClear.hidden = true;
+  loadDocuments(currentRoot, currentDir, tagFilter);
+});
+
+statusFilterEl?.addEventListener('change', (e) => {
+  statusFilter = e.target.value;
+  renderDocuments();
+});
+
+sortSelect?.addEventListener('change', (e) => {
+  sortBy = e.target.value;
+  renderDocuments();
+});
+
+document.querySelectorAll('.view-btn')?.forEach(btn => {
+  btn.addEventListener('click', () => {
+    viewMode = btn.dataset.view;
+    document.querySelectorAll('.view-btn').forEach(b => b.classList.toggle('active', b === btn));
+    docsGrid.dataset.view = viewMode;
+  });
+});
+
 function initApp() {
-  try {
-    setDarkMode(dark);
-  } catch (e) {
-    console.warn('[workspace] setDarkMode 실패, 기본 모드로 진행', e.message);
-  }
+  setDarkMode(dark);
+  renderNavTree();
+  renderTags();
+  renderRecent();
   loadDocuments('study', '');
+
+  const params = new URLSearchParams(window.location.search);
+  if (params.has('root') && params.has('file')) {
+    setTimeout(() => openDocument(params.get('root'), params.get('file')), 200);
+  }
 }
 
-if (typeof window !== 'undefined' && window.addEventListener) {
-  if (document.readyState === 'loading') {
-    window.addEventListener('DOMContentLoaded', initApp);
-  } else {
-    initApp();
-  }
-} else {
-  initApp();
+if (typeof window !== 'undefined') {
+  window.addEventListener('DOMContentLoaded', initApp);
+  window.copyDocument = copyDocument;
 }

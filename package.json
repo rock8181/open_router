@@ -7,9 +7,10 @@
     "parallel": "./parallel-cli.js"
   },
   "scripts": {
-    "start": "node src/server.js",
-    "dev": "node src/server.js",
-    "lint": "eslint src",
+    "start": "npm --prefix web_server start",
+    "dev": "npm --prefix web_server run dev",
+    "lint": "npm --prefix web_server run lint",
+    "test": "npm --prefix web_server test",
     "changelog": "node changelog.js view",
     "parallel": "node parallel-cli.js"
   },

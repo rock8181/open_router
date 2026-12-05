@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NVIDIA LLM 보고서 · 수집기</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/ndvia.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="logo-mark">
+          <span class="logo-glyph">N</span>
+          <span class="logo-text">NVIDIA LLM Report</span>
+        </div>
+        <span class="topbar-sep">·</span>
+        <span class="topbar-sub">자동 수집기</span>
+      </div>
+      <div class="topbar-right">
+        <button id="btnCollect" class="btn btn-primary">
+          <span class="btn-icon">↻</span>
+          <span class="btn-label">수집</span>
+        </button>
+        <button id="btnRefresh" class="btn btn-ghost">
+          <span class="btn-icon">⟳</span>
+          <span class="btn-label">새로고침</span>
+        </button>
+        <span id="statusBadge" class="status-pill status-idle">대기</span>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar">
+        <section class="sidebar-block">
+          <div class="sidebar-label">수집 현황</div>
+          <div class="hero-stat">
+            <span class="hero-number" id="statCount">0</span>
+            <span class="hero-label">문서</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-key">마지막 수집</span>
+            <span class="stat-val" id="statLast">-</span>
+          </div>
+        </section>
+
+        <section class="sidebar-block">
+          <div class="sidebar-label">검색</div>
+          <input type="search" id="searchInput" class="search-field" placeholder="제목·요약…" />
+        </section>
+
+        <section class="sidebar-block">
+          <div class="sidebar-label">정렬</div>
+          <select id="sortSelect" class="select-field">
+            <option value="date">최신순</option>
+            <option value="name">이름순</option>
+          </select>
+        </section>
+
+        <section class="sidebar-block">
+          <div class="sidebar-label">스케줄</div>
+          <div class="stat-row">
+            <span class="stat-key">주기</span>
+            <span class="stat-val" id="statSchedule">매시간</span>
+          </div>
+        </section>
+      </aside>
+
+      <main class="main-panel">
+        <div class="list-view" id="listView">
+          <div class="list-header">
+            <h1 class="list-title">수집된 보고서</h1>
+            <span class="list-count" id="listCount">0개</span>
+          </div>
+          <div class="doc-list" id="docsGrid" role="list"></div>
+          <div class="empty-state" id="emptyState" hidden>
+            <div class="empty-icon">📄</div>
+            <p class="empty-title">수집된 보고서가 없습니다</p>
+            <p class="empty-desc">수집 버튼을 눌러 NVIDIA LLM 관련 글을 가져오세요.</p>
+          </div>
+        </div>
+
+        <div class="reader" id="reader" hidden>
+          <div class="reader-topbar">
+            <button id="btnBack" class="btn btn-ghost btn-sm">
+              <span class="btn-icon">←</span>
+              <span class="btn-label">목록</span>
+            </button>
+            <div class="reader-actions">
+              <button id="btnDelete" class="btn btn-danger btn-sm">
+                <span class="btn-icon">🗑</span>
+                <span class="btn-label">삭제</span>
+              </button>
+            </div>
+          </div>
+          <div class="reader-header">
+            <h2 id="readerTitle" class="reader-title"></h2>
+            <div class="reader-meta">
+              <span id="readerSource" class="meta-tag"></span>
+              <span id="readerDate" class="meta-tag"></span>
+            </div>
+          </div>
+          <article id="readerContent" class="reader-body"></article>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <template id="docCardTpl">
+    <article class="doc-row" role="listitem" tabindex="0">
+      <div class="doc-row-main">
+        <h3 class="doc-row-title"></h3>
+        <p class="doc-row-summary"></p>
+      </div>
+      <div class="doc-row-meta">
+        <span class="meta-tag meta-source"></span>
+        <time class="meta-tag meta-date"></time>
+      </div>
+      <div class="doc-row-action">
+        <button class="btn btn-ghost btn-sm btn-open">열기</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="/ndvia.js"></script>
+</body>
+</html>
