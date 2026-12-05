@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- 배경 -->
+  <rect width="512" height="512" fill="#F4F6F8" rx="64"/>
+  
+  <!-- 메인 북마크 심볼 -->
+  <path d="M256 80 L432 80 C469.7 80 500 110.3 500 148 L500 364 C500 401.7 469.7 432 432 432 L256 512 L80 432 C42.3 432 12 401.7 12 364 L12 148 C12 110.3 42.3 80 80 80 L256 80 Z" fill="#2F6BFF"/>
+  
+  <!-- 내부 화이트 북마크 -->
+  <path d="M256 120 L392 120 C415.7 120 436 140.3 436 164 L436 324 C436 347.7 415.7 368 416 368 L256 448 L96 368 C76.3 368 56 347.7 56 324 L56 164 C56 140.3 76.3 120 96 120 L256 120 Z" fill="#FFFFFF"/>
+  
+  <!-- OR 마크 -->
+  <text x="256" y="300" font-family="system-ui, sans-serif" font-size="80" font-weight="bold" fill="#2F6BFF" text-anchor="middle" dominant-baseline="middle">OR</text>
+  
+  <!-- 하단 작은 텍스트 -->
+  <text x="256" y="400" font-family="system-ui, sans-serif" font-size="24" fill="#637181" text-anchor="middle" dominant-baseline="middle">Learning</text>
+</svg>

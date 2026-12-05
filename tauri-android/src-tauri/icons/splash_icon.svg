@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" fill="#F4F6F8"/>
+  
+  <!-- 중앙 북마크 아이콘 -->
+  <path d="M256 140 L372 140 C395.7 140 412 160.3 412 184 L412 308 C412 331.7 395.7 352 392 352 L256 448 L120 352 C96.3 352 80 331.7 80 308 L80 184 C80 160.3 96.3 140 108 140 L256 140 Z" fill="#2F6BFF"/>
+  
+  <path d="M256 170 L348 170 C365.7 170 412 184.3 412 200 L412 276 C412 293.7 395.7 308 388 308 L256 384 L124 308 C108.3 308 92 293.7 92 276 L92 200 C92 184.3 108.3 170 124 170 L256 170 Z" fill="#FFFFFF"/>
+  
+  <text x="256" y="310" font-family="system-ui, sans-serif" font-size="100" font-weight="bold" fill="#2F6BFF" text-anchor="middle" dominant-baseline="middle">OR</text>
+</svg>

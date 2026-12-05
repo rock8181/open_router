@@ -1,0 +1,25 @@
+{
+  "productName": "조용한 독서실",
+  "version": "1.0.0",
+  "identifier": "com.openrouter.learning",
+  "build": {
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "조용한 독서실",
+        "width": 1200,
+        "height": 800
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": []
+  }
+}

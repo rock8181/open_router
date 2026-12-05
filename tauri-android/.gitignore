@@ -1,0 +1,58 @@
+# Rust
+target/
+Cargo.lock
+*.rs.bk
+
+# Tauri
+src-tauri/target/
+src-tauri/gen/
+src-tauri/.tauri/
+
+# Android
+src-tauri/gen/android/.gradle/
+src-tauri/gen/android/.idea/
+src-tauri/gen/android/local.properties
+src-tauri/gen/android/app/build/
+src-tauri/gen/android/app/release/
+src-tauri/gen/android/keystore.jks
+src-tauri/gen/android/*.jks
+src-tauri/gen/android/*.keystore
+
+# Gradle
+.gradle/
+build/
+*.apk
+*.aab
+*.ap_
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Tauri
+src-tauri/.tauri/
+src-tauri/target/
+
+# Dist
+dist/
+
+# Backup
+*.bak
+*.backup
+*.zip
