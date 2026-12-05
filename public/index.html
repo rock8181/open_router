@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#F4F6F8">
-  <title>조용???�서??· OpenRouter ?�습 기록</title>
+  <title>조용한 독서실 · OpenRouter 학습 기록</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,16 +13,16 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=20261206b">
+  <link rel="stylesheet" href="style.css?v=20261206c">
   <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script defer src="config.js?v=20261206b"></script>
-  <script defer src="auth.js?v=20261206b"></script>
-  <script defer src="notes.js?v=20261206b"></script>
+  <script defer src="config.js?v=20261206c"></script>
+  <script defer src="auth.js?v=20261206c"></script>
+  <script defer src="notes.js?v=20261206c"></script>
 </head>
 <body>
-  <a href="#main" class="skip-link">본문?�로 걸어?�뛰�?/a>
+  <a href="#main" class="skip-link">본문으로 걸어너뛰기</a>
 
   <div class="workspace" id="workspace">
     <header class="site-header" id="siteHeader">
@@ -31,32 +31,32 @@
           <span class="brand-mark" aria-hidden="true">OR</span>
           <div class="brand-text">
             <p class="brand-eyebrow">OPENROUTER · STUDY ARCHIVE</p>
-            <h1>조용???�서??/h1>
-            <p class="brand-subtitle">찾고, ?�고, 기록?�는 개인 ?�습 공간</p>
+            <h1>조용한 독서실</h1>
+            <p class="brand-subtitle">찾고, 읽고, 기록하는 개인 학습 공간</p>
           </div>
         </div>
 
         <div class="site-meta">
-          <div class="meta-badge" id="docCountBadge" aria-label="문서 �??�료 ??>
+          <div class="meta-badge" id="docCountBadge" aria-label="문서 및 완료 수">
             <span>문서 <strong id="docCountNum">0</strong></span>
             <span class="divider" aria-hidden="true"></span>
-            <span>?�료 <strong id="completedCountNum">0</strong></span>
+            <span>완료 <strong id="completedCountNum">0</strong></span>
           </div>
-          <button type="button" class="meta-btn theme-toggle" id="themeToggle" aria-label="?�상 ?�마 ?�환" title="?�상 ?�마 ?�환">
+          <button type="button" class="meta-btn theme-toggle" id="themeToggle" aria-label="색상 테마 전환" title="색상 테마 전환">
             <span class="theme-symbol" aria-hidden="true"></span>
-            <span class="theme-icon visually-hidden" aria-hidden="true">?�이??/span>
-            <span class="theme-toggle-text">?�마</span>
+            <span class="theme-icon visually-hidden" aria-hidden="true">라이트</span>
+            <span class="theme-toggle-text">테마</span>
           </button>
           <div class="auth-area" id="authArea">
-            <a class="meta-btn auth-login" id="authLogin" href="login.html">로그??/a>
+            <a class="meta-btn auth-login" id="authLogin" href="login.html">로그인</a>
             <div class="auth-user" id="authUser" hidden>
               <button type="button" class="meta-btn auth-user-btn" id="authUserBtn" aria-haspopup="true" aria-expanded="false">
                 <span class="auth-avatar" id="authAvatar" aria-hidden="true">U</span>
-                <span class="auth-user-name" id="authUserName">??계정</span>
+                <span class="auth-user-name" id="authUserName">내 계정</span>
               </button>
               <div class="auth-menu" id="authMenu" hidden>
-                <button type="button" class="auth-menu-item" id="openNotesBtn">??메모</button>
-                <button type="button" class="auth-menu-item" id="signOutBtn">로그?�웃</button>
+                <button type="button" class="auth-menu-item" id="openNotesBtn">내 메모</button>
+                <button type="button" class="auth-menu-item" id="signOutBtn">로그아웃</button>
               </div>
             </div>
           </div>
@@ -65,11 +65,11 @@
     </header>
 
     <div class="layout" id="layout">
-      <aside class="sidebar" id="sidebar" aria-label="?�습 ?�색 ?�일">
+      <aside class="sidebar" id="sidebar" aria-label="학습 탐색 레일">
         <div class="sidebar-primary">
           <section class="sidebar-section navigation-section" aria-labelledby="navigationTitle">
-            <h2 class="sidebar-section-title" id="navigationTitle">?�색</h2>
-            <nav class="nav-tree" id="navTree" aria-label="?�습 ?�더">
+            <h2 class="sidebar-section-title" id="navigationTitle">탐색</h2>
+            <nav class="nav-tree" id="navTree" aria-label="학습 폴더">
               <button class="nav-item active" data-root="study" data-dir="" type="button" aria-current="page">
                 <span class="nav-icon" aria-hidden="true"></span>
                 <span class="nav-label">Study</span>
@@ -80,42 +80,42 @@
 
           <section class="sidebar-section progress-section" aria-labelledby="progressTitle">
             <div class="section-heading-row">
-              <h2 class="sidebar-section-title" id="progressTitle">?�기 진도</h2>
+              <h2 class="sidebar-section-title" id="progressTitle">읽기 진도</h2>
               <span class="progress-percent" id="overallProgress">0%</span>
             </div>
             <div class="progress-card">
               <div class="progress-header">
-                <span class="progress-label" id="progressLabel">?�체 문서</span>
-                <span class="progress-caption">꾸�??? ???�씩</span>
+                <span class="progress-label" id="progressLabel">전체 문서</span>
+                <span class="progress-caption">꾸준히, 한 편씩</span>
               </div>
               <div class="progress-bar" role="progressbar" aria-labelledby="progressLabel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
                 <div class="progress-fill" id="overallProgressFill" style="width: 0%"></div>
               </div>
               <div class="progress-detail">
-                <span class="done"><strong id="doneCount">0</strong>�??�료</span>
-                <span class="total">?�체 <strong id="totalCount">0</strong>�?/span>
+                <span class="done"><strong id="doneCount">0</strong>개 완료</span>
+                <span class="total">전체 <strong id="totalCount">0</strong>개</span>
               </div>
             </div>
           </section>
 
           <section class="sidebar-section" aria-labelledby="tagsTitle">
-            <h2 class="sidebar-section-title" id="tagsTitle">?�그�?좁히�?/h2>
+            <h2 class="sidebar-section-title" id="tagsTitle">태그로 좁히기</h2>
             <div class="tag-list" id="tagList" aria-live="polite">
-              <p class="rail-empty">?�그�?불러?�는 중입?�다.</p>
+              <p class="rail-empty">태그를 불러오는 중입니다.</p>
             </div>
           </section>
 
           <section class="sidebar-section recent-section" aria-labelledby="recentTitle">
-            <h2 class="sidebar-section-title" id="recentTitle">최근???��? 문서</h2>
+            <h2 class="sidebar-section-title" id="recentTitle">최근에 읽은 문서</h2>
             <div class="recent-list" id="recentList">
-              <p class="rail-empty">?�직 ?��? 문서가 ?�습?�다.</p>
+              <p class="rail-empty">아직 읽은 문서가 없습니다.</p>
             </div>
           </section>
         </div>
 
         <footer class="sidebar-footer">
-          <p><kbd>?</kbd> �??�러 ?�축??보기</p>
-          <span>?�료·메모·체크리스?�는 ??브라?��????�?�됩?�다.</span>
+          <p><kbd>?</kbd> 를 눌러 단축키 보기</p>
+          <span>완료·메모·체크리스트는 이 브라우저에 저장됩니다.</span>
         </footer>
       </aside>
 
@@ -123,22 +123,22 @@
         <section class="docs-view" id="docsView" aria-labelledby="docsTitle" aria-hidden="false">
           <header class="docs-header">
             <div class="docs-heading">
-              <p class="section-kicker">?�기 목록</p>
-              <h2 class="docs-title" id="docsTitle">?�습 문서</h2>
-              <p class="docs-description">?�요???�트�?빠르�?찾고, ?��? 만큼 차분??기록?�세??</p>
+              <p class="section-kicker">읽기 목록</p>
+              <h2 class="docs-title" id="docsTitle">학습 문서</h2>
+              <p class="docs-description">필요한 노트를 빠르게 찾고, 읽은 만큼 차분히 기록하세요.</p>
             </div>
 
-            <div class="docs-toolbar" aria-label="문서 ?�색 ?�구">
+            <div class="docs-toolbar" aria-label="문서 탐색 도구">
               <div class="search-field" role="search">
-                <label for="searchInput" class="visually-hidden">문서 검??/label>
+                <label for="searchInput" class="visually-hidden">문서 검색</label>
                 <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false">
                   <circle cx="11" cy="11" r="6.5"></circle>
                   <path d="m16 16 4 4"></path>
                 </svg>
-                <input type="search" id="searchInput" placeholder="?�목, 본문, ?�그 검?? autocomplete="off" spellcheck="false" aria-describedby="searchHint">
-                <span class="search-hint visually-hidden" id="searchHint">문서 ?�목�?본문, ?�그?�서 검?�합?�다.</span>
+                <input type="search" id="searchInput" placeholder="제목, 본문, 태그 검색" autocomplete="off" spellcheck="false" aria-describedby="searchHint">
+                <span class="search-hint visually-hidden" id="searchHint">문서 제목과 본문, 태그에서 검색합니다.</span>
                 <kbd class="search-shortcut" aria-hidden="true">/</kbd>
-                <button type="button" class="search-clear" id="searchClear" aria-label="검?�어 지?�기" title="검?�어 지?�기" hidden>
+                <button type="button" class="search-clear" id="searchClear" aria-label="검색어 지우기" title="검색어 지우기" hidden>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false">
                     <path d="m7 7 10 10M17 7 7 17"></path>
                   </svg>
@@ -147,23 +147,23 @@
 
               <div class="docs-controls">
                 <div class="status-filter">
-                  <label for="statusFilter" class="visually-hidden">?�습 ?�태 ?�터</label>
-                  <select id="statusFilter" aria-label="?�습 ?�태 ?�터">
-                    <option value="all">모든 ?�태</option>
-                    <option value="not-started">미학??/option>
-                    <option value="in-progress">?�습 �?/option>
-                    <option value="completed">?�료</option>
+                  <label for="statusFilter" class="visually-hidden">학습 상태 필터</label>
+                  <select id="statusFilter" aria-label="학습 상태 필터">
+                    <option value="all">모든 상태</option>
+                    <option value="not-started">미학습</option>
+                    <option value="in-progress">학습 중</option>
+                    <option value="completed">완료</option>
                   </select>
                 </div>
                 <div class="sort-mode">
-                  <label for="sortSelect" class="visually-hidden">?�렬 기�?</label>
-                  <select id="sortSelect" aria-label="?�렬 기�?">
-                    <option value="name">?�름 ??/option>
-                    <option value="date">최신 ??/option>
+                  <label for="sortSelect" class="visually-hidden">정렬 기준</label>
+                  <select id="sortSelect" aria-label="정렬 기준">
+                    <option value="name">이름 순</option>
+                    <option value="date">최신 순</option>
                   </select>
                 </div>
                 <div class="view-mode" role="group" aria-label="문서 보기 방식">
-                  <button type="button" class="view-btn" data-view="grid" aria-pressed="false" aria-label="바둑??보기" title="바둑??보기">
+                  <button type="button" class="view-btn" data-view="grid" aria-pressed="false" aria-label="바둑판 보기" title="바둑판 보기">
                     <svg class="view-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">
                       <rect x="3" y="3" width="5" height="5"></rect>
                       <rect x="12" y="3" width="5" height="5"></rect>
@@ -192,27 +192,27 @@
                 <path d="M18 3.5v6h6M12 16h8M12 20h8M12 24h5"></path>
               </svg>
             </div>
-            <p class="empty-title">?�시???�습 ?�트가 ?�습?�다.</p>
-            <p class="empty-desc">검?�어???�터�?바꾸??보세?? ?�로??마크?�운 ?�트???�곳?�서 만날 ???�습?�다.</p>
+            <p class="empty-title">표시할 학습 노트가 없습니다.</p>
+            <p class="empty-desc">검색어나 필터를 바꾸어 보세요. 새로운 마크다운 노트도 이곳에서 만날 수 있습니다.</p>
           </div>
         </section>
 
-        <section class="reader-view" id="readerView" aria-label="문서 ?�기" aria-hidden="true" hidden>
+        <section class="reader-view" id="readerView" aria-label="문서 읽기" aria-hidden="true" hidden>
           <header class="reader-header">
             <div class="reader-topline">
-              <button type="button" class="reader-back" id="readerBack" aria-label="문서 목록?�로 ?�아가�? title="목록?�로 ?�아가�?>
+              <button type="button" class="reader-back" id="readerBack" aria-label="문서 목록으로 돌아가기" title="목록으로 돌아가기">
                 <svg class="back-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false">
                   <path d="m12.5 4.5-5 5.5 5 5.5M8 10h9"></path>
                 </svg>
-                <span class="back-label">?�기 목록</span>
+                <span class="back-label">읽기 목록</span>
               </button>
-              <p class="reader-kicker">?�재 ?�는 문서</p>
+              <p class="reader-kicker">현재 읽는 문서</p>
               <div class="reader-meta">
-                <span class="status-badge status-not-started" id="readerStatusBadge">미학??/span>
+                <span class="status-badge status-not-started" id="readerStatusBadge">미학습</span>
                 <time class="reader-date" id="readerDate"></time>
-                <button type="button" class="reader-toggle-complete" id="readerToggleComplete" aria-label="?�습 ?�료�??�시" aria-pressed="false">
+                <button type="button" class="reader-toggle-complete" id="readerToggleComplete" aria-label="학습 완료로 표시" aria-pressed="false">
                   <span class="toggle-icon" aria-hidden="true"></span>
-                  <span class="toggle-text">?�습 ?�료</span>
+                  <span class="toggle-text">학습 완료</span>
                 </button>
               </div>
             </div>
@@ -222,45 +222,45 @@
           <div class="reader-body" id="readerBody">
             <aside class="reader-toc" id="readerToc" aria-label="문서 목차">
               <div class="toc-heading">
-                <p class="section-kicker">??문서 ?�에??/p>
+                <p class="section-kicker">이 문서 안에서</p>
                 <h2 class="toc-title">목차</h2>
               </div>
               <nav class="toc-nav" aria-label="본문 목차">
                 <ul class="toc-list" id="tocList"></ul>
               </nav>
               <div class="toc-footer">
-                <button type="button" class="toc-copy" id="copyDocument" aria-label="문서 ?�체 본문 복사" title="문서 ?�체 본문 복사">
+                <button type="button" class="toc-copy" id="copyDocument" aria-label="문서 전체 본문 복사" title="문서 전체 본문 복사">
                   <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">
                     <rect x="6.5" y="6.5" width="9" height="10" rx="1.5"></rect>
                     <path d="M13.5 6.5v-2a1 1 0 0 0-1-1h-8a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h2"></path>
                   </svg>
                   <span>문서 본문 복사</span>
                 </button>
-                <p>코드??�?코드 블록??복사 버튼???�용?�세??</p>
+                <p>코드는 각 코드 블록의 복사 버튼을 사용하세요.</p>
               </div>
             </aside>
 
             <article class="reader-content" id="readerContent" role="region" aria-label="문서 본문" lang="ko" tabindex="0"></article>
 
-            <aside class="reader-assistant" id="readerAssistant" aria-label="?�습 기록">
+            <aside class="reader-assistant" id="readerAssistant" aria-label="학습 기록">
               <section class="assistant-card memo-card" aria-labelledby="memoTitle">
                 <div class="assistant-heading">
-                  <p class="section-kicker">?�만??기록</p>
-                  <h2 class="assistant-title" id="memoTitle">?�으�??�긴 메모</h2>
+                  <p class="section-kicker">나만의 기록</p>
+                  <h2 class="assistant-title" id="memoTitle">읽으며 남긴 메모</h2>
                 </div>
-                <label class="memo-label" for="memoTextarea">??문서??메모</label>
-                <textarea class="memo-textarea" id="memoTextarea" rows="8" placeholder="기억??문장, ?�음???�인???? ?�각???�이?�어�??�어 보세??" aria-describedby="memoHelp memoStatus"></textarea>
-                <p class="memo-help" id="memoHelp">메모???�재 브라?��??�만 ?�?�됩?�다.</p>
+                <label class="memo-label" for="memoTextarea">이 문서의 메모</label>
+                <textarea class="memo-textarea" id="memoTextarea" rows="8" placeholder="기억할 문장, 다음에 확인할 점, 생각난 아이디어를 적어 보세요." aria-describedby="memoHelp memoStatus"></textarea>
+                <p class="memo-help" id="memoHelp">메모는 현재 브라우저에만 저장됩니다.</p>
                 <div class="memo-actions">
-                  <button type="button" class="memo-save" id="memoSave">메모 ?�??/button>
-                  <button type="button" class="memo-clear" id="memoClear">지?�기</button>
+                  <button type="button" class="memo-save" id="memoSave">메모 저장</button>
+                  <button type="button" class="memo-clear" id="memoClear">지우기</button>
                 </div>
                 <div class="memo-status" id="memoStatus" role="status" aria-live="polite"></div>
               </section>
 
               <section class="assistant-note checklist-guide" aria-labelledby="checklistGuideTitle">
-                <h2 id="checklistGuideTitle">체크리스??/h2>
-                <p>본문???�인 ??��???�택?�면 문서별로 ?�?�됩?�다. ?�음???�시 ?�어??같�? ?�리?�서 ?�어�????�습?�다.</p>
+                <h2 id="checklistGuideTitle">체크리스트</h2>
+                <p>본문의 확인 항목을 선택하면 문서별로 저장됩니다. 다음에 다시 열어도 같은 자리에서 이어갈 수 있습니다.</p>
               </section>
             </aside>
           </div>
@@ -272,22 +272,22 @@
       <div class="modal-panel" tabindex="-1">
         <div class="modal-heading">
           <div>
-            <p class="section-kicker">빠르�??�동?�기</p>
-            <h2 class="modal-title" id="shortcutTitle">?�보???�축??/h2>
+            <p class="section-kicker">빠르게 이동하기</p>
+            <h2 class="modal-title" id="shortcutTitle">키보드 단축키</h2>
           </div>
-          <button type="button" class="modal-close" aria-label="?�축???��?�??�기" title="?�기">
+          <button type="button" class="modal-close" aria-label="단축키 도움말 닫기" title="닫기">
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false">
               <path d="m5 5 10 10M15 5 5 15"></path>
             </svg>
           </button>
         </div>
-        <p class="modal-description">?�력?�??커서가 ?�을 ???�용?????�습?�다.</p>
+        <p class="modal-description">입력란에 커서가 없을 때 사용할 수 있습니다.</p>
         <div class="shortcut-list">
-          <div class="shortcut-item"><kbd>?</kbd><span>?�축???��?�??�기</span></div>
-          <div class="shortcut-item"><kbd>/</kbd><span>문서 검?�으�??�동</span></div>
-          <div class="shortcut-item"><kbd>Esc</kbd><span>?�기 ?�기 ?�는 목록?�로</span></div>
-          <div class="shortcut-item"><kbd>Enter</kbd><span>?�택??문서 ?�기</span></div>
-          <div class="shortcut-item"><kbd>C</kbd><span>?�습 ?�료 ?�태 바꾸�?/span></div>
+          <div class="shortcut-item"><kbd>?</kbd><span>단축키 도움말 열기</span></div>
+          <div class="shortcut-item"><kbd>/</kbd><span>문서 검색으로 이동</span></div>
+          <div class="shortcut-item"><kbd>Esc</kbd><span>읽기 닫기 또는 목록으로</span></div>
+          <div class="shortcut-item"><kbd>Enter</kbd><span>선택한 문서 열기</span></div>
+          <div class="shortcut-item"><kbd>C</kbd><span>학습 완료 상태 바꾸기</span></div>
         </div>
       </div>
     </div>
@@ -296,28 +296,28 @@
       <div class="modal-panel notes-panel" tabindex="-1">
         <div class="modal-heading">
           <div>
-            <p class="section-kicker">?�라?�드 ?�??/p>
-            <h2 class="modal-title" id="notesTitle">??메모</h2>
+            <p class="section-kicker">클라우드 저장</p>
+            <h2 class="modal-title" id="notesTitle">내 메모</h2>
           </div>
-          <button type="button" class="modal-close" id="notesClose" aria-label="??메모 ?�기" title="?�기">
+          <button type="button" class="modal-close" id="notesClose" aria-label="내 메모 닫기" title="닫기">
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false">
               <path d="m5 5 10 10M15 5 5 15"></path>
             </svg>
           </button>
         </div>
-        <p class="modal-description">로그?�한 계정??Supabase�??�?�됩?�다. ?�른 기기?�서???�어??�????�습?�다.</p>
+        <p class="modal-description">로그인한 계정에 Supabase로 저장됩니다. 다른 기기에서도 이어서 볼 수 있습니다.</p>
         <form class="notes-form" id="notesForm">
-          <label class="visually-hidden" for="noteTitle">?�목</label>
-          <input type="text" id="noteTitle" placeholder="?�목" required>
-          <label class="visually-hidden" for="noteContent">?�용</label>
-          <textarea id="noteContent" rows="3" placeholder="?�용???�력?�세??" required></textarea>
-          <button type="submit" class="memo-save" id="noteAddBtn">추�?</button>
+          <label class="visually-hidden" for="noteTitle">제목</label>
+          <input type="text" id="noteTitle" placeholder="제목" required>
+          <label class="visually-hidden" for="noteContent">내용</label>
+          <textarea id="noteContent" rows="3" placeholder="내용을 입력하세요." required></textarea>
+          <button type="submit" class="memo-save" id="noteAddBtn">추가</button>
         </form>
         <div class="notes-list" id="notesList" role="list" aria-live="polite"></div>
       </div>
     </div>
   </div>
 
-  <script src="app.js?v=20261206b"></script>
+  <script src="app.js?v=20261206c"></script>
 </body>
 </html>
