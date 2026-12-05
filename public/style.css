@@ -74,6 +74,11 @@ body {
   font-size: 15px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.workspace, .site-header, .sidebar, .main, .docs-view, .reader-view, .reader-content, .reader-toc, .reader-assistant, .modal-panel, .doc-card, .status-badge, .meta-btn, .view-btn, .search-field input, .status-filter select, .sort-mode select, .memo-textarea, .memo-save, .memo-clear, .toc-copy, .button, .nav-item, .tag-item, .recent-item, .reader-toggle-complete, .reader-back, .meta-badge, .theme-toggle {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 button, input, select, textarea { font: inherit; }
 button, select { cursor: pointer; }

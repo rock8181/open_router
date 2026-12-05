@@ -32,11 +32,13 @@ body { margin: 0; min-width: 320px; background: var(--bg); color: var(--ink); fo
   --border-strong: #485868;
   --focus: #c0a5ff;
 }
-  --border: #2d3946;
-  --border-strong: #485868;
-  --focus: #c0a5ff;
-}
+
 html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; background: var(--bg); color: var(--ink); font-family: var(--font-ui); line-height: 1.65; -webkit-font-smoothing: antialiased; transition: background-color 0.3s ease, color 0.3s ease; }
+
+.topbar, .brand, .nav-cta, .button, .reading-sheet, .sheet-toc, .memo-preview, .check-preview, .workflow, .start-panel, .footer {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
 a { color: inherit; }
 button, input { font: inherit; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
