@@ -4,13 +4,13 @@
   --surface: #ffffff;
   --subtle: #eaf0f4;
   --ink: #17212b;
-  --ink-soft: #354454;
-  --muted: #637181;
+  --ink-soft: #2d3d4d;
+  --muted: #506274;
   --accent: #2f6bff;
   --accent-strong: #1f51cf;
   --teal: #08705e;
-  --border: #dce3ea;
-  --border-strong: #bdc9d5;
+  --border: #c8d4e0;
+  --border-strong: #a8b9c8;
   --focus: #7b52e1;
   --font-ui: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif;
   --font-read: "Noto Serif KR", "Nanum Myeongjo", serif;
@@ -24,10 +24,14 @@ body { margin: 0; min-width: 320px; background: var(--bg); color: var(--ink); fo
   --subtle: #202a35;
   --ink: #edf2f7;
   --ink-soft: #cbd5df;
-  --muted: #9aa9b8;
+  --muted: #a8b8c8;
   --accent: #8cafff;
   --accent-strong: #b4c9ff;
   --teal: #72d5bb;
+  --border: #2d3946;
+  --border-strong: #485868;
+  --focus: #c0a5ff;
+}
   --border: #2d3946;
   --border-strong: #485868;
   --focus: #c0a5ff;

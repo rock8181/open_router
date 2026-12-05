@@ -5,6 +5,10 @@
   --elevated: #1a2230;
   --overlay: #222c3d;
 
+  /* Aliases kept for compatibility with injected runtime styles */
+  --surface: var(--panel);
+  --surface-2: var(--elevated);
+
   --border: #1e2838;
   --border-strong: #2a3548;
 
@@ -167,18 +171,15 @@ button, input, select { font-family: inherit; }
   color: var(--text-2);
   white-space: nowrap;
 }
-.status::before {
-  content: "";
-  width: 7px; height: 7px;
+.status-dot {
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: var(--text-3);
   flex-shrink: 0;
   transition: background var(--t);
 }
-.status-idle::before { background: var(--text-3); }
-.status-running::before { background: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); animation: pulse 1.4s ease-in-out infinite; }
-.status-ok::before { background: var(--accent); }
-.status-error::before { background: var(--danger); }
+.status-running .status-dot { animation: pulse 1.4s ease-in-out infinite; }
 .status-error { color: var(--danger); }
 
 @keyframes pulse {
