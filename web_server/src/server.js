@@ -366,6 +366,44 @@ function createApp(options = {}) {
     }
   });
 
+  // Debug endpoint - show actual directory listing and target filename
+  app.post('/api/reports/:category/debug', (req, res) => {
+    const fs = require('fs');
+    const path = require('path');
+    const { category } = req.params;
+    const { filename } = req.body || {};
+    const validCategories = ['ndvia', 'google-news'];
+    if (!validCategories.includes(category)) {
+      return res.status(400).json(buildError('invalid_category', '유효하지 않은 카테고리입니다.'));
+    }
+    const reportDir = path.resolve(__dirname, '../../doc/report', category);
+    
+    try {
+      if (!fs.existsSync(reportDir)) {
+        return res.status(404).json(buildError('not_found', '카테고리 디렉토리를 찾을 수 없습니다.'));
+      }
+      const files = fs.readdirSync(reportDir);
+      const targetNorm = filename ? filename.normalize('NFC') : null;
+      const mdFiles = files.filter(f => f.toLowerCase().endsWith('.md'));
+      const matches = mdFiles.map(f => ({
+        filename: f,
+        norm: f.normalize('NFC'),
+        match: targetNorm ? f.normalize('NFC') === (filename ? filename.normalize('NFC') : '') : false
+      }));
+      res.json({ 
+        category, 
+        requestFilename: filename,
+        targetNorm: targetNorm,
+        dirExists: fs.existsSync(reportDir),
+        fileCount: mdFiles.length,
+        files: mdFiles.map(f => ({ name: f, norm: f.normalize('NFC') })),
+        matches: matches.filter(m => m.match)
+      });
+    } catch (e) {
+      res.status(500).json(buildError('read_failed', e.message));
+    }
+  });
+
   // Individual report document - POST with JSON body for reliable Unicode handling
   app.post('/api/reports/:category/view', (req, res) => {
     const fs = require('fs');
