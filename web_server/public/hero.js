@@ -9,6 +9,8 @@
   } catch (e) {}
 
   target.textContent = '문서 수를 불러오는 중…';
+  target.style.opacity = '0.6';
+  target.style.transition = 'opacity 0.3s ease';
 
   Promise.all([
     fetch('/api/documents?root=study&dir=').then(function (response) {
@@ -23,7 +25,9 @@
     var studyCount = results[0] && Array.isArray(results[0].items) ? results[0].items.length : 0;
     var guideCount = results[1] && Array.isArray(results[1].items) ? results[1].items.length : 0;
     target.textContent = '현재 학습 노트 ' + studyCount + '편과 설정 가이드 ' + guideCount + '편을 읽을 수 있습니다.';
+    target.style.opacity = '1';
   }).catch(function () {
     target.textContent = '학습 노트와 설정 가이드를 한 화면에서 탐색할 수 있습니다.';
+    target.style.opacity = '1';
   });
 })();

@@ -326,6 +326,30 @@ async function loadDocuments(root, dir, tag) {
   currentRoot = root;
   currentDir = dir;
   tagFilter = tag || null;
+  
+  // 로딩 스켈레톤 표시
+  docsGrid.innerHTML = '';
+  for (let i = 0; i < 4; i++) {
+    const skeleton = document.createElement('article');
+    skeleton.className = 'doc-card skeleton';
+    skeleton.setAttribute('aria-hidden', 'true');
+    skeleton.innerHTML = `
+      <div class="doc-card-meta">
+        <div class="skeleton skeleton-text" style="width: 40%"></div>
+      </div>
+      <div class="skeleton skeleton-title"></div>
+      <div class="skeleton skeleton-summary"></div>
+      <div class="skeleton skeleton-summary" style="width: 60%"></div>
+      <div class="doc-footer">
+        <div class="skeleton" style="width: 80px; height: 18px"></div>
+        <div class="skeleton" style="width: 70px; height: 22px"></div>
+      </div>
+    `;
+    docsGrid.appendChild(skeleton);
+  }
+  emptyState.hidden = true;
+  docCountNum.textContent = '…';
+
   try {
     const data = await fetchJson(`/api/documents?root=${encodeURIComponent(root)}&dir=${encodeURIComponent(dir)}`);
     items = data.items || [];
