@@ -312,29 +312,6 @@ function createApp(options = {}) {
   });
 
   app.use('/api', createDocumentRouter());
-    try {
-      const result = await collectNvidiaDocs({ fetcher: options.fetcher });
-      if (result.alreadyRunning) {
-        return res.status(409).json({ success: false, ...result, message: '이미 수집이 진행 중입니다.' });
-      }
-      res.json({ success: true, ...result });
-    } catch (e) {
-      res.status(502).json(buildError('collect_failed', e.message));
-    }
-  });
-
-  app.post('/api/collect/google-news', requireAdmin, async (req, res) => {
-    try {
-      const fetcherOptions = req.body || {};
-      const result = await collectGoogleNews({ options: fetcherOptions });
-      if (result.alreadyRunning) {
-        return res.status(409).json({ success: false, ...result, message: '이미 수집이 진행 중입니다.' });
-      }
-      res.json({ success: true, ...result });
-    } catch (e) {
-      res.status(502).json(buildError('collect_failed', e.message));
-    }
-  });
 
   app.delete('/api/docs/:filename', requireAdmin, (req, res) => {
     const filename = String(req.params.filename || '');
