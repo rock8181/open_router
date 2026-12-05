@@ -378,7 +378,7 @@ async function loadDocuments(root, dir, tag) {
     items = data.items || [];
     renderDocuments();
     renderProgressBar();
-    docsTitle.textContent = root === 'study' ? '학습 문서' : root;
+    docsTitle.textContent = ROOT_LABELS[root] || root;
   } catch (e) {
     console.error('[workspace] 문서 로드 실패', e);
     docsGrid.innerHTML = '';
@@ -676,20 +676,22 @@ document.querySelectorAll('.view-btn')?.forEach(btn => {
 
 function initApp() {
   setDarkMode(dark);
+
+  const params = new URLSearchParams(window.location.search);
+  const urlRoot = params.get('root');
+  if (urlRoot && ROOT_LABELS[urlRoot]) {
+    currentRoot = urlRoot;
+    currentDir = '';
+  }
+
   renderNavTree();
   renderTags();
   renderRecent();
   loadDocuments(currentRoot, currentDir);
 
-  const params = new URLSearchParams(window.location.search);
-  if (params.has('root')) {
-    const root = params.get('root');
-    const file = params.get('file');
-    if (file) {
-      setTimeout(() => openDocument(root, file), 200);
-    } else {
-      loadDocuments(root, '');
-    }
+  const file = params.get('file');
+  if (urlRoot && file) {
+    setTimeout(() => openDocument(urlRoot, file), 200);
   }
 }
 
