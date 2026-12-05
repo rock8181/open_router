@@ -366,7 +366,7 @@ function createApp(options = {}) {
     }
   });
 
-  // Individual report document - use query param for filename to avoid encoding issues
+  // Individual report document - match against actual directory listing to handle Unicode normalization
   app.get('/api/reports/:category', (req, res) => {
     const fs = require('fs');
     const path = require('path');
@@ -379,28 +379,25 @@ function createApp(options = {}) {
     if (!filename || !filename.toLowerCase().endsWith('.md')) {
       return res.status(400).json(buildError('invalid_filename', '마크다운 파일만 조회 가능합니다.'));
     }
-    // Normalize filename for Unicode consistency (NFC)
-    let filenameNorm = filename.normalize('NFC');
     const reportDir = path.resolve(__dirname, '../../doc/report', category);
-    let filePath = path.join(reportDir, filenameNorm);
     
     try {
-      if (!fs.existsSync(filePath)) {
-        // Try NFD normalization as fallback
-        const filenameNFD = filenameNorm.normalize('NFD');
-        const filePathNFD = path.join(reportDir, filenameNFD);
-        if (fs.existsSync(filePathNFD)) {
-          filenameNorm = filenameNFD;
-          filePath = filePathNFD;
-        } else {
-          return res.status(404).json(buildError('not_found', '문서를 찾을 수 없습니다.'));
-        }
+      if (!fs.existsSync(reportDir)) {
+        return res.status(404).json(buildError('not_found', '카테고리 디렉토리를 찾을 수 없습니다.'));
       }
+      // Read actual directory listing and find matching file (Unicode-insensitive)
+      const files = fs.readdirSync(reportDir);
+      const targetNorm = filename.normalize('NFC');
+      const matchedFile = files.find(f => f.toLowerCase().endsWith('.md') && f.normalize('NFC') === targetNorm);
+      if (!matchedFile) {
+        return res.status(404).json(buildError('not_found', '문서를 찾을 수 없습니다.'));
+      }
+      const filePath = path.join(reportDir, matchedFile);
       const content = fs.readFileSync(filePath, 'utf-8');
       const titleMatch = content.match(/^#\s+(.+)$/m);
-      const title = titleMatch ? titleMatch[1].trim() : filenameNorm.replace(/\.md$/i, '');
+      const title = titleMatch ? titleMatch[1].trim() : matchedFile.replace(/\.md$/i, '');
       const html = marked.parse(content);
-      res.json({ filename: filenameNorm, title, html, raw: content });
+      res.json({ filename: matchedFile, title, html, raw: content });
     } catch (e) {
       res.status(500).json(buildError('read_failed', e.message));
     }
