@@ -194,14 +194,17 @@ svg { display: block; width: 1.25em; height: 1.25em; }
   display: flex;
   align-items: center;
   width: 100%;
-  min-height: 42px;
+  min-height: 44px;
   gap: 9px;
   padding: 9px 10px;
   border: 0;
   border-radius: 5px;
   background: transparent;
   color: var(--ink-soft);
+  font-size: 0.875rem;
+  cursor: pointer;
   text-align: left;
+  transition: all 0.2s;
 }
 .nav-item:hover, .tag-item:hover, .recent-item:hover { background: var(--surface-subtle); color: var(--ink); }
 .nav-item.active, .tag-item.active { background: var(--accent-soft); color: var(--accent-strong); }
@@ -289,7 +292,7 @@ kbd {
   color: var(--ink-soft);
 }
 .view-mode { display: flex; padding: 3px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); }
-.view-btn { display: grid; place-items: center; width: 38px; height: 36px; border: 0; border-radius: 3px; background: transparent; color: var(--muted); }
+.view-btn { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 3px; background: transparent; color: var(--muted); }
 .view-btn:hover { color: var(--ink); }
 .view-btn.active { background: var(--surface-subtle); color: var(--accent-strong); }
 
@@ -362,7 +365,7 @@ kbd {
 .reader-back {
   display: inline-flex;
   align-items: center;
-  min-height: 42px;
+  min-height: 44px;
   gap: 7px;
   padding: 8px 10px;
   border: 0;
@@ -377,7 +380,7 @@ kbd {
 .reader-toggle-complete {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
+  min-height: 44px;
   gap: 7px;
   padding: 7px 11px;
   border: 1px solid var(--border-strong);
@@ -406,7 +409,7 @@ kbd {
   align-items: center;
   justify-content: center;
   width: 100%;
-  min-height: 42px;
+  min-height: 44px;
   gap: 7px;
   padding: 8px;
   border: 1px solid var(--border);
@@ -502,7 +505,7 @@ kbd {
 .memo-textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .memo-help { margin: 7px 0 0; color: var(--muted); font-size: 10px; }
 .memo-actions { display: flex; gap: 7px; margin-top: 12px; }
-.memo-save, .memo-clear { flex: 1; min-height: 40px; padding: 8px; border-radius: 5px; font-size: 12px; }
+.memo-save, .memo-clear { flex: 1; min-height: 44px; padding: 8px; border-radius: 5px; font-size: 12px; }
 .memo-save { border: 1px solid var(--accent); background: var(--accent); color: #fff; }
 .memo-save:hover { background: var(--accent-strong); }
 .memo-clear { border: 1px solid var(--border); background: transparent; color: var(--muted); }
@@ -595,7 +598,7 @@ kbd {
   .progress-section { display: none; }
   .sidebar-section { padding: 10px 16px; }
   .navigation-section .sidebar-section-title { display: none; }
-  .nav-item { min-height: 40px; }
+  .nav-item { min-height: 44px; }
   .docs-view { padding: 22px 16px 40px; }
   .docs-heading { margin-bottom: 18px; }
   .docs-title { font-size: 28px; }
