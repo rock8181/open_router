@@ -55,3 +55,6 @@ src-tauri/target/
 *.bak
 *.backup
 *.zip
+
+# CI artifacts
+artifacts/
