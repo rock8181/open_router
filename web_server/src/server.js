@@ -366,12 +366,12 @@ function createApp(options = {}) {
     }
   });
 
-  // Individual report document - match against actual directory listing to handle Unicode normalization
-  app.get('/api/reports/:category', (req, res) => {
+  // Individual report document - POST with JSON body for reliable Unicode handling
+  app.post('/api/reports/:category/view', (req, res) => {
     const fs = require('fs');
     const path = require('path');
     const { category } = req.params;
-    const { filename } = req.query;
+    const { filename } = req.body || {};
     const validCategories = ['ndvia', 'google-news'];
     if (!validCategories.includes(category)) {
       return res.status(400).json(buildError('invalid_category', '유효하지 않은 카테고리입니다.'));
