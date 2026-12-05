@@ -105,6 +105,12 @@ function listMarkdown(targetDir, rootPath, rootKey) {
       } else if (entry.isFile() && isMarkdown(entry.name)) {
         const stat = fs.statSync(fullPath);
         if (stat.size > MAX_FILE_SIZE) continue;
+        let itemTags = [];
+        try {
+          itemTags = extractTags(fs.readFileSync(fullPath, 'utf8'));
+        } catch (e) {
+          // 태그 추출 실패 시 빈 배열로 진행
+        }
         items.push({
           name: entry.name,
           type: 'file',
@@ -112,7 +118,8 @@ function listMarkdown(targetDir, rootPath, rootKey) {
           root: rootKey,
           size: stat.size,
           modifiedAt: stat.mtime.toISOString(),
-          extension: path.extname(entry.name).toLowerCase()
+          extension: path.extname(entry.name).toLowerCase(),
+          tags: itemTags
         });
       }
     }

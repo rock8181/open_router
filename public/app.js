@@ -221,33 +221,43 @@ function renderNavTree() {
   renderProgressBar();
 }
 
-async function renderTags() {
-  try {
-    const data = await fetchJson('/api/tags');
-    const tagMap = {};
-    data.tags.forEach(({ tag }) => { tagMap[tag] = true; });
-    saveJson(LS_TAGS, tagMap);
-    tagList.innerHTML = '';
-    data.tags.slice(0, 8).forEach(({ tag, count }) => {
-      const el = document.createElement('button');
-      const isActive = tagFilter === tag;
-      el.className = `tag-item ${isActive ? 'active' : ''}`;
-      el.type = 'button';
-      el.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-      el.innerHTML = `
-        <span class="tag-dot" style="background:hsl(var(--color-accent))"></span>
-        <span>#${escapeHtml(tag)}</span>
-        <span style="font-size:0.7rem;color:hsl(var(--color-text-muted));margin-left:auto">${count}</span>
-      `;
-      el.addEventListener('click', () => {
-        tagFilter = tagFilter === tag ? null : tag;
-        loadDocuments(currentRoot, currentDir, tagFilter);
-      });
-      tagList.appendChild(el);
+function renderTags() {
+  const counts = new Map();
+  items.forEach((item) => {
+    (Array.isArray(item.tags) ? item.tags : []).forEach((t) => {
+      counts.set(t, (counts.get(t) || 0) + 1);
     });
-  } catch (e) {
-    console.warn('[workspace] 태그 로드 실패', e);
+  });
+  const sorted = [...counts.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ko'))
+    .slice(0, 8);
+
+  tagList.innerHTML = '';
+  if (!sorted.length) {
+    const empty = document.createElement('p');
+    empty.className = 'rail-empty';
+    empty.textContent = '태그가 없습니다.';
+    tagList.appendChild(empty);
+    return;
   }
+
+  sorted.forEach(([tag, count]) => {
+    const el = document.createElement('button');
+    const isActive = tagFilter === tag;
+    el.className = `tag-item ${isActive ? 'active' : ''}`;
+    el.type = 'button';
+    el.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+    el.innerHTML = `
+      <span class="tag-dot" style="background:hsl(var(--color-accent))"></span>
+      <span>#${escapeHtml(tag)}</span>
+      <span style="font-size:0.7rem;color:hsl(var(--color-text-muted));margin-left:auto">${count}</span>
+    `;
+    el.addEventListener('click', () => {
+      tagFilter = tagFilter === tag ? null : tag;
+      loadDocuments(currentRoot, currentDir, tagFilter);
+    });
+    tagList.appendChild(el);
+  });
 }
 
 function renderRecent() {
@@ -282,7 +292,10 @@ function renderDocuments() {
 
   const filtered = items.filter((item) => {
     if (item.type !== 'file' || !item.extension || !item.extension.toLowerCase().includes('.md')) return false;
-    if (tagFilter && tags[item.path] !== tagFilter) return false;
+    if (tagFilter) {
+      const itemTags = Array.isArray(item.tags) ? item.tags : [];
+      if (!itemTags.includes(tagFilter)) return false;
+    }
     if (statusFilter !== 'all' && getStatus(item.path) !== statusFilter) return false;
     return true;
   });
@@ -311,7 +324,7 @@ function renderDocuments() {
     const status = getStatus(item.path);
     const statusClass = `status-${status}`;
     const statusLabel = getStatusLabel(status);
-    const tagsHtml = (tags[item.path] || []).map(t => `<span class="doc-tag">#${escapeHtml(t)}</span>`).join(' ');
+    const tagsHtml = (Array.isArray(item.tags) ? item.tags : []).map(t => `<span class="doc-tag">#${escapeHtml(t)}</span>`).join(' ');
     const highlightedTitle = highlightSearchTerms(item.name, currentSearchQuery);
     const highlightedSummary = highlightSearchTerms(summaryFromContent(item.content || item.summary || ''), currentSearchQuery);
 
@@ -377,6 +390,7 @@ async function loadDocuments(root, dir, tag) {
     const data = await fetchJson(`/api/documents?root=${encodeURIComponent(root)}&dir=${encodeURIComponent(dir)}`);
     items = data.items || [];
     renderDocuments();
+    renderTags();
     renderProgressBar();
     docsTitle.textContent = ROOT_LABELS[root] || root;
   } catch (e) {
