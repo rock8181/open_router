@@ -4,7 +4,7 @@ const express = require('express');
 const path = require('path');
 const cron = require('node-cron');
 const { marked } = require('marked');
-
+const fs = require('fs');
 const { fetchNvidiaLLMInfo } = require('./nvidia-fetcher');
 const { fetchGoogleNews, buildMarkdown } = require('./serpapi-news-fetcher');
 const docManager = require('./doc-manager');
