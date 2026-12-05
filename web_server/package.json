@@ -6,15 +6,15 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "node src/server.js",
-    "test": "node --test test",
+    "test": "node --test",
     "lint": "eslint src",
     "changelog": "node ../changelog.js view",
-    "parallel": "node ../parallel-cli.js",
-    "test": "node --test"
+    "parallel": "node ../parallel-cli.js"
   },
   "dependencies": {
     "axios": "^1.6.0",
     "cheerio": "^1.0.0",
+    "dotenv": "^18.0.10",
     "express": "^4.19.2",
     "fs-extra": "^11.2.0",
     "marked": "^12.0.2",

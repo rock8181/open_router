@@ -5,7 +5,9 @@ const { marked } = require('marked');
 
 const ROOTS = {
   open_router: path.resolve(__dirname, '../../open_router'),
-  study: path.resolve(__dirname, '../../study')
+  study: path.resolve(__dirname, '../../study'),
+  'google-news': path.resolve(__dirname, '../../doc/report/google-news'),
+  ndvia: path.resolve(__dirname, '../../doc/report/ndvia')
 };
 const ROOT_KEYS = Object.keys(ROOTS);
 const MAX_FILE_SIZE = 2 * 1024 * 1024;
@@ -146,7 +148,7 @@ function extractTags(content) {
   const tags = new Set();
   const frontmatter = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
   if (frontmatter) {
-    const inline = frontmatter[1].match(/^tags:\s*\[?([^\]\n]+)\]?\s*$/m);
+    const inline = frontmatter[1].match(/^tags:[ \t]*\[?([^\]\n]+)\]?[ \t]*$/m);
     if (inline) {
       inline[1].split(/[\s,]+/).forEach(tag => tags.add(tag.replace(/^['"]|['"]$/g, '')));
     }

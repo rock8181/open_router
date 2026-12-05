@@ -2,34 +2,29 @@ const fs = require('fs');
 const path = require('path');
 
 /**
- * 수집된 NVIDIA LLM 정보를 마크다운 파일로 저장/관리하는 모듈.
- * 저장 경로: NVIDIA_DOCS_DIR 환경변수로 오버라이드 가능,
- * 기본값은 프로젝트 루트의 doc/report/ndvia
+ * 문서 저장/관리 모듈.
+ * 저장 경로는 환경변수 또는 함수 인자로 오버라이드 가능.
+ * 기본값은 프로젝트 루트의 doc/report/ndvia (NVIDIA용)
  */
 
-const DOC_DIR = process.env.NVIDIA_DOCS_DIR
-  ? path.resolve(process.env.NVIDIA_DOCS_DIR)
-  : path.join(__dirname, '..', '..', 'doc', 'report', 'ndvia');
-
+const DEFAULT_DOC_DIR = path.join(__dirname, '..', '..', 'doc', 'report', 'ndvia');
 const FORBIDDEN_FILENAME_CHARS = /[\\/:*?"<>|]/g;
 
-function pad2(n) {
-  return String(n).padStart(2, '0');
-}
+function pad2(n) { return String(n).padStart(2, '0'); }
+function pad3(n) { return String(n).padStart(3, '0'); }
 
-function pad3(n) {
-  return String(n).padStart(3, '0');
-}
-
-function ensureDir() {
-  if (!fs.existsSync(DOC_DIR)) {
-    fs.mkdirSync(DOC_DIR, { recursive: true });
+/**
+ * 주어진 디렉토리가 존재하는지 확인하고 없으면 생성
+ * @param {string} dir
+ */
+function ensureDir(dir) {
+  if (!fs.existsSync(dir)) {
+    fs.mkdirSync(dir, { recursive: true });
   }
 }
 
 /**
- * HTML 엔티티를 디코딩한다.
- * 지원: &amp; &lt; &gt; &quot; &#39; &#x27; 및 &#NNN; / &#xHH; 숫자 엔티티
+ * HTML 엔티티 디코딩
  */
 function decodeEntities(text) {
   if (text === null || text === undefined) return '';
@@ -59,10 +54,7 @@ function decodeEntities(text) {
 }
 
 /**
- * 디코딩된 제목을 파일시스템에서 안전한 파일명으로 변환한다.
- * - 금지 문자(\ / : * ? " < > |) 제거
- * - 공백을 단일 공백으로 축소, 양끝 trim
- * - 최대 100자, 끝의 점/공백 제거
+ * 파일명 안전화
  */
 function sanitizeFilename(name) {
   const decoded = decodeEntities(name);
@@ -74,14 +66,11 @@ function sanitizeFilename(name) {
 }
 
 /**
- * 파일명이 안전한지 검증한다.
- * - 비어있지 않은 문자열
- * - /, \, .. 포함 금지
- * - 절대경로 금지
- * - 최종 경로가 DOC_DIR 내부인지 확인
- * - .md 확장자만 허용
+ * 주어진 baseDir 기준으로 파일명 검증
+ * @param {string} filename
+ * @param {string} baseDir
  */
-function validateFilename(filename) {
+function validateFilename(filename, baseDir) {
   if (typeof filename !== 'string') return false;
   const trimmed = filename.trim();
   if (!trimmed) return false;
@@ -89,22 +78,55 @@ function validateFilename(filename) {
   if (path.isAbsolute(trimmed)) return false;
   if (!trimmed.toLowerCase().endsWith('.md')) return false;
 
-  const base = path.resolve(DOC_DIR);
+  const base = path.resolve(baseDir || getNvidiaDocDir());
   const resolved = path.resolve(base, trimmed);
   if (resolved !== base && !resolved.startsWith(base + path.sep)) return false;
   return true;
 }
 
 /**
- * 마크다운 파일로 저장한다.
- * @param {Object} info - { title, url?, sourceUrl?, summary, content?, source?, publishedDate?, collectedAt? }
- * @returns {{ filename: string, path: string, title: string, size: number }}
+ * 안전한 기본 디렉토리 얻기 (환경변수 > 기본값)
+ * @param {string} [envVar]
+ * @param {string} defaultDir
  */
-function saveDoc(info) {
+function getDocDir(envVar, defaultDir) {
+  return process.env[envVar]
+    ? path.resolve(process.env[envVar])
+    : path.join(__dirname, '..', '..', defaultDir);
+}
+
+/**
+ * NVIDIA용 기본 디렉토리
+ */
+function getNvidiaDocDir() {
+  return getDocDir('NVIDIA_DOCS_DIR', 'doc/report/ndvia');
+}
+
+/**
+ * Google News용 기본 디렉토리
+ */
+function getGoogleNewsDocDir() {
+  return getDocDir('GOOGLE_NEWS_DIR', 'doc/report/google-news');
+}
+
+/**
+ * 범용 디렉토리 얻기 (커스텀 envVar 또는 defaultDir)
+ */
+function getCustomDocDir(envVar, defaultDir) {
+  return getDocDir(envVar, defaultDir);
+}
+
+/**
+ * 마크다운 파일로 저장
+ * @param {Object} info
+ * @param {string} [baseDir] - 저장 디렉토리 (기본: NVIDIA용)
+ */
+function saveDoc(info, baseDir) {
+  const dir = baseDir || getNvidiaDocDir();
   if (!info || typeof info !== 'object') {
     throw new TypeError('info must be an object');
   }
-  ensureDir();
+  ensureDir(dir);
 
   const title = decodeEntities(info.title).trim() || '제목 없음';
   const url = info.url || info.sourceUrl || '';
@@ -128,7 +150,7 @@ function saveDoc(info) {
 
   const safeTitle = sanitizeFilename(title) || 'untitled';
   const filename = `${timestamp}-${safeTitle}.md`;
-  const filePath = path.join(DOC_DIR, filename);
+  const filePath = path.join(dir, filename);
 
   const markdown = [
     `# ${title}`,
@@ -152,11 +174,62 @@ function saveDoc(info) {
   return { filename, path: filePath, title, size: stat.size };
 }
 
+function pad2(n) { return String(n).padStart(2, '0'); }
+function pad3(n) { return String(n).padStart(3, '0'); }
+
+/**
+ * HTML 엔티티 디코딩
+ */
+function decodeEntities(text) {
+  if (text === null || text === undefined) return '';
+  return String(text).replace(/&(amp|lt|gt|quot|#39|#x27|#\d{1,7}|#[xX][0-9a-fA-F]{1,6});/g, (match, body) => {
+    switch (body) {
+      case 'amp': return '&';
+      case 'lt': return '<';
+      case 'gt': return '>';
+      case 'quot': return '"';
+      case '#39':
+      case '#x27':
+        return "'";
+      default: {
+        try {
+          if (body.startsWith('#x') || body.startsWith('#X')) {
+            const code = parseInt(body.slice(2), 16);
+            return String.fromCodePoint(code);
+          }
+          const code = parseInt(body.slice(1), 10);
+          return String.fromCodePoint(code);
+        } catch (e) {
+          return match;
+        }
+      }
+    }
+  });
+}
+
+/**
+ * 파일명 안전화
+ */
+function sanitizeFilename(name) {
+  const decoded = decodeEntities(name);
+  let cleaned = decoded.replace(FORBIDDEN_FILENAME_CHARS, '');
+  cleaned = cleaned.replace(/\s+/g, ' ').trim();
+  if (cleaned.length > 100) cleaned = cleaned.slice(0, 100);
+  cleaned = cleaned.replace(/[. ]+$/, '').trim();
+  return cleaned;
+}
+
+/**
+ * 문서 제목 추출
+ */
 function extractTitle(content) {
   const match = content.match(/^#\s+(.+)$/m);
   return match ? match[1].trim() : '';
 }
 
+/**
+ * 문서 요약 추출
+ */
 function extractSummary(content) {
   const lines = content.split(/\r?\n/);
   const buf = [];
@@ -170,15 +243,17 @@ function extractSummary(content) {
 }
 
 /**
- * 저장된 문서 목록을 최신 modifiedAt 순으로 반환한다.
- * @returns {Array<{filename: string, path: string, size: number, modifiedAt: string, title: string, summary: string}>}
+ * 저장된 문서 목록을 최신 modifiedAt 순으로 반환
+ * @param {string} [baseDir] - 검색 디렉토리 (기본: NVIDIA용)
+ * @returns {Array}
  */
-function listDocs() {
-  ensureDir();
+function listDocs(baseDir) {
+  const dir = baseDir || getNvidiaDocDir();
+  ensureDir(dir);
 
   let files;
   try {
-    files = fs.readdirSync(DOC_DIR);
+    files = fs.readdirSync(dir);
   } catch (e) {
     return [];
   }
@@ -186,7 +261,7 @@ function listDocs() {
   return files
     .filter(name => name.toLowerCase().endsWith('.md'))
     .map(name => {
-      const fullPath = path.join(DOC_DIR, name);
+      const fullPath = path.join(dir, name);
       try {
         const stat = fs.statSync(fullPath);
         if (!stat.isFile()) return null;
@@ -216,13 +291,15 @@ function listDocs() {
 }
 
 /**
- * 특정 문서의 내용을 반환한다.
+ * 특정 문서의 내용을 반환
  * @param {string} filename
+ * @param {string} [baseDir] - 검색 디렉토리 (기본: NVIDIA용)
  * @returns {string|null}
  */
-function readDoc(filename) {
-  if (!validateFilename(filename)) return null;
-  const filePath = path.join(DOC_DIR, filename.trim());
+function readDoc(filename, baseDir) {
+  const dir = baseDir || getNvidiaDocDir();
+  if (!validateFilename(filename, dir)) return null;
+  const filePath = path.join(dir, filename.trim());
   try {
     if (!fs.existsSync(filePath)) return null;
     return fs.readFileSync(filePath, 'utf-8');
@@ -232,13 +309,15 @@ function readDoc(filename) {
 }
 
 /**
- * 문서를 삭제한다.
+ * 문서를 삭제
  * @param {string} filename
+ * @param {string} [baseDir] - 삭제 디렉토리 (기본: NVIDIA용)
  * @returns {boolean}
  */
-function deleteDoc(filename) {
-  if (!validateFilename(filename)) return false;
-  const filePath = path.join(DOC_DIR, filename.trim());
+function deleteDoc(filename, baseDir) {
+  const dir = baseDir || getNvidiaDocDir();
+  if (!validateFilename(filename, dir)) return false;
+  const filePath = path.join(dir, filename.trim());
   try {
     if (!fs.existsSync(filePath)) return false;
     fs.unlinkSync(filePath);
@@ -248,14 +327,59 @@ function deleteDoc(filename) {
   }
 }
 
+/**
+ * 파일명 안전화
+ * @param {string} name
+ */
+function sanitizeFilename(name) {
+  const decoded = decodeEntities(name);
+  let cleaned = decoded.replace(FORBIDDEN_FILENAME_CHARS, '');
+  cleaned = cleaned.replace(/\s+/g, ' ').trim();
+  if (cleaned.length > 100) cleaned = cleaned.slice(0, 100);
+  cleaned = cleaned.replace(/[. ]+$/, '').trim();
+  return cleaned;
+}
+
+/**
+ * 문서 제목 추출
+ */
+function extractTitle(content) {
+  const match = content.match(/^#\s+(.+)$/m);
+  return match ? match[1].trim() : '';
+}
+
+/**
+ * 문서 요약 추출
+ */
+function extractSummary(content) {
+  const lines = content.split(/\r?\n/);
+  const buf = [];
+  let inSection = false;
+  for (const line of lines) {
+    if (/^##\s*요약(\s|$)/.test(line)) { inSection = true; continue; }
+    if (inSection && /^##\s/.test(line)) break;
+    if (inSection) buf.push(line);
+  }
+  return buf.join('\n').trim();
+}
+
 module.exports = {
-  DOC_DIR,
-  decodeEntities,
-  sanitizeFilename,
-  validateFilename,
-  ensureDir,
+  // 기본 디렉토리 접근자
+  getNvidiaDocDir,
+  getGoogleNewsDocDir,
+  getCustomDocDir,
+  // 핵심 함수들 (baseDir 선택 가능)
   saveDoc,
   listDocs,
   readDoc,
-  deleteDoc
+  deleteDoc,
+  validateFilename,
+  ensureDir,
+  // 유틸리티
+  decodeEntities,
+  sanitizeFilename,
+  extractTitle,
+  extractSummary,
+  // 상수
+  FORBIDDEN_FILENAME_CHARS
 };

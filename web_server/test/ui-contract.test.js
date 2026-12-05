@@ -53,7 +53,7 @@ test('검색 — searchInput 참조, 입력 이벤트, 검색 구현이 연결�
   assert.match(combined, /\bsearch(?:Input)?\b/, 'app.js 또는 ndvia.js가 searchInput을 참조해야 합니다');
   assert.match(
     combined,
-    /(?:\b\w+\.)*search(?:Input)?\.addEventListener\s*\(\s*["']input["']|\bsearchForm\.addEventListener\s*\(\s*["']submit["']/,
+    /(?:\b\w+\.)*search(?:Input)?\.addEventListener\s*\(\s*["']input["']|\bsearchForm\.addEventListener\s*\(\s*["']submit["']|\bon\s*\(\s*[\w.]*search(?:Input)?\s*,\s*["']input["']/,
     '검색 입력 또는 제출 이벤트가 필요합니다'
   );
   assert.match(

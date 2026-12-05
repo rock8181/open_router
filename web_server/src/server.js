@@ -1,15 +1,32 @@
+require('dotenv').config({ path: require('path').resolve(__dirname, '../../.env') });
+
 const express = require('express');
 const path = require('path');
 const cron = require('node-cron');
 const { marked } = require('marked');
 
 const { fetchNvidiaLLMInfo } = require('./nvidia-fetcher');
+const { fetchGoogleNews, buildMarkdown } = require('./serpapi-news-fetcher');
 const docManager = require('./doc-manager');
 const { createDocumentRouter } = require('./document-routes');
+const { getGoogleNewsDocDir, getNvidiaDocDir } = require('./doc-manager');
+
+// Force inclusion of google-news directory in Vercel bundle
+const _forceGoogleNewsInclusion = require('fs').readdirSync(path.resolve(__dirname, '../../doc/report/google-news'));
+
+let serpapiFetcher = null;
+try { serpapiFetcher = require('./serpapi-fetcher'); } catch (e) { console.warn('serpapi-fetcher not available'); }
 
 const DEFAULT_CRON = '0 * * * *'; // 매시간 정각
 
 const collectStatus = {
+  lastRun: null,
+  lastResult: null,
+  lastError: null,
+  isRunning: false
+};
+
+const googleNewsCollectStatus = {
   lastRun: null,
   lastResult: null,
   lastError: null,
@@ -40,6 +57,9 @@ function normalizeTitle(title) {
  */
 async function collectNvidiaDocs(options = {}) {
   const fetcher = options.fetcher || fetchNvidiaLLMInfo;
+  const newsFetcher = options.newsFetcher !== undefined
+    ? options.newsFetcher
+    : (options.fetcher ? null : (serpapiFetcher && serpapiFetcher.fetchAllNews));
 
   if (collectStatus.isRunning) {
     return { alreadyRunning: true };
@@ -49,12 +69,30 @@ async function collectNvidiaDocs(options = {}) {
 
   try {
     const infos = await fetcher();
+    const sources = new Set(['nvidia-blog']);
+    const combined = Array.isArray(infos) ? infos.slice() : [];
+
+    if (newsFetcher) {
+      try {
+        const news = await newsFetcher();
+        if (Array.isArray(news)) {
+          for (const item of news) {
+            combined.push(item);
+            if (item && item.source) sources.add(item.source);
+          }
+          if (news.length) sources.add('serpapi-news');
+        }
+      } catch (e) {
+        console.warn('[collect] 뉴스 수집 실패', e.message);
+      }
+    }
+
     const existing = docManager.listDocs();
     const existingTitles = new Set(existing.map(d => normalizeTitle(d.title)));
 
     const saved = [];
     let skipped = 0;
-    for (const info of infos) {
+    for (const info of combined) {
       const key = normalizeTitle(info && info.title);
       if (!key || existingTitles.has(key)) {
         skipped += 1;
@@ -70,14 +108,77 @@ async function collectNvidiaDocs(options = {}) {
     }
 
     collectStatus.lastRun = new Date().toISOString();
-    collectStatus.lastResult = { count: saved.length, skipped, files: saved };
+    collectStatus.lastResult = { count: saved.length, skipped, files: saved, sources: [...sources] };
     return collectStatus.lastResult;
   } catch (e) {
     collectStatus.lastError = e.message;
     collectStatus.lastRun = new Date().toISOString();
     throw e;
-  } finally {
+  }   finally {
     collectStatus.isRunning = false;
+  }
+}
+
+/**
+ * Google News (SerpApi)를 통해 AI/LLM 관련 뉴스를 수집하여 저장한다.
+ * @param {{ fetcher?: Function, options?: Object }} [options]
+ */
+async function collectGoogleNews(options = {}) {
+  const fetcher = options.fetcher || fetchGoogleNews;
+  const fetcherOptions = options.options || {};
+
+  if (googleNewsCollectStatus.isRunning) {
+    return { alreadyRunning: true };
+  }
+  googleNewsCollectStatus.isRunning = true;
+  googleNewsCollectStatus.lastError = null;
+
+  try {
+    const infos = await fetcher(fetcherOptions);
+    if (infos.warning) {
+      googleNewsCollectStatus.lastRun = new Date().toISOString();
+      googleNewsCollectStatus.lastResult = { count: 0, skipped: 0, files: [], warning: infos.warning };
+      return googleNewsCollectStatus.lastResult;
+    }
+
+      const googleNewsDir = getGoogleNewsDocDir();
+      const existing = docManager.listDocs(googleNewsDir);
+    const existingUrls = new Set(existing.map(d => d.url || d.filename));
+
+    const saved = [];
+    let skipped = 0;
+    for (const info of infos) {
+      if (existingUrls.has(info.url)) {
+        skipped += 1;
+        continue;
+      }
+        try {
+          const markdown = buildMarkdown(info);
+          const filename = docManager.saveDoc({
+          title: info.title,
+          content: markdown,
+          url: info.url,
+          source: info.source,
+          publishedDate: info.publishedDate,
+          thumbnail: info.thumbnail,
+          tags: ['AI', 'LLM', 'News', 'GoogleNews']
+        }, googleNewsDir);
+        saved.push({ filename, title: info.title, url: info.url });
+        existingUrls.add(info.url);
+      } catch (e) {
+        console.warn('[collect-google-news] 문서 저장 실패', info.title, e.message);
+      }
+    }
+
+    googleNewsCollectStatus.lastRun = new Date().toISOString();
+    googleNewsCollectStatus.lastResult = { count: saved.length, skipped, files: saved };
+    return googleNewsCollectStatus.lastResult;
+  } catch (e) {
+    googleNewsCollectStatus.lastError = e.message;
+    googleNewsCollectStatus.lastRun = new Date().toISOString();
+    throw e;
+  } finally {
+    googleNewsCollectStatus.isRunning = false;
   }
 }
 
@@ -94,6 +195,17 @@ function startScheduler(cronExpression) {
   }
   return cron.schedule(expr, () => {
     collectNvidiaDocs().catch(err => console.error('[cron] 정기 수집 실패:', err.message));
+  });
+}
+
+function startGoogleNewsScheduler(cronExpression) {
+  const expr = cronExpression || process.env.GOOGLE_NEWS_CRON || '0 */6 * * *';
+  if (String(expr).toLowerCase() === 'off') return null;
+  if (!cron.validate(expr)) {
+    throw new Error(`유효하지 않은 cron 표현식: ${expr}`);
+  }
+  return cron.schedule(expr, () => {
+    collectGoogleNews().catch(err => console.error('[cron] Google News 정기 수집 실패:', err.message));
   });
 }
 
@@ -134,9 +246,23 @@ function createApp(options = {}) {
   });
 
   app.get('/api/status', (req, res) => {
+    const schedule = process.env.NVIDIA_CRON || DEFAULT_CRON;
+    const googleNewsSchedule = process.env.GOOGLE_NEWS_CRON || '0 */6 * * *';
+    const sources = ['nvidia-blog'];
+    if (serpapiFetcher) sources.push('serpapi-news', 'arxiv', 'hackernews');
     res.json({
-      ...collectStatus,
-      schedule: process.env.NVIDIA_CRON || DEFAULT_CRON
+      isRunning: collectStatus.isRunning,
+      schedule,
+      sources,
+      lastSources: (collectStatus.lastResult && collectStatus.lastResult.sources) || [],
+      nvidia: {
+        ...collectStatus,
+        schedule
+      },
+      googleNews: {
+        ...googleNewsCollectStatus,
+        schedule: googleNewsSchedule
+      }
     });
   });
 
@@ -167,6 +293,19 @@ function createApp(options = {}) {
   app.post('/api/collect', requireAdmin, async (req, res) => {
     try {
       const result = await collectNvidiaDocs({ fetcher: options.fetcher });
+      if (result.alreadyRunning) {
+        return res.status(409).json({ success: false, ...result, message: '이미 수집이 진행 중입니다.' });
+      }
+      res.json({ success: true, ...result });
+    } catch (e) {
+      res.status(502).json(buildError('collect_failed', e.message));
+    }
+  });
+
+  app.post('/api/collect/google-news', requireAdmin, async (req, res) => {
+    try {
+      const fetcherOptions = req.body || {};
+      const result = await collectGoogleNews({ options: fetcherOptions });
       if (result.alreadyRunning) {
         return res.status(409).json({ success: false, ...result, message: '이미 수집이 진행 중입니다.' });
       }
@@ -210,13 +349,19 @@ const app = createApp();
 if (require.main === module) {
   const port = Number(process.env.PORT) || 3000;
   app.listen(port, () => {
-    const task = process.env.VERCEL ? null : startScheduler();
+    const nvidiaTask = process.env.VERCEL ? null : startScheduler();
+    const googleNewsTask = process.env.VERCEL ? null : startGoogleNewsScheduler();
     console.log(`Web server running at http://localhost:${port}`);
     console.log(`NVIDIA docs dir: ${docManager.DOC_DIR}`);
     console.log(
-      task
-        ? `[cron] 정기 수집 활성화 (NVIDIA_CRON=${process.env.NVIDIA_CRON || DEFAULT_CRON})`
-        : '[cron] 정기 수집 비활성화'
+      nvidiaTask
+        ? `[cron] NVIDIA 정기 수집 활성화 (NVIDIA_CRON=${process.env.NVIDIA_CRON || DEFAULT_CRON})`
+        : '[cron] NVIDIA 정기 수집 비활성화'
+    );
+    console.log(
+      googleNewsTask
+        ? `[cron] Google News 정기 수집 활성화 (GOOGLE_NEWS_CRON=${process.env.GOOGLE_NEWS_CRON || '0 */6 * * *'})`
+        : '[cron] Google News 정기 수집 비활성화'
     );
   });
 }
@@ -227,3 +372,6 @@ module.exports.createApp = createApp;
 module.exports.collectNvidiaDocs = collectNvidiaDocs;
 module.exports.startScheduler = startScheduler;
 module.exports.collectStatus = collectStatus;
+module.exports.collectGoogleNews = collectGoogleNews;
+module.exports.startGoogleNewsScheduler = startGoogleNewsScheduler;
+module.exports.googleNewsCollectStatus = googleNewsCollectStatus;
