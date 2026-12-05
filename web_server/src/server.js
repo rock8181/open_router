@@ -366,10 +366,12 @@ function createApp(options = {}) {
     }
   });
 
-  app.get('/api/reports/:category/:filename', (req, res) => {
+  // Individual report document - use query param for filename to avoid encoding issues
+  app.get('/api/reports/:category', (req, res) => {
     const fs = require('fs');
     const path = require('path');
-    let { category, filename } = req.params;
+    const { category } = req.params;
+    const { filename } = req.query;
     const validCategories = ['ndvia', 'google-news'];
     if (!validCategories.includes(category)) {
       return res.status(400).json(buildError('invalid_category', '유효하지 않은 카테고리입니다.'));
@@ -378,26 +380,27 @@ function createApp(options = {}) {
       return res.status(400).json(buildError('invalid_filename', '마크다운 파일만 조회 가능합니다.'));
     }
     // Normalize filename for Unicode consistency (NFC)
-    filename = filename.normalize('NFC');
+    let filenameNorm = filename.normalize('NFC');
     const reportDir = path.resolve(__dirname, '../../doc/report', category);
-    const filePath = path.join(reportDir, filename);
+    let filePath = path.join(reportDir, filenameNorm);
     
     try {
       if (!fs.existsSync(filePath)) {
         // Try NFD normalization as fallback
-        const filenameNFD = filename.normalize('NFD');
+        const filenameNFD = filenameNorm.normalize('NFD');
         const filePathNFD = path.join(reportDir, filenameNFD);
         if (fs.existsSync(filePathNFD)) {
-          filename = filenameNFD;
+          filenameNorm = filenameNFD;
+          filePath = filePathNFD;
         } else {
           return res.status(404).json(buildError('not_found', '문서를 찾을 수 없습니다.'));
         }
       }
       const content = fs.readFileSync(filePath, 'utf-8');
       const titleMatch = content.match(/^#\s+(.+)$/m);
-      const title = titleMatch ? titleMatch[1].trim() : filename.replace(/\.md$/i, '');
+      const title = titleMatch ? titleMatch[1].trim() : filenameNorm.replace(/\.md$/i, '');
       const html = marked.parse(content);
-      res.json({ filename, title, html, raw: content });
+      res.json({ filename: filenameNorm, title, html, raw: content });
     } catch (e) {
       res.status(500).json(buildError('read_failed', e.message));
     }
