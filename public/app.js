@@ -25,6 +25,7 @@ let statusFilter = 'all';
 let darkMode = false;
 let currentFile = null;
 let searchDebounce = null;
+let currentSearchQuery = '';
 
 let completed = loadJson(LS_COMPLETED, {});
 let memos = loadJson(LS_MEMO, {});
@@ -56,6 +57,15 @@ function escapeHtml(text) {
   const div = document.createElement('div');
   div.textContent = text;
   return div.innerHTML;
+}
+
+function highlightSearchTerms(text, query) {
+  if (!query || !text) return escapeHtml(text);
+  const escaped = escapeHtml(text);
+  const terms = query.trim().split(/\s+/).filter(t => t.length > 0);
+  if (terms.length === 0) return escaped;
+  const regex = new RegExp('(' + terms.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'gi');
+  return escaped.replace(regex, '<mark class="search-highlight">$1</mark>');
 }
 
 function formatDate(iso) {
@@ -291,6 +301,8 @@ function renderDocuments() {
     const statusClass = `status-${status}`;
     const statusLabel = getStatusLabel(status);
     const tagsHtml = (tags[item.path] || []).map(t => `<span class="doc-tag">#${escapeHtml(t)}</span>`).join(' ');
+    const highlightedTitle = highlightSearchTerms(item.name, currentSearchQuery);
+    const highlightedSummary = highlightSearchTerms(summaryFromContent(item.content || item.summary || ''), currentSearchQuery);
 
     const card = document.createElement('article');
     card.className = 'doc-card';
@@ -302,8 +314,8 @@ function renderDocuments() {
         ${tagsHtml ? `<div>${tagsHtml}</div>` : ''}
         <span class="doc-date">${formatDate(item.modifiedAt)}</span>
       </div>
-      <h3 class="doc-title">${escapeHtml(item.name)}</h3>
-      <p class="doc-summary">${summaryFromContent(item.content || item.summary || '')}</p>
+      <h3 class="doc-title">${highlightedTitle}</h3>
+      <p class="doc-summary">${highlightedSummary}</p>
       <div class="doc-footer">
         <span class="doc-root">${item.root}</span>
         <span class="status-badge ${statusClass}">${statusLabel}</span>
@@ -608,6 +620,7 @@ searchInput?.addEventListener('input', () => {
   clearTimeout(searchDebounce);
   searchDebounce = setTimeout(() => {
     const query = searchInput.value.trim();
+    currentSearchQuery = query;
     searchClear.hidden = !query;
     if (!query) {
       loadDocuments(currentRoot, currentDir, tagFilter);
@@ -624,6 +637,7 @@ searchInput?.addEventListener('input', () => {
 
 searchClear?.addEventListener('click', () => {
   searchInput.value = '';
+  currentSearchQuery = '';
   searchClear.hidden = true;
   loadDocuments(currentRoot, currentDir, tagFilter);
 });

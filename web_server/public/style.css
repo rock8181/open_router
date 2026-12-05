@@ -54,6 +54,14 @@
   --shadow: 0 16px 40px rgba(0, 0, 0, 0.26);
 }
 
+.search-highlight {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  padding: 0 2px;
+  border-radius: 2px;
+  font-weight: 600;
+}
+
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
