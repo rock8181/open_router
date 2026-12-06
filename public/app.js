@@ -282,7 +282,17 @@ function renderTags() {
 
 function renderRecent() {
   recentList.innerHTML = '';
-  recent.slice(0, 5).forEach((item) => {
+  const recentItems = recent.slice(0, 5);
+  
+  if (recentItems.length === 0) {
+    const empty = document.createElement('p');
+    empty.className = 'rail-empty';
+    empty.textContent = '아직 읽은 문서가 없습니다.';
+    recentList.appendChild(empty);
+    return;
+  }
+  
+  recentItems.forEach((item) => {
     const el = document.createElement('button');
     el.className = 'recent-item';
     el.type = 'button';
