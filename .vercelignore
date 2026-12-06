@@ -1,9 +1,43 @@
-tauri-android/
-node_modules/
-.git/
-.vercel/
-*.log
-*.tmp
-*.temp
+# Source files (not for deployment)
+web_server/
+src/
+*.md
+!public/**/*
+!doc/report/**/*
+!study/**/*
+
+# Config and tooling
+*.json
+!package.json
+!vercel.json
+!tsconfig.json
+!.eslintrc.json
+!.prettierrc
+
+# IDE and OS
+.vscode/
+.idea/
+*.swp
+*.swo
 .DS_Store
 Thumbs.db
+
+# Git
+.git/
+.gitignore
+
+# Test and coverage
+test-results/
+playwright-report/
+coverage/
+*.test.js
+
+# Scripts
+scripts/
+*.sh
+*.bat
+*.ps1
+
+# Logs
+*.log
+npm-debug.log*

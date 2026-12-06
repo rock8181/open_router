@@ -18,3 +18,17 @@ Thumbs.db
 ui-review-results/
 test-results/
 playwright-report/
+
+# Build artifacts
+*.exe
+*.msi
+local-*.js
+local-*.css
+vercel-*.js
+vercel-*.css
+web_server/document-routes.js
+web_server/supabase-docs.js
+web_server/sync-docs.js
+
+# OS
+.DS_Store
