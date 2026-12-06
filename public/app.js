@@ -194,8 +194,7 @@ function renderProgressBar() {
   doneCount.textContent = done;
   completedCountNum.textContent = done;
   overallProgress.textContent = percent + '%';
-  overallProgressFill.style.width = percent + '%';
-  if (overallProgressFill) overallProgressFill.setAttribute('aria-valuenow', percent);
+  if (overallProgressFill) overallProgressFill.value = percent;
 }
 
 function renderNavTree() {
