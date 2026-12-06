@@ -181,8 +181,11 @@ npm test
 ./node_modules/.bin/eslint src/
 
 # Verify health
-curl http://localhost:3001/api/health  # or powershell Invoke-RestMethod
+curl http://localhost:3000/api/health  # or powershell Invoke-RestMethod
 
 # Access NDVIA page
 open http://localhost:3000/ndvia
+
+# Practice demos (merged into main server)
+open http://localhost:3000/practice/
 ```

@@ -23,8 +23,13 @@
 - **실제 검사 실행**: `legacy-scan` → hero/index/login에서 SRI 누락 + div progressbar 발견 → 전부 수정 → 재검사 0건
 - 실습: `npx modern-web-guidance@latest list|search|retrieve|legacy-scan`
 
-## 실행 서버
+## 실행 서버 (단일 포트 통합 — 2026-12-06)
 ```bash
-node web_server/src/server.js   # 메인 사이트 http://localhost:3000
-node practice/serve.mjs         # 실습 데모 http://localhost:3010
+node web_server/src/server.js   # 전부 http://localhost:3000 에서 서빙
 ```
+| 경로 | 내용 |
+|------|------|
+| `/` | hero (랜딩) — 메뉴에 전체 진입점 통합 |
+| `/ndvia` | NVIDIA LLM 리포트 |
+| `/index.html?root=study` | 문서 뷰어 |
+| `/practice/` | 유튜브 실습 데모 3종 (애니메이션·PDF·할일메모) |

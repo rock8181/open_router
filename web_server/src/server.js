@@ -4,15 +4,17 @@ const express = require('express');
 const path = require('path');
 const cron = require('node-cron');
 const { marked } = require('marked');
-const fs = require('fs');
 const { fetchNvidiaLLMInfo } = require('./nvidia-fetcher');
 const { fetchGoogleNews, buildMarkdown } = require('./serpapi-news-fetcher');
 const docManager = require('./doc-manager');
 const { createDocumentRouter } = require('./document-routes');
-const { getGoogleNewsDocDir, getNvidiaDocDir } = require('./doc-manager');
+const { getGoogleNewsDocDir } = require('./doc-manager');
 
 let serpapiFetcher = null;
 try { serpapiFetcher = require('./serpapi-fetcher'); } catch (e) { console.warn('serpapi-fetcher not available'); }
+
+let llm = null;
+try { llm = require('./llm-client'); } catch (e) { console.warn('llm-client not available'); }
 
 const DEFAULT_CRON = '0 * * * *'; // 매시간 정각
 
@@ -139,8 +141,8 @@ async function collectGoogleNews(options = {}) {
       return googleNewsCollectStatus.lastResult;
     }
 
-      const googleNewsDir = getGoogleNewsDocDir();
-      const existing = docManager.listDocs(googleNewsDir);
+    const googleNewsDir = getGoogleNewsDocDir();
+    const existing = docManager.listDocs(googleNewsDir);
     const existingUrls = new Set(existing.map(d => d.url || d.filename));
 
     const saved = [];
@@ -150,9 +152,9 @@ async function collectGoogleNews(options = {}) {
         skipped += 1;
         continue;
       }
-        try {
-          const markdown = buildMarkdown(info);
-          const filename = docManager.saveDoc({
+      try {
+        const markdown = buildMarkdown(info);
+        const filename = docManager.saveDoc({
           title: info.title,
           content: markdown,
           url: info.url,
@@ -225,14 +227,15 @@ function createApp(options = {}) {
     next();
   });
 
+  app.get('/', (req, res) => {
+    res.redirect('/hero.html');
+  });
+
   app.use(express.static(path.join(__dirname, '../public')));
+  app.use('/practice', express.static(path.join(__dirname, '../../practice')));
   app.use(express.json({ limit: '1mb' }));
 
   const buildError = (code, message, details = null) => ({ error: { code, message, details } });
-
-  app.get('/', (req, res) => {
-    res.sendFile(path.join(__dirname, '../public/hero.html'));
-  });
 
   app.get('/api/health', (req, res) => {
     res.json({
@@ -314,6 +317,77 @@ function createApp(options = {}) {
 
   app.use('/api', createDocumentRouter());
 
+  // ---- LLM endpoints ----
+  const llmUnavailable = (res) =>
+    res.status(503).json(buildError('llm_unavailable', 'LLM 클라이언트를 사용할 수 없습니다.'));
+
+  const buildDocsContext = () =>
+    docManager.listDocs().map(d => ({ title: d.title, summary: d.summary, source: d.source }));
+
+  app.post('/api/summarize', async (req, res) => {
+    if (!llm) return llmUnavailable(res);
+    const filename = String((req.body || {}).filename || '');
+    if (!docManager.validateFilename(filename)) {
+      return res.status(400).json(buildError('invalid_filename', '잘못된 파일명입니다.', { filename }));
+    }
+    const content = docManager.readDoc(filename);
+    if (content === null) {
+      return res.status(404).json(buildError('not_found', '문서를 찾을 수 없습니다.', { filename }));
+    }
+    const titleMatch = content.match(/^#\s+(.+)$/m);
+    const title = titleMatch ? titleMatch[1].trim() : filename.replace(/\.md$/i, '');
+    try {
+      const summary = await llm.summarizeDoc(title, content);
+      res.json({ summary });
+    } catch (e) {
+      res.status(500).json(buildError('llm_failed', e.message));
+    }
+  });
+
+  app.post('/api/briefing', async (req, res) => {
+    if (!llm) return llmUnavailable(res);
+    try {
+      const briefing = await llm.generateBriefing(buildDocsContext());
+      res.json({ briefing });
+    } catch (e) {
+      res.status(500).json(buildError('llm_failed', e.message));
+    }
+  });
+
+  app.post('/api/chat', async (req, res) => {
+    if (!llm) return llmUnavailable(res);
+    const question = String((req.body || {}).question || '').trim();
+    if (!question) {
+      return res.status(400).json(buildError('invalid_question', '질문을 입력해주세요.'));
+    }
+    try {
+      const answer = await llm.chatAboutNews(question, buildDocsContext());
+      res.json({ answer });
+    } catch (e) {
+      res.status(500).json(buildError('llm_failed', e.message));
+    }
+  });
+
+  app.post('/api/tag', async (req, res) => {
+    if (!llm) return llmUnavailable(res);
+    const filename = String((req.body || {}).filename || '');
+    if (!docManager.validateFilename(filename)) {
+      return res.status(400).json(buildError('invalid_filename', '잘못된 파일명입니다.', { filename }));
+    }
+    const content = docManager.readDoc(filename);
+    if (content === null) {
+      return res.status(404).json(buildError('not_found', '문서를 찾을 수 없습니다.', { filename }));
+    }
+    const titleMatch = content.match(/^#\s+(.+)$/m);
+    const title = titleMatch ? titleMatch[1].trim() : filename.replace(/\.md$/i, '');
+    try {
+      const tags = await llm.autoTag(title, content);
+      res.json({ tags });
+    } catch (e) {
+      res.status(500).json(buildError('llm_failed', e.message));
+    }
+  });
+
   app.delete('/api/docs/:filename', requireAdmin, (req, res) => {
     const filename = String(req.params.filename || '');
     if (!docManager.validateFilename(filename)) {
@@ -324,6 +398,39 @@ function createApp(options = {}) {
       return res.status(404).json(buildError('not_found', '문서를 찾을 수 없습니다.', { filename }));
     }
     res.json({ success: true, filename });
+  });
+
+  // Supabase 이메일 레이트 리밋 우회: 서버에서 직접 confirmed 사용자 생성 (개발/테스트용)
+  app.post('/api/admin/create-user', requireAdmin, async (req, res) => {
+    const { email, password, username } = req.body || {};
+    if (!email || !password) {
+      return res.status(400).json(buildError('missing_fields', '이메일과 비밀번호가 필요합니다.'));
+    }
+    const url = process.env.SUPERBASE_URL;
+    const serviceKey = process.env.SUPERBASE_API_SECRET_KEY;
+    if (!url || !serviceKey) {
+      return res.status(500).json(buildError('config_missing', 'Supabase 서버 환경변수가 설정되지 않았습니다.'));
+    }
+    try {
+      const r = await fetch(`${url}/auth/v1/admin/users`, {
+        method: 'POST',
+        headers: {
+          apikey: serviceKey,
+          Authorization: `Bearer ${serviceKey}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          email,
+          password,
+          email_confirm: true,
+          user_metadata: { username: username || email.split('@')[0] }
+        })
+      });
+      const body = await r.json();
+      return res.status(r.status).json(body);
+    } catch (e) {
+      return res.status(500).json(buildError('create_user_failed', e.message));
+    }
   });
 
   // Report documents API (served as static files via /doc/report/)
