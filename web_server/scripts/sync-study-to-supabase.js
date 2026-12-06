@@ -5,7 +5,7 @@
  *   node scripts/sync-study-to-supabase.js [study-dir] [root]
  *
  * 예:
- *   node scripts/sync-study-to-supabase.js study/app-build-deploy study
+ *   node scripts/sync-study-to-supabase.js study app-build-deploy
  *
  * 환경 변수:
  *   SUPABASE_URL (또는 SUPERBASE_URL)
@@ -25,9 +25,6 @@ const path = require('path');
 const SUPABASE_URL = process.env.SUPABASE_URL || process.env.SUPERBASE_URL;
 const SERVICE_KEY =
   process.env.SUPABASE_API_SECRET_KEY || process.env.SUPERBASE_API_SECRET_KEY;
-
-const supabase =
-  SUPABASE_URL && SERVICE_KEY ? createClient(SUPABASE_URL, SERVICE_KEY) : null;
 
 const DEFAULT_STUDY_DIR = path.resolve(__dirname, '../../study');
 const DEFAULT_ROOT = 'study';
@@ -63,7 +60,7 @@ function parseFrontmatter(content) {
   return { title, tags };
 }
 
-async function syncFile(filePath, root) {
+async function syncFile(filePath, root, supabase) {
   const content = fs.readFileSync(filePath, 'utf-8');
   const relPath = path.relative(DEFAULT_STUDY_DIR, filePath).replace(/\\/g, '/');
   const docPath = `${root}/${relPath}`;
@@ -90,12 +87,17 @@ async function syncFile(filePath, root) {
 }
 
 async function main() {
-  if (!supabase) {
+  if (!SUPABASE_URL || !SERVICE_KEY) {
     console.error(
       'ERROR: SUPABASE_URL과 SUPABASE_API_SECRET_KEY 환경 변수가 필요합니다.'
     );
+    console.error(
+      '  GitHub Actions: Settings > Secrets and variables > Actions 에서 설정하세요.'
+    );
     process.exit(1);
   }
+
+  const supabase = createClient(SUPABASE_URL, SERVICE_KEY);
 
   const studyDir = process.argv[2] || DEFAULT_STUDY_DIR;
   const root = process.argv[3] || DEFAULT_ROOT;
@@ -115,19 +117,26 @@ async function main() {
 
   let success = 0;
   let fail = 0;
+  const failedFiles = [];
+
   for (const file of files) {
-    const result = await syncFile(file, root);
+    const result = await syncFile(file, root, supabase);
     if (result.ok) {
       success++;
       console.log(`  [OK] ${result.file}`);
     } else {
       fail++;
+      failedFiles.push(result);
       console.error(`  [FAIL] ${result.file}: ${result.error}`);
     }
   }
 
   console.log(`\n완료: 성공 ${success}개, 실패 ${fail}개`);
-  if (fail > 0) process.exit(1);
+  if (fail > 0) {
+    console.error('실패한 파일:');
+    failedFiles.forEach((f) => console.error(`  - ${f.file}: ${f.error}`));
+    process.exit(1);
+  }
 }
 
 main().catch((err) => {

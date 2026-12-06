@@ -1,10 +1,20 @@
 name: Sync Study Docs to Supabase
 
 on:
+  # 매주 일요일 09:00 KST (UTC 00:00) 자동 실행
   schedule:
-    # 매일 오전 09:00 KST (UTC 00:00)
-    - cron: '0 0 * * *'
+    - cron: '0 0 * * 0'
+  # 수동 실행도 가능
   workflow_dispatch:
+    inputs:
+      root:
+        description: '문서 루트 경로 (예: study)'
+        required: false
+        default: 'study'
+      dir:
+        description: '동기화할 하위 디렉토리 (예: app-build-deploy)'
+        required: false
+        default: ''
 
 jobs:
   sync-study-docs:
@@ -22,11 +32,32 @@ jobs:
 
       - name: Install dependencies
         working-directory: ./web_server
-        run: npm install
+        run: npm ci
 
-      - name: Sync study docs to Supabase
+      - name: Validate required secrets
         working-directory: ./web_server
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_API_SECRET_KEY: ${{ secrets.SUPABASE_API_SECRET_KEY }}
-        run: node scripts/sync-study-to-supabase.js study app-build-deploy
+        run: |
+          if [ -z "${SUPABASE_URL}" ] || [ -z "${SUPABASE_API_SECRET_KEY}" ]; then
+            echo "❌ SUPABASE_URL 또는 SUPABASE_API_SECRET_KEY 시크릿이 설정되지 않았습니다."
+            echo "  GitHub 저장소 Settings > Secrets and variables > Actions 에서 등록하세요."
+            exit 1
+          fi
+          echo "✅ Supabase 설정 확인 완료"
+
+      - name: Sync study documents to Supabase
+        working-directory: ./web_server
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_API_SECRET_KEY: ${{ secrets.SUPABASE_API_SECRET_KEY }}
+        run: |
+          node scripts/sync-study-to-supabase.js ${{ github.event.inputs.dir || 'study' }} ${{ github.event.inputs.root || 'study' }}
+
+      - name: Report sync result
+        if: always()
+        working-directory: ./web_server
+        run: |
+          echo "동기화 작업이 완료되었습니다."
+          echo "실행 시간: $(date -u +"%Y-%m-%dT%H:%M:%SZ")"
