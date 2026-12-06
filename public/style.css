@@ -399,6 +399,10 @@ kbd {
 .empty-title { margin: 0 0 6px; color: var(--ink); font-size: 16px; font-weight: 600; }
 .empty-desc { max-width: 460px; margin: 0 auto; font-size: 13.5px; }
 
+.error-state { padding: 72px 20px; text-align: center; color: var(--muted); }
+.error-state .empty-icon { color: var(--danger); }
+.error-state .empty-title { color: var(--danger); }
+
 .load-more-btn {
   display: block;
   width: 100%;

@@ -144,6 +144,8 @@ const tagList = document.getElementById('tagList');
 const recentList = document.getElementById('recentList');
 const docsGrid = document.getElementById('docsGrid');
 const emptyState = document.getElementById('emptyState');
+const errorState = document.getElementById('errorState');
+const errorRetryBtn = document.getElementById('errorRetryBtn');
 const docsTitle = document.getElementById('docsTitle');
 const docCountNum = document.getElementById('docCountNum');
 const completedCountNum = document.getElementById('completedCountNum');
@@ -309,6 +311,11 @@ function renderDocuments(reset = true) {
     docsGrid.innerHTML = '';
     displayedCount = 0;
     emptyState.hidden = true;
+    errorState.hidden = true;
+
+    // 빈 상태 텍스트 원복
+    emptyState.querySelector('.empty-title').textContent = '표시할 학습 노트가 없습니다.';
+    emptyState.querySelector('.empty-desc').textContent = '검색어나 필터를 바꾸어 보세요. 새로운 마크다운 노트도 이곳에서 만날 수 있습니다.';
 
     filteredSortedItems = items.filter((item) => {
       if (item.type !== 'file' || !item.extension || !item.extension.toLowerCase().includes('.md')) return false;
@@ -332,10 +339,13 @@ function renderDocuments(reset = true) {
 
   if (filteredSortedItems.length === 0) {
     emptyState.hidden = false;
+    errorState.hidden = true;
     docCountNum.textContent = '0';
     removeLoadMoreButton();
     return;
   }
+
+  errorState.hidden = true;
 
   removeLoadMoreButton();
 
@@ -431,6 +441,7 @@ async function loadDocuments(root, dir, tag) {
     docsGrid.appendChild(skeleton);
   }
   emptyState.hidden = true;
+  errorState.hidden = true;
   docCountNum.textContent = '…';
 
   try {
@@ -443,10 +454,16 @@ async function loadDocuments(root, dir, tag) {
   } catch (e) {
     console.error('[workspace] 문서 로드 실패', e);
     docsGrid.innerHTML = '';
-    emptyState.hidden = false;
-    emptyState.querySelector('.empty-title').textContent = '문서를 불러오지 못했습니다.';
-    emptyState.querySelector('.empty-desc').textContent = '잠시 후 다시 시도해 주세요.';
+    showErrorState('문서를 불러오지 못했습니다.', '잠시 후 다시 시도해 주세요.');
   }
+}
+
+function showErrorState(title, desc) {
+  emptyState.hidden = true;
+  errorState.hidden = false;
+  document.getElementById('errorTitle').textContent = title;
+  document.getElementById('errorDesc').textContent = desc;
+  errorRetryBtn.onclick = () => loadDocuments(currentRoot, currentDir, tagFilter);
 }
 
 async function openDocument(root, file) {
