@@ -216,6 +216,34 @@ svg { display: block; width: 1.25em; height: 1.25em; }
 .sidebar-primary { flex: 1; }
 .sidebar-section { padding: 14px 8px; border-bottom: 0; }
 .sidebar-section-title { margin: 0 0 8px; color: var(--muted-strong); font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+.sidebar-section-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted-strong);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.sidebar-section-toggle .toggle-icon {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border: 5px solid transparent;
+  border-top-color: var(--muted-strong);
+  margin-left: 8px;
+  transition: transform 140ms ease;
+}
+.sidebar-section-toggle[aria-expanded="false"] .toggle-icon {
+  transform: rotate(-90deg);
+}
 .section-heading-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .section-heading-row .sidebar-section-title { margin-bottom: 8px; }
 .nav-tree, .tag-list, .recent-list { display: flex; flex-direction: column; gap: 1px; }
@@ -665,10 +693,17 @@ kbd {
   .sidebar-primary { display: contents; }
   .sidebar-section { padding: 16px 20px; }
   .navigation-section, .progress-section { border-bottom: 0; }
-  .sidebar-section:nth-child(3), .recent-section, .sidebar-footer { display: none; }
+  .sidebar-footer { display: none; }
   .main { overflow: visible; }
   .docs-view { padding-top: 26px; }
   .reader-view { height: auto; }
+  
+  /* 모바일에서 사이드바 섹션 아코디언 */
+  .sidebar-section-toggle { display: flex; }
+  .tag-list, .recent-list { overflow: hidden; max-height: 500px; transition: max-height 200ms ease; }
+  .sidebar-section-toggle[aria-expanded="false"] + .tag-list,
+  .sidebar-section-toggle[aria-expanded="false"] + .recent-list { max-height: 0; padding-top: 0; padding-bottom: 0; }
+}
   .reader-body { display: block; overflow: visible; }
   .reader-toc, .reader-assistant { overflow: visible; }
   .reader-toc { border-right: 0; border-bottom: 1px solid var(--border); }

@@ -966,6 +966,14 @@ function initApp() {
   } else {
     history.replaceState({}, '', '?');
   }
+  
+  // 사이드바 섹션 토글 (모바일 아코디언)
+  document.querySelectorAll('.sidebar-section-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', !expanded);
+    });
+  });
 }
 
 if (typeof window !== 'undefined') {

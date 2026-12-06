@@ -98,15 +98,21 @@
           </section>
 
           <section class="sidebar-section" aria-labelledby="tagsTitle">
-            <h2 class="sidebar-section-title" id="tagsTitle">태그로 좁히기</h2>
-            <div class="tag-list" id="tagList" aria-live="polite">
+            <button type="button" class="sidebar-section-toggle" aria-expanded="true" aria-controls="tagList" id="tagsTitle">
+              <span class="sidebar-section-title">태그로 좁히기</span>
+              <span class="toggle-icon" aria-hidden="true"></span>
+            </button>
+            <div class="tag-list" id="tagList" aria-live="polite" role="region" aria-labelledby="tagsTitle">
               <p class="rail-empty">태그를 불러오는 중입니다.</p>
             </div>
           </section>
 
           <section class="sidebar-section recent-section" aria-labelledby="recentTitle">
-            <h2 class="sidebar-section-title" id="recentTitle">최근에 읽은 문서</h2>
-            <div class="recent-list" id="recentList">
+            <button type="button" class="sidebar-section-toggle" aria-expanded="true" aria-controls="recentList" id="recentTitle">
+              <span class="sidebar-section-title">최근에 읽은 문서</span>
+              <span class="toggle-icon" aria-hidden="true"></span>
+            </button>
+            <div class="recent-list" id="recentList" role="region" aria-labelledby="recentTitle">
               <p class="rail-empty">아직 읽은 문서가 없습니다.</p>
             </div>
           </section>
