@@ -481,6 +481,8 @@ async function openDocument(root, file) {
     readerView.setAttribute('aria-hidden', 'false');
 
     readerTitle.textContent = data.name;
+    readerTitle.setAttribute('tabindex', '-1');
+    readerTitle.focus();
     readerStatusBadge.textContent = getStatusLabel(data.favorite ? 'completed' : getStatus(key));
     readerStatusBadge.className = `status-badge status-${getStatus(key)}`;
     readerDate.textContent = formatDate(data.modifiedAt);
@@ -525,6 +527,8 @@ async function openDocument(root, file) {
     readerView.hidden = false;
     readerView.setAttribute('aria-hidden', 'false');
     readerTitle.textContent = file;
+    readerTitle.setAttribute('tabindex', '-1');
+    readerTitle.focus();
     readerStatusBadge.textContent = '오류';
     readerStatusBadge.className = 'status-badge status-not-started';
     readerDate.textContent = '';
@@ -690,9 +694,51 @@ function copyDocument() {
   }).catch(e => console.error('[workspace] 문서 복사 실패', e));
 }
 
+let shortcutModalLastFocus = null;
+
 function toggleShortcutModal() {
   const isHidden = shortcutModal.getAttribute('aria-hidden') === 'true';
   shortcutModal.setAttribute('aria-hidden', !isHidden);
+  
+  if (!isHidden) {
+    shortcutModalLastFocus = document.activeElement;
+    const firstFocusable = shortcutModal.querySelector('.modal-close, button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+    if (firstFocusable) firstFocusable.focus();
+    trapFocus(shortcutModal);
+  } else if (shortcutModalLastFocus) {
+    shortcutModalLastFocus.focus();
+    shortcutModalLastFocus = null;
+  }
+}
+
+function trapFocus(modal) {
+  const focusableElements = modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+  const firstElement = focusableElements[0];
+  const lastElement = focusableElements[focusableElements.length - 1];
+  
+  modal._focusTrapHandler = (e) => {
+    if (e.key !== 'Tab') return;
+    if (e.shiftKey) {
+      if (document.activeElement === firstElement) {
+        e.preventDefault();
+        lastElement.focus();
+      }
+    } else {
+      if (document.activeElement === lastElement) {
+        e.preventDefault();
+        firstElement.focus();
+      }
+    }
+  };
+  
+  modal.addEventListener('keydown', modal._focusTrapHandler);
+}
+
+function releaseFocusTrap(modal) {
+  if (modal._focusTrapHandler) {
+    modal.removeEventListener('keydown', modal._focusTrapHandler);
+    modal._focusTrapHandler = null;
+  }
 }
 
 document.addEventListener('keydown', (e) => {
