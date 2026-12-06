@@ -873,7 +873,12 @@ searchInput?.addEventListener('input', () => {
         items = data.results || [];
         renderDocuments();
       })
-      .catch(e => console.error('[workspace] 검색 실패', e));
+      .catch(e => {
+        console.error('[workspace] 검색 실패', e);
+        showToast('검색에 실패했습니다. 다시 시도해 주세요.', 'error');
+        items = [];
+        renderDocuments();
+      });
   }, 300);
 });
 
