@@ -7,6 +7,8 @@ const BASE = '';
 const PAGE_SIZE = 20;
 const RECENT_LIMIT = 10;
 
+let displayedCount = 0;
+
 const LS_COMPLETED = 'workspace:completed';
 const LS_MEMO = 'workspace:memo';
 const LS_DARK = 'workspace:darkMode';
@@ -285,41 +287,48 @@ function addRecent(item) {
   renderRecent();
 }
 
-function renderDocuments() {
-  docsGrid.innerHTML = '';
-  emptyState.hidden = true;
+let filteredSortedItems = [];
 
-  const filtered = items.filter((item) => {
-    if (item.type !== 'file' || !item.extension || !item.extension.toLowerCase().includes('.md')) return false;
-    if (tagFilter) {
-      const itemTags = Array.isArray(item.tags) ? item.tags : [];
-      if (!itemTags.includes(tagFilter)) return false;
-    }
-    if (statusFilter !== 'all' && getStatus(item.path) !== statusFilter) return false;
-    return true;
-  });
+function renderDocuments(reset = true) {
+  if (reset) {
+    docsGrid.innerHTML = '';
+    displayedCount = 0;
+    emptyState.hidden = true;
 
-  if (filtered.length === 0) {
+    filteredSortedItems = items.filter((item) => {
+      if (item.type !== 'file' || !item.extension || !item.extension.toLowerCase().includes('.md')) return false;
+      if (tagFilter) {
+        const itemTags = Array.isArray(item.tags) ? item.tags : [];
+        if (!itemTags.includes(tagFilter)) return false;
+      }
+      if (statusFilter !== 'all' && getStatus(item.path) !== statusFilter) return false;
+      return true;
+    }).sort((a, b) => {
+      if (sortBy === 'name') {
+        return sortDir === 'asc'
+          ? a.name.localeCompare(b.name)
+          : b.name.localeCompare(a.name);
+      }
+      return sortDir === 'asc'
+        ? new Date(a.modifiedAt || 0) - new Date(b.modifiedAt || 0)
+        : new Date(b.modifiedAt || 0) - new Date(a.modifiedAt || 0);
+    });
+  }
+
+  if (filteredSortedItems.length === 0) {
     emptyState.hidden = false;
     docCountNum.textContent = '0';
+    removeLoadMoreButton();
     return;
   }
 
-  const sorted = [...filtered].sort((a, b) => {
-    if (sortBy === 'name') {
-      return sortDir === 'asc'
-        ? a.name.localeCompare(b.name)
-        : b.name.localeCompare(a.name);
-    }
-    return sortDir === 'asc'
-      ? new Date(a.modifiedAt || 0) - new Date(b.modifiedAt || 0)
-      : new Date(b.modifiedAt || 0) - new Date(a.modifiedAt || 0);
-  });
+  removeLoadMoreButton();
 
-  const end = Math.min(PAGE_SIZE, sorted.length);
+  const start = displayedCount;
+  const end = Math.min(displayedCount + PAGE_SIZE, filteredSortedItems.length);
 
-  for (let i = 0; i < end; i++) {
-    const item = sorted[i];
+  for (let i = start; i < end; i++) {
+    const item = filteredSortedItems[i];
     const status = getStatus(item.path);
     const statusClass = `status-${status}`;
     const statusLabel = getStatusLabel(status);
@@ -354,13 +363,37 @@ function renderDocuments() {
     docsGrid.appendChild(card);
   }
 
-  docCountNum.textContent = filtered.length;
+  displayedCount = end;
+  docCountNum.textContent = filteredSortedItems.length;
+
+  if (displayedCount < filteredSortedItems.length) {
+    addLoadMoreButton();
+  }
+}
+
+function addLoadMoreButton() {
+  const existing = docsGrid.querySelector('.load-more-btn');
+  if (existing) existing.remove();
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'load-more-btn';
+  btn.textContent = `더 보기 (${filteredSortedItems.length - displayedCount}개 남음)`;
+  btn.setAttribute('aria-label', `남은 ${filteredSortedItems.length - displayedCount}개 문서 불러오기`);
+  btn.addEventListener('click', () => renderDocuments(false));
+  docsGrid.appendChild(btn);
+}
+
+function removeLoadMoreButton() {
+  const existing = docsGrid.querySelector('.load-more-btn');
+  if (existing) existing.remove();
 }
 
 async function loadDocuments(root, dir, tag) {
   currentRoot = root;
   currentDir = dir;
   tagFilter = tag || null;
+  displayedCount = 0;
   
   // 로딩 스켈레톤 표시
   docsGrid.innerHTML = '';
