@@ -38,7 +38,7 @@ let currentSearchQuery = '';
 
 let completed = loadJson(LS_COMPLETED, {});
 let memos = loadJson(LS_MEMO, {});
-let dark = loadJson(LS_DARK, false);
+let dark = loadJson(LS_DARK, null);
 let tags = loadJson(LS_TAGS, {});
 let recent = loadJson(LS_RECENT, []);
 let checklist = loadJson(LS_CHECKLIST, {});
@@ -922,6 +922,9 @@ document.querySelectorAll('.view-btn')?.forEach(btn => {
 });
 
 function initApp() {
+  if (dark === null) {
+    dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
   setDarkMode(dark);
 
   const params = new URLSearchParams(window.location.search);
