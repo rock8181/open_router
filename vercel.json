@@ -1,12 +1,15 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "version": 2,
-  "functions": {
-    "web_server/src/server.js": {
-      "runtime": "nodejs@26.x",
-      "includeFiles": "study/**"
+  "builds": [
+    { "src": "public/**", "use": "@vercel/static" },
+    { "src": "doc/report/**", "use": "@vercel/static" },
+    {
+      "src": "web_server/src/server.js",
+      "use": "@vercel/node@2.15.0",
+      "config": { "includeFiles": "study/**" }
     }
-  },
+  ],
   "routes": [
     { "src": "/", "status": 302, "headers": { "location": "/hero.html" } },
     { "src": "/bonus", "status": 302, "headers": { "location": "/bonus/index.html" } },
