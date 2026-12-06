@@ -617,7 +617,13 @@ kbd {
   color: var(--bg);
   box-shadow: var(--shadow);
   font-size: 12px;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 200ms ease, transform 200ms ease;
 }
+.toast-error { border-color: var(--danger); background: var(--danger); color: #fff; }
+.toast-success { border-color: var(--teal); background: var(--teal); color: #fff; }
+.toast-info { border-color: var(--accent); background: var(--accent); color: #fff; }
 
 @media (max-width: 1180px) {
   .reader-body { grid-template-columns: 200px minmax(0, 1fr); overflow-y: auto; }

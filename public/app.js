@@ -62,6 +62,21 @@ function saveJson(key, value) {
   }
 }
 
+function showToast(message, type = 'info', duration = 3000) {
+  const toast = document.createElement('div');
+  toast.className = `toast toast-${type}`;
+  toast.setAttribute('role', 'status');
+  toast.setAttribute('aria-live', 'polite');
+  toast.textContent = message;
+  document.body.appendChild(toast);
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateY(8px)';
+    setTimeout(() => toast.remove(), 200);
+  }, duration);
+  return toast;
+}
+
 function escapeHtml(text) {
   const div = document.createElement('div');
   div.textContent = text;
@@ -487,6 +502,28 @@ async function openDocument(root, file) {
     history.pushState({ root, file }, '', `?root=${encodeURIComponent(root)}&file=${encodeURIComponent(file)}`);
   } catch (e) {
     console.error('[workspace] 문서 열기 실패', e);
+    showToast('문서를 불러오지 못했습니다.', 'error');
+    docsView.hidden = true;
+    docsView.setAttribute('aria-hidden', 'true');
+    readerView.hidden = false;
+    readerView.setAttribute('aria-hidden', 'false');
+    readerTitle.textContent = file;
+    readerStatusBadge.textContent = '오류';
+    readerStatusBadge.className = 'status-badge status-not-started';
+    readerDate.textContent = '';
+    readerToggleComplete.setAttribute('aria-pressed', 'false');
+    readerToggleComplete.classList.remove('completed');
+    readerContent.innerHTML = `
+      <div class="reader-error" style="text-align:center;padding:48px 24px;color:var(--danger);">
+        <p style="margin:0 0 12px;font-size:16px;font-weight:600;">문서를 불러오지 못했습니다.</p>
+        <p style="margin:0 0 16px;color:var(--muted);">네트워크 오류 또는 파일이 존재하지 않습니다.</p>
+        <button type="button" class="retry-btn" style="min-height:36px;padding:8px 16px;border:1px solid var(--danger);border-radius:4px;background:transparent;color:var(--danger);font:inherit;cursor:pointer;" onclick="openDocument('${root}', '${file}')">다시 시도</button>
+      </div>
+    `;
+    generateToc();
+    memoTextarea.value = '';
+    memoStatus.textContent = '';
+    history.pushState({ root, file }, '', `?root=${encodeURIComponent(root)}&file=${encodeURIComponent(file)}`);
   }
 }
 
