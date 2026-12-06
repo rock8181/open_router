@@ -15,6 +15,11 @@ function isValidTagCandidate(tag) {
   return true;
 }
 
+function stripFrontmatter(content) {
+  if (typeof content !== 'string') return '';
+  return content.replace(/^---\r?\n[\s\S]*?\r?\n---/, '').trim();
+}
+
 function extractTags(content) {
   if (typeof content !== 'string') return [];
   const tags = new Set();
@@ -84,11 +89,12 @@ async function getDocumentFromSupabase(root, file) {
     .eq('path', file)
     .single();
   if (error) return { error: error.message || 'not_found' };
-  const html = data.html || marked.parse(data.content || '', { gfm: true });
+  const body = stripFrontmatter(data.content || '');
+  const html = body ? marked.parse(body, { gfm: true }) : (data.html || '');
   return {
     path: data.path,
     name: data.path.split('/').pop(),
-    content: data.content,
+    content: body,
     html,
     size: (data.content || '').length,
     modifiedAt: data.updated_at,
@@ -119,4 +125,4 @@ async function listTagsFromSupabase(root) {
     .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag, 'ko'));
 }
 
-module.exports = { supabase, extractTags, listDocumentsFromSupabase, getDocumentFromSupabase, listTagsFromSupabase };
+module.exports = { supabase, extractTags, stripFrontmatter, listDocumentsFromSupabase, getDocumentFromSupabase, listTagsFromSupabase };

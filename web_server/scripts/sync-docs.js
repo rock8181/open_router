@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const { createClient } = require('@supabase/supabase-js');
 const { marked } = require('marked');
-const { extractTags } = require('../src/supabase-docs');
+const { extractTags, stripFrontmatter } = require('../src/supabase-docs');
 
 const ROOTS = [
   { root: 'doc', dir: path.resolve(__dirname, '../../doc') },
@@ -32,9 +32,10 @@ function walk(dir, relRoot, results) {
 
 function buildRow(root, full, rel) {
   const content = fs.readFileSync(full, 'utf-8');
-  const titleMatch = content.match(/^#\s+(.+)$/m);
+  const body = stripFrontmatter(content);
+  const titleMatch = body.match(/^#\s+(.+)$/m);
   const title = titleMatch ? titleMatch[1].trim() : path.basename(rel, '.md');
-  const html = marked.parse(content, { gfm: true });
+  const html = marked.parse(body, { gfm: true });
   const tags = extractTags(content);
   const stat = fs.statSync(full);
   return {
