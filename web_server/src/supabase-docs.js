@@ -20,6 +20,19 @@ function stripFrontmatter(content) {
   return content.replace(/^---\r?\n[\s\S]*?\r?\n---/, '').trim();
 }
 
+/* 서버사이드 마크다운 렌더 XSS 방지:
+   script 태그와 이벤트 핸들러 속성을 제거해 저장된 문서의 악성 스크립트 실행을 차단. */
+function sanitizeHtml(html) {
+  if (typeof html !== 'string') return '';
+  return html
+    .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
+    .replace(/<\/?script[^>]*>/gi, '')
+    .replace(/\bon(?:click|dblclick|mouseenter|mouseleave|mousedown|mouseup|mousemove|mouseover|mouseout|keydown|keyup|keypress|load|error|change|input|submit|focus|blur|scroll|resize|wheel|drag|drop|contextmenu|copy|cut|paste|select|beforeunload|unload|abort|canplay|canplaythrough|durationchange|emptied|encrypted|ended|error|loadeddata|loadedmetadata|loadstart|pause|play|playing|progress|ratechange|seeked|seeking|stalled|suspend|timeupdate|volumechange|waiting|toggle|toggle)\s*=/gi, '')
+    .replace(/javascript\s*:/gi, '')
+    .replace(/vbscript\s*:/gi, '')
+    .replace(/data\s*:\s*text\/html/gi, '');
+}
+
 function extractTags(content) {
   if (typeof content !== 'string') return [];
   const tags = new Set();
@@ -90,7 +103,7 @@ async function getDocumentFromSupabase(root, file) {
     .single();
   if (error) return { error: error.message || 'not_found' };
   const body = stripFrontmatter(data.content || '');
-  const html = body ? marked.parse(body, { gfm: true }) : (data.html || '');
+  const html = sanitizeHtml(body ? marked.parse(body, { gfm: true }) : (data.html || ''));
   return {
     path: data.path,
     name: data.path.split('/').pop(),

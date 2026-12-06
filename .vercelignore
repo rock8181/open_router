@@ -1,5 +1,4 @@
 # Source files (not for deployment)
-web_server/
 src/
 *.md
 !public/**/*
@@ -25,6 +24,15 @@ Thumbs.db
 # Git
 .git/
 .gitignore
+
+# 대형 아티팩트 및 빌드 산출물 (배포 불필요)
+timelaps/
+tauri-android/
+vs_buildtools.exe
+*.exe
+web_server/node_modules/
+node_modules/
+*.vsix
 
 # Test and coverage
 test-results/
