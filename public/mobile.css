@@ -1,0 +1,92 @@
+/* OpenRouter Learning Workspace — Mobile overrides (390px~768px)
+   style.css 로드 직후에 적용되는 반응형 전용 레이어.
+   기존 클래스만 선택자로 사용하며, 새 ID/클래스 도입을 피함. */
+/* 390px 이하 모바일 */
+@media (max-width: 390px) {
+  .header-inner { min-height: 48px; padding: 6px 12px; gap: 8px; }
+  .brand-mark { width: 22px; height: 22px; font-size: 9px; }
+  .brand-text h1 { font-size: 13px; }
+  .brand-eyebrow, .brand-subtitle, .theme-toggle-text { display: none; }
+  .meta-btn { min-height: 40px; padding: 0 8px; font-size: 11px; gap: 6px; }
+  .meta-badge { gap: 6px; font-size: 11px; }
+  .meta-badge .divider { height: 10px; }
+  .docs-view { padding: 18px 14px 36px; }
+  .docs-title { font-size: 24px; }
+  .docs-description { font-size: 12.5px; }
+  .docs-toolbar { flex-direction: column; align-items: stretch; gap: 8px; }
+  .search-field { max-width: none; }
+  .search-field input { min-height: 40px; padding: 0 48px 0 30px; font-size: 13px; }
+  .search-icon { top: 9px; left: 10px; }
+  .search-clear { width: 40px; height: 40px; top: 0; right: 0; }
+  .docs-controls { flex-direction: column; align-items: stretch; gap: 8px; }
+  .status-filter select, .sort-mode select { width: 100%; min-height: 40px; font-size: 12.5px; }
+  .view-mode { padding: 4px; gap: 4px; }
+  .view-btn { width: 36px; height: 36px; }
+  .docs-grid { grid-template-columns: 1fr; gap: 10px; }
+  .doc-card { padding: 14px; border-radius: 8px; }
+  .doc-title { font-size: 14px; }
+  .doc-summary { font-size: 12px; }
+  .main { overflow: visible; }
+  .reader-view { height: auto; }
+  .reader-body { padding: 0; overflow: visible; }
+  .reader-header { padding: 12px 14px 14px; }
+  .reader-title { font-size: 22px; }
+  .reader-topline { flex-wrap: wrap; gap: 6px; align-items: flex-start; }
+  .reader-kicker, .reader-date { display: none; }
+  .reader-meta { margin-left: auto; }
+  .reader-back, .reader-toggle-complete, .toc-copy { min-height: 44px; padding: 6px 8px; font-size: 12px; }
+  .reader-toc { padding: 18px 14px; border-right: 0; border-bottom: 1px solid var(--border); }
+  .reader-content { padding: 24px 16px 56px; font-size: 15px; line-height: 1.8; }
+  .reader-assistant { padding: 20px 16px; gap: 16px; border-top: 1px solid var(--border); border-left: 0; }
+  .memo-textarea { min-height: 150px; font-size: 13px; }
+  .memo-actions { flex-direction: column; }
+  .memo-save, .memo-clear { min-height: 40px; font-size: 12.5px; }
+  .modal-panel { width: min(92vw, 480px); padding: 20px; }
+  .modal-close { width: 40px; height: 40px; }
+  .shortcut-item kbd { min-width: 40px; font-size: 11px; }
+  .tag-item { min-height: 30px; padding: 2px 8px; font-size: 11px; }
+  .nav-item, .recent-item { min-height: 36px; font-size: 13px; }
+  .nav-label { font-size: 13px; }
+  .sidebar-section-title { font-size: 10px; }
+  .progress-bar { height: 3px; }
+  .progress-detail { font-size: 10.5px; }
+  .sidebar-footer { padding: 10px 14px 4px; font-size: 10.5px; }
+  kbd { min-width: 18px; min-height: 18px; padding: 0 5px; font-size: 10px; }
+  .copy-feedback, .toast { right: 12px; bottom: 12px; font-size: 11px; padding: 8px 12px; }
+  .footer { gap: 14px; font-size: 10px; }
+}
+
+/* 640px 태블릿 */
+@media (min-width: 391px) and (max-width: 640px) {
+  .header-inner { padding: 8px 16px; }
+  .meta-badge { display: flex; }
+  .docs-view { padding: 24px 18px 40px; }
+  .docs-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .docs-grid[data-view="list"], .docs-grid.list { grid-template-columns: 1fr; }
+  .reader-content { font-size: 15.5px; }
+  .modal-panel { width: min(85vw, 560px); }
+}
+
+/* 641px~1024px 태블릿 */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .docs-grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+  .reader-content { padding-right: 320px; }
+}
+
+/* 접근성 보완: 집중 표시, 고 대비, 터치 타깃 */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+button, [role="button"], input, select, textarea, a {
+  min-height: 40px;
+}
+
+/* 인쇄: 부가 UI 제거 */
+@media print {
+  .site-header, .sidebar, .modal-overlay, .shortcutModal, .notesModal, .toast, .copy-feedback {
+    display: none !important;
+  }
+  .layout, .main { display: block; }
+  .reader-content { overflow: visible; }
+}
