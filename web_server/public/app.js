@@ -227,6 +227,8 @@ function renderNavTree() {
     item.setAttribute('type', 'button');
     item.dataset.root = root.key;
     item.dataset.dir = '';
+    if (isActive) item.setAttribute('aria-current', 'page');
+    else item.removeAttribute('aria-current');
     item.innerHTML = `
       <span class="nav-icon" aria-hidden="true"></span>
       <span class="nav-label">${escapeHtml(root.label)}</span>
