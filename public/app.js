@@ -639,6 +639,22 @@ function generateToc() {
     
     focusableButtons[nextIndex].focus();
   });
+  
+  // IntersectionObserver로 현재 읽는 섹션 감지 → TOC active 갱신
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        const tocItem = tocItems.find(item => item.heading.id === id);
+        if (tocItem) {
+          tocItems.forEach(item => item.li.classList.remove('active'));
+          tocItem.li.classList.add('active');
+        }
+      }
+    });
+  }, { root: readerContent, rootMargin: '0px 0px -80% 0px', threshold: 0.1 });
+  
+  tocItems.forEach(item => observer.observe(item.heading));
 }
 
 readerBack?.addEventListener('click', () => {
