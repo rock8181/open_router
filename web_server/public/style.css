@@ -367,6 +367,10 @@ kbd {
 
 .docs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; }
 .docs-grid[data-view="list"], .docs-grid.list { display: flex; flex-direction: column; gap: 0; }
+a.doc-card {
+  text-decoration: none;
+  color: inherit;
+}
 .doc-card {
   position: relative;
   display: flex;

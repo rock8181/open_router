@@ -372,11 +372,11 @@ function renderDocuments(reset = true) {
     const tagsHtml = (Array.isArray(item.tags) ? item.tags : []).map(t => `<span class="doc-tag">#${escapeHtml(t)}</span>`).join(' ');
     const highlightedTitle = highlightSearchTerms(item.name, currentSearchQuery);
     const highlightedSummary = highlightSearchTerms(summaryFromContent(item.content || item.summary || ''), currentSearchQuery);
+    const href = `?root=${encodeURIComponent(item.root)}&file=${encodeURIComponent(item.path)}`;
 
-    const card = document.createElement('article');
+    const card = document.createElement('a');
     card.className = 'doc-card';
-    card.setAttribute('tabindex', '0');
-    card.setAttribute('role', 'button');
+    card.href = href;
     card.setAttribute('aria-label', escapeHtml(item.name));
     card.innerHTML = `
       <div class="doc-card-meta">
@@ -390,13 +390,9 @@ function renderDocuments(reset = true) {
         <span class="status-badge ${statusClass}">${statusLabel}</span>
       </div>
     `;
-    card.addEventListener('click', () => openDocument(item.root, item.path));
-    card.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        e.stopPropagation();
-        openDocument(item.root, item.path);
-      }
+    card.addEventListener('click', (e) => {
+      e.preventDefault();
+      openDocument(item.root, item.path);
     });
     docsGrid.appendChild(card);
   }
