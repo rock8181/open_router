@@ -521,9 +521,10 @@ async function openDocument(root, file) {
       `/api/view?root=${encodeURIComponent(root)}&file=${encodeURIComponent(file)}`
     );
 
+    const status = getStatus(key);
     readerTitle.textContent = data.name;
-    readerStatusBadge.textContent = getStatusLabel(data.favorite ? 'completed' : getStatus(key));
-    readerStatusBadge.className = `status-badge status-${getStatus(key)}`;
+    readerStatusBadge.textContent = getStatusLabel(status);
+    readerStatusBadge.className = `status-badge status-${status}`;
     readerDate.textContent = formatDate(data.modifiedAt);
 
     if (typeof marked !== 'undefined' && typeof DOMPurify !== 'undefined') {
