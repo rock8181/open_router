@@ -382,6 +382,7 @@ function renderDocuments(reset = true) {
     card.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
+        e.stopPropagation();
         openDocument(item.root, item.path);
       }
     });
