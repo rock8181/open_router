@@ -389,8 +389,8 @@ a.doc-card {
 .doc-card-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
 .doc-tag { padding: 2px 7px; border: 0; border-radius: 3px; background: var(--selected); color: var(--ink-soft); font-size: 12px; }
 .doc-date { margin-left: auto; color: var(--muted); font-size: 11px; }
-.doc-title { margin: 0 0 6px; font-size: 15px; font-weight: 600; line-height: 1.45; letter-spacing: -0.01em; }
-.doc-summary { margin: 0 0 16px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.doc-title { margin: 0 0 6px; font-size: 15px; font-weight: 600; line-height: 1.45; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.doc-summary { margin: 0 0 16px; color: var(--muted); font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; }
 .doc-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; }
 .doc-root { overflow: hidden; color: var(--muted); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
 .docs-grid[data-view="list"] .doc-card, .docs-grid.list .doc-card {
