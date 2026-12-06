@@ -7,7 +7,7 @@
     {
       "src": "web_server/src/server.js",
       "use": "@vercel/node",
-      "config": { "includeFiles": "study/**" }
+      "config": { "includeFiles": "study/**", "nodeVersion": "26.x" }
     }
   ],
   "routes": [
