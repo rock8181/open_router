@@ -125,3 +125,9 @@ test('코드 복사 — pre/code 블록에 복사 동작을 제공한다', () =>
   assert.match(app, /querySelector\s*\(\s*["']code["']\s*\)/, '복사할 code 요소를 찾아야 합니다');
   assert.match(app, /navigator\.clipboard\.writeText\s*\(/, '코드 텍스트를 클립보드에 복사해야 합니다');
 });
+
+test('NVIDIA 리포트 화면 — 필수 컨트롤 ID가 존재한다', () => {
+  for (const id of ['search', 'themeToggle', 'collect', 'refresh', 'rows', 'reader', 'back', 'rTitle']) {
+    assert.match(ndviaHtml, new RegExp(`id=["']${id}["']`), `ndvia.html에 #${id} 요소가 필요합니다`);
+  }
+});

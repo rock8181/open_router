@@ -7,7 +7,6 @@ const path = require('path');
  * 기본값은 프로젝트 루트의 doc/report/ndvia (NVIDIA용)
  */
 
-const DEFAULT_DOC_DIR = path.join(__dirname, '..', '..', 'doc', 'report', 'ndvia');
 const FORBIDDEN_FILENAME_CHARS = /[\\/:*?"<>|]/g;
 
 function pad2(n) { return String(n).padStart(2, '0'); }
@@ -30,25 +29,25 @@ function decodeEntities(text) {
   if (text === null || text === undefined) return '';
   return String(text).replace(/&(amp|lt|gt|quot|#39|#x27|#\d{1,7}|#[xX][0-9a-fA-F]{1,6});/g, (match, body) => {
     switch (body) {
-      case 'amp': return '&';
-      case 'lt': return '<';
-      case 'gt': return '>';
-      case 'quot': return '"';
-      case '#39':
-      case '#x27':
-        return "'";
-      default: {
-        try {
-          if (body.startsWith('#x') || body.startsWith('#X')) {
-            const code = parseInt(body.slice(2), 16);
-            return String.fromCodePoint(code);
-          }
-          const code = parseInt(body.slice(1), 10);
+    case 'amp': return '&';
+    case 'lt': return '<';
+    case 'gt': return '>';
+    case 'quot': return '"';
+    case '#39':
+    case '#x27':
+      return '\'';
+    default: {
+      try {
+        if (body.startsWith('#x') || body.startsWith('#X')) {
+          const code = parseInt(body.slice(2), 16);
           return String.fromCodePoint(code);
-        } catch (e) {
-          return match;
         }
+        const code = parseInt(body.slice(1), 10);
+        return String.fromCodePoint(code);
+      } catch (e) {
+        return match;
       }
+    }
     }
   });
 }
@@ -174,51 +173,6 @@ function saveDoc(info, baseDir) {
   return { filename, path: filePath, title, size: stat.size };
 }
 
-function pad2(n) { return String(n).padStart(2, '0'); }
-function pad3(n) { return String(n).padStart(3, '0'); }
-
-/**
- * HTML 엔티티 디코딩
- */
-function decodeEntities(text) {
-  if (text === null || text === undefined) return '';
-  return String(text).replace(/&(amp|lt|gt|quot|#39|#x27|#\d{1,7}|#[xX][0-9a-fA-F]{1,6});/g, (match, body) => {
-    switch (body) {
-      case 'amp': return '&';
-      case 'lt': return '<';
-      case 'gt': return '>';
-      case 'quot': return '"';
-      case '#39':
-      case '#x27':
-        return "'";
-      default: {
-        try {
-          if (body.startsWith('#x') || body.startsWith('#X')) {
-            const code = parseInt(body.slice(2), 16);
-            return String.fromCodePoint(code);
-          }
-          const code = parseInt(body.slice(1), 10);
-          return String.fromCodePoint(code);
-        } catch (e) {
-          return match;
-        }
-      }
-    }
-  });
-}
-
-/**
- * 파일명 안전화
- */
-function sanitizeFilename(name) {
-  const decoded = decodeEntities(name);
-  let cleaned = decoded.replace(FORBIDDEN_FILENAME_CHARS, '');
-  cleaned = cleaned.replace(/\s+/g, ' ').trim();
-  if (cleaned.length > 100) cleaned = cleaned.slice(0, 100);
-  cleaned = cleaned.replace(/[. ]+$/, '').trim();
-  return cleaned;
-}
-
 /**
  * 문서 제목 추출
  */
@@ -325,42 +279,6 @@ function deleteDoc(filename, baseDir) {
   } catch (e) {
     return false;
   }
-}
-
-/**
- * 파일명 안전화
- * @param {string} name
- */
-function sanitizeFilename(name) {
-  const decoded = decodeEntities(name);
-  let cleaned = decoded.replace(FORBIDDEN_FILENAME_CHARS, '');
-  cleaned = cleaned.replace(/\s+/g, ' ').trim();
-  if (cleaned.length > 100) cleaned = cleaned.slice(0, 100);
-  cleaned = cleaned.replace(/[. ]+$/, '').trim();
-  return cleaned;
-}
-
-/**
- * 문서 제목 추출
- */
-function extractTitle(content) {
-  const match = content.match(/^#\s+(.+)$/m);
-  return match ? match[1].trim() : '';
-}
-
-/**
- * 문서 요약 추출
- */
-function extractSummary(content) {
-  const lines = content.split(/\r?\n/);
-  const buf = [];
-  let inSection = false;
-  for (const line of lines) {
-    if (/^##\s*요약(\s|$)/.test(line)) { inSection = true; continue; }
-    if (inSection && /^##\s/.test(line)) break;
-    if (inSection) buf.push(line);
-  }
-  return buf.join('\n').trim();
 }
 
 module.exports = {

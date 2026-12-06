@@ -19,8 +19,8 @@ test('decodeEntities decodes named entities', () => {
 test('decodeEntities decodes hex and decimal numeric entities', () => {
   assert.strictEqual(decodeEntities('&#x2d;'), '-');
   assert.strictEqual(decodeEntities('&#8212;'), '—');
-  assert.strictEqual(decodeEntities('&#39;'), "'");
-  assert.strictEqual(decodeEntities('&#x27;'), "'");
+  assert.strictEqual(decodeEntities('&#39;'), '\'');
+  assert.strictEqual(decodeEntities('&#x27;'), '\'');
 });
 
 test('decodeEntities decodes mixed content', () => {
