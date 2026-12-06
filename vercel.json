@@ -6,8 +6,8 @@
     { "src": "doc/report/**", "use": "@vercel/static" },
     {
       "src": "web_server/src/server.js",
-      "use": "@vercel/node@2.15.0",
-      "config": { "includeFiles": "study/**", "nodeVersion": "18.x" }
+      "use": "@vercel/node",
+      "config": { "includeFiles": "study/**" }
     }
   ],
   "routes": [
