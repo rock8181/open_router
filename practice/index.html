@@ -2,25 +2,34 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<title>Practice 데모 목록</title>
+<title>Practice 데모 목록 — 유튜브 실습</title>
 <style>
-  body { font-family: 'Pretendard', ui-sans-serif, system-ui, sans-serif; background: #0f1522; color: #dbe4f0;
-         display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; margin: 0; }
-  h1 { font-size: 22px; }
-  ul { list-style: none; padding: 0; display: grid; gap: 12px; }
-  li a { display: block; padding: 16px 22px; border-radius: 10px; background: #1a2337; color: #9fc2ff;
-         text-decoration: none; border: 1px solid #2b3a5c; }
+  body { font-family: 'Pretendard', ui-sans-serif, system-ui, sans-serif; background: #0f1522; color: #dbe4f0; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; margin: 0; }
+  h1 { font-size: 22px; margin-bottom: 24px; }
+  ul { list-style: none; padding: 0; display: grid; gap: 14px; max-width: 700px; }
+  li { display: flex; align-items: center; gap: 10px; }
+  li a { display: flex; align-items: center; gap: 10px; padding: 16px 22px; border-radius: 10px; background: #1a2337; color: #9fc2ff; text-decoration: none; border: 1px solid #2b3a5c; }
   li a:hover { background: #22304e; }
-  small { color: #5f7192; }
+  .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; }
+  .badge-ecc { background: #e2f3ee; color: #08705e; border: 1px solid #b8dfd3; }
+  .badge-karpathy { background: #fdece7; color: #b34128; border: 1px solid #f0c6bb; }
+  .badge-ponytail { background: #e8efff; color: #2f6bff; border: 1px solid #c3d9ff; }
+  small { color: #5f7192; display: block; margin-top: 16px; }
+  small a { color: #9fc2ff; text-decoration: none; }
 </style>
 </head>
 <body>
-<h1>🎬 유튜브 영상 실습 데모</h1>
+<h1>🎬 유튜브 실습 데모</h1>
 <ul>
-  <li><a href="claude-animation/moon-fishing-cat.html">1. 달을 낚는 고양이 — 코드만으로 만든 애니메이션 (영상 1)</a></li>
-  <li><a href="claude-apps/pdf-merge.html">2-1. 광고 없는 PDF 합치기·나누기 (영상 2)</a></li>
-  <li><a href="claude-apps/todo-memo.html">2-2. 항상 위에 떠 있는 할 일 메모 (영상 2)</a></li>
+  <li><a href="claude-animation/moon-fishing-cat.html"><span class="badge badge-ecc">ECC</span><span class="badge badge-karpathy">K</span><span class="badge badge-ponytail">P</span>1. 달을 낚는 고양이 — 코드만으로 만든 애니메이션 (영상 1)</a></li>
+  <li><a href="claude-apps/pdf-merge.html"><span class="badge badge-ecc">ECC</span><span class="badge badge-karpathy">K</span><span class="badge badge-ponytail">P</span>2-1. 광고 없는 PDF 합치기·나누기 (영상 2)</a></li>
+  <li><a href="claude-apps/todo-memo.html"><span class="badge badge-ecc">ECC</span><span class="badge badge-karpathy">K</span><span class="badge badge-ponytail">P</span>2-2. 항상 위에 떠 있는 할 일 메모 (영상 2)</a></li>
+  <li><a href="orca-bot/index.html"><span class="badge badge-ecc">ECC</span><span class="badge badge-karpathy">K</span><span class="badge badge-ponytail">P</span>4. 오르카 봇 — 슬랙 "고쳐 줘" AI 에이전트 팀 (영상 4)</a></li>
+  <li><a href="gortex/index.html"><span class="badge badge-ecc">ECC</span><span class="badge badge-karpathy">K</span><span class="badge badge-ponytail">P</span>5. Gortex 코드 지식 그래프 — AI 코드 탐색 토큰 94% 절감 (영상 5)</a></li>
+  <li><a href="antigravity/index.html"><span class="badge badge-ecc">ECC</span><span class="badge badge-karpathy">K</span><span class="badge badge-ponytail">P</span>6. Antigravity 2.0 Top7 — 구글 개발자 숨은 신기능 (영상 6)</a></li>
+  <li><a href="github-top10/index.html"><span class="badge badge-ecc">ECC</span><span class="badge badge-karpathy">K</span><span class="badge badge-ponytail">P</span>7. GitHub AI 오픈소스 TOP10 + ECC 자가 개선 (영상 7)</a></li>
+  <li><a href="modern-web-guidance/index.html"><span class="badge badge-ecc">ECC</span><span class="badge badge-karpathy">K</span><span class="badge badge-ponytail">P</span>3. 현대 웹 가이던스 — HTML/CSS/JS 분리, 접근성, 다크모드 (영상 3)</a></li>
 </ul>
-<small>메인 서버에서 함께 서빙 · http://localhost:3000/practice/ · <a href="/" style="color:#9fc2ff">← 홈으로</a></small>
+<small>메인 서버에서 함께 서빙 · <a href="http://localhost:3000/practice/" style="color:#9fc2ff">http://localhost:3000/practice/</a> · <a href="/" style="color:#9fc2ff">홈으로</a></small>
 </body>
 </html>

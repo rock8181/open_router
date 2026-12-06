@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>현대 웹 가이던스 실습 — 영상 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Pretendard:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #17212b;
+    --ink-soft: #354454;
+    --muted: #506274;
+    --accent: #2f6bff;
+    --accent-soft: #e8efff;
+    --surface: #ffffff;
+    --surface-subtle: #f4f6f8;
+    --border: #c8d4e0;
+    --teal: #08705e;
+    --teal-soft: #e2f3ee;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Pretendard', ui-sans-serif, system-ui, sans-serif; color: var(--ink); line-height: 1.6; background: var(--surface); }
+  .page { max-width: 900px; margin: 0 auto; padding: 48px 24px; }
+  header { border-bottom: 2px solid var(--border); margin-bottom: 40px; padding-bottom: 24px; }
+  h1 { font-size: 32px; font-weight: 700; margin: 0 0 8px; letter-spacing: -0.02em; }
+  .subtitle { color: var(--muted); font-size: 16px; }
+  .card { border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin: 20px 0; background: var(--surface); }
+  .card h2 { margin-top: 0; font-size: 20px; color: var(--ink); }
+  .card p { margin: 8px 0 0; color: var(--ink-soft); font-size: 15px; }
+  .code-block { background: #0b1118; color: #edf3fa; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 13px; padding: 16px; border-radius: 8px; overflow-x: auto; margin: 12px 0; }
+  .badge { display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; margin-right: 6px; }
+  .badge-ecc { background: var(--teal-soft); color: var(--teal); }
+  .badge-karpathy { background: #fdece7; color: #b34128; }
+  .badge-ponytail { background: #e8efff; color: #2f6bff; }
+  ul { padding-left: 20px; }
+  li { margin: 6px 0; color: var(--ink-soft); }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>03. 현대 웹 가이던스 실습</h1>
+      <p class="subtitle">영상 3 · 마크 앤드루슨(빌더 조쉬) · 빌더 조쉬 채널</p>
+    </header>
+
+    <div class="card">
+      <div class="badge badge-ecc">ECC: 계획</div>
+      <div class="badge badge-karpathy">K: 단순함</div>
+      <div class="badge badge-ponytail">P: 최소 변경</div>
+      <h2>개념 요약</h2>
+      <p>현대 웹 개발에서 지켜야 할 핵심 원칙을 실습합니다. 구조(HTML), 표현(CSS), 동작(JS)을 분리하고, 접근성·어둠 모드·반응형을 기본으로 삼습니다.</p>
+    </div>
+
+    <div class="card">
+      <h2>실습 코드 (HTML/CSS/JS)</h2>
+      <pre class="code-block">&lt;!DOCTYPE html&gt;
+&lt;html lang="ko"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;현대 웹 가이던스 데모&lt;/title&gt;
+  &lt;style&gt;
+    :root { --bg:#f4f6f8; --ink:#17212b; --accent:#2f6bff; --border:#c8d4e0; }
+    body { margin:0; font-family:'Pretendard', sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; }
+    .card { max-width:720px; margin:40px auto; padding:28px; border:1px solid var(--border); border-radius:12px; background:#fff; box-shadow:0 12px 34px rgba(23,33,43,.08); }
+    h1 { margin-top:0; font-size:28px; font-weight:700; letter-spacing:-.02em; }
+    .accent { color:var(--accent); font-weight:700; }
+    code { background:#f4f6f8; padding:2px 6px; border-radius:4px; font-family:ui-monospace, monospace; font-size:13px; }
+    button { padding:10px 18px; border:1px solid var(--border); border-radius:8px; background:#fff; color:var(--ink); cursor:pointer; font-family:inherit; }
+    button:hover { background:#e8efff; border-color:var(--accent); color:var(--accent); }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="card"&gt;
+    &lt;h1 class="accent"&gt;안녕하세요&lt;/h1&gt;
+    &lt;p&gt;현대 웹은 HTML 구조, CSS 스타일, JavaScript 동작을 분리합니다.&lt;/p&gt;
+    &lt;button onclick="alert('현대 웹 가이던스: 접근성·반응형·키보드·다크모드 우선')">클릭해 보기</button>
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+    </div>
+
+    <div class="card">
+      <h2>적용 포인트</h2>
+      <ul>
+        <li><strong>해석 전 실행 금지:</strong> HTML을 먼저 마크업하고, 그다음 스타일과 동작을 추가합니다.</td>
+        <li><strong>한 번에 한 가지:</strong> 색상, 타이포그래피, 간격을 하나씩 적용하고 확인합니다.</li>
+        <li><strong>접근성:</strong> 키보드 포커스, 색상 대비, 폰트 크기 조절을 기본으로 둡니다.</li>
+        <li><strong>재사용:</strong> 한 번 만든 카드 컴포넌트는 다른 페이지에서도 그대로 씁니다.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>실행 방법</h2>
+      <pre class="code-block"># 웹 서버 기동
+cd web_server
+npm start
+# 브라우저에서 http://localhost:3000/practice/modern-web-guidance/index.html</pre>
+    </div>
+  </div>
+</body>
+</html>
