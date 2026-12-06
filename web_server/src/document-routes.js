@@ -2,7 +2,7 @@ const express = require('express');
 const fs = require('fs');
 const path = require('path');
 const { marked } = require('marked');
-const { extractTags, listDocumentsFromSupabase, getDocumentFromSupabase } = require('./supabase-docs');
+const { supabase, extractTags, listDocumentsFromSupabase, getDocumentFromSupabase, listTagsFromSupabase } = require('./supabase-docs');
 
 const ROOTS = {
   open_router: path.resolve(__dirname, '../../open_router'),
@@ -184,57 +184,60 @@ function createDocumentRouter() {
 
   router.get('/documents', (req, res) => {
     const { root, dir = '' } = req.query;
-    if (root === 'doc') {
-      return listDocumentsFromSupabase(root).then(({ items, total, error }) => {
-        if (error) return sendError(res, 500, 'supabase_error', error);
-        return res.json({ root, dir, items, total });
-      });
-    }
-    try {
-      const { rootPath, resolved } = resolveExisting(root, dir);
-      if (!fs.statSync(resolved).isDirectory()) {
-        return sendError(res, 404, 'not_found', '디렉터리를 찾을 수 없습니다.');
+    const listFromFilesystem = () => {
+      try {
+        const { rootPath, resolved } = resolveExisting(root, dir);
+        if (!fs.statSync(resolved).isDirectory()) {
+          return sendError(res, 404, 'not_found', '디렉터리를 찾을 수 없습니다.');
+        }
+        const items = listMarkdown(resolved, rootPath, root);
+        return res.json({ root, dir, items, total: items.length });
+      } catch (error) {
+        return routeError(res, error);
       }
-      const items = listMarkdown(resolved, rootPath, root);
-      return res.json({ root, dir, items, total: items.length });
-    } catch (error) {
-      return routeError(res, error);
-    }
+    };
+    if (!isValidRoot(root)) return listFromFilesystem();
+    return listDocumentsFromSupabase(root)
+      .then(result => {
+        if (result && !result.error) {
+          return res.json({ root, dir, items: result.items, total: result.total });
+        }
+        return listFromFilesystem();
+      })
+      .catch(listFromFilesystem);
   });
 
   router.get('/view', (req, res) => {
     const { root, file } = req.query;
-    if (root === 'doc') {
-      if (!file) return sendError(res, 400, 'invalid_parameter', 'file이 필요합니다.');
-      return getDocumentFromSupabase(root, file).then(doc => {
-        if (doc.error) {
-          const code = doc.error === 'not_found' ? 'not_found' : 'supabase_error';
-          const status = code === 'not_found' ? 404 : 500;
-          return sendError(res, status, code, doc.error);
-        }
-        return res.json(doc);
-      });
-    }
-    try {
-      if (!file) return sendError(res, 400, 'invalid_parameter', 'file이 필요합니다.');
-      const document = readDocument(root, file);
-      const key = `${root}|${file}`;
-      return res.json({
-        path: file,
-        name: path.basename(document.resolved),
-        content: document.content,
-        html: marked.parse(document.content, { gfm: true }),
-        size: document.stat.size,
-        modifiedAt: document.stat.mtime.toISOString(),
-        root,
-        favorite: favorites.has(key),
-        tags: extractTags(document.content),
-        accessCount: 0,
-        lastAccessed: null
-      });
-    } catch (error) {
-      return routeError(res, error);
-    }
+    if (!file) return sendError(res, 400, 'invalid_parameter', 'file이 필요합니다.');
+    const readFromFilesystem = () => {
+      try {
+        const document = readDocument(root, file);
+        const key = `${root}|${file}`;
+        return res.json({
+          path: file,
+          name: path.basename(document.resolved),
+          content: document.content,
+          html: marked.parse(document.content, { gfm: true }),
+          size: document.stat.size,
+          modifiedAt: document.stat.mtime.toISOString(),
+          root,
+          favorite: favorites.has(key),
+          tags: extractTags(document.content),
+          accessCount: 0,
+          lastAccessed: null
+        });
+      } catch (error) {
+        return routeError(res, error);
+      }
+    };
+    if (!isValidRoot(root)) return readFromFilesystem();
+    return getDocumentFromSupabase(root, file)
+      .then(doc => {
+        if (doc && !doc.error) return res.json(doc);
+        return readFromFilesystem();
+      })
+      .catch(readFromFilesystem);
   });
 
   router.get('/search', (req, res) => {
@@ -248,34 +251,83 @@ function createDocumentRouter() {
     if (q.length > 200) {
       return sendError(res, 400, 'invalid_parameter', '검색어는 200자 이하여야 합니다.');
     }
-    const results = [];
-    const roots = root ? [root] : ROOT_KEYS;
-    roots.forEach(rootKey => scanContent(rootKey, q.trim(), results));
-    results.sort((a, b) => b.score - a.score || a.path.localeCompare(b.path, 'ko'));
-    return res.json({ query: q.trim(), root, results: results.slice(0, 20), total: results.length });
+    const query = q.trim();
+    const scanFromFilesystem = () => {
+      const results = [];
+      const roots = root ? [root] : ROOT_KEYS;
+      roots.forEach(rootKey => scanContent(rootKey, query, results));
+      results.sort((a, b) => b.score - a.score || a.path.localeCompare(b.path, 'ko'));
+      return res.json({ query, root, results: results.slice(0, 20), total: results.length });
+    };
+    if (!supabase) return scanFromFilesystem();
+    let request = supabase
+      .from('documents')
+      .select('root, path, title, tags, content, updated_at');
+    if (root) request = request.eq('root', root);
+    return request
+      .or(`title.ilike.%${query}%,content.ilike.%${query}%`)
+      .then(({ data, error }) => {
+        if (error) return scanFromFilesystem();
+        const results = (data || []).map(d => ({
+          name: (d.path || '').split('/').pop(),
+          type: 'file',
+          path: d.path,
+          root: d.root,
+          size: (d.content || '').length,
+          modifiedAt: d.updated_at,
+          extension: '.md',
+          title: d.title,
+          tags: d.tags || [],
+          content: (d.content || '').slice(0, 500)
+        }));
+        return res.json({ query, root, results: results.slice(0, 20), total: results.length });
+      })
+      .catch(scanFromFilesystem);
   });
 
   router.get('/tags', (req, res) => {
-    const tagIndex = new Map();
-    ROOT_KEYS.forEach(rootKey => {
-      const rootPath = ROOTS[rootKey];
-      if (!fs.existsSync(rootPath)) return;
-      listMarkdown(rootPath, rootPath, rootKey).slice(0, MAX_SEARCH_RESULTS).forEach(item => {
-        try {
-          const content = fs.readFileSync(path.join(rootPath, item.path), 'utf8');
-          extractTags(content).forEach(tag => {
-            if (!tagIndex.has(tag)) tagIndex.set(tag, new Set());
-            tagIndex.get(tag).add(`${rootKey}|${item.path}`);
-          });
-        } catch (e) {
-          // 태그 인덱싱 실패 문서는 건너뛴다.
-        }
+    const { root } = req.query;
+    if (root && !isValidRoot(root)) {
+      return sendError(res, 403, 'invalid_root', '허용되지 않은 루트 디렉터리입니다.');
+    }
+    const roots = root ? [root] : ROOT_KEYS;
+    const scanFromFilesystem = () => {
+      const tagIndex = new Map();
+      roots.forEach(rootKey => {
+        const rootPath = ROOTS[rootKey];
+        if (!fs.existsSync(rootPath)) return;
+        listMarkdown(rootPath, rootPath, rootKey).slice(0, MAX_SEARCH_RESULTS).forEach(item => {
+          try {
+            const content = fs.readFileSync(path.join(rootPath, item.path), 'utf8');
+            extractTags(content).forEach(tag => {
+              if (!tagIndex.has(tag)) tagIndex.set(tag, new Set());
+              tagIndex.get(tag).add(`${rootKey}|${item.path}`);
+            });
+          } catch (e) {
+            // 태그 인덱싱 실패 문서는 건너뛴다.
+          }
+        });
       });
-    });
-    const tags = [...tagIndex.entries()]
-      .map(([tag, documents]) => ({ tag, count: documents.size }))
-      .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag, 'ko'));
-    return res.json({ tags, total: tags.length });
+      const tags = [...tagIndex.entries()]
+        .map(([tag, documents]) => ({ tag, count: documents.size }))
+        .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag, 'ko'));
+      return res.json({ tags, total: tags.length });
+    };
+    return Promise.all(roots.map(rootKey => listTagsFromSupabase(rootKey)))
+      .then(results => {
+        if (results.some(result => !Array.isArray(result))) return scanFromFilesystem();
+        const counts = new Map();
+        results.forEach(perRoot => {
+          perRoot.forEach(({ tag, count }) => {
+            counts.set(tag, (counts.get(tag) || 0) + count);
+          });
+        });
+        const tags = [...counts.entries()]
+          .map(([tag, count]) => ({ tag, count }))
+          .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag, 'ko'));
+        return res.json({ tags, total: tags.length });
+      })
+      .catch(scanFromFilesystem);
   });
 
   router.get('/tags/:tag', (req, res) => {

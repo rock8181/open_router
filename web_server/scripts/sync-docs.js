@@ -2,8 +2,14 @@ require('dotenv').config({ path: require('path').resolve(__dirname, '../..', '.e
 const fs = require('fs');
 const path = require('path');
 const { createClient } = require('@supabase/supabase-js');
+const { marked } = require('marked');
+const { extractTags } = require('../src/supabase-docs');
 
-const DOC_ROOT = path.resolve(__dirname, '../../doc');
+const ROOTS = [
+  { root: 'doc', dir: path.resolve(__dirname, '../../doc') },
+  { root: 'study', dir: path.resolve(__dirname, '../../study') },
+  { root: 'open_router', dir: path.resolve(__dirname, '../../open_router') }
+];
 const SUPABASE_URL = process.env.SUPERBASE_URL || process.env.SUPABASE_URL;
 const SERVICE_KEY = process.env.SUPERBASE_API_SECRET_KEY || process.env.SUPABASE_API_SECRET_KEY;
 
@@ -13,25 +19,6 @@ if (!SUPABASE_URL || !SERVICE_KEY) {
 }
 
 const supabase = createClient(SUPABASE_URL, SERVICE_KEY);
-const { marked } = require('marked');
-
-function extractTags(content) {
-  const tags = new Set();
-  const frontmatter = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
-  if (frontmatter) {
-    const inline = frontmatter[1].match(/^tags:[ \t]*\[?([^\]\n]+)\]?[ \t]*$/m);
-    if (inline) inline[1].split(/[\s,]+/).forEach(t => tags.add(t.replace(/^['"]|['"]$/g, '')));
-    const block = frontmatter[1].match(/^tags:\s*\n((?:\s*-\s*.+\r?\n?)+)/m);
-    if (block) block[1].split(/\r?\n/).forEach(l => { const t = l.replace(/^\s*-\s*/, '').trim(); if (t) tags.add(t); });
-  }
-  let inCode = false;
-  content.split(/\r?\n/).forEach(l => {
-    if (l.trim().startsWith('```')) { inCode = !inCode; return; }
-    if (inCode) return;
-    (l.match(/#([\w가-힣_]+)/g) || []).forEach(m => { const t = m.slice(1); if (!/^\d/.test(t)) tags.add(t); });
-  });
-  return [...tags];
-}
 
 function walk(dir, relRoot, results) {
   const entries = fs.readdirSync(dir, { withFileTypes: true });
@@ -43,34 +30,70 @@ function walk(dir, relRoot, results) {
   }
 }
 
+function buildRow(root, full, rel) {
+  const content = fs.readFileSync(full, 'utf-8');
+  const titleMatch = content.match(/^#\s+(.+)$/m);
+  const title = titleMatch ? titleMatch[1].trim() : path.basename(rel, '.md');
+  const html = marked.parse(content, { gfm: true });
+  const tags = extractTags(content);
+  const stat = fs.statSync(full);
+  return {
+    root,
+    path: rel,
+    title,
+    content,
+    html,
+    tags,
+    updated_at: stat.mtime.toISOString()
+  };
+}
+
+async function upsertRow(row) {
+  const { error } = await supabase.from('documents').upsert(row, { onConflict: 'root,path' });
+  if (!error) return null;
+  if (!/unique|conflict/i.test(error.message || '')) return error.message;
+
+  const { data: existing, error: selErr } = await supabase
+    .from('documents')
+    .select('id, path')
+    .eq('root', row.root);
+  if (selErr) return selErr.message;
+
+  const match = (existing || []).find(e => e.path === row.path);
+  const { error: writeErr } = match
+    ? await supabase.from('documents').update(row).eq('id', match.id)
+    : await supabase.from('documents').insert(row);
+  return writeErr ? writeErr.message : null;
+}
+
 async function main() {
-  const files = [];
-  walk(DOC_ROOT, '', files);
-  console.log(`Found ${files.length} markdown files in /doc`);
+  let totalOk = 0, totalFail = 0;
+  for (const { root, dir } of ROOTS) {
+    if (!fs.existsSync(dir)) {
+      console.log(`[${root}] folder not found: ${dir}`);
+      continue;
+    }
+    const files = [];
+    walk(dir, '', files);
+    console.log(`[${root}] Found ${files.length} markdown files`);
 
-  let inserted = 0, skipped = 0;
-  for (const { full, rel } of files) {
-    const content = fs.readFileSync(full, 'utf-8');
-    const titleMatch = content.match(/^#\s+(.+)$/m);
-    const title = titleMatch ? titleMatch[1].trim() : path.basename(rel, '.md');
-    const html = marked.parse(content, { gfm: true });
-    const tags = extractTags(content);
-    const stat = fs.statSync(full);
-
-    const { error } = await supabase.from('documents').insert({
-      root: 'doc',
-      path: rel,
-      title,
-      content,
-      html,
-      tags,
-      updated_at: stat.mtime.toISOString()
-    });
-
-    if (error) { console.error(`Failed ${rel}:`, error.message); skipped++; }
-    else inserted++;
+    let ok = 0, fail = 0;
+    for (const { full, rel } of files) {
+      try {
+        const row = buildRow(root, full, rel);
+        const err = await upsertRow(row);
+        if (err) { console.error(`Failed ${root}/${rel}:`, err); fail++; }
+        else ok++;
+      } catch (e) {
+        console.error(`Failed ${root}/${rel}:`, e.message);
+        fail++;
+      }
+    }
+    console.log(`[${root}] Done: success=${ok}, failed=${fail}`);
+    totalOk += ok;
+    totalFail += fail;
   }
-  console.log(`Done: inserted/upserted=${inserted}, skipped=${skipped}`);
+  console.log(`All roots done: success=${totalOk}, failed=${totalFail}`);
 }
 
 main().catch(e => { console.error(e); process.exit(1); });

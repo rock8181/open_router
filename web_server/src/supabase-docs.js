@@ -5,20 +5,50 @@ const SUPABASE_URL = process.env.SUPERBASE_URL || process.env.SUPABASE_URL;
 const SERVICE_KEY = process.env.SUPERBASE_API_SECRET_KEY || process.env.SUPABASE_API_SECRET_KEY;
 const supabase = SUPABASE_URL && SERVICE_KEY ? createClient(SUPABASE_URL, SERVICE_KEY) : null;
 
+function isValidTagCandidate(tag) {
+  if (!tag) return false;
+  if (tag.length < 2 || tag.length > 30) return false;
+  if (!/[a-zA-Z가-힣]/.test(tag)) return false;
+  if (/^\d/.test(tag)) return false;
+  if (/^[0-9a-fA-F]{3,8}$/.test(tag) && /\d/.test(tag)) return false;
+  if (/^x[0-9a-fA-F]{1,4}$/i.test(tag)) return false;
+  return true;
+}
+
 function extractTags(content) {
+  if (typeof content !== 'string') return [];
   const tags = new Set();
   const frontmatter = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
   if (frontmatter) {
     const inline = frontmatter[1].match(/^tags:[ \t]*\[?([^\]\n]+)\]?[ \t]*$/m);
-    if (inline) inline[1].split(/[\s,]+/).forEach(t => tags.add(t.replace(/^['"]|['"]$/g, '')));
+    if (inline) {
+      inline[1].split(/[\s,]+/).forEach(raw => {
+        const t = raw.replace(/^['"]|['"]$/g, '').trim();
+        if (isValidTagCandidate(t)) tags.add(t);
+      });
+    }
     const block = frontmatter[1].match(/^tags:\s*\n((?:\s*-\s*.+\r?\n?)+)/m);
-    if (block) block[1].split(/\r?\n/).forEach(l => { const t = l.replace(/^\s*-\s*/, '').trim(); if (t) tags.add(t); });
+    if (block) {
+      block[1].split(/\r?\n/).forEach(line => {
+        const t = line.replace(/^\s*-\s*/, '').trim();
+        if (isValidTagCandidate(t)) tags.add(t);
+      });
+    }
   }
   let inCode = false;
-  content.split(/\r?\n/).forEach(l => {
-    if (l.trim().startsWith('```')) { inCode = !inCode; return; }
+  content.split(/\r?\n/).forEach(line => {
+    if (line.trim().startsWith('```')) { inCode = !inCode; return; }
     if (inCode) return;
-    (l.match(/#([\w가-힣_]+)/g) || []).forEach(m => { const t = m.slice(1); if (!/^\d/.test(t)) tags.add(t); });
+    const cleaned = line
+      .replace(/`[^`]*`/g, ' ')
+      .replace(/\]\(#[^)]*\)/g, ' ')
+      .replace(/[\w-]+="#[^"]*"/g, ' ')
+      .replace(/&#x[0-9a-fA-F]+;|&#\d+;/g, ' ')
+      .replace(/https?:\/\/\S+/g, ' ');
+    (cleaned.match(/#([\w가-힣_-]+)/g) || []).forEach(match => {
+      const t = match.slice(1);
+      if (isValidTagCandidate(t)) tags.add(t);
+    });
   });
   return [...tags];
 }
@@ -27,7 +57,7 @@ async function listDocumentsFromSupabase(root) {
   if (!supabase) return { items: [], total: 0, error: 'supabase_not_configured' };
   const { data, error } = await supabase
     .from('documents')
-    .select('root, path, title, tags, created_at, updated_at')
+    .select('root, path, title, tags, content, created_at, updated_at')
     .eq('root', root)
     .order('updated_at', { ascending: false });
   if (error) return { items: [], total: 0, error: error.message };
@@ -68,4 +98,25 @@ async function getDocumentFromSupabase(root, file) {
   };
 }
 
-module.exports = { supabase, extractTags, listDocumentsFromSupabase, getDocumentFromSupabase };
+async function listTagsFromSupabase(root) {
+  if (!supabase) return { error: 'supabase_not_configured' };
+  const { data, error } = await supabase
+    .from('documents')
+    .select('path,tags')
+    .eq('root', root);
+  if (error) return { error: error.message };
+  const counts = new Map();
+  (data || []).forEach(row => {
+    const seen = new Set();
+    (row.tags || []).forEach(tag => {
+      if (!tag || seen.has(tag)) return;
+      seen.add(tag);
+      counts.set(tag, (counts.get(tag) || 0) + 1);
+    });
+  });
+  return [...counts.entries()]
+    .map(([tag, count]) => ({ tag, count }))
+    .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag, 'ko'));
+}
+
+module.exports = { supabase, extractTags, listDocumentsFromSupabase, getDocumentFromSupabase, listTagsFromSupabase };
