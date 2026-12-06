@@ -519,7 +519,10 @@ async function openDocument(root, file) {
     if (typeof marked !== 'undefined' && typeof DOMPurify !== 'undefined') {
       readerContent.innerHTML = DOMPurify.sanitize(marked.parse(data.content, { gfm: true }));
     } else if (typeof marked !== 'undefined') {
-      readerContent.innerHTML = marked.parse(data.content, { gfm: true });
+      const html = marked.parse(data.content, { gfm: true });
+      const tempDiv = document.createElement('div');
+      tempDiv.innerHTML = html;
+      readerContent.textContent = tempDiv.textContent;
     } else {
       readerContent.textContent = data.content;
     }
