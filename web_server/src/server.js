@@ -5,7 +5,10 @@ const path = require('path');
 const cron = require('node-cron');
 const { marked } = require('marked');
 const { fetchNvidiaLLMInfo } = require('./nvidia-fetcher');
-const { fetchGoogleNews, buildMarkdown } = require('./serpapi-news-fetcher');
+let googleNewsFetcher = null;
+try { googleNewsFetcher = require('./serpapi-news-fetcher'); } catch (e) { console.warn('serpapi-news-fetcher not available'); }
+const fetchGoogleNews = googleNewsFetcher ? googleNewsFetcher.fetchGoogleNews : null;
+const buildMarkdown = googleNewsFetcher ? googleNewsFetcher.buildMarkdown : null;
 const docManager = require('./doc-manager');
 const { createDocumentRouter } = require('./document-routes');
 const { getGoogleNewsDocDir } = require('./doc-manager');
@@ -127,6 +130,12 @@ async function collectGoogleNews(options = {}) {
   const fetcher = options.fetcher || fetchGoogleNews;
   const fetcherOptions = options.options || {};
 
+  if (!fetcher) {
+    googleNewsCollectStatus.lastRun = new Date().toISOString();
+    googleNewsCollectStatus.lastError = 'google-news-fetcher not available';
+    return { count: 0, skipped: 0, files: [], warning: 'google-news-fetcher not available' };
+  }
+
   if (googleNewsCollectStatus.isRunning) {
     return { alreadyRunning: true };
   }
@@ -153,7 +162,7 @@ async function collectGoogleNews(options = {}) {
         continue;
       }
       try {
-        const markdown = buildMarkdown(info);
+        const markdown = buildMarkdown ? buildMarkdown(info) : (info.content || info.title);
         const filename = docManager.saveDoc({
           title: info.title,
           content: markdown,

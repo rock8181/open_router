@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="dark light" />
-  <title>NVIDIA LLM Report</title>
+  <title>NVIDIA LLM Report · Antigravity</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -15,18 +15,26 @@
     <!-- ===================== Top bar ===================== -->
     <header class="topbar">
       <div class="brand">
-        <span class="brand-mark" aria-hidden="true">N</span>
+        <span class="brand-mark" aria-hidden="true">🤖</span>
         <span class="brand-name">NVIDIA LLM Report</span>
-        <span class="brand-tag">AI/LLM</span>
+      </div>
+
+      <div class="cmd-palette">
+        <span class="cmd-icon" aria-hidden="true">
+          <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <circle cx="7" cy="7" r="4.5" />
+            <path d="M10.4 10.4 14 14" />
+          </svg>
+        </span>
+        <input id="search" class="cmd-input" type="search" placeholder="⌘K 검색..." autocomplete="off" spellcheck="false" aria-label="보고서 검색" />
+        <kbd class="cmd-kbd">⌘K</kbd>
       </div>
 
       <div class="topbar-actions">
-        <div class="theme-control">
-          <button id="themeToggle" class="theme-toggle" type="button" aria-label="테마 전환" title="테마 전환 (다크 → 라이트 → 시스템)">
-            <span class="theme-icon" aria-hidden="true">🌙</span>
-          </button>
-          <span id="themeLabel" class="theme-label">다크</span>
-        </div>
+        <button id="themeToggle" class="btn btn-ghost btn-icon-text" type="button" aria-label="테마 프리셋 전환" title="테마 프리셋 전환">
+          <span class="theme-emoji" aria-hidden="true">🎨</span>
+          <span id="themeLabel">다크</span>
+        </button>
         <button id="collect" class="btn btn-primary" type="button">
           <span class="btn-icon" aria-hidden="true">↻</span>
           <span>수집</span>
@@ -42,99 +50,71 @@
     <div class="workspace">
       <!-- ===================== Sidebar ===================== -->
       <aside class="sidebar">
-        <!-- 히어로 통계 (3개 glass 카드) -->
+        <section class="models" aria-label="모델 선택">
+          <div class="side-label">모델</div>
+          <label class="model-row">
+            <span class="model-tag">Orchestrator</span>
+            <select id="orchestratorModel" class="select">
+              <option value="gemini-2.0-flash">Gemini 2.0 Flash</option>
+              <option value="gpt-5">GPT-5</option>
+              <option value="claude-opus-4.1">Claude Opus 4.1</option>
+            </select>
+          </label>
+          <label class="model-row">
+            <span class="model-tag">Executor</span>
+            <select id="executorModel" class="select">
+              <option value="gemini-2.0-flash-lite">Gemini 2.0 Flash Lite</option>
+              <option value="gpt-5-mini">GPT-5 mini</option>
+              <option value="claude-haiku-4">Claude Haiku 4</option>
+            </select>
+          </label>
+        </section>
+
         <section class="hero-stats" aria-label="수집 현황">
           <div class="stat-card">
-            <div class="stat-num" id="heroCount">0</div>
-            <div class="stat-label">수집 문서</div>
+            <span class="stat-num" id="heroCount">0</span>
+            <span class="stat-label">문서</span>
           </div>
           <div class="stat-card">
-            <div class="stat-num" id="heroSources">0</div>
-            <div class="stat-label">소스 수</div>
+            <span class="stat-num" id="heroSources">0</span>
+            <span class="stat-label">소스</span>
           </div>
           <div class="stat-card stat-time">
-            <div class="stat-num" id="heroLast">-</div>
-            <div class="stat-label">마지막 수집</div>
+            <span class="stat-num" id="heroLast">-</span>
+            <span class="stat-label">마지막</span>
           </div>
         </section>
 
-        <!-- 검색 -->
-        <section class="side-block">
-          <div class="side-label">검색</div>
-          <div class="command">
-            <span class="command-icon" aria-hidden="true">
-              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-                <circle cx="7" cy="7" r="4.5" />
-                <path d="M10.4 10.4 14 14" />
-              </svg>
-            </span>
-            <input id="search" class="command-input" type="search" placeholder="제목·요약 검색…" autocomplete="off" spellcheck="false" aria-label="보고서 검색" />
-            <kbd class="command-kbd">⌘K</kbd>
-          </div>
-        </section>
+        <button id="briefingBtn" class="btn btn-briefing" type="button">
+          <span class="btn-icon" aria-hidden="true">📋</span>
+          <span>브리핑 생성</span>
+        </button>
 
-        <!-- 소스 필터 (칩 4개) -->
-        <section class="side-block">
-          <div class="side-label">소스 필터</div>
-          <div class="filter-chips" id="sourceFilter" role="group" aria-label="소스 필터">
-            <button type="button" class="chip" id="chipNvidia" data-source="NVIDIA" aria-pressed="false">
-              <span class="chip-dot" aria-hidden="true"></span>NVIDIA
-            </button>
-            <button type="button" class="chip" id="chipSerp" data-source="SerpAPI" aria-pressed="false">
-              <span class="chip-dot" aria-hidden="true"></span>SerpAPI
-            </button>
-            <button type="button" class="chip" id="chipArxiv" data-source="arXiv" aria-pressed="false">
-              <span class="chip-dot" aria-hidden="true"></span>arXiv
-            </button>
-            <button type="button" class="chip" id="chipHn" data-source="HackerNews" aria-pressed="false">
-              <span class="chip-dot" aria-hidden="true"></span>HackerNews
-            </button>
-          </div>
-        </section>
+        <section class="source-filter" id="sourceFilter" role="group" aria-label="소스 필터"></section>
 
-        <!-- 정렬 -->
-        <section class="side-block">
+        <section class="sort">
           <div class="side-label">정렬</div>
-          <div class="select-wrap">
-            <select id="sort" class="select">
-              <option value="date">최신순</option>
-              <option value="name">이름순</option>
-            </select>
-          </div>
+          <select id="sort" class="select">
+            <option value="date">최신순</option>
+            <option value="name">이름순</option>
+          </select>
         </section>
 
-        <!-- 테마 설정 -->
-        <section class="side-block">
-          <div class="side-label">테마 설정</div>
-          <div class="theme-options" role="group" aria-label="테마 설정">
-            <button type="button" class="theme-opt" data-theme-mode="dark" aria-pressed="true">🌙 다크</button>
-            <button type="button" class="theme-opt" data-theme-mode="light" aria-pressed="false">☀️ 라이트</button>
-            <button type="button" class="theme-opt" data-theme-mode="system" aria-pressed="false">🖥️ 시스템</button>
-          </div>
-          <div class="stat-line stat-meta">
-            <span class="stat-k">스케줄</span>
-            <span class="stat-v mono" id="schedule">매시간</span>
-          </div>
-          <div class="stat-line stat-meta">
-            <span class="stat-k">마지막 수집</span>
-            <span class="stat-v mono" id="lastRun">-</span>
-          </div>
-          <div class="stat-line stat-meta">
-            <span class="stat-k">문서 수</span>
-            <span class="stat-v mono" id="count">0</span>
-          </div>
+        <section class="meta-stats" aria-label="수집 정보">
+          <div class="stat-line"><span class="stat-k">스케줄</span><span class="stat-v mono" id="schedule">-</span></div>
+          <div class="stat-line"><span class="stat-k">마지막</span><span class="stat-v mono" id="lastRun">-</span></div>
+          <div class="stat-line"><span class="stat-k">문서 수</span><span class="stat-v mono" id="count">0</span></div>
         </section>
       </aside>
 
       <!-- ===================== Main ===================== -->
       <main class="main">
-        <!-- 리스트 뷰 -->
-        <div class="list list-view" id="list">
-          <div class="list-head list-header">
-            <h1 class="list-title">수집된 보고서</h1>
-            <span class="list-count mono" id="listCount">0개</span>
+        <div class="list-view" id="list">
+          <div class="list-header">
+            <h1>수집된 보고서</h1>
+            <span id="listCount" class="mono">0개</span>
           </div>
-          <div class="rows card-grid" id="rows" role="list"></div>
+          <div class="card-grid" id="rows" role="list"></div>
           <div class="empty" id="empty" hidden>
             <div class="empty-icon" aria-hidden="true">📄</div>
             <p class="empty-title">수집된 보고서가 없습니다</p>
@@ -142,7 +122,6 @@
           </div>
         </div>
 
-        <!-- 리더 뷰 -->
         <div class="reader" id="reader" hidden>
           <div class="reader-bar">
             <button id="back" class="btn btn-ghost btn-sm" type="button">
@@ -150,8 +129,8 @@
               <span>목록</span>
             </button>
             <div class="reader-bar-right">
-              <button id="themeToggle2" class="theme-toggle theme-toggle-sm" type="button" aria-label="테마 전환" title="테마 전환">
-                <span class="theme-icon" aria-hidden="true">🌙</span>
+              <button id="themeToggleReader" class="btn btn-ghost btn-icon-text btn-sm" type="button" aria-label="테마 프리셋 전환">
+                <span class="theme-emoji" aria-hidden="true">🎨</span>
               </button>
               <button id="del" class="btn btn-danger btn-sm" type="button">
                 <span class="btn-icon" aria-hidden="true">🗑</span>
@@ -160,37 +139,75 @@
             </div>
           </div>
           <div class="reader-head">
-            <h2 id="rTitle" class="reader-title"></h2>
+            <h2 id="rTitle"></h2>
             <div class="reader-meta">
-              <span id="rSource" class="tag tag-source">NVIDIA</span>
-              <span id="rDate" class="tag mono"></span>
+              <span id="rSource" class="badge"></span>
+              <span id="rDate" class="mono"></span>
             </div>
+          </div>
+          <div class="thinking">
+            <button id="thinkingToggle" class="thinking-toggle" type="button" aria-expanded="false">
+              <span class="thinking-emoji" aria-hidden="true">💭</span>
+              <span>사고 과정</span>
+              <span class="thinking-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div id="thinkingBody" class="thinking-body" hidden></div>
           </div>
           <article id="rBody" class="reader-body"></article>
         </div>
       </main>
     </div>
+
+    <div class="parallel-bar" id="parallelStatus">병렬 작업 대기 중</div>
   </div>
+
+  <!-- ===================== 브리핑 모달 ===================== -->
+  <div class="modal" id="briefingModal" hidden>
+    <div class="modal-backdrop" data-close="briefing"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-label="수집 브리핑">
+      <div class="modal-head">
+        <h2>📋 수집 브리핑</h2>
+        <button id="briefingClose" class="btn btn-ghost btn-sm" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body markdown" id="briefingContent"></div>
+    </div>
+  </div>
+
+  <!-- ===================== AI 채팅 ===================== -->
+  <button id="chatToggle" class="chat-fab" type="button" aria-label="AI 채팅 열기" aria-expanded="false">💬</button>
+  <aside class="chat-panel" id="chatPanel" aria-label="AI 채팅" hidden>
+    <div class="chat-head">
+      <span class="chat-title">💬 AI 채팅</span>
+      <button id="chatClose" class="btn btn-ghost btn-sm" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="chat-history" id="chatHistory" role="log" aria-live="polite"></div>
+    <form class="chat-input-row" id="chatForm" autocomplete="off">
+      <input id="chatInput" class="chat-input" type="text" placeholder="뉴스에 대해 질문하세요..." aria-label="질문 입력" />
+      <button id="chatSend" class="chat-send" type="submit" aria-label="전송">↑</button>
+    </form>
+  </aside>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <!-- ===================== 카드 템플릿 ===================== -->
   <template id="rowTpl">
-    <article class="row" role="listitem" tabindex="0">
-      <div class="row-top">
-        <span class="tag tag-source"></span>
-        <time class="tag tag-date mono"></time>
+    <article class="card" role="listitem" tabindex="0">
+      <div class="card-top">
+        <span class="badge"></span>
+        <time class="card-date mono"></time>
       </div>
-      <div class="row-main">
-        <h3 class="row-title"></h3>
-        <p class="row-summary"></p>
-      </div>
-      <div class="row-act">
-        <button class="btn btn-ghost btn-sm act-open" type="button">열기</button>
+      <h3 class="card-title"></h3>
+      <p class="card-summary"></p>
+      <div class="card-ai-result" hidden></div>
+      <div class="card-foot">
+        <button class="card-ai card-ai-summary" id="aiSummary" type="button">🤖 요약</button>
+        <button class="card-ai card-ai-tag" id="aiTag" type="button">🏷️ 태그</button>
+        <button class="btn-open" type="button">열기 →</button>
       </div>
     </article>
   </template>
 
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script src="/ndvia.js"></script>
 </body>
 </html>

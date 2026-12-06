@@ -1,0 +1,9 @@
+tauri-android/
+node_modules/
+.git/
+.vercel/
+*.log
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db

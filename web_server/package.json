@@ -12,6 +12,7 @@
     "parallel": "node ../parallel-cli.js"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "axios": "^1.6.0",
     "cheerio": "^1.0.0",
     "dotenv": "^18.0.10",

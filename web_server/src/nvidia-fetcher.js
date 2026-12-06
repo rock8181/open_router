@@ -31,10 +31,10 @@ function decodeEntities(text) {
     lt: '<',
     gt: '>',
     quot: '"',
-    apos: "'",
+    apos: '\'',
     nbsp: ' ',
-    '#39': "'",
-    '#x27': "'"
+    '#39': '\'',
+    '#x27': '\''
   };
   return String(text).replace(/&(#(?:x[0-9a-fA-F]+|\d+)|[a-zA-Z][a-zA-Z0-9]*);/g, (match, body) => {
     if (body.startsWith('#')) {

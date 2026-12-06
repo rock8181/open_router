@@ -11,7 +11,11 @@ const API = {
     const o = { method: 'POST', headers: { 'Content-Type': 'application/json' } };
     if (b !== undefined) o.body = JSON.stringify(b);
     const r = await fetch(p, o);
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    if (!r.ok) {
+      let msg = `HTTP ${r.status}`;
+      try { const j = await r.json(); if (j && j.error && j.error.message) msg = j.error.message; } catch (e) { /* ignore */ }
+      throw new Error(msg);
+    }
     return r.json();
   },
   async del(p) {
@@ -21,34 +25,52 @@ const API = {
   },
 };
 
-// ==================== 테마 관리 ====================
-const THEMES = ['dark', 'light', 'system'];
+// ==================== LLM API 연동 ====================
+async function summarizeDoc(filename) {
+  return API.post('/api/summarize', { filename });
+}
+async function generateBriefing() {
+  return API.post('/api/briefing');
+}
+async function chatAboutNews(question) {
+  return API.post('/api/chat', { question });
+}
+async function autoTag(filename) {
+  return API.post('/api/tag', { filename });
+}
+
+// ==================== 테마 프리셋 (4종) ====================
+const THEMES = ['dark', 'light', 'contrast', 'mono'];
+const THEME_LABEL = { dark: '다크', light: '라이트', contrast: '강한대비', mono: '모노' };
 const LS_THEME = 'ndvia:theme';
 
 function getTheme() {
-  return localStorage.getItem(LS_THEME) || 'dark';
+  const t = localStorage.getItem(LS_THEME);
+  return THEMES.includes(t) ? t : 'dark';
 }
 function setTheme(theme) {
+  if (!THEMES.includes(theme)) theme = 'dark';
   localStorage.setItem(LS_THEME, theme);
-  if (theme === 'system') {
-    document.documentElement.removeAttribute('data-theme');
-  } else {
-    document.documentElement.setAttribute('data-theme', theme);
-  }
+  document.documentElement.setAttribute('data-theme', theme);
   updateThemeLabel();
 }
 function updateThemeLabel() {
   const t = getTheme();
-  const labels = { dark: '🌙 다크', light: '☀️ 라이트', system: '🖥️ 시스템' };
-  setText(el.themeLabel, labels[t] || labels.dark);
+  setText(el.themeLabel, THEME_LABEL[t] || THEME_LABEL.dark);
+}
+function cycleTheme() {
+  const cur = getTheme();
+  const next = THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length];
+  setTheme(next);
+  toast('테마: ' + (THEME_LABEL[next] || next));
 }
 
 // ==================== 소스 필터 ====================
 const SOURCES = [
-  { id: 'nvidia-blog', label: 'NVIDIA', color: 'green' },
-  { id: 'serpapi-news', label: 'SerpAPI', color: 'blue' },
-  { id: 'arxiv', label: 'arXiv', color: 'red' },
-  { id: 'hackernews', label: 'HN', color: 'orange' },
+  { id: 'nvidia-blog', label: 'NVIDIA', color: 'nvidia' },
+  { id: 'serpapi-news', label: 'SerpAPI', color: 'serpapi' },
+  { id: 'arxiv', label: 'arXiv', color: 'arxiv' },
+  { id: 'hackernews', label: 'HackerNews', color: 'hackernews' },
 ];
 const SOURCE_MAP = Object.fromEntries(SOURCES.map((s) => [s.id, s]));
 const SRC_CLASS = {
@@ -58,11 +80,12 @@ const SRC_CLASS = {
   hackernews: 'src-hackernews',
 };
 function srcClass(id) { return SRC_CLASS[id] || 'src-nvidia'; }
+function docSource(d) { return (d && d.source) || 'nvidia-blog'; }
 let activeSources = new Set(); // 빈 Set = 전체
 
 function filterBySource(docs) {
   if (!activeSources.size) return docs;
-  return docs.filter((d) => activeSources.has(d.source));
+  return docs.filter((d) => activeSources.has(docSource(d)));
 }
 
 // ==================== DOM 참조 ====================
@@ -84,16 +107,37 @@ const el = {
   back: document.getElementById('back'),
   del: document.getElementById('del'),
   toast: document.getElementById('toast'),
+  rowTpl: document.getElementById('rowTpl'),
   themeToggle: document.getElementById('themeToggle'),
+  themeToggleReader: document.getElementById('themeToggleReader'),
   themeLabel: document.getElementById('themeLabel'),
   heroCount: document.getElementById('heroCount'),
   heroSources: document.getElementById('heroSources'),
   heroLast: document.getElementById('heroLast'),
   sourceFilter: document.getElementById('sourceFilter'),
+  thinkingToggle: document.getElementById('thinkingToggle'),
+  thinkingBody: document.getElementById('thinkingBody'),
+  orchestratorModel: document.getElementById('orchestratorModel'),
+  executorModel: document.getElementById('executorModel'),
+  parallelStatus: document.getElementById('parallelStatus'),
+  count: document.getElementById('count'),
+  lastRun: document.getElementById('lastRun'),
+  schedule: document.getElementById('schedule'),
+  briefingBtn: document.getElementById('briefingBtn'),
+  briefingModal: document.getElementById('briefingModal'),
+  briefingContent: document.getElementById('briefingContent'),
+  briefingClose: document.getElementById('briefingClose'),
+  chatToggle: document.getElementById('chatToggle'),
+  chatPanel: document.getElementById('chatPanel'),
+  chatClose: document.getElementById('chatClose'),
+  chatForm: document.getElementById('chatForm'),
+  chatInput: document.getElementById('chatInput'),
+  chatSend: document.getElementById('chatSend'),
+  chatHistory: document.getElementById('chatHistory'),
 };
 
 // ==================== 상태 ====================
-const S = { docs: [], status: null, term: '', sort: 'date', fn: null, toastT: null };
+const S = { docs: [], status: null, term: '', sort: 'date', fn: null, toastT: null, collecting: false };
 
 // ==================== 유틸 ====================
 function on(node, ev, fn) { if (node) node.addEventListener(ev, fn); }
@@ -128,11 +172,6 @@ function setStatus(label, cls) {
   el.status.appendChild(dot);
   el.status.appendChild(document.createTextNode(label));
 }
-function applyMono(node) {
-  if (!node) return;
-  node.classList.add('font-mono');
-  node.style.fontVariantNumeric = 'tabular-nums';
-}
 
 // ==================== HTML 정제 (XSS 방지) ====================
 const ALLOWED_TAGS = new Set([
@@ -162,6 +201,23 @@ function sanitizeHtml(html) {
   return doc.body.innerHTML;
 }
 
+// ==================== 마크다운 렌더 (AI 결과) ====================
+function renderMarkdown(md) {
+  const text = String(md == null ? '' : md);
+  if (window.marked && typeof window.marked.parse === 'function') {
+    try {
+      return sanitizeHtml(window.marked.parse(text));
+    } catch (e) { /* fallback below */ }
+  }
+  return null;
+}
+function setMarkdown(node, md) {
+  if (!node) return;
+  const html = renderMarkdown(md);
+  if (html != null) node.innerHTML = html;
+  else node.textContent = String(md == null ? '' : md);
+}
+
 // ==================== 필터/정렬 ====================
 function filterDocs(docs, term) {
   const t = (term || '').trim().toLowerCase();
@@ -176,7 +232,7 @@ function visibleDocs() {
   return vis;
 }
 
-// ==================== 스켈레톤 (6개 카드) ====================
+// ==================== 스켈레톤 ====================
 function renderSkeleton(n) {
   if (el.empty) el.empty.hidden = true;
   if (!el.rows) return;
@@ -200,49 +256,104 @@ function renderSkeleton(n) {
   el.rows.appendChild(frag);
 }
 
+// ==================== 카드 AI 액션 ====================
+function setCardResult(card, node) {
+  const out = card.querySelector('.card-ai-result');
+  if (!out) return;
+  out.textContent = '';
+  out.hidden = false;
+  if (node) out.appendChild(node);
+}
+
+async function handleSummary(card, d) {
+  const btn = card.querySelector('.card-ai-summary');
+  if (btn) btn.disabled = true;
+  const loading = document.createElement('span');
+  loading.className = 'briefing-loading';
+  loading.innerHTML = '<span class="spinner"></span>요약 생성 중...';
+  setCardResult(card, loading);
+  try {
+    const r = await summarizeDoc(d.filename);
+    const p = document.createElement('div');
+    p.textContent = (r && r.summary) ? r.summary : '(요약 결과 없음)';
+    setCardResult(card, p);
+  } catch (e) {
+    const err = document.createElement('div');
+    err.textContent = '요약 실패: ' + e.message;
+    setCardResult(card, err);
+    toast('요약 실패: ' + e.message);
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+async function handleTag(card, d) {
+  const btn = card.querySelector('.card-ai-tag');
+  if (btn) btn.disabled = true;
+  const loading = document.createElement('span');
+  loading.className = 'briefing-loading';
+  loading.innerHTML = '<span class="spinner"></span>태그 생성 중...';
+  setCardResult(card, loading);
+  try {
+    const r = await autoTag(d.filename);
+    const tags = (r && Array.isArray(r.tags)) ? r.tags : [];
+    const row = document.createElement('div');
+    row.className = 'tag-row';
+    if (!tags.length) {
+      row.textContent = '(태그 결과 없음)';
+    } else {
+      for (const t of tags) {
+        const chip = document.createElement('span');
+        chip.className = 'tag-chip';
+        chip.textContent = t;
+        row.appendChild(chip);
+      }
+    }
+    setCardResult(card, row);
+  } catch (e) {
+    const err = document.createElement('div');
+    err.textContent = '태그 실패: ' + e.message;
+    setCardResult(card, err);
+    toast('태그 실패: ' + e.message);
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
 // ==================== 카드 렌더 (2열 그리드) ====================
 function buildCard(d) {
-  const card = document.createElement('article');
-  card.className = 'row';
+  const node = el.rowTpl ? el.rowTpl.content.firstElementChild.cloneNode(true) : null;
+  const card = node || document.createElement('article');
+  if (!node) card.className = 'card';
   card.setAttribute('role', 'listitem');
   card.tabIndex = 0;
   card.dataset.filename = d.filename || '';
 
-  const main = document.createElement('div');
-  main.className = 'row-main';
-  const title = document.createElement('h3');
-  title.className = 'row-title';
-  title.textContent = d.title || '제목 없음';
-  const summary = document.createElement('p');
-  summary.className = 'row-summary';
-  summary.textContent = d.summary || '(요약 없음)';
-  main.append(title, summary);
-
-  const meta = document.createElement('div');
-  meta.className = 'row-meta';
-  const src = SOURCE_MAP[d.source] || { label: d.source || 'NVIDIA' };
-  const badge = document.createElement('span');
-  badge.className = 'tag tag-source ' + srcClass(d.source);
-  badge.dataset.source = src.label;
-  badge.textContent = src.label;
-  const dt = document.createElement('time');
-  dt.className = 'tag tag-date mono';
-  dt.dateTime = d.modifiedAt || '';
-  dt.textContent = fmtDate(d.modifiedAt);
-  meta.append(badge, dt);
-
-  const act = document.createElement('div');
-  act.className = 'row-act';
-  const openBtn = document.createElement('button');
-  openBtn.className = 'btn btn-ghost btn-sm act-open';
-  openBtn.type = 'button';
-  openBtn.textContent = '열기 →';
-  act.appendChild(openBtn);
-
-  card.append(main, meta, act);
+  const src = SOURCE_MAP[docSource(d)] || { label: d.source || 'NVIDIA' };
+  const badge = card.querySelector('.badge');
+  if (badge) {
+    badge.className = 'badge ' + srcClass(docSource(d));
+    badge.textContent = src.label;
+  }
+  const dt = card.querySelector('.card-date');
+  if (dt) {
+    dt.dateTime = d.modifiedAt || '';
+    dt.textContent = fmtDate(d.modifiedAt);
+  }
+  const title = card.querySelector('.card-title');
+  if (title) title.textContent = d.title || '제목 없음';
+  const summary = card.querySelector('.card-summary');
+  if (summary) summary.textContent = d.summary || '(요약 없음)';
 
   const open = () => openDoc(d.filename);
-  openBtn.addEventListener('click', (e) => { e.stopPropagation(); open(); });
+  const openBtn = card.querySelector('.btn-open');
+  if (openBtn) openBtn.addEventListener('click', (e) => { e.stopPropagation(); open(); });
+
+  const sumBtn = card.querySelector('.card-ai-summary');
+  if (sumBtn) sumBtn.addEventListener('click', (e) => { e.stopPropagation(); handleSummary(card, d); });
+  const tagBtn = card.querySelector('.card-ai-tag');
+  if (tagBtn) tagBtn.addEventListener('click', (e) => { e.stopPropagation(); handleTag(card, d); });
+
   card.addEventListener('click', open);
   card.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
@@ -282,7 +393,7 @@ function renderSourceFilter() {
     const chip = document.createElement('button');
     chip.type = 'button';
     chip.className = 'chip ' + srcClass(s.id);
-    chip.dataset.source = s.label;
+    chip.dataset.source = s.id;
     chip.setAttribute('aria-pressed', activeSources.has(s.id) ? 'true' : 'false');
     const dot = document.createElement('span');
     dot.className = 'chip-dot';
@@ -299,12 +410,53 @@ function renderSourceFilter() {
   el.sourceFilter.appendChild(frag);
 }
 
-// ==================== 히어로 통계 ====================
+// ==================== 히어로/메타 통계 ====================
 function updateHero(docs, status) {
-  const last = (status && (status.lastRun || (status.nvidia && status.nvidia.lastRun))) || null;
+  const n = (status && status.nvidia) ? status.nvidia : (status || {});
+  const last = n.lastRun || (status && status.lastRun) || null;
   setText(el.heroCount, String(docs.length));
   setText(el.heroSources, String((status && status.sources && status.sources.length) || 0));
   setText(el.heroLast, last ? fmtTime(last) : '-');
+  setText(el.count, String(docs.length));
+  setText(el.lastRun, last ? fmtTime(last) : '-');
+  setText(el.schedule, (status && status.schedule) || '-');
+}
+
+// ==================== 사고 과정(thinking) 구성 ====================
+function buildThinking(raw) {
+  const box = el.thinkingBody;
+  if (!box) return;
+  box.textContent = '';
+  const text = String(raw || '');
+  const pick = (re) => { const m = text.match(re); return m ? m[1].trim() : ''; };
+  const rows = [
+    ['출처', pick(/^-\s*출처:\s*(.+)$/m)],
+    ['소스', pick(/^-?\s*소스:\s*(.+)$/m)],
+    ['수집일', pick(/^-?\s*수집일:\s*(.+)$/m)],
+    ['발행일', pick(/^-?\s*발행일:\s*(.+)$/m)],
+  ].filter((r) => r[1]);
+  for (const [k, v] of rows) {
+    const row = document.createElement('div');
+    row.className = 'tb-row';
+    const kk = document.createElement('span');
+    kk.className = 'tb-k';
+    kk.textContent = k;
+    const vv = document.createElement('span');
+    vv.className = 'tb-v mono';
+    vv.textContent = v;
+    row.append(kk, vv);
+    box.appendChild(row);
+  }
+  const summary = pick(/##\s*요약\s*\n([\s\S]*?)\n##\s/m) || pick(/##\s*요약\s*\n([\s\S]*)/m);
+  if (summary) {
+    const s = document.createElement('div');
+    s.className = 'tb-summary';
+    s.textContent = summary;
+    box.appendChild(s);
+  }
+  if (!box.children.length) {
+    box.textContent = '표시할 사고 과정 정보가 없습니다.';
+  }
 }
 
 // ==================== 액션 ====================
@@ -315,14 +467,15 @@ async function openDoc(fn) {
     S.fn = fn;
     if (el.reader) el.reader.dataset.filename = fn;
     setText(el.rTitle, d.title || fn);
-    const src = SOURCE_MAP[d.source] || { label: d.source || 'NVIDIA' };
+    const src = SOURCE_MAP[docSource(d)] || { label: d.source || 'NVIDIA' };
     if (el.rSource) {
-      el.rSource.className = 'tag tag-source ' + srcClass(d.source);
-      el.rSource.dataset.source = src.label;
+      el.rSource.className = 'badge ' + srcClass(docSource(d));
       el.rSource.textContent = src.label;
     }
     setText(el.rDate, fmtDate((S.docs.find((x) => x.filename === fn) || {}).modifiedAt));
-    applyMono(el.rDate);
+    buildThinking(d.raw);
+    if (el.thinkingBody) el.thinkingBody.hidden = true;
+    if (el.thinkingToggle) el.thinkingToggle.setAttribute('aria-expanded', 'false');
     if (el.rBody) el.rBody.innerHTML = sanitizeHtml(d.html);
     if (el.list) el.list.hidden = true;
     if (el.reader) { el.reader.hidden = false; el.reader.scrollTop = 0; }
@@ -360,19 +513,46 @@ async function loadStatus() {
     else if (n.lastError) setStatus('수집 오류', 'status-error');
     else if (n.lastRun) setStatus('수집됨 ' + fmtTime(n.lastRun), 'status-ok');
     else setStatus('대기', 'status-idle');
+    if (!S.collecting) setParallelIdle();
   } catch (e) { console.error(e); setStatus('상태 오류', 'status-error'); }
 }
 
+// ---- 병렬 작업(EV 충전) 상태 바 ----
+function setParallelActive(label) {
+  if (!el.parallelStatus) return;
+  el.parallelStatus.classList.add('is-active');
+  el.parallelStatus.textContent = label;
+  const dots = document.createElement('span');
+  dots.className = 'pb-dots';
+  dots.innerHTML = '<i></i><i></i><i></i>';
+  el.parallelStatus.appendChild(dots);
+}
+function setParallelIdle() {
+  if (!el.parallelStatus) return;
+  el.parallelStatus.classList.remove('is-active');
+  el.parallelStatus.textContent = '병렬 작업 대기 중';
+}
+
 async function collect() {
+  if (S.collecting) return;
+  S.collecting = true;
   if (el.collect) el.collect.disabled = true;
   setStatus('수집 중', 'status-running');
+  const srcs = (S.status && S.status.sources) || ['nvidia-blog'];
+  setParallelActive('병렬 수집 중: ' + srcs.map((s) => (SOURCE_MAP[s] || {}).label || s).join(', '));
   try {
     await API.post('/api/collect');
     await loadDocs();
     await loadStatus();
     toast('수집 완료');
-  } catch (e) { toast('수집 실패: ' + e.message); setStatus('수집 오류', 'status-error'); }
-  finally { if (el.collect) el.collect.disabled = false; }
+  } catch (e) {
+    toast('수집 실패: ' + e.message);
+    setStatus('수집 오류', 'status-error');
+  } finally {
+    S.collecting = false;
+    if (el.collect) el.collect.disabled = false;
+    setParallelIdle();
+  }
 }
 
 async function del() {
@@ -396,18 +576,151 @@ function back() {
   S.fn = null;
 }
 
+// ==================== 브리핑 ====================
+function openBriefing() {
+  if (!el.briefingModal) return;
+  el.briefingModal.hidden = false;
+  if (el.briefingContent) {
+    el.briefingContent.textContent = '';
+    const loading = document.createElement('div');
+    loading.className = 'briefing-loading';
+    loading.innerHTML = '<span class="spinner"></span>브리핑 생성 중...';
+    el.briefingContent.appendChild(loading);
+  }
+  generateBriefing()
+    .then((r) => { setMarkdown(el.briefingContent, r && r.briefing); })
+    .catch((e) => {
+      if (el.briefingContent) el.briefingContent.textContent = '브리핑 생성 실패: ' + e.message;
+      toast('브리핑 생성 실패: ' + e.message);
+    });
+}
+function closeBriefing() {
+  if (el.briefingModal) el.briefingModal.hidden = true;
+}
+
+// ==================== AI 채팅 ====================
+const LS_CHAT = 'ndvia:chat';
+const chat = { history: [], open: false };
+
+function loadChatHistory() {
+  try {
+    const raw = localStorage.getItem(LS_CHAT);
+    const arr = raw ? JSON.parse(raw) : [];
+    chat.history = Array.isArray(arr) ? arr.filter((m) => m && (m.role === 'user' || m.role === 'bot') && typeof m.text === 'string') : [];
+  } catch (e) { chat.history = []; }
+}
+function saveChatHistory() {
+  try {
+    localStorage.setItem(LS_CHAT, JSON.stringify(chat.history.slice(-50)));
+  } catch (e) { /* ignore quota errors */ }
+}
+function renderChatHistory() {
+  if (!el.chatHistory) return;
+  el.chatHistory.textContent = '';
+  for (const m of chat.history) appendChatBubble(m.role, m.text, false);
+  el.chatHistory.scrollTop = el.chatHistory.scrollHeight;
+}
+function appendChatBubble(role, text, scroll = true) {
+  if (!el.chatHistory) return null;
+  const wrap = document.createElement('div');
+  wrap.className = 'chat-msg ' + (role === 'user' ? 'user' : 'bot');
+  const body = document.createElement('div');
+  body.className = 'chat-bubble';
+  if (role === 'user') body.textContent = text;
+  else setMarkdown(body, text);
+  wrap.appendChild(body);
+  el.chatHistory.appendChild(wrap);
+  if (scroll) el.chatHistory.scrollTop = el.chatHistory.scrollHeight;
+  return body;
+}
+function setChatOpen(open) {
+  if (!el.chatPanel) return;
+  chat.open = open;
+  if (open) {
+    el.chatPanel.hidden = false;
+    requestAnimationFrame(() => el.chatPanel.classList.add('is-open'));
+    if (el.chatToggle) el.chatToggle.setAttribute('aria-expanded', 'true');
+    if (el.chatInput) el.chatInput.focus();
+  } else {
+    el.chatPanel.classList.remove('is-open');
+    if (el.chatToggle) el.chatToggle.setAttribute('aria-expanded', 'false');
+    setTimeout(() => { if (!chat.open) el.chatPanel.hidden = true; }, 220);
+  }
+}
+function toggleChat() { setChatOpen(!chat.open); }
+
+async function sendChat() {
+  const q = ((el.chatInput && el.chatInput.value) || '').trim();
+  if (!q) return;
+  chat.history.push({ role: 'user', text: q });
+  appendChatBubble('user', q);
+  if (el.chatInput) el.chatInput.value = '';
+
+  const thinking = appendChatBubble('bot', '');
+  if (thinking) thinking.innerHTML = '<span class="spinner"></span>';
+
+  try {
+    const r = await chatAboutNews(q);
+    const answer = (r && r.answer) ? r.answer : '(응답 없음)';
+    chat.history.push({ role: 'bot', text: answer });
+    if (thinking) { thinking.innerHTML = ''; setMarkdown(thinking, answer); }
+    saveChatHistory();
+  } catch (e) {
+    const msg = '오류: ' + e.message;
+    chat.history.push({ role: 'bot', text: msg });
+    if (thinking) thinking.textContent = msg;
+    saveChatHistory();
+    toast('채팅 실패: ' + e.message);
+  } finally {
+    if (el.chatHistory) el.chatHistory.scrollTop = el.chatHistory.scrollHeight;
+  }
+}
+
+// ==================== 모델 선택 저장 ====================
+const LS_ORCH = 'ndvia:orchestratorModel';
+const LS_EXEC = 'ndvia:executorModel';
+function restoreModels() {
+  if (el.orchestratorModel) {
+    const v = localStorage.getItem(LS_ORCH);
+    if (v) el.orchestratorModel.value = v;
+  }
+  if (el.executorModel) {
+    const v = localStorage.getItem(LS_EXEC);
+    if (v) el.executorModel.value = v;
+  }
+}
+
 // ==================== 이벤트 바인딩 ====================
-on(el.themeToggle, 'click', () => {
-  const cur = getTheme();
-  const next = THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length];
-  setTheme(next);
-});
+on(el.themeToggle, 'click', cycleTheme);
+on(el.themeToggleReader, 'click', cycleTheme);
 on(el.collect, 'click', collect);
 on(el.refresh, 'click', () => { loadDocs(); loadStatus(); });
 on(el.search, 'input', (e) => { S.term = e.target.value; render(); });
 on(el.sort, 'change', (e) => { S.sort = e.target.value; render(); });
 on(el.back, 'click', back);
 on(el.del, 'click', del);
+on(el.thinkingToggle, 'click', () => {
+  if (!el.thinkingBody || !el.thinkingToggle) return;
+  const open = el.thinkingToggle.getAttribute('aria-expanded') === 'true';
+  el.thinkingToggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+  el.thinkingBody.hidden = open;
+});
+on(el.orchestratorModel, 'change', (e) => localStorage.setItem(LS_ORCH, e.target.value));
+on(el.executorModel, 'change', (e) => localStorage.setItem(LS_EXEC, e.target.value));
+
+// 브리핑
+on(el.briefingBtn, 'click', openBriefing);
+on(el.briefingClose, 'click', closeBriefing);
+if (el.briefingModal) {
+  el.briefingModal.addEventListener('click', (e) => {
+    if (e.target && e.target.getAttribute && e.target.getAttribute('data-close') === 'briefing') closeBriefing();
+  });
+}
+
+// 채팅
+on(el.chatToggle, 'click', toggleChat);
+on(el.chatClose, 'click', () => setChatOpen(false));
+on(el.chatForm, 'submit', (e) => { e.preventDefault(); sendChat(); });
 
 document.addEventListener('keydown', (e) => {
   if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) {
@@ -415,13 +728,19 @@ document.addEventListener('keydown', (e) => {
     if (el.search) { el.search.focus(); el.search.select(); }
     return;
   }
-  if (e.key === 'Escape' && el.reader && !el.reader.hidden) back();
+  if (e.key === 'Escape') {
+    if (el.briefingModal && !el.briefingModal.hidden) { closeBriefing(); return; }
+    if (chat.open) { setChatOpen(false); return; }
+    if (el.reader && !el.reader.hidden) back();
+  }
 });
 
 // ==================== 초기화 ====================
-applyMono(el.heroLast);
 renderSourceFilter();
+restoreModels();
 setTheme(getTheme());
+loadChatHistory();
+renderChatHistory();
 loadDocs();
 loadStatus();
 setInterval(loadStatus, 30000);
