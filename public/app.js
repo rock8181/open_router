@@ -470,29 +470,51 @@ function showErrorState(title, desc) {
 }
 
 async function openDocument(root, file) {
+  currentFile = { root, file };
+  const key = `${root}|${file}`;
+
+  // 즉시 리더 뷰로 전환 + 스켈레톤 표시
+  docsView.hidden = true;
+  docsView.setAttribute('aria-hidden', 'true');
+  readerView.hidden = false;
+  readerView.setAttribute('aria-hidden', 'false');
+
+  readerTitle.textContent = file;
+  readerTitle.setAttribute('tabindex', '-1');
+  readerTitle.focus();
+  readerStatusBadge.textContent = getStatusLabel(getStatus(key));
+  readerStatusBadge.className = `status-badge status-${getStatus(key)}`;
+  readerDate.textContent = '';
+  readerToggleComplete.setAttribute('aria-pressed', completed[key] ? 'true' : 'false');
+  readerToggleComplete.classList.toggle('completed', completed[key]);
+
+  // 리더 본문 스켈레톤
+  readerContent.innerHTML = `
+    <div class="reader-skeleton" aria-hidden="true">
+      <div class="skeleton skeleton-title" style="width: 60%"></div>
+      <div class="skeleton skeleton-text" style="width: 80%"></div>
+      <div class="skeleton skeleton-text" style="width: 100%"></div>
+      <div class="skeleton skeleton-text" style="width: 70%"></div>
+      <div class="skeleton skeleton-text" style="width: 90%"></div>
+      <div class="skeleton skeleton-text" style="width: 50%"></div>
+    </div>
+  `;
+
+  generateToc();
+  memoTextarea.value = memos[key] || '';
+  memoStatus.textContent = '';
+
+  history.pushState({ root, file }, '', `?root=${encodeURIComponent(root)}&file=${encodeURIComponent(file)}`);
+
   try {
-    currentFile = { root, file };
     const data = await fetchJson(
       `/api/view?root=${encodeURIComponent(root)}&file=${encodeURIComponent(file)}`
     );
 
-    const key = `${root}|${file}`;
-
-    docsView.hidden = true;
-    docsView.setAttribute('aria-hidden', 'true');
-    readerView.hidden = false;
-    readerView.setAttribute('aria-hidden', 'false');
-
     readerTitle.textContent = data.name;
-    readerTitle.setAttribute('tabindex', '-1');
-    readerTitle.focus();
     readerStatusBadge.textContent = getStatusLabel(data.favorite ? 'completed' : getStatus(key));
     readerStatusBadge.className = `status-badge status-${getStatus(key)}`;
     readerDate.textContent = formatDate(data.modifiedAt);
-    readerToggleComplete.setAttribute('aria-pressed', completed[key] ? 'true' : 'false');
-    readerToggleComplete.classList.toggle('completed', completed[key]);
-
-    readerContent.innerHTML = '';
 
     if (typeof marked !== 'undefined' && typeof DOMPurify !== 'undefined') {
       readerContent.innerHTML = DOMPurify.sanitize(marked.parse(data.content, { gfm: true }));
@@ -502,7 +524,7 @@ async function openDocument(root, file) {
       readerContent.textContent = data.content;
     }
 
-    generateToc();
+    setupCodeCopy();
 
     const checklistKey = getChecklistKey(root, file);
     const saved = getSavedChecklist(checklistKey);
@@ -516,12 +538,7 @@ async function openDocument(root, file) {
       });
     });
 
-    memoTextarea.value = memos[key] || '';
-    memoStatus.textContent = '';
-
     addRecent({ root, file, name: data.name });
-
-    history.pushState({ root, file }, '', `?root=${encodeURIComponent(root)}&file=${encodeURIComponent(file)}`);
   } catch (e) {
     console.error('[workspace] 문서 열기 실패', e);
     showToast('문서를 불러오지 못했습니다.', 'error');

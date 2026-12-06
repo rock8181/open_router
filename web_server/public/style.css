@@ -601,6 +601,7 @@ kbd {
 .skeleton-title { width: 65%; height: 18px; margin-bottom: 12px; }
 .skeleton-text { width: 90%; height: 12px; margin-bottom: 8px; }
 .skeleton-summary { width: 80%; height: 12px; }
+.reader-skeleton { padding: 24px; display: flex; flex-direction: column; gap: 12px; }
 @keyframes breathe { to { opacity: 0.45; } }
 .modal-overlay {
   position: fixed;
