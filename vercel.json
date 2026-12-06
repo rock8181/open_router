@@ -11,7 +11,8 @@
     { "src": "/bonus", "status": 302, "headers": { "location": "/bonus/index.html" } },
     { "src": "/bonus/(.*)", "dest": "/public/bonus/$1", "check": true },
     { "src": "/doc/report/(.*)", "dest": "/doc/report/$1" },
-    { "src": "/(.+)", "dest": "/public/$1", "check": true }
+    { "src": "/api/(.*)", "dest": "/api/$1" },
+    { "src": "/(.+\\.(html|css|js|json|md|ico|png|jpg|jpeg|webp|svg|woff2))", "dest": "/public/$1", "check": true }
   ],
   "headers": [
     { "source": "/(.*)\\.(html|css|js|md|json)", "headers": [

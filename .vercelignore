@@ -5,6 +5,7 @@
 !doc/report/**/*
 !study/**/*
 !web_server/src/**/*
+!api/**/*
 
 # Config and tooling
 *.json

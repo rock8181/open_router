@@ -460,7 +460,7 @@ async function loadDocuments(root, dir, tag) {
   docCountNum.textContent = '…';
 
   try {
-    const data = await fetchJson(`/data/documents/${root}/index.json`);
+    const data = await fetchJson(`/api/documents.js?root=${encodeURIComponent(root)}`);
     items = data.items || [];
     renderDocuments();
     renderTags();
@@ -519,7 +519,7 @@ async function openDocument(root, file) {
   history.pushState({ root, file }, '', `?root=${encodeURIComponent(root)}&file=${encodeURIComponent(file)}`);
 
   try {
-    const data = await fetchJson(`/data/documents/${root}/docs/${safeFileName(file)}.json`);
+    const data = await fetchJson(`/api/view.js?root=${encodeURIComponent(root)}&file=${encodeURIComponent(file)}`);
 
     const status = getStatus(key);
     readerTitle.textContent = data.name;
@@ -726,7 +726,7 @@ memoTextarea?.addEventListener('input', () => {
 async function copyDocument() {
   if (!currentFile) return;
   try {
-    const data = await fetchJson(`/data/documents/${currentFile.root}/docs/${safeFileName(currentFile.file)}.json`);
+    const data = await fetchJson(`/api/view.js?root=${encodeURIComponent(currentFile.root)}&file=${encodeURIComponent(currentFile.file)}`);
     if (navigator.clipboard) {
       await navigator.clipboard.writeText(data.content);
     } else {
@@ -785,7 +785,7 @@ function setupCodeCopy() {
 
 function copyDocument() {
   if (!currentFile) return;
-  fetchJson(`/data/documents/${currentFile.root}/docs/${safeFileName(currentFile.file)}.json`).then(data => {
+  fetchJson(`/api/view.js?root=${encodeURIComponent(currentFile.root)}&file=${encodeURIComponent(currentFile.file)}`).then(data => {
     if (navigator.clipboard) {
       return navigator.clipboard.writeText(data.content);
     }
