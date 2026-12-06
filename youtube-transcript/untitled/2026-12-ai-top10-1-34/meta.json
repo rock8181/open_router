@@ -1,0 +1,94 @@
+{
+  "videoId": "RuW2BAtTaa8",
+  "title": "2026년 12월 결산, 깃허브를 뒤집은 AI 오픈소스 TOP10 (1위 별 34만 개)",
+  "channel": "깃잔디",
+  "channelId": "UCAo5NCFzfi0IhzorWoBxxXw",
+  "description": "올해(2026년) 깃허브에 새로 생긴 AI 오픈소스를 별 개수로 줄 세웠습니다. (2026년 12월 4일 기준, 보안·리버스엔지니어링 도구 제외)\n끝까지 보시면 개발자가 아니어도 바로 써볼 수 있는 보너스 3개도 있어요.\n\n00:00 오프닝\n00:18 10위 awesome-design-md\n00:35 9위 gstack\n00:51 8위 Orca\n01:06 7위 Graphify\n01:24 6위 Claw Code\n01:42 TOP 5 진입\n01:48 5위 Ponytail\n02:06 4위 Karpathy Skills\n02:25 3위 DeepSeek Harness\n02:39 2위 ECC\n02:54 1위 Matt Pocock Skills\n03:11 TOP 5의 공통점\n03:21 보너스 3개 (VoiceStudio · autoresearch · HyperFrames)\n03:41 마무리\n\n링크 10개는 고정 댓글에 있어요.\n매주 깃허브 TOP 5는 쇼츠로, 이런 결산은 롱폼으로 계속 정리해 드릴게요.\n\n#깃허브 #AI #오픈소스 #깃허브트렌딩 #2026결산 #AI에이전트 #클로드코드 #깃잔디",
+  "duration": 236,
+  "publishDate": "",
+  "url": "https://www.youtube.com/watch?v=RuW2BAtTaa8",
+  "coverImage": "imgs/cover.jpg",
+  "thumbnailUrl": "https://i.ytimg.com/vi/RuW2BAtTaa8/maxresdefault.jpg",
+  "language": {
+    "code": "ko",
+    "name": "Korean (auto-generated)",
+    "isGenerated": true
+  },
+  "chapters": [
+    {
+      "title": "오프닝",
+      "start": 0,
+      "end": 18
+    },
+    {
+      "title": "10위 awesome-design-md",
+      "start": 18,
+      "end": 35
+    },
+    {
+      "title": "9위 gstack",
+      "start": 35,
+      "end": 51
+    },
+    {
+      "title": "8위 Orca",
+      "start": 51,
+      "end": 66
+    },
+    {
+      "title": "7위 Graphify",
+      "start": 66,
+      "end": 84
+    },
+    {
+      "title": "6위 Claw Code",
+      "start": 84,
+      "end": 102
+    },
+    {
+      "title": "TOP 5 진입",
+      "start": 102,
+      "end": 108
+    },
+    {
+      "title": "5위 Ponytail",
+      "start": 108,
+      "end": 126
+    },
+    {
+      "title": "4위 Karpathy Skills",
+      "start": 126,
+      "end": 145
+    },
+    {
+      "title": "3위 DeepSeek Harness",
+      "start": 145,
+      "end": 159
+    },
+    {
+      "title": "2위 ECC",
+      "start": 159,
+      "end": 174
+    },
+    {
+      "title": "1위 Matt Pocock Skills",
+      "start": 174,
+      "end": 191
+    },
+    {
+      "title": "TOP 5의 공통점",
+      "start": 191,
+      "end": 201
+    },
+    {
+      "title": "보너스 3개 (VoiceStudio · autoresearch · HyperFrames)",
+      "start": 201,
+      "end": 221
+    },
+    {
+      "title": "마무리",
+      "start": 221,
+      "end": 236
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "videoId": "HR5eKguH5fk",
+  "title": "모던 웹 가이던스 — 클로드가 짠 웹 코드를 최신 방식으로, 구글 크롬 팀 무료 스킬 (가이드 209개)",
+  "channel": "빌더 조쉬 Builder Josh",
+  "channelId": "UCxj3eVTAv9KLdrowXcuCFDQ",
+  "description": "📎 설치 명령어까지 정리한 무료 가이드: https://tuemarz.notion.site/legacy-scan-209-10-41d137c926d581b086a1e03901c4c95a\n\n다들 클로드 코드가 짜 준 웹사이트 코드를 그대로 쓰고 있었는데, 구글 크롬 팀은 그 코드가 자주 옛날 방식이라고 합니다.\nAI가 배운 코드에 오래된 게 많아서, 브라우저 기본 기능도 무거운 자바스크립트로 다시 짠다는 것이죠.\n그래서 크롬·엣지·파이어폭스·MDN 팀이 같이 만든 무료 스킬, 모던 웹 가이던스(Modern Web Guidance)입니다. 깃허브 별 2만 개가 넘고(23.4k), 최신 웹 방식 가이드 209개를 클로드 코드(Claude Code)가 작업할 때 꺼내 읽어요.\n옛날 방식 예시 페이지에 npx modern-web-guidance@latest legacy-scan . 한 줄로 검사를 돌려 보니, 바꿀 곳을 파일 이름과 줄 번호까지 짚어 줬어요.\n가이드에 공식 설명서의 설치 명령(전역 설치), legacy-scan 쓰는 법, 가이드 209개 분야별 한글 분류, 바로 붙여 넣는 요청문 10개를 정리해 뒀어요.\n\n🔗 깃허브: https://github.com/GoogleChrome/modern-web-guidance\n🔗 공식 문서: https://developer.chrome.com/docs/modern-web-guidance\n🔔 빌더 조쉬 구독: https://www.youtube.com/@builderjoshkim?sub_confirmation=1\n📧 조쉬의 뉴스레터: https://maily.so/josh\n\n#클로드 #클로드코드 #ClaudeCode #클로드스킬 #구글크롬 #ModernWebGuidance #웹개발",
+  "duration": 37,
+  "publishDate": "",
+  "url": "https://www.youtube.com/watch?v=HR5eKguH5fk",
+  "coverImage": "imgs/cover.jpg",
+  "thumbnailUrl": "https://i.ytimg.com/vi/HR5eKguH5fk/maxresdefault.jpg",
+  "language": {
+    "code": "ko",
+    "name": "Korean (auto-generated)",
+    "isGenerated": true
+  },
+  "chapters": []
+}

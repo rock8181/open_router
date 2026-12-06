@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>항상 위에 떠 있는 할 일 메모</title>
+<!--
+  유튜브 영상 2 실습: 두 번째 앱 "항상 위에 떠 있는 할 일 메모" (youtu.be/q2yPMCrKT1M)
+  웹 버전 재현 포인트:
+  1) "항상 위에" = Document Picture-in-Picture API → OS 수준에서 다른 창 위에 뜨는 작은 창
+  2) 시간 알림 = Notification API (클로드 앱의 알림 권한 2단계에 해당)
+  3) 껐다 켜도 남음 = localStorage 영속화
+  권한은 영상처럼 "쓸 때 앱이 알아서 물어본다" — 요청 시점에 브라우저가 동의창을 띄움.
+-->
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    font-family: 'Pretendard', ui-sans-serif, system-ui, sans-serif;
+    background: linear-gradient(160deg, #eef2f7, #dfe7f1); color: #1c2733; padding: 24px;
+  }
+  .memo {
+    width: min(380px, 100%); background: #fffef2; border-radius: 12px;
+    box-shadow: 0 14px 44px rgba(60,70,20,.18); padding: 18px 18px 14px;
+    border: 1px solid #efe9c8;
+  }
+  .head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .head h1 { font-size: 16px; margin: 0; flex: 1; }
+  .head button {
+    font: inherit; font-size: 12px; padding: 6px 10px; border-radius: 7px;
+    border: 1px solid #d8d2a8; background: #fbf7dd; cursor: pointer;
+  }
+  .head button[aria-pressed="true"] { background: #ffd166; border-color: #e0b84f; }
+  .row { display: flex; gap: 8px; }
+  .row input[type="text"] {
+    flex: 1; font: inherit; font-size: 14px; padding: 9px 11px;
+    border: 1px solid #d8d2a8; border-radius: 8px; background: #fff;
+  }
+  .row input[type="time"] {
+    font: inherit; font-size: 13px; padding: 6px 8px;
+    border: 1px solid #d8d2a8; border-radius: 8px; background: #fff;
+  }
+  .row button {
+    font: inherit; font-size: 14px; padding: 8px 14px; border: none; border-radius: 8px;
+    background: #2f6f4f; color: #fff; cursor: pointer;
+  }
+  ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; }
+  li {
+    display: flex; align-items: center; gap: 9px; padding: 8px 10px;
+    background: #fdfaec; border-radius: 8px; font-size: 14px;
+    animation: pop .18s ease;
+  }
+  @keyframes pop { from { transform: scale(.96); opacity: 0; } }
+  li.done .txt { text-decoration: line-through; color: #a49f82; }
+  li .txt { flex: 1; }
+  li .when { font-size: 11px; color: #b0880f; }
+  li button {
+    border: none; background: none; cursor: pointer; font-size: 14px; color: #b6a14e;
+  }
+  .empty { color: #b6ad7e; font-size: 13px; text-align: center; padding: 18px 0; }
+  .pip-body { padding: 12px; }
+  @media (prefers-reduced-motion: reduce) { li { animation: none; } }
+</style>
+</head>
+<body>
+<main class="memo" id="memoRoot">
+  <div class="head">
+    <h1>🗒️ 오늘 할 일</h1>
+    <button id="pipBtn" type="button" aria-pressed="false" title="항상 위에 (새 창)">📌 항상 위에</button>
+  </div>
+  <div class="row">
+    <input type="text" id="taskInput" placeholder="할 일을 적으세요" aria-label="할 일">
+    <input type="time" id="alarmInput" aria-label="알림 시간" title="알림 시간">
+    <button id="addBtn" type="button">넣기</button>
+  </div>
+  <ul id="list"></ul>
+  <p class="empty" id="empty">아직 할 일이 없습니다</p>
+</main>
+
+<script>
+(() => {
+  const LS_KEY = 'practice:todo-memo';
+  const listEl = document.getElementById('list');
+  const emptyEl = document.getElementById('empty');
+  const taskInput = document.getElementById('taskInput');
+  const alarmInput = document.getElementById('alarmInput');
+  const pipBtn = document.getElementById('pipBtn');
+  let tasks = [];
+  let pipWindow = null;
+
+  const load = () => {
+    try { tasks = JSON.parse(localStorage.getItem(LS_KEY)) || []; }
+    catch { tasks = []; }
+  };
+  const save = () => localStorage.setItem(LS_KEY, JSON.stringify(tasks));
+
+  function render() {
+    const lists = [listEl, pipWindow?.document.getElementById('list')].filter(Boolean);
+    emptyEl.hidden = tasks.length > 0;
+    for (const target of lists) {
+      target.innerHTML = '';
+      tasks.forEach((t, i) => {
+        const li = document.createElement('li');
+        if (t.done) li.classList.add('done');
+        const cb = document.createElement('input');
+        cb.type = 'checkbox'; cb.checked = t.done;
+        cb.addEventListener('change', () => { tasks[i].done = cb.checked; save(); render(); });
+        const txt = document.createElement('span');
+        txt.className = 'txt'; txt.textContent = t.text;
+        const frag = [cb, txt];
+        if (t.alarm) {
+          const when = document.createElement('span');
+          when.className = 'when'; when.textContent = t.alarm;
+          frag.push(when);
+        }
+        const del = document.createElement('button');
+        del.type = 'button'; del.textContent = '✕'; del.setAttribute('aria-label', '삭제');
+        del.addEventListener('click', () => { tasks.splice(i, 1); save(); render(); });
+        frag.push(del);
+        frag.forEach(n => li.append(n));
+        target.append(li);
+      });
+      const emptyIn = pipWindow?.document.getElementById('empty');
+      if (emptyIn) emptyIn.hidden = tasks.length > 0;
+    }
+  }
+
+  function addTask() {
+    const text = taskInput.value.trim();
+    if (!text) return;
+    tasks.push({ text, done: false, alarm: alarmInput.value || null, notified: false });
+    taskInput.value = '';
+    save(); render();
+    if (alarmInput.value) requestNotify().catch(() => {});
+    taskInput.focus();
+  }
+  document.getElementById('addBtn').addEventListener('click', addTask);
+  taskInput.addEventListener('keydown', e => { if (e.key === 'Enter') addTask(); });
+
+  // ---------- 알림 권한 (영상: "권한은 처음 쓸 때 앱이 알아서 물어본다") ----------
+  async function requestNotify() {
+    if (!('Notification' in window)) return false;
+    if (Notification.permission === 'granted') return true;
+    if (Notification.permission === 'denied') return false;
+    const p = await Notification.requestPermission();
+    return p === 'granted';
+  }
+
+  // 알림 스케줄러: 시간이 되면 (아직 알리지 않은) 할 일을 OS 알림으로
+  setInterval(() => {
+    const now = new Date();
+    const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    tasks.forEach(t => {
+      if (t.alarm && !t.done && !t.notified && t.alarm <= hhmm) {
+        t.notified = true; save();
+        if (Notification.permission === 'granted') {
+          new Notification('⏰ 할 일 시간', { body: t.text });
+        }
+      }
+    });
+  }, 15_000);
+
+  // ---------- "항상 위에" = Document Picture-in-Picture ----------
+  pipBtn.addEventListener('click', async () => {
+    if (pipWindow) { pipWindow.close(); return; }
+    if (!('documentPictureInPicture' in window)) {
+      alert('이 브라우저는 Document Picture-in-Picture를 지원하지 않습니다. Chrome 계열 브라우저를 사용하세요.');
+      return;
+    }
+    pipWindow = await window.documentPictureInPicture.requestWindow({ width: 320, height: 420 });
+    // 스타일 복제
+    [...document.styleSheets].forEach(sheet => {
+      try {
+        const css = [...sheet.cssRules].map(r => r.cssText).join('');
+        const style = pipWindow.document.createElement('style');
+        style.textContent = css; pipWindow.document.head.append(style);
+      } catch { /* cross-origin 무시 */ }
+    });
+    pipWindow.document.body.classList.add('pip-body');
+    const clone = document.getElementById('memoRoot').cloneNode(true);
+    clone.querySelector('.head button').remove(); // PiP 창 안에서는 버튼 불필요
+    pipWindow.document.body.append(clone);
+    pipWindow.addEventListener('pagehide', () => {
+      pipWindow = null;
+      pipBtn.setAttribute('aria-pressed', 'false');
+    });
+    pipBtn.setAttribute('aria-pressed', 'true');
+    // PiP 안의 입력도 동작하도록 이벤트 다시 연결
+    const inTask = pipWindow.document.getElementById('taskInput');
+    const inAlarm = pipWindow.document.getElementById('alarmInput');
+    pipWindow.document.getElementById('addBtn').addEventListener('click', () => {
+      const text = inTask.value.trim();
+      if (!text) return;
+      tasks.push({ text, done: false, alarm: inAlarm.value || null, notified: false });
+      inTask.value = ''; save(); render();
+    });
+    render();
+  });
+
+  load(); render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>달을 낚는 고양이 — 코드만으로 만든 애니메이션</title>
+<!--
+  유튜브 영상 1 실습: "클로드에게 애니메이션을 만들라고 했더니" (youtu.be/lDm6ht0njf8)
+  핵심 기법을 그대로 재현:
+  1) 그림 · 배경 · 캐릭터 전부 코드로 그림 (이미지 에셋 0개)
+  2) 캐릭터 움직임 = 곡선 + 수학적 계산 (사인 곡선, 베지어)
+  3) 배경음악 · 효과음 = 파형 + 디지털 신호 처리 (Web Audio API)
+  4) 영상 파일로 수출 = MediaRecorder (canvas.captureStream + audio)
+  영상 생성 AI를 전혀 쓰지 않는 것이 포인트.
+-->
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 14px;
+    background: #05070f; font-family: ui-sans-serif, system-ui, sans-serif; color: #cfd8ea;
+  }
+  canvas { border-radius: 12px; box-shadow: 0 20px 60px rgba(60,90,180,.25); max-width: 100%; }
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  button {
+    font: inherit; padding: 9px 16px; border-radius: 8px; cursor: pointer;
+    border: 1px solid #2c3a5e; background: #101a30; color: #cfd8ea;
+  }
+  button:hover { background: #17233f; }
+  button:disabled { opacity: .45; cursor: default; }
+  .hint { font-size: 13px; color: #6d7c9c; max-width: 640px; text-align: center; line-height: 1.6; }
+  @media (prefers-reduced-motion: reduce) {
+    .hint::after { content: " · 시스템 설정에서 동작 감소가 켜져 있어 애니메이션이 정지된 상태로 시작합니다."; }
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="960" height="540" aria-label="밤바다 위 달을 낚는 고양이 애니메이션"></canvas>
+<div class="controls">
+  <button id="musicBtn" type="button">🎵 음악 켜기</button>
+  <button id="bellBtn" type="button">🔔 종소리 (낚싯대 흔들기)</button>
+  <button id="recordBtn" type="button" disabled>⏺ 영상 녹화 (WebM 저장)</button>
+</div>
+<p class="hint">
+  이미지·오디오 파일 0개 — 하늘·달·물결·고양이는 매 프레임 코드로 그리고,<br>
+  음악과 종소리는 오실레이터 파형을 수학적으로 합성해 만듭니다.
+</p>
+
+<script>
+(() => {
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- 1. 장면 데이터 (시드 랜덤: 매 로딩 동일한 하늘) ----------
+  let seed = 20261206;
+  const rand = () => (seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296;
+  const stars = Array.from({ length: 130 }, () => ({
+    x: rand() * 960, y: rand() * 300, r: 0.4 + rand() * 1.4,
+    phase: rand() * Math.PI * 2, speed: 0.4 + rand() * 1.2
+  }));
+  const WATER_Y = 380;
+
+  // ---------- 2. 배경음악: 오실레이터 파형 합성 ----------
+  let audio = null, musicPlaying = false, arpTimer = null;
+  const PENTA = [220, 261.63, 293.66, 329.63, 392, 440]; // A 마이너 펜타토닉
+
+  function initAudio() {
+    if (audio) return audio;
+    const ac = new AudioContext();
+    const master = ac.createGain();
+    master.gain.value = 0.5;
+    // 녹화를 위해 캔버스 스트림과 합칠 수 있게 별도 목적지도 연결
+    const recDest = ac.createMediaStreamDestination();
+    master.connect(ac.destination);
+    master.connect(recDest);
+    // 잔잔한 패드: 디튠된 두 사인파 + 로우패스
+    const padFilter = ac.createBiquadFilter();
+    padFilter.type = 'lowpass'; padFilter.frequency.value = 700;
+    padFilter.connect(master);
+    [220, 221.5].forEach(freq => {
+      const osc = ac.createOscillator();
+      const gain = ac.createGain();
+      osc.type = 'sine'; osc.frequency.value = freq;
+      gain.gain.value = 0.045;
+      osc.connect(gain); gain.connect(padFilter); osc.start();
+      // 패드 볼륨을 아주 느리게 흔들어 숨쉬는 소리처럼
+      const lfo = ac.createOscillator();
+      const lfoGain = ac.createGain();
+      lfo.frequency.value = 0.08 + Math.random() * 0.05;
+      lfoGain.gain.value = 0.02;
+      lfo.connect(lfoGain); lfoGain.connect(gain.gain); lfo.start();
+    });
+    audio = { ac, master, recDest };
+    return audio;
+  }
+
+  // 아르페지오 한 음: 짧은 트라이앵글 파 + 지수 감쇠
+  function pluck(freq, when, vol = 0.09) {
+    const { ac, master } = initAudio();
+    const osc = ac.createOscillator();
+    const gain = ac.createGain();
+    osc.type = 'triangle'; osc.frequency.value = freq;
+    gain.gain.setValueAtTime(vol, when);
+    gain.gain.exponentialRampToValueAtTime(0.0001, when + 1.6);
+    osc.connect(gain); gain.connect(master);
+    osc.start(when); osc.stop(when + 1.7);
+  }
+
+  function startMusic() {
+    const { ac } = initAudio();
+    ac.resume();
+    if (musicPlaying) return;
+    musicPlaying = true;
+    let step = 0;
+    arpTimer = setInterval(() => {
+      const t = ac.currentTime + 0.03;
+      pluck(PENTA[step % PENTA.length], t, 0.07);
+      if (step % 4 === 0) pluck(PENTA[(step + 2) % PENTA.length] / 2, t + 0.22, 0.05);
+      step++;
+    }, 620);
+  }
+
+  // 종소리(효과음): 벨 공식 — 반송파 주파수가 모듈레이터에 의해 흔들리는 FM 합성
+  function bell() {
+    const { ac, master } = initAudio();
+    ac.resume();
+    const t = ac.currentTime;
+    const carrier = ac.createOscillator();
+    const mod = ac.createOscillator();
+    const modGain = ac.createGain();
+    const gain = ac.createGain();
+    carrier.frequency.value = 880;
+    mod.frequency.value = 1320;       // inharmonic ratio → 벨 같은 울림
+    modGain.gain.setValueAtTime(340, t);
+    modGain.gain.exponentialRampToValueAtTime(1, t + 1.2);
+    mod.connect(modGain); modGain.connect(carrier.frequency);
+    gain.gain.setValueAtTime(0.22, t);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + 2.2);
+    carrier.connect(gain); gain.connect(master);
+    carrier.start(t); mod.start(t);
+    carrier.stop(t + 2.3); mod.stop(t + 2.3);
+  }
+
+  // ---------- 3. 낙수 물결(리플) 이벤트 ----------
+  const ripples = [];
+  function splash(x, y) {
+    ripples.push({ x, y, r: 2, alpha: 0.8 });
+    bell();
+  }
+
+  // ---------- 4. 장면 그리기 (전부 코드, 에셋 없음) ----------
+  function draw(t) {
+    const W = canvas.width, H = canvas.height;
+    // 카메라: 아주 느린 줌·팬 (시네마틱 연출)
+    const zoom = 1 + 0.02 * Math.sin(t * 0.00012);
+    const panX = 6 * Math.sin(t * 0.00008);
+    ctx.save();
+    ctx.translate(W / 2 + panX, H / 2);
+    ctx.scale(zoom, zoom);
+    ctx.translate(-W / 2, -H / 2);
+
+    // 하늘
+    const sky = ctx.createLinearGradient(0, 0, 0, WATER_Y);
+    sky.addColorStop(0, '#070b1d');
+    sky.addColorStop(0.7, '#101c3f');
+    sky.addColorStop(1, '#26355f');
+    ctx.fillStyle = sky;
+    ctx.fillRect(-40, -40, W + 80, WATER_Y + 40);
+
+    // 별 (반짝임 = 사인)
+    for (const s of stars) {
+      const tw = 0.35 + 0.65 * Math.abs(Math.sin(t * 0.001 * s.speed + s.phase));
+      ctx.globalAlpha = tw;
+      ctx.fillStyle = '#dfe8ff';
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    // 달 (둥실 떠 있음) + 후광
+    const moonY = 130 + 6 * Math.sin(t * 0.0006);
+    const glow = ctx.createRadialGradient(700, moonY, 10, 700, moonY, 130);
+    glow.addColorStop(0, 'rgba(255,241,200,0.35)');
+    glow.addColorStop(1, 'rgba(255,241,200,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(560, moonY - 140, 280, 280);
+    ctx.fillStyle = '#fdf3cd';
+    ctx.beginPath(); ctx.arc(700, moonY, 52, 0, Math.PI * 2); ctx.fill();
+    // 달 표면 크레이터
+    ctx.fillStyle = 'rgba(214,196,150,0.55)';
+    [[682, moonY - 12, 9], [716, moonY + 8, 12], [700, moonY + 24, 6]].forEach(([x, y, r]) => {
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+    });
+
+    // 바다 (수평 물결 띠 + 달 반사)
+    const sea = ctx.createLinearGradient(0, WATER_Y, 0, H);
+    sea.addColorStop(0, '#1b2b52');
+    sea.addColorStop(1, '#0a1228');
+    ctx.fillStyle = sea;
+    ctx.fillRect(-40, WATER_Y, W + 80, H - WATER_Y + 40);
+    for (let y = WATER_Y; y < H; y += 9) {
+      const k = (y - WATER_Y) / (H - WATER_Y);
+      ctx.fillStyle = `rgba(120,150,220,${0.05 + 0.05 * Math.sin(t * 0.001 + y)})`;
+      const off = 14 * Math.sin(t * 0.0012 + y * 0.08);
+      ctx.fillRect(-40 + off * k, y, W + 80, 2);
+    }
+    // 달빛 반사 (세로로 흔들리는 띠)
+    for (let i = 0; i < 16; i++) {
+      const y = WATER_Y + 8 + i * 9;
+      const wob = 10 * Math.sin(t * 0.002 + i * 0.7);
+      const w = 46 - i * 2.2;
+      ctx.fillStyle = `rgba(255,240,190,${0.16 - i * 0.009})`;
+      ctx.fillRect(700 - w / 2 + wob, y, w, 4);
+    }
+
+    // 낚싯줄 + 찌 (물 위에 닿으면 리플)
+    const rodTipX = 545, rodTipY = 250;
+    const bobX = rodTipX - 55 + 8 * Math.sin(t * 0.0009);
+    const bobY = 300 + 10 * Math.sin(t * 0.0013);
+    ctx.strokeStyle = 'rgba(220,230,255,0.55)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(rodTipX, rodTipY);
+    ctx.quadraticCurveTo((rodTipX + bobX) / 2 - 12, (rodTipY + bobY) / 2, bobX, bobY);
+    ctx.stroke();
+    // 찌
+    ctx.fillStyle = '#ff8a5c';
+    ctx.beginPath(); ctx.arc(bobX, bobY, 5, 0, Math.PI * 2); ctx.fill();
+    // 찌가 물 위일 때 주기적으로 물방울
+    if (bobY > WATER_Y - 6 && Math.sin(t * 0.0013) > 0.985 && ripples.length < 12) {
+      ripples.push({ x: bobX, y: WATER_Y + 4, r: 2, alpha: 0.5 });
+    }
+
+    // 리플
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const r = ripples[i];
+      r.r += 0.9; r.alpha -= 0.011;
+      if (r.alpha <= 0) { ripples.splice(i, 1); continue; }
+      ctx.strokeStyle = `rgba(190,210,255,${r.alpha})`;
+      ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.ellipse(r.x, r.y, r.r, r.r * 0.32, 0, 0, Math.PI * 2); ctx.stroke();
+    }
+
+    // 배 + 고양이 (모든 형태가 기하 도형 + 곡선)
+    const boatY = WATER_Y + 6 + 3 * Math.sin(t * 0.0008);       // 배가 파도에 맞춰 둥실
+    const tilt = 0.02 * Math.sin(t * 0.0008);                    // 살짝 기울임
+    ctx.save();
+    ctx.translate(260, boatY);
+    ctx.rotate(tilt);
+    // 배 선체
+    ctx.fillStyle = '#2a1e14';
+    ctx.beginPath();
+    ctx.moveTo(-120, 0);
+    ctx.quadraticCurveTo(0, 46, 120, 0);
+    ctx.lineTo(100, -16); ctx.lineTo(-100, -16);
+    ctx.closePath(); ctx.fill();
+    // 고양이 몸통
+    ctx.fillStyle = '#0c0c12';
+    ctx.beginPath(); ctx.ellipse(0, -44, 62, 30, 0, 0, Math.PI * 2); ctx.fill();
+    // 머리
+    ctx.beginPath(); ctx.arc(-52, -78, 26, 0, Math.PI * 2); ctx.fill();
+    // 귀
+    ctx.beginPath();
+    ctx.moveTo(-72, -94); ctx.lineTo(-66, -118); ctx.lineTo(-54, -100);
+    ctx.moveTo(-46, -100); ctx.lineTo(-38, -120); ctx.lineTo(-30, -98);
+    ctx.closePath(); ctx.fill();
+    // 꼬리: 베지어 곡선이 사인으로 살랑 (수학적 움직임)
+    ctx.strokeStyle = '#0c0c12';
+    ctx.lineWidth = 13; ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(58, -52);
+    ctx.bezierCurveTo(
+      92, -52 + 16 * Math.sin(t * 0.002),
+      112, -78 + 22 * Math.sin(t * 0.002 + 1),
+      118, -108 + 26 * Math.sin(t * 0.002 + 2)
+    );
+    ctx.stroke();
+    // 낚싯대
+    ctx.strokeStyle = '#6b4a2b';
+    ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(30, -60);
+    ctx.quadraticCurveTo(120, -140, rodTipX - 260 + 0, -110);
+    ctx.stroke();
+    // 눈 (달을 올려다봄) + 반짝임
+    const blink = (Math.sin(t * 0.0007) > 0.97) ? 0.15 : 1;
+    ctx.fillStyle = '#f5e9c8';
+    ctx.beginPath(); ctx.ellipse(-58, -82, 3.4, 4.6 * blink, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(-42, -82, 3.4, 4.6 * blink, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    // 비네트 (영화적 연출)
+    const vig = ctx.createRadialGradient(W / 2, H / 2, H * 0.42, W / 2, H / 2, H * 0.95);
+    vig.addColorStop(0, 'rgba(0,0,0,0)');
+    vig.addColorStop(1, 'rgba(0,0,0,0.45)');
+    ctx.fillStyle = vig;
+    ctx.fillRect(-40, -40, W + 80, H + 80);
+
+    ctx.restore();
+  }
+
+  // ---------- 5. 루프 ----------
+  let raf = null;
+  function loop(t) {
+    draw(t);
+    raf = requestAnimationFrame(loop);
+  }
+  if (reducedMotion) {
+    draw(0); // 동작 감소 선호 시 정지 화면 1장
+  } else {
+    raf = requestAnimationFrame(loop);
+  }
+
+  // ---------- 6. 영상 수출: MediaRecorder (캔버스 + 소리 합침) ----------
+  const recordBtn = document.getElementById('recordBtn');
+  const musicBtn = document.getElementById('musicBtn');
+  const bellBtn = document.getElementById('bellBtn');
+  let recorder = null, chunks = [];
+
+  recordBtn.disabled = false;
+  recordBtn.addEventListener('click', () => {
+    const { recDest } = initAudio();
+    if (recorder && recorder.state === 'recording') {
+      recorder.stop();
+      return;
+    }
+    const stream = canvas.captureStream(30);
+    recDest.stream.getAudioTracks().forEach(track => stream.addTrack(track));
+    recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+    chunks = [];
+    recorder.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+    recorder.onstop = () => {
+      const blob = new Blob(chunks, { type: 'video/webm' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'moon-fishing-cat.webm';
+      a.click();
+      URL.revokeObjectURL(url);
+      recordBtn.textContent = '⏺ 영상 녹화 (WebM 저장)';
+    };
+    recorder.start();
+    recordBtn.textContent = '⏹ 녹화 중지 (WebM 저장)';
+  });
+
+  musicBtn.addEventListener('click', () => {
+    startMusic();
+    musicBtn.textContent = musicPlaying ? '🎵 음악 재생 중' : '🎵 음악 켜기';
+  });
+  bellBtn.addEventListener('click', () => {
+    bell();
+    splash(700 + (Math.random() * 60 - 30), WATER_Y + 10);
+  });
+})();
+</script>
+</body>
+</html>
