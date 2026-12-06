@@ -725,6 +725,8 @@ async function copyDocument() {
     }
     const feedback = document.createElement('div');
     feedback.className = 'copy-feedback';
+    feedback.setAttribute('role', 'status');
+    feedback.setAttribute('aria-live', 'polite');
     feedback.textContent = '문서 전체가 복사되었습니다.';
     document.body.appendChild(feedback);
     setTimeout(() => feedback.remove(), 2000);
@@ -784,6 +786,8 @@ function copyDocument() {
   }).then(() => {
     const feedback = document.createElement('div');
     feedback.className = 'copy-feedback';
+    feedback.setAttribute('role', 'status');
+    feedback.setAttribute('aria-live', 'polite');
     feedback.textContent = '문서 전체가 복사되었습니다.';
     document.body.appendChild(feedback);
     setTimeout(() => feedback.remove(), 2000);
