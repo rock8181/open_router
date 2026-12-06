@@ -552,13 +552,59 @@ async function openDocument(root, file) {
 function generateToc() {
   tocList.innerHTML = '';
   const headings = readerContent.querySelectorAll('h1, h2, h3, h4, h5, h6');
+  const tocItems = [];
+  
   headings.forEach((h, idx) => {
     if (!h.id) h.id = `heading-${idx}`;
     const li = document.createElement('li');
     li.className = `toc-item level-${h.tagName.slice(1)}`;
-    li.textContent = h.textContent;
-    li.addEventListener('click', () => h.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'toc-link';
+    btn.textContent = h.textContent;
+    btn.setAttribute('aria-label', h.textContent);
+    btn.addEventListener('click', () => {
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      h.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+    });
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        btn.click();
+      }
+    });
+    
+    li.appendChild(btn);
     tocList.appendChild(li);
+    tocItems.push({ heading: h, button: btn, li });
+  });
+  
+  // 키보드 내비게이션 (위/아래 화살표)
+  tocList.addEventListener('keydown', (e) => {
+    const focusableButtons = tocList.querySelectorAll('.toc-link');
+    const currentIndex = Array.from(focusableButtons).findIndex(btn => btn === document.activeElement);
+    
+    if (currentIndex === -1) return;
+    
+    let nextIndex = currentIndex;
+    if (e.key === 'ArrowDown') {
+      nextIndex = Math.min(currentIndex + 1, focusableButtons.length - 1);
+      e.preventDefault();
+    } else if (e.key === 'ArrowUp') {
+      nextIndex = Math.max(currentIndex - 1, 0);
+      e.preventDefault();
+    } else if (e.key === 'Home') {
+      nextIndex = 0;
+      e.preventDefault();
+    } else if (e.key === 'End') {
+      nextIndex = focusableButtons.length - 1;
+      e.preventDefault();
+    } else {
+      return;
+    }
+    
+    focusableButtons[nextIndex].focus();
   });
 }
 
