@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>오르카 봇 시연 — 슬랙 '고쳐 줘' AI 에이전트 팀</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f172a; color: #f1f5f9; margin: 0; padding: 24px; }
+  .max-w { max-width: 900px; margin: 0 auto; }
+  h1 { font-size: 24px; margin-bottom: 8px; }
+  .sub { color: #94a3b8; margin-bottom: 24px; font-size: 14px; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+  .card h2 { font-size: 18px; margin-top: 0; margin-bottom: 12px; color: #38bdf8; }
+  .slack-input { display: flex; gap: 8px; margin-bottom: 16px; }
+  .slack-input input { flex: 1; padding: 12px 16px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #f1f5f9; font-size: 16px; }
+  .slack-input button { padding: 12px 24px; border-radius: 8px; border: none; background: #2563eb; color: #fff; font-weight: 600; cursor: pointer; }
+  .slack-input button:hover { background: #1d4ed8; }
+  .slack-input button:disabled { background: #64748b; cursor: not-allowed; }
+  .agent-team { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+  .agent { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 12px 16px; min-width: 110px; text-align: center; }
+  .agent .role { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8; margin-bottom: 4px; }
+  .agent .name { font-weight: 600; color: #f1f5f9; }
+  .agent.active { border-color: #22c55e; background: #064e3b; }
+  .agent.busy { border-color: #f59e0b; background: #451a03; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+  .pr-card { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 16px; margin-top: 16px; display: none; }
+  .pr-card.visible { display: block; }
+  .pr-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .pr-badge { font-size: 11px; padding: 2px 8px; border-radius: 4px; background: #2563eb; color: #fff; }
+  .pr-diff { background: #020617; border: 1px solid #1e293b; border-radius: 6px; padding: 12px; font-family: 'Courier New', monospace; font-size: 12px; color: #cbd5e1; overflow-x: auto; max-height: 200px; }
+  .pr-diff .add { color: #22c55e; }
+  .pr-diff .rem { color: #ef4444; }
+  .btn-approve { padding: 8px 16px; border-radius: 6px; border: none; background: #22c55e; color: #fff; font-weight: 600; cursor: pointer; margin-right: 8px; }
+  .btn-approve:hover { background: #16a34a; }
+  .btn-reject { padding: 8px 16px; border-radius: 6px; border: none; background: #ef4444; color: #fff; font-weight: 600; cursor: pointer; }
+  .btn-reject:hover { background: #dc2626; }
+  .log { background: #020617; border: 1px solid #1e293b; border-radius: 8px; padding: 12px; font-family: 'Courier New', monospace; font-size: 12px; color: #94a3b8; height: 150px; overflow-y: auto; margin-top: 16px; }
+  .log .entry { margin-bottom: 6px; }
+  .log .ts { color: #64748b; margin-right: 8px; }
+  .log .ok { color: #22c55e; }
+  .log .info { color: #38bdf8; }
+  .badge { display: inline-block; font-size: 11px; padding: 2px 6px; border-radius: 4px; background: #334155; color: #cbd5e1; margin-right: 6px; }
+</style>
+</head>
+<body>
+<div class="max-w">
+  <h1>🤖 오르카 봇 시연</h1>
+  <p class="sub">슬랙에 "이 버그 고쳐 줘" 한마디면 AI 에이전트 팀이 코드 수정·테스트·PR 생성까지 수행합니다. (영상 4: AI씬, 오르카 봇 #shorts)</p>
+
+  <div class="card">
+    <h2>1️⃣ 명령 입력 (슬랙 스타일)</h2>
+    <div class="slack-input">
+      <input type="text" id="cmdInput" placeholder="예: 이 버그 고쳐 줘 — 로그인 폼 검증 오류" value="이 버그 고쳐 줘 — 로그인 폼 검증 오류">
+      <button id="sendBtn" onclick="startWorkflow()">보내기</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2️⃣ 에이전트 팀 분담</h2>
+    <div class="agent-team">
+      <div class="agent" id="agent1"><div class="role">지휘</div><div class="name">Orchestrator</div></div>
+      <div class="agent" id="agent2"><div class="role">그림</div><div class="name">Coder</div></div>
+      <div class="agent" id="agent3"><div class="role">검사</div><div class="name">Reviewer</div></div>
+    </div>
+    <div class="log" id="log">
+      <div class="entry"><span class="ts">[00:00]</span> <span class="info">대기 중 — 명령 입력 후 시작</span></div>
+    </div>
+  </div>
+
+  <div class="card" id="prSection">
+    <h2>3️⃣ 테스트 완료 후 PR 생성</h2>
+    <div class="pr-card visible" id="prCard">
+      <div class="pr-header">
+        <span>PR #4521: fix(login) 검증 오류 수정</span>
+        <span class="pr-badge">테스트 통과</span>
+      </div>
+      <div class="pr-diff" id="prDiff">
+- function validate(email) {<br>
++ function validate(email) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;if (!email) return false;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;if (!email.includes('@')) return false;<br>
++&nbsp;&nbsp;&nbsp;&nbsp;if (!email.includes('.')) return false;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;return true;<br>
+}<br>
+      </div>
+      <div style="margin-top: 12px; display: flex; gap: 8px;">
+        <button class="btn-approve" onclick="approvePR()">승인 및 병합</button>
+        <button class="btn-reject" onclick="rejectPR()">거절</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📋 핵심 원칙</h2>
+    <ul style="margin: 0; padding-left: 20px; color: #cbd5e1;">
+      <li><strong>에이전트 팀으로 부리기:</strong> 지휘·그림·검사 봇을 역할별로 분담</li>
+      <li><strong>승인 워크플로우:</strong> AI가 제안하고 인간이 최종 승인 (Human-in-the-loop)</li>
+      <li><strong>예약 실행:</strong> 아침 9시마다 밤새 쌓인 버그 자동 정리</li>
+      <li><strong>0원 추가 비용:</strong> 기존 AI 구독료만 사용, 별도 요금 없음</li>
+    </ul>
+  </div>
+
+  <p style="margin-top: 24px; color: #64748b; font-size: 13px;">
+    원본 영상: <a href="https://www.youtube.com/watch?v=PTFzK4iRgv8" target="_blank" style="color: #38bdf8;">https://www.youtube.com/watch?v=PTFzK4iRgv8</a> · <br>
+    심층 분석: <a href="../../doc/todo/youtube/youtube_study_04_orca_bot.md" target="_blank" style="color: #38bdf8;">doc/todo/youtube/youtube_study_04_orca_bot.md</a>
+  </p>
+</div>
+
+<script>
+const log = (msg, type = 'info') => {
+  const el = document.getElementById('log');
+  const entry = document.createElement('div');
+  entry.className = 'entry';
+  const ts = new Date().toLocaleTimeString('ko-KR', { hour12: false });
+  entry.innerHTML = `<span class="ts">[${ts}]</span> <span class="${type}">${msg}</span>`;
+  el.appendChild(entry);
+  el.scrollTop = el.scrollHeight;
+};
+
+const setAgent = (id, state) => {
+  const el = document.getElementById(id);
+  el.className = 'agent ' + state;
+};
+
+const startWorkflow = async () => {
+  const input = document.getElementById('cmdInput').value.trim();
+  if (!input) return;
+  const btn = document.getElementById('sendBtn');
+  btn.disabled = true;
+  log(`명령 수신: "${input}"`, 'ok');
+
+  // 지휘 에이전트
+  setAgent('agent1', 'busy');
+  log('지휘 에이전트가 작업 계획을 분석 중입니다...');
+  await sleep(800);
+  setAgent('agent1', 'active');
+  log('계획 수립 완료 — 코딩 에이전트에게 작업 할당');
+
+  // 그림 에이전트 (코딩)
+  setAgent('agent2', 'busy');
+  log('코딩 에이전트가 코드 수정 중...');
+  await sleep(1200);
+  setAgent('agent2', 'active');
+  log('코드 수정 완료 — 검사 에이전트에게 테스트 요청');
+
+  // 검사 에이전트
+  setAgent('agent3', 'busy');
+  log('검사 에이전트가 테스트 실행 중...');
+  await sleep(1000);
+  setAgent('agent3', 'active');
+  log('모든 테스트 통과 — PR 생성 준비');
+
+  // PR 카드 표시
+  document.getElementById('prSection').style.display = 'block';
+  document.getElementById('prCard').classList.add('visible');
+  log('PR #4521 생성 완료 — 승인을 기다리고 있습니다', 'ok');
+  btn.disabled = false;
+};
+
+const approvePR = () => {
+  log('사용자가 PR을 승인했습니다. 메인 브랜치에 병합 중...', 'ok');
+  setTimeout(() => { log('병합 완료 — 프로덕션 배포 트리거', 'ok'); }, 800);
+};
+
+const rejectPR = () => {
+  log('사용자가 PR을 거절했습니다. 코딩 에이전트에게 수정 요청', 'info');
+  setAgent('agent2', 'busy');
+  setTimeout(() => { setAgent('agent2', 'active'); log('수정 완료 — 재검사 요청', 'ok'); }, 1000);
+};
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+</script>
+</body>
+</html>

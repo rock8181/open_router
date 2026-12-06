@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitHub AI 오픈소스 TOP10 — ECC 자가 개선 습관 및 스킬 체이닝 시연</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f172a; color: #f1f5f9; margin: 0; padding: 24px; }
+  .max-w { max-width: 1000px; margin: 0 auto; }
+  h1 { font-size: 24px; margin-bottom: 8px; }
+  .sub { color: #94a3b8; margin-bottom: 24px; font-size: 14px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; }
+  .card.rank-1 { border-color: #f59e0b; }
+  .card.rank-2 { border-color: #38bdf8; }
+  .card.rank-3 { border-color: #22c55e; }
+  .rank { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8; margin-bottom: 6px; }
+  .rank-1 .rank { color: #f59e0b; font-weight: 700; }
+  .rank-2 .rank { color: #38bdf8; font-weight: 700; }
+  .rank-3 .rank { color: #22c55e; font-weight: 700; }
+  .name { font-weight: 700; font-size: 15px; color: #f1f5f9; margin-bottom: 4px; }
+  .stars { font-size: 13px; color: #fbbf24; margin-bottom: 8px; }
+  .desc { font-size: 12px; color: #cbd5e1; line-height: 1.5; flex: 1; }
+  .ecc-cycle { display: flex; gap: 8px; margin-bottom: 20px; }
+  .step { flex: 1; background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 12px; text-align: center; }
+  .step.active { border-color: #22c55e; background: #064e3b; }
+  .step-num { font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8; margin-bottom: 4px; }
+  .step.active .step-num { color: #22c55e; }
+  .step-name { font-weight: 600; font-size: 13px; color: #f1f5f9; margin-bottom: 4px; }
+  .step-desc { font-size: 11px; color: #94a3b8; }
+  .skill-chain { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 16px; margin-bottom: 20px; }
+  .skill-chain h2 { font-size: 16px; margin-top: 0; margin-bottom: 12px; color: #38bdf8; }
+  .chain { display: flex; gap: 8px; align-items: center; }
+  .chain-item { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 10px 14px; font-size: 12px; color: #cbd5e1; }
+  .arrow { color: #38bdf8; font-weight: 700; font-size: 14px; }
+  .bonus { display: flex; gap: 12px; margin-bottom: 20px; }
+  .bonus-item { flex: 1; background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 14px; }
+  .bonus-item h3 { font-size: 14px; margin: 0 0 6px 0; color: #f59e0b; }
+  .bonus-item p { font-size: 12px; color: #cbd5e1; margin: 0; }
+  .badge { display: inline-block; font-size: 11px; padding: 2px 6px; border-radius: 4px; background: #334155; color: #cbd5e1; margin-right: 6px; }
+  .log { background: #020617; border: 1px solid #1e293b; border-radius: 8px; padding: 12px; font-family: 'Courier New', monospace; font-size: 12px; color: #94a3b8; height: 100px; overflow-y: auto; margin-top: 16px; }
+  .log .entry { margin-bottom: 6px; }
+  .log .ts { color: #64748b; margin-right: 8px; }
+  .log .ok { color: #22c55e; }
+  .log .info { color: #38bdf8; }
+</style>
+</head>
+<body>
+<div class="max-w">
+  <h1>📊 GitHub AI 오픈소스 TOP10 시연</h1>
+  <p class="sub">2026년 깃허브에 새로 생긴 AI 오픈소스 TOP10 + ECC 자가 개선 습관 + 스킬 체이닝 (영상 7: 깃잔디)</p>
+
+  <div class="cards">
+    <div class="card rank-1">
+      <div class="rank">1위</div>
+      <div class="name">Matt Pocock Skills</div>
+      <div class="stars">⭐ 34만 개</div>
+      <div class="desc">타입스크립트 강의 개발자가 매일 쓰는 AI 스킬 공개. 바이브 코딩이 아닌 진짜 엔지니어링.</div>
+    </div>
+    <div class="card rank-2">
+      <div class="rank">2위</div>
+      <div class="name">ECC</div>
+      <div class="stars">⭐ 31만6,000개</div>
+      <div class="desc">AI에게 계획·테스트·자가 검토·재사용 습관을 심어 줌. 일 잘하는 AI의 운영체제.</div>
+    </div>
+    <div class="card rank-3">
+      <div class="rank">3위</div>
+      <div class="name">DeepSeek Harness</div>
+      <div class="stars">⭐ 29만 개</div>
+      <div class="desc">딥시크가 만든 에이전트 도구. 모든 기능이 플러그인 구조.</div>
+    </div>
+    <div class="card">
+      <div class="rank">4위</div>
+      <div class="name">Karpathy Skills</div>
+      <div class="stars">⭐ 23만8,000개</div>
+      <div class="desc">안드레 카파시의 AI 코딩 문제점 지적 글을 클로드 MD 파일 하나로 정리.</div>
+    </div>
+    <div class="card">
+      <div class="rank">5위</div>
+      <div class="name">Ponytail</div>
+      <div class="stars">⭐ 20만 개</div>
+      <div class="desc">긴머리 선배를 AI 안에 구현. 필요한 코드만 쓰고 보안·예외 처리 절대 안 뺌.</div>
+    </div>
+    <div class="card">
+      <div class="rank">6위</div>
+      <div class="name">Claw Code</div>
+      <div class="stars">⭐ 19만5,000개</div>
+      <div class="desc">AI 코딩 에이전트를 러스트로 다시 만든 프로젝트. 스스로를 박물관 전시품으로 소개.</div>
+    </div>
+    <div class="card">
+      <div class="rank">7위</div>
+      <div class="name">Graphify</div>
+      <div class="stars">⭐ 15만7,000개</div>
+      <div class="desc">프로젝트 전체를 연결 그래프로 변경. 문서·PDF·이미지까지 한 지도에.</div>
+    </div>
+    <div class="card">
+      <div class="rank">8위</div>
+      <div class="name">Orca</div>
+      <div class="stars">⭐ 15만6,000개</div>
+      <div class="desc">슬랙에서 "버그 고쳐 줘" 한마디로 클로드 코드·코덱스가 일하고 테스트 결과 전달.</div>
+    </div>
+    <div class="card">
+      <div class="rank">9위</div>
+      <div class="name">gstack</div>
+      <div class="stars">⭐ 14만 개</div>
+      <div class="desc">Y 콤비네이터 대표 게리탄 제작. AI 코딩 도구 안에 작은 개발팀 통째로 넣기.</div>
+    </div>
+    <div class="card">
+      <div class="rank">10위</div>
+      <div class="name">awesome-design-md</div>
+      <div class="stars">⭐ 13만 개</div>
+      <div class="desc">유명 서비스 디자인 규칙을 마크다운 파일 하나로 정리. 디자이너 없이 일관성 있는 화면.</div>
+    </div>
+  </div>
+
+  <div class="ecc-cycle">
+    <div class="step active">
+      <div class="step-num">1단계</div>
+      <div class="step-name">계획</div>
+      <div class="step-desc">작업 범위와 목표 정의</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2단계</div>
+      <div class="step-name">테스트</div>
+      <div class="step-desc">코드 수정 전·후 검증</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3단계</div>
+      <div class="step-name">자가 검토</div>
+      <div class="step-desc">스스로 코드 리뷰 및 개선</div>
+    </div>
+    <div class="step">
+      <div class="step-num">4단계</div>
+      <div class="step-name">재사용</div>
+      <div class="step-desc">잘된 방법을 스킬 파일로 저장</div>
+    </div>
+  </div>
+
+  <div class="skill-chain">
+    <h2>⛓️ 스킬 체이닝 (레고 블록처럼 연결)</h2>
+    <div class="chain">
+      <div class="chain-item">수집 스킬</div>
+      <div class="arrow">→</div>
+      <div class="chain-item">분석 스킬</div>
+      <div class="arrow">→</div>
+      <div class="chain-item">보고서 스킬</div>
+    </div>
+    <p style="font-size: 12px; color: #94a3b8; margin-top: 10px; margin-bottom: 0;">
+      팀 깃 저장소에 올려두면 긴 프롬프트를 다시 쓸 필요 없이 매일 아침 단 한 줄 명령어로 동일한 수준의 보고서 생성
+    </p>
+  </div>
+
+  <div class="bonus">
+    <div class="bonus-item">
+      <h3>🎤 VoiceStudio</h3>
+      <p>내 컴퓨터에서 목소리 복제·더빙·받아쓰기까지 무료. 개발자가 아니어도 바로 사용 가능.</p>
+    </div>
+    <div class="bonus-item">
+      <h3>🔬 autoresearch</h3>
+      <p>카파시가 만든 것. 자는 동안 AI가 혼자 실험하고 아침에 결과를 보고.</p>
+    </div>
+    <div class="bonus-item">
+      <h3>🎬 HyperFrames</h3>
+      <p>말로 영상을 만들고 고치는 편집기. 이 영상 자체가 이걸로 만들어짐.</p>
+    </div>
+  </div>
+
+  <div class="log" id="log">
+    <div class="entry"><span class="ts">[00:00]</span> <span class="info">TOP10 카드 뷰 로드 완료 — ECC 사이클 시연 준비</span></div>
+  </div>
+
+  <p style="margin-top: 24px; color: #64748b; font-size: 13px;">
+    원본 영상: <a href="https://www.youtube.com/watch?v=RuW2BAtTaa8" target="_blank" style="color: #38bdf8;">https://www.youtube.com/watch?v=RuW2BAtTaa8</a> · <br>
+    심층 분석: <a href="../../doc/todo/youtube/youtube_study_07_github-top10.md" target="_blank" style="color: #38bdf8;">doc/todo/youtube/youtube_study_07_github-top10.md</a>
+  </p>
+</div>
+
+<script>
+const log = (msg, type = 'info') => {
+  const el = document.getElementById('log');
+  if (!el) return;
+  const entry = document.createElement('div');
+  entry.className = 'entry';
+  const ts = new Date().toLocaleTimeString('ko-KR', { hour12: false });
+  entry.innerHTML = `<span class="ts">[${ts}]</span> <span class="${type}">${msg}</span>`;
+  el.appendChild(entry);
+  el.scrollTop = el.scrollHeight;
+};
+
+let stepIdx = 0;
+const steps = document.querySelectorAll('.ecc-cycle .step');
+function nextStep() {
+  steps.forEach(s => s.classList.remove('active'));
+  stepIdx = (stepIdx + 1) % steps.length;
+  steps[stepIdx].classList.add('active');
+  const names = ['계획', '테스트', '자가 검토', '재사용'];
+  log(`ECC 사이클: ${names[stepIdx]} 단계`, 'ok');
+}
+setInterval(nextStep, 2000);
+</script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Antigravity 2.0 Top7 — 구글 개발자 숨은 신기능 시연</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f172a; color: #f1f5f9; margin: 0; padding: 24px; }
+  .max-w { max-width: 1000px; margin: 0 auto; }
+  h1 { font-size: 24px; margin-bottom: 8px; }
+  .sub { color: #94a3b8; margin-bottom: 24px; font-size: 14px; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 20px; overflow-x: auto; }
+  .tab { padding: 10px 16px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #94a3b8; cursor: pointer; font-size: 13px; white-space: nowrap; }
+  .tab:hover { border-color: #38bdf8; color: #38bdf8; }
+  .tab.active { border-color: #38bdf8; color: #38bdf8; background: #0b1120; }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  .card h2 { font-size: 16px; margin-top: 0; margin-bottom: 10px; color: #38bdf8; }
+  .swarm { display: flex; gap: 12px; justify-content: center; align-items: center; height: 200px; position: relative; }
+  .bee { width: 44px; height: 44px; border-radius: 50%; border: 2px solid #22c55e; background: #064e3b; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 20px; position: absolute; transition: all 0.5s; }
+  .bee.coordinator { width: 60px; height: 60px; border-color: #38bdf8; background: #0c4a6e; font-size: 24px; top: 30px; left: 50%; transform: translateX(-50%); }
+  .bee.worker { animation: hover 3s ease-in-out infinite; }
+  @keyframes hover { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  .bee-1 { top: 20px; left: 20%; }
+  .bee-2 { top: 60px; left: 10%; animation-delay: 0.5s; }
+  .bee-3 { top: 20px; left: 80%; }
+  .bee-4 { top: 60px; left: 90%; animation-delay: 1s; }
+  .bee-5 { top: 120px; left: 50%; animation-delay: 1.5s; }
+  .connection { position: absolute; stroke: #334155; stroke-width: 1; transition: stroke 0.3s; }
+  .connection.active { stroke: #22c55e; stroke-width: 2; }
+  .slashes { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .slash { padding: 6px 12px; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: #94a3b8; font-size: 12px; font-family: monospace; cursor: pointer; }
+  .slash:hover { border-color: #38bdf8; color: #38bdf8; }
+  .slash.active { border-color: #22c55e; color: #22c55e; background: #064e3b; }
+  .result { background: #020617; border: 1px solid #1e293b; border-radius: 8px; padding: 12px; font-family: 'Courier New', monospace; font-size: 12px; color: #cbd5e1; margin-top: 12px; min-height: 80px; display: none; }
+  .result.visible { display: block; }
+  .badge { display: inline-block; font-size: 11px; padding: 2px 6px; border-radius: 4px; background: #334155; color: #cbd5e1; margin-right: 6px; }
+  .log { background: #020617; border: 1px solid #1e293b; border-radius: 8px; padding: 12px; font-family: 'Courier New', monospace; font-size: 12px; color: #94a3b8; height: 100px; overflow-y: auto; margin-top: 12px; }
+  .log .entry { margin-bottom: 6px; }
+  .log .ts { color: #64748b; margin-right: 8px; }
+  .log .ok { color: #22c55e; }
+  .log .info { color: #38bdf8; }
+  .search-box { margin-top: 16px; }
+  .search-box input { width: 100%; padding: 10px 14px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #f1f5f9; font-size: 14px; }
+  .search-result { margin-top: 8px; background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 12px; font-size: 12px; color: #cbd5e1; font-family: monospace; display: none; }
+  .search-result.visible { display: block; }
+</style>
+</head>
+<body>
+<div class="max-w">
+  <h1>🐜 Antigravity 2.0 Top7 시연</h1>
+  <p class="sub">구글 안티그래비티 공식 개발팀 63분 라이브 스트림에서 공개된 숨은 신기능 Top7 (영상 6: 인공지능아재의 슈퍼인공지능아카데미)</p>
+
+  <div class="tabs">
+    <button class="tab active" onclick="openTab(event, 'model')">탑 원 — 모델 분리</button>
+    <button class="tab" onclick="openTab(event, 'swarm')">탑 쓰리 — 스웜 UI</button>
+    <button class="tab" onclick="openTab(event, 'side')">탑 포 — 사이드 포킹</button>
+    <button class="tab" onclick="openTab(event, 'slash')">탑 파이브 — 슬래시 명령어</button>
+    <button class="tab" onclick="openTab(event, 'search')">탑 식스 — 150KB 검색</button>
+    <button class="tab" onclick="openTab(event, 'market')">탑 세븐 — 마켓플레이스</button>
+  </div>
+
+  <!-- 탑 원: 모델 분리 -->
+  <div id="model" class="tab-content active">
+    <div class="card">
+      <h2>오케스트레이터 / 익스큐터 모델 분리</h2>
+      <p style="font-size: 13px; color: #cbd5e1; margin-bottom: 12px;">
+        전체 계획·설계·최종 리뷰는 <strong>오케스트레이터</strong> (최상위 추론 모델)가 전담하고,<br>
+        실제 파일 검색·코드 수정·빌드·테스트는 <strong>익스큐터</strong> (빠르고 저렴한 모델)가 수행합니다.
+      </p>
+      <div style="display: flex; gap: 16px;">
+        <div style="flex: 1; background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 16px;">
+          <div style="color: #ef4444; font-size: 12px; font-weight: 600; margin-bottom: 8px;">오케스트레이터 모델</div>
+          <div style="font-size: 14px; color: #f1f5f9; margin-bottom: 6px;">제미나이 포 네온 하이</div>
+          <div style="font-size: 12px; color: #94a3b8;">전체 계획 · 설계 · 최종 결과 리뷰</div>
+        </div>
+        <div style="flex: 1; background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 16px; border-left: 3px solid #22c55e;">
+          <div style="color: #22c55e; font-size: 12px; font-weight: 600; margin-bottom: 8px;">익스큐터 모델</div>
+          <div style="font-size: 14px; color: #f1f5f9; margin-bottom: 6px;">제미나이 포 네온 미디엄 / 하이드로젠</div>
+          <div style="font-size: 12px; color: #94a3b8;">파일 검색 · 코드 수정 · 빌드 · 테스트</div>
+        </div>
+      </div>
+      <div style="margin-top: 12px; font-size: 12px; color: #22c55e; font-weight: 600;">✅ 두뇌와 손발 분리 → 품질과 속도를 동시에 확보</div>
+    </div>
+  </div>
+
+  <!-- 탑 쓰리: 스웜 UI -->
+  <div id="swarm" class="tab-content">
+    <div class="card">
+      <h2>육각형 벌집 스웜 UI</h2>
+      <p style="font-size: 13px; color: #cbd5e1; margin-bottom: 12px;">
+        슬래시 스웜 명령어로 작업을 지시하면 여섯 명의 AI 에이전트가 병렬로 작업하고,<br>
+        진행률과 완료 보고를 실시간으로 시각화합니다.
+      </p>
+      <div class="swarm">
+        <svg width="320" height="200" style="overflow: visible;">
+          <line class="connection" id="c1" x1="160" y1="60" x2="80" y2="120"></line>
+          <line class="connection" id="c2" x1="160" y1="60" x2="240" y2="120"></line>
+          <line class="connection" id="c3" x1="160" y1="60" x2="160" y2="180"></line>
+          <line class="connection" id="c4" x1="80" y1="120" x2="240" y2="120"></line>
+          <line class="connection" id="c5" x1="80" y1="120" x2="160" y2="180"></line>
+          <line class="connection" id="c6" x1="240" y1="120" x2="160" y2="180"></line>
+          <circle class="bee coordinator" cx="160" cy="60" r="12">👑</circle>
+          <circle class="bee worker bee-1" cx="80" cy="120" r="10">🐝</circle>
+          <circle class="bee worker bee-2" cx="240" cy="120" r="10">🐝</circle>
+          <circle class="bee worker bee-3" cx="40" cy="160" r="8">🐝</circle>
+          <circle class="bee worker bee-4" cx="280" cy="160" r="8">🐝</circle>
+          <circle class="bee worker bee-5" cx="160" cy="180" r="10">🐝</circle>
+        </svg>
+      </div>
+      <div class="slashes">
+        <span class="slash active">/스웜</span>
+        <span class="slash">작업 지시</span>
+        <span class="slash">실시간 진행률</span>
+      </div>
+      <div class="result visible" id="swarmResult">
+[스웜 상황실]<br>
+• 오버뷰: 웹사이트 / 플러그인 / 젠 UI 검증 담당<br>
+• 보드 탭: 6명 에이전트 목표 및 실시간 진행률<br>
+• 그래프 탭: 하이브 뷰 — 육각형 벌집 시각화<br>
+• 타임라인 바: 전체 협업 과정 리플레이 가능
+      </div>
+    </div>
+  </div>
+
+  <!-- 탑 포: 사이드 포킹 -->
+  <div id="side" class="tab-content">
+    <div class="card">
+      <h2>슬래시 BTW 사이드 포킹</h2>
+      <p style="font-size: 13px; color: #cbd5e1; margin-bottom: 12px;">
+        메인 작업(스웜 팀 개발)을 멈추지 않고,<br>
+        <strong>/BTW</strong>로 현재 진행 상황을 질문하면 독립된 사이드 탭이 병렬로 답변합니다.
+      </p>
+      <div style="display: flex; gap: 12px; margin-bottom: 12px;">
+        <div style="flex: 1; background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 14px;">
+          <div style="font-size: 12px; color: #94a3b8; margin-bottom: 4px;">메인 작업 (스웜 팀)</div>
+          <div style="font-size: 13px; color: #f1f5f9;">컴포넌트 리팩토링 중...</div>
+          <div style="font-size: 11px; color: #64748b;">작업 중단 없음</div>
+        </div>
+        <div style="flex: 1; background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 14px; border-left: 3px solid #f59e0b;">
+          <div style="font-size: 12px; color: #f59e0b; margin-bottom: 4px;">사이드 퀘스천 탭 (/BTW)</div>
+          <div style="font-size: 13px; color: #f1f5f9;">"현재 진행 상황 어때?"</div>
+          <div style="font-size: 11px; color: #64748b;">병렬 답변 — 별도 대화창 분리 가능</div>
+        </div>
+      </div>
+      <div class="slashes">
+        <span class="slash active">/BTW</span>
+        <span class="slash">사이드 질문</span>
+        <span class="slash">@멘션</span>
+      </div>
+      <div class="result visible" id="sideResult">
+[사이드 탭]<br>
+Q: 현재 진행 상황 어때?<br>
+A: 컴포넌트 리팩토링 70% 완료 — 버튼 3개 완료, 모달 진행 중<br>
+✅ 메인 작업과 병렬로 응답 — 컨텍스트 복붙 불필요
+      </div>
+    </div>
+  </div>
+
+  <!-- 탑 파이브: 슬래시 명령어 -->
+  <div id="slash" class="tab-content">
+    <div class="card">
+      <h2>핵심 슬래시 명령어 삼총사</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
+        <div class="card" style="padding: 12px;">
+          <div style="font-family: monospace; color: #38bdf8; font-weight: 600; margin-bottom: 6px;">/그릴미</div>
+          <div style="font-size: 12px; color: #cbd5e1;">기획이 모호할 때 AI가 먼저 꼬리 질문을 던져 요구 사항을 구체화 → 스웜에 넘겨 구현 → 다시 그릴미로 빠진 부분 점검</div>
+        </div>
+        <div class="card" style="padding: 12px;">
+          <div style="font-family: monospace; color: #22c55e; font-weight: 600; margin-bottom: 6px;">/컴팩트</div>
+          <div style="font-size: 12px; color: #cbd5e1;">대화가 길어져 응답이 느려질 때 핵심 조건을 짧게 입력 → 불필요한 로그 제거, 핵심 결정 사항만 압축</div>
+        </div>
+        <div class="card" style="padding: 12px;">
+          <div style="font-family: monospace; color: #f59e0b; font-weight: 600; margin-bottom: 6px;">/런 워크플로우</div>
+          <div style="font-size: 12px; color: #cbd5e1;">결정론적 파이썬 코드와 에이전트를 결합 → 수십 개 파일 병널 감사, 단계별 검증, 결과 집계 자동화</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 탑 식스: 150KB 검색 -->
+  <div id="search" class="tab-content">
+    <div class="card">
+      <h2>커맨드 K — 150KB 초고속 로컬 검색</h2>
+      <p style="font-size: 13px; color: #cbd5e1; margin-bottom: 12px;">
+        무거운 외부 검색 서버 대신 젬마 임베딩 2로 압축한 단 150KB 경량 로컬 딕셔너리를 브라우저에서 직접 돌립니다.<br>
+        질문하자마자 0.01초 만에 정확한 문서와 CLI 예제를 찾아줍니다.
+      </p>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="예: 왓 이즈 어 스키마" value="왓 이즈 어 스키마">
+      </div>
+      <button class="btn" onclick="runSearch()">검색</button>
+      <div class="search-result visible" id="searchResult">
+        ✅ 0.01초 만에 찾음<br>
+        📄 문서: 스키마 정의 가이드<br>
+        💻 CLI 예제: antigravity schema --init
+      </div>
+    </div>
+  </div>
+
+  <!-- 탑 세븐: 마켓플레이스 -->
+  <div id="market" class="tab-content">
+    <div class="card">
+      <h2>공식 에이전트 마켓플레이스 + 웹 딥 링크</h2>
+      <p style="font-size: 13px; color: #cbd5e1; margin-bottom: 12px;">
+        구글 독스·시트·슬라이드·드라이브·캘린더·지메일 6종이 기본 준비되어 있고,<br>
+        애드 버튼 한 번으로 API 키 발급 없이 즉시 연결됩니다.
+      </p>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+        <span class="badge">구글 독스</span>
+        <span class="badge">구글 시트</span>
+        <span class="badge">구글 슬라이드</span>
+        <span class="badge">구글 드라이브</span>
+        <span class="badge">구글 캘린더</span>
+        <span class="badge">구글 지메일</span>
+      </div>
+      <div style="margin-top: 12px; background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 12px;">
+        <div style="font-size: 12px; color: #94a3b8; margin-bottom: 6px;">웹 딥 링크 플로우</div>
+        <div style="font-size: 13px; color: #cbd5e1;">
+          1. 크롬에서 공식 웹 마켓플레이스 둘러보기<br>
+          2. 원하는 플러그인에 "오픈인 안티그래비티" 버튼 클릭<br>
+          3. 데스크톱 앱이 즉시 열리며 설치 화면으로 직결<br>
+          4. "카피 CLI 버튼"으로 터미널 설치 명령어 복사
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="log" id="log">
+    <div class="entry"><span class="ts">[00:00]</span> <span class="info">탭을 선택해 기능을 시연해 보세요</span></div>
+  </div>
+
+  <p style="margin-top: 24px; color: #64748b; font-size: 13px;">
+    원본 영상: <a href="https://www.youtube.com/watch?v=Xskn7GACiiE" target="_blank" style="color: #38bdf8;">https://www.youtube.com/watch?v=Xskn7GACiiE</a> · <br>
+    심층 분석: <a href="../../doc/todo/youtube/youtube_study_06_antigravity.md" target="_blank" style="color: #38bdf8;">doc/todo/youtube/youtube_study_06_antigravity.md</a>
+  </p>
+</div>
+
+<script>
+function openTab(evt, tabName) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  evt.currentTarget.classList.add('active');
+  document.getElementById(tabName).classList.add('active');
+  log(`탭 전환: ${tabName}`);
+}
+
+const log = (msg) => {
+  const el = document.getElementById('log');
+  if (!el) return;
+  const entry = document.createElement('div');
+  entry.className = 'entry';
+  const ts = new Date().toLocaleTimeString('ko-KR', { hour12: false });
+  entry.innerHTML = `<span class="ts">[${ts}]</span> <span class="info">${msg}</span>`;
+  el.appendChild(entry);
+  el.scrollTop = el.scrollHeight;
+};
+
+function runSearch() {
+  const q = document.getElementById('searchInput').value.trim();
+  const result = document.getElementById('searchResult');
+  result.classList.add('visible');
+  result.innerHTML = `✅ 0.01초 만에 찾음<br>🔍 질의: "${q}"<br>📄 문서: 스키마 정의 가이드<br>💻 CLI 예제: antigravity schema --init`;
+  log(`검색 실행: "${q}"`);
+}
+</script>
+</body>
+</html>
