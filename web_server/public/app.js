@@ -570,6 +570,22 @@ readerBack?.addEventListener('click', () => {
   history.pushState({}, '', '?');
 });
 
+function syncViewFromState(state) {
+  if (state && state.root && state.file) {
+    openDocument(state.root, state.file);
+  } else {
+    readerView.hidden = true;
+    readerView.setAttribute('aria-hidden', 'true');
+    docsView.hidden = false;
+    docsView.setAttribute('aria-hidden', 'false');
+    currentFile = null;
+  }
+}
+
+window.addEventListener('popstate', (e) => {
+  syncViewFromState(e.state);
+});
+
 readerToggleComplete?.addEventListener('click', () => {
   if (!currentFile) return;
   const key = `${currentFile.root}|${currentFile.file}`;
@@ -837,7 +853,10 @@ function initApp() {
 
   const file = params.get('file');
   if (urlRoot && file) {
+    history.replaceState({ root: urlRoot, file }, '', `?root=${encodeURIComponent(urlRoot)}&file=${encodeURIComponent(file)}`);
     setTimeout(() => openDocument(urlRoot, file), 200);
+  } else {
+    history.replaceState({}, '', '?');
   }
 }
 
