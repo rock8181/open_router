@@ -1,0 +1,11 @@
+{
+  "path": "bonuschip/06_deployment_record.md",
+  "name": "06_deployment_record.md",
+  "content": "# bonuschip.app 배포 기록\n\n## 1. 배포 개요\n\n| 항목 | 내용 |\n|------|------|\n| 대상 페이지 | bonuschip.app 기반 성과급 계산기 단일 페이지 |\n| 배포 플랫폼 | Vercel |\n| 배포 일자 | 2026-11-29 |\n| 배포자 | Kilo (AI agent) |\n| 저장소 | C:\\work\\openrouter |\n\n## 2. 배포 이력\n\n### 1차 배포 (성급, 미완료)\n- 일시: 2026-11-29 04:34 경\n- 내용: 간소화된 계산기 페이지 (bonus.html, bonus.css, bonus.js)를 public/에 배치하고 루트(/)에 연결\n- 문제: bonuschip.app의 모든 기능을 분석하지 않고 구현함. 사용자 피드백으로 인해 재분석 및 재구현 결정.\n- URL: https://openrouter-ten-sooty.vercel.app\n\n### 2차 배포 (계획 중)\n- 일시: 2026-11-29 이후\n- 내용: bonuschip.app 전체 기능 분석 기반의 완성형 계산기 페이지\n- 경로: /bonus (기존 hero.html 보존)\n- 문서: /doc/bonuschip/ 에 분석 문서 6개 작성\n\n## 3. 배포 명령어\n\n```bash\n# Vercel CLI 로그인\nvercel login\n\n# 프로덕션 배포\nvercel --prod --yes\n\n# 배포 확인\nvercel inspect <deployment-url>\n```\n\n## 4. 현재 상태\n\n- [x] 1차 배포 완료 (간소화 버전)\n- [ ] 2차 배포 예정 (완성형, /bonus 경로)\n- [ ] 문서화 완료 (/doc/bonuschip/ 6개 파일)\n\n## 5. 참고 문서\n\n- `01_site_overview.md`: 사이트 개요\n- `02_feature_analysis.md`: 기능별 상세 분석\n- `03_ui_design_analysis.md`: UI/UX 디자인 분석\n- `04_tech_stack.md`: 기술 스택 분석\n- `05_implementation_plan.md`: 구현 계획\n- `06_deployment_record.md`: 배포 기록 (본 문서)\n",
+  "html": "",
+  "size": 1082,
+  "modifiedAt": "2026-11-29T04:41:21.118+00:00",
+  "root": "doc",
+  "title": "bonuschip.app 배포 기록",
+  "tags": []
+}

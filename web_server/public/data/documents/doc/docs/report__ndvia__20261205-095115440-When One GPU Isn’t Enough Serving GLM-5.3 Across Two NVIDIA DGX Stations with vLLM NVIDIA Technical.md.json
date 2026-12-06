@@ -1,0 +1,11 @@
+{
+  "path": "report/ndvia/20261205-095115440-When One GPU Isn’t Enough Serving GLM-5.3 Across Two NVIDIA DGX Stations with vLLM NVIDIA Technical.md",
+  "name": "20261205-095115440-When One GPU Isn’t Enough Serving GLM-5.3 Across Two NVIDIA DGX Stations with vLLM NVIDIA Technical.md",
+  "content": "# When One GPU Isn’t Enough: Serving GLM-5.3 Across Two NVIDIA DGX Stations with vLLM | NVIDIA Technical Blog\n\n- 출처: https://developer.nvidia.com/blog/when-one-gpu-isnt-enough-serving-glm-5-3-across-two-nvidia-dgx-stations-with-vllm/\n- 소스: NVIDIA Developer\n- 수집일: 2026-12-05T00:51:15.440Z\n- 발행일: 2026-11-13T17:00:00+00:00\n\n## 요약\nRunning a frontier-scale model locally means keeping all its weights in GPU memory; the largest models no longer fit on one machine. Two NVIDIA DGX Stations…\n\n## 원문\n원문 링크 참조\n",
+  "html": "",
+  "size": 503,
+  "modifiedAt": "2026-12-05T00:51:15.441+00:00",
+  "root": "doc",
+  "title": "When One GPU Isn’t Enough: Serving GLM-5.3 Across Two NVIDIA DGX Stations with vLLM | NVIDIA Technical Blog",
+  "tags": []
+}

@@ -1,0 +1,11 @@
+{
+  "path": "rea/05_Evidence와_검증.md",
+  "name": "05_Evidence와_검증.md",
+  "content": "# Evidence 기록과 검증\r\n\r\n## 1. Evidence 구조\r\n\r\nREA Evidence는 다음 정보를 포함한다.\r\n\r\n- `evidence_id`\r\n- 대상 파일의 SHA-256\r\n- `operation`\r\n- `provider`\r\n- `normalized_result`\r\n- `limitations`\r\n- `coverage`\r\n- Evidence 관계\r\n\r\n결론을 낼 때 Evidence ID와 대상 digest를 함께 남긴다.\r\n\r\n예:\r\n\r\n```text\r\nEvidence: ev_81d4aa77b2fa870923f70c22809c6640227908d437a3cbe59cefa287cdaf89f6\r\n대상 digest: 96453fe389e361332d80f268ee477101aeb6e4328f27c72b7a0bc4ae5e7dc814\r\nOperation: analyze_javascript_application\r\n```\r\n\r\n## 2. 결과 분류\r\n\r\n모든 발견은 다음 세 범주로 나누어 기록한다.\r\n\r\n| 범주 | 의미 |\r\n|------|------|\r\n| 관측 | REA가 artifact나 runtime에서 직접 확인한 사실 |\r\n| 추론 | 관측된 패턴을 바탕으로 가능한 설명 |\r\n| 미확인 | 도구 범위 밖이거나 partial coverage로 확인 불가 |\r\n\r\n예를 들어 다음은 관측이다.\r\n\r\n- `app.asar` digest가 특정 값이다.\r\n- 메인 런타임에 BrowserWindow 생성 노드 4개가 있다.\r\n- 메인 런타임에 IPC handler 356개가 보인다.\r\n\r\n다음은 추론 또는 미확인이다.\r\n\r\n- Orca가 이 설정 때문에 exit code 9로 종료했다.\r\n- 356개 handler가 모두 런타임에 등록됐다.\r\n- 특정 창이 현재 프로세스에서 열렸다.\r\n\r\n## 3. Resource constraint\r\n\r\nREA가 `resource_constraint`를 보고하면 다음을 확인한다.\r\n\r\n- 무엇이 제한됐는지\r\n- 어떤 partial Evidence가 이미 만들어졌는지\r\n- retained Evidence ID가 있는지\r\n- 전체 분석을 반복할 필요가 있는지\r\n\r\n같은 분석을 반복해 동일한 결과만 받는 대신, 특정 모듈이나 page view로 후속 조사한다.\r\n\r\n## 4. CLI Evidence 저장\r\n\r\nCLI 출력이 크면 파일로 저장한다.\r\n\r\n```powershell\r\nrea analyze-javascript-application \"C:\\absolute\\path\\to\\app.asar\" --format json `\r\n  > \"C:\\work\\openrouter\\analysis-output.json\"\r\n```\r\n\r\nEvidence 파일에는 소스 범위와 artifact digest가 포함될 수 있으므로 저장소에 커밋하기 전 비밀 값과 로컬 경로를 검토한다.\r\n\r\n## 5. 비교\r\n\r\n두 버전을 비교할 때는 각 버전을 한 번 분석한 Evidence를 사용한다.\r\n\r\n- 완전한 양쪽 source coverage가 있어야 added/removed를 주장할 수 있다.\r\n- minified identifier나 module ordinal은 영구 identity로 사용하지 않는다.\r\n- 소스 차이는 런타임 동작 차이의 후보일 뿐 원인 증거가 아니다.\r\n- runtime 동작을 비교하려면 Electron/브라우저/process scenario Evidence가 필요하다.\r\n\r\n## 6. 완성도 확인\r\n\r\n결론 전에 다음 질문을 기록한다.\r\n\r\n- 원본 artifact identity가 확실한가?\r\n- static Evidence인가 runtime Evidence인가?\r\n- 분석 범위가 전체인지 선별인지?\r\n- partial/timeout이 있었는가?\r\n- 미확인 항목은 명시됐는가?\r\n- 다른 해석과 반증 Evidence가 검토됐는가?\r\n",
+  "html": "",
+  "size": 1913,
+  "modifiedAt": "2026-11-29T02:26:17.096+00:00",
+  "root": "doc",
+  "title": "Evidence 기록과 검증",
+  "tags": []
+}

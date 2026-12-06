@@ -1,0 +1,11 @@
+{
+  "path": "index.md",
+  "name": "index.md",
+  "content": "# OpenRouter 관련 문서 목차\r\n\r\nOpenRouter 및 AI 서비스 연동을 위한 API 키 발급 및 설정 가이드입니다.\r\n\r\n## 문서 목록\r\n- [01_apikey](./01_apikey.md): OpenRouter API 키 발급 및 설정 방법\r\n- [02_aistudiokey](./02_aistudiokey.md): Google AI Studio API 키 발급 및 설정 방법\r\n",
+  "html": "",
+  "size": 223,
+  "modifiedAt": "2026-11-21T15:17:28.259+00:00",
+  "root": "open_router",
+  "title": "OpenRouter 관련 문서 목차",
+  "tags": []
+}

@@ -1,0 +1,11 @@
+{
+  "path": "03_netlify_deploy_guide/04_확인_및_도메인.md",
+  "name": "04_확인_및_도메인.md",
+  "content": "# 04. 확인 및 커스텀 도메인 연결\n\n## 1. 배포된 사이트 확인\n\nNetlify 대시보드 > 사이트 개요에서 기본 URL 확인:  \n`https://<사이트명>.netlify.app`\n\n브라우저로 접속해 페이지가 정상적으로 표시되는지 확인합니다.\n\n## 2. 커스텀 도메인 연결 (선택)\n\n자신의 도메인을 연결하려면:\n\n1. Site settings > **Domain management** > **Add custom domain**\n2. 도메인 입력 후 DNS 설정 안내에 따라 CNAME 또는 A 레코드 등록\n3. SSL 인증서는 Netlify가 자동으로 발급 (Let's Encrypt)\n\n> 무료 플랜에서도 커스텀 도메인 연결이 가능합니다.\n\n## 3. 배포 완료 체크리스트\n\n- [ ] Netlify 계정 및 GitHub 연동 완료\n- [ ] 코드를 GitHub 저장소에 푸시 완료\n- [ ] Netlify에서 저장소 연결 및 배포 설정 완료\n- [ ] 자동 배포 성공 (Deploys 탭에서 \"Published\" 확인)\n- [ ] 기본 URL로 사이트 접속 확인\n- [ ] 필요 시 커스텀 도메인 연결 완료\n- [ ] 민감정보는 환경 변수로 분리 (코드에 직접 노출되지 않음)\n\n## 4. 무료 플랜 제한사항 (Netlify Starter)\n\n| 항목 | 무료 플랜 제한 |\n|------|--------------|\n| 빌드 시간 | 월 300분 |\n| 대역폭(트래픽) | 월 100GB |\n| 팀원 | 1명 |\n| 사이트 수 | 무제한 |\n\n서비스 규모에 맞춰 약관을 확인하세요.\n\n---\n\n**배포 완료** ✅  \n다음으로 진행할 플랫폼이 있으면 알려주세요. (GitHub Pages, Cloudflare Pages, Render/Railway/Supabase, 닷홈 무료호스팅 등)",
+  "html": "",
+  "size": 900,
+  "modifiedAt": "2026-11-29T04:40:36.072+00:00",
+  "root": "doc",
+  "title": "04. 확인 및 커스텀 도메인 연결",
+  "tags": []
+}

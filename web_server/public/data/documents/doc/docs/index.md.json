@@ -1,0 +1,11 @@
+{
+  "path": "index.md",
+  "name": "index.md",
+  "content": "# 개발 가이드 문서 목차\r\n\r\n본 디렉터리는 프로젝트 개발 및 사용을 위한 가이드 문서를 제공합니다.\r\n\r\n## 문서 목록\r\n- [00_무료_배포_플랫폼_전체_비교](./00_무료_배포_플랫폼_전체_비교.md): 무료 배포 플랫폼 기능 비교 및 추천\r\n- [01_기본_사용_가이드](./01_기본_사용_가이드.md): 프로젝트 사용법 및 초기 설정 안내\r\n- [02_vercel_deploy_guide](./02_vercel_deploy_guide.md): Vercel 배포 가이드 및 조사 자료\r\n- [03_netlify_deploy_guide](./03_netlify_deploy_guide/): Netlify 단계별 배포 가이드 (폴더)\r\n- [REA 분석 가이드](./rea/README.md): REA 설치, 진단, Electron·JavaScript·네이티브 분석 방법\r\n- [bonuschip.app 분석](./bonuschip/): bonuschip.app 성과급 계산기 사이트 분석 및 구현 문서\r\n  - [01_site_overview.md](./bonuschip/01_site_overview.md): 사이트 개요\r\n  - [02_feature_analysis.md](./bonuschip/02_feature_analysis.md): 기능별 상세 분석\r\n  - [03_ui_design_analysis.md](./bonuschip/03_ui_design_analysis.md): UI/UX 디자인 분석\r\n  - [04_tech_stack.md](./bonuschip/04_tech_stack.md): 기술 스택 분석\r\n  - [05_implementation_plan.md](./bonuschip/05_implementation_plan.md): 구현 계획\r\n  - [06_deployment_record.md](./bonuschip/06_deployment_record.md): 배포 기록\r\n- [Kilo Cloud 연동 가이드](./kilo_cloud_연동_가이드.md): https://app.kilo.ai/cloud 에 만든 콘텐츠를 이 문서 뷰어와 연동하여 조정하고 사용하는 방법\r\n",
+  "html": "",
+  "size": 1071,
+  "modifiedAt": "2026-11-29T05:58:31.553+00:00",
+  "root": "doc",
+  "title": "개발 가이드 문서 목차",
+  "tags": []
+}

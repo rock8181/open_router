@@ -1,0 +1,11 @@
+{
+  "path": "rea/04_Native와_패키지.md",
+  "name": "04_Native와_패키지.md",
+  "content": "# Native와 패키지 분석\r\n\r\n## 1. 아카이브와 패키지\r\n\r\nZIP, APK, IPA, MSIX, DMG 등은 실행 전 패키지 인벤토리를 확인한다.\r\n\r\n```powershell\r\nrea inspect-artifact \"C:\\absolute\\path\\to\\package.apk\" --format json\r\n```\r\n\r\n확인 항목:\r\n\r\n- archive identity\r\n- logical path\r\n- occurrence\r\n- SHA-256\r\n- graph relation\r\n- source completeness\r\n- integrity contradiction\r\n\r\n부분 페이지는 전체 부재를 증명하지 않는다. 다음 페이지나 retained Evidence를 확인한다.\r\n\r\n## 2. PE 리소스와 실행 파일\r\n\r\nWindows PE는 파일 크기 제한을 고려해 실행 엔진이 지원되면 PE 리소스 도구로 수집한다.\r\n\r\n```powershell\r\nrea inspect-electron-fuses \"C:\\absolute\\path\\to\\App.exe\" --format json\r\n```\r\n\r\nPE 리소스 도구가 파일 크기 제한을 보고하면 더 작은 산출물로 한정하거나 도구가 허용하는 큰 파일 버전을 사용한다.\r\n\r\n정적 관측과 실행 관측을 구분한다.\r\n\r\n- 함수 주소는 원본 소스 위치가 아니다.\r\n- pseudo-code는 분석 provider의 복원 결과이다.\r\n- loader fixup과 원본 바이트는 다를 수 있다.\r\n- 미확인 symbol은 부재가 아니다.\r\n\r\n## 3. offline ELF layout\r\n\r\nLinux ELF의 섹션, symbol, relocation, static mitigation은 실행하지 않고 검사할 수 있다.\r\n\r\n```powershell\r\nrea inspect-binary-layout \"C:\\absolute\\path\\to\\binary\" --format json\r\n```\r\n\r\n이 결과만으로는 함수 논리나 런타임 동작을 증명할 수 없다.\r\n\r\n## 4. Managed PE\r\n\r\n.NET assembly는 먼저 identity와 메타데이터를 확인한다.\r\n\r\n```powershell\r\nrea inspect-managed-artifact \"C:\\absolute\\path\\to\\assembly.dll\" --format json\r\n```\r\n\r\nManaged inspection은 assembly를 로드, reflection, 실행했다고 단정하지 않는다.\r\n\r\n## 5. SQLite 스냅샷\r\n\r\nSQLite는 라이브 DB가 아니라 조용한 스냅샷을 사용한다.\r\n\r\n```powershell\r\nrea inspect-sqlite-database \"C:\\absolute\\path\\to\\db.sqlite\" --format json\r\n```\r\n\r\n기존 sibling WAL과 데이터베이스 digest를 함께 보존한다.\r\n\r\n읽기 전에는 다음을 확인한다.\r\n\r\n- 스냅샷이 일관성이 있는지\r\n- 동일 시점의 WAL인지\r\n- virtual table이나 view가 아닌 ordinary table인지\r\n\r\n## 6. Android\r\n\r\nAndroid APK는 실행 없이 manifest와 class inventory를 먼저 확인한다.\r\n\r\n```powershell\r\nrea inspect-android-package \"C:\\absolute\\path\\to\\app.apk\" --format json\r\n```\r\n\r\n클래스나 메서드 분석은 REA에서 명시한 JADX 등 caller-supplied provider가 준비된 경우에만 진행한다.\r\n",
+  "html": "",
+  "size": 1777,
+  "modifiedAt": "2026-11-29T02:26:17.001+00:00",
+  "root": "doc",
+  "title": "Native와 패키지 분석",
+  "tags": []
+}

@@ -1,0 +1,48 @@
+{
+  "root": "open_router",
+  "items": [
+    {
+      "name": "__kilo_test__ (복사).md",
+      "path": "__kilo_test__ (복사).md",
+      "root": "open_router",
+      "size": 22,
+      "modifiedAt": "2026-11-22T00:49:28.952+00:00",
+      "extension": ".md",
+      "title": "테스트 문서",
+      "tags": [
+        "샘플태그"
+      ]
+    },
+    {
+      "name": "index.md",
+      "path": "index.md",
+      "root": "open_router",
+      "size": 223,
+      "modifiedAt": "2026-11-21T15:17:28.259+00:00",
+      "extension": ".md",
+      "title": "OpenRouter 관련 문서 목차",
+      "tags": []
+    },
+    {
+      "name": "02_aistudiokey.md",
+      "path": "02_aistudiokey.md",
+      "root": "open_router",
+      "size": 97,
+      "modifiedAt": "2026-11-21T14:59:22.521+00:00",
+      "extension": ".md",
+      "title": "02_aistudiokey",
+      "tags": []
+    },
+    {
+      "name": "01_apikey.md",
+      "path": "01_apikey.md",
+      "root": "open_router",
+      "size": 490,
+      "modifiedAt": "2026-11-21T14:59:22.026+00:00",
+      "extension": ".md",
+      "title": "01_apikey",
+      "tags": []
+    }
+  ],
+  "total": 4
+}

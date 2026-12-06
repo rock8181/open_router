@@ -1,0 +1,11 @@
+{
+  "path": "01_apikey.md",
+  "name": "01_apikey.md",
+  "content": "sk-or-v1-[REDACTED]\r\n\r\nPlease copy it now and write it down somewhere safe. You will not be able to see it again.\r\n\r\nUse it with any of the apps that work with OpenRouter, or in your own code.\r\n\r\nFavicon for https://langfuse.com\r\nFavicon for https://datadoghq.com\r\nFavicon for https://smith.langchain.com\r\nFavicon for https://posthog.com\r\nWhere do you send traces?\r\n\r\nConnect Langfuse, Datadog, LangSmith, or 18 other tools and every request is traced automatically. No code changes needed.",
+  "html": "",
+  "size": 490,
+  "modifiedAt": "2026-11-21T14:59:22.026+00:00",
+  "root": "open_router",
+  "title": "01_apikey",
+  "tags": []
+}
