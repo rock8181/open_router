@@ -1,0 +1,11 @@
+{
+  "path": "report/ndvia/20261205-180338467-Tensor 병렬 처리 방식의 자율 주행 차량을 위한 인식 모델 훈련.md",
+  "name": "20261205-180338467-Tensor 병렬 처리 방식의 자율 주행 차량을 위한 인식 모델 훈련.md",
+  "content": "# Tensor 병렬 처리 방식의 자율 주행 차량을 위한 인식 모델 훈련\n\n- 출처: https://developer.nvidia.com/ko-kr/blog/perception-model-training-for-autonomous-vehicles-with-tensor-parallelism/\n- 소스: NVIDIA Developer\n- 수집일: 2026-12-05T09:03:38.467Z\n- 발행일: 2024-05-13T07:00:00Z\n\n## 요약\n\n\n## 원문\n---\ntitle: \"Tensor 병렬 처리 방식의 자율 주행 차량을 위한 인식 모델 훈련\"\nsource: \"NVIDIA Developer\"\nurl: \"https://developer.nvidia.com/ko-kr/blog/perception-model-training-for-autonomous-vehicles-with-tensor-parallelism/\"\npublishedDate: \"2024-05-13T07:00:00Z\"\nthumbnail: \"https://developer-blogs.nvidia.com/ko-kr/wp-content/uploads/sites/5/2024/05/car-on-road-cityscape-1-960x540-1.png\"\nsnippet: \"\"\ntags: [\"AI\", \"LLM\", \"News\", \"GoogleNews\"]\ncollectedAt: \"2026-12-05T09:03:38.436Z\"\n---\n\n# Tensor 병렬 처리 방식의 자율 주행 차량을 위한 인식 모델 훈련\n\n**출처:** NVIDIA Developer  \n**게시일:** 2024-05-13T07:00:00Z  \n**원문:** [링크](https://developer.nvidia.com/ko-kr/blog/perception-model-training-for-autonomous-vehicles-with-tensor-parallelism/)\n\n![썸네일](https://developer-blogs.nvidia.com/ko-kr/wp-content/uploads/sites/5/2024/05/car-on-road-cityscape-1-960x540-1.png)\n\n## 요약\n\n요약 정보 없음\n\n",
+  "html": "",
+  "size": 1097,
+  "modifiedAt": "2026-12-05T09:03:38.468+00:00",
+  "root": "doc",
+  "title": "Tensor 병렬 처리 방식의 자율 주행 차량을 위한 인식 모델 훈련",
+  "tags": []
+}

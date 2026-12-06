@@ -1,0 +1,11 @@
+{
+  "path": "rea/README.md",
+  "name": "README.md",
+  "content": "# REA 분석 가이드\r\n\r\n이 폴더는 REA를 사용해 설치된 애플리케이션과 패키지의 정적 구조를 조사하는 방법을 정리한다.\r\n\r\nREA는 앱을 실행하지 않고도 ASAR, JavaScript/Electron 패키지, PE/ELF, APK, SQLite 등 다양한 로컬 산출물의 정적 Evidence를 수집할 수 있다. 필요할 때만 Electron/브라우저/프로세스 실행 관측을 사용한다.\r\n\r\n## 조사 순서\r\n\r\n1. [REA 설치와 진단](./01_설치와_진단.md)\r\n2. [대상 선택과 분석 라우팅](./02_대상_선택과_분석.md)\r\n3. [Electron과 JavaScript 분석](./03_Electron과_JavaScript.md)\r\n4. [Native와 패키지 분석](./04_Native와_패키지.md)\r\n5. [Evidence 기록과 비교](./05_Evidence와_검증.md)\r\n6. [Orca 설치본 실습 기록](./06_Orca_실습기록.md)\r\n\r\n## 핵심 원칙\r\n\r\n- 대상을 먼저 고정한다. 앱 이름만 알고 경로를 모르거나 여러 앱이 일치하면 사용자 확인 없이 임의의 앱을 선택하지 않는다.\r\n- 작은 범위부터 분석한다. 전체 소스 분석 전에 artifact inventory와 증상과 직접 연결된 진입점만 선택한다.\r\n- 실행 증거와 정적 증거를 구분한다.\r\n  - ASAR 분석은 패키지와 소스 관계를 정적으로 보여준다.\r\n  - Electron 브라우저 관측이나 process capture는 사용자 승인 범위 안에서만 실행 동작을 보여준다.\r\n- Evidence ID와 원본 digest를 보존한다.\r\n- 분석 범위와 제한을 기록한다. 누락된 파일이나 리소스 제한은 부재 증거로 해석하지 않는다.\r\n- 비밀 값은 Evidence나 문서에 복사하지 않는다.\r\n\r\n## 주요 명령\r\n\r\n```powershell\r\nrea --version\r\nrea doctor --format json\r\nrea --help\r\n```\r\n\r\n## 실제 조사 예시\r\n\r\n```powershell\r\n# Electron 실행 파일의 fuse 검사\r\nrea inspect-electron-fuses \"$env:LOCALAPPDATA\\Programs\\orca\\Orca.exe\" --format json\r\n\r\n# ASAR 패키지 인벤토리\r\nrea inspect-artifact \"$env:LOCALAPPDATA\\Programs\\orca\\resources\\app.asar\" --integrity-policy record-and-continue --format json\r\n\r\n# 메인 진입점과 preload만 선별 분석\r\nrea analyze-javascript-application \"$env:LOCALAPPDATA\\Programs\\orca\\resources\\app.asar\" `\r\n  --artifact-format asar `\r\n  --integrity-policy record-and-continue `\r\n  --source-path \"out/main/index.js\" `\r\n  --source-path \"out/preload/index.js\" `\r\n  --format json\r\n```\r\n",
+  "html": "",
+  "size": 1568,
+  "modifiedAt": "2026-11-29T02:25:18.897+00:00",
+  "root": "doc",
+  "title": "REA 분석 가이드",
+  "tags": []
+}

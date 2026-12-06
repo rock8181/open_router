@@ -1,0 +1,11 @@
+{
+  "path": "report/google-news/20261205-181516031-LLM 추론 성능 엔지니어링 모범 사례.md",
+  "name": "20261205-181516031-LLM 추론 성능 엔지니어링 모범 사례.md",
+  "content": "# LLM 추론 성능 엔지니어링: 모범 사례\n\n- 출처: https://www.databricks.com/kr/blog/llm-inference-performance-engineering-best-practices\n- 소스: Databricks\n- 수집일: 2026-12-05T09:15:16.031Z\n- 발행일: 2024-04-11T07:00:00Z\n\n## 요약\n\n\n## 원문\n---\ntitle: \"LLM 추론 성능 엔지니어링: 모범 사례\"\nsource: \"Databricks\"\nurl: \"https://www.databricks.com/kr/blog/llm-inference-performance-engineering-best-practices\"\npublishedDate: \"2024-04-11T07:00:00Z\"\nthumbnail: \"https://www.databricks.com/sites/default/files/2023-10/db-811-blog-img-og.png\"\nsnippet: \"\"\ntags: [\"AI\", \"LLM\", \"News\", \"GoogleNews\"]\ncollectedAt: \"2026-12-05T09:15:16.013Z\"\n---\n\n# LLM 추론 성능 엔지니어링: 모범 사례\n\n**출처:** Databricks  \n**게시일:** 2024-04-11T07:00:00Z  \n**원문:** [링크](https://www.databricks.com/kr/blog/llm-inference-performance-engineering-best-practices)\n\n![썸네일](https://www.databricks.com/sites/default/files/2023-10/db-811-blog-img-og.png)\n\n## 요약\n\n요약 정보 없음\n\n",
+  "html": "",
+  "size": 878,
+  "modifiedAt": "2026-12-05T09:15:16.032+00:00",
+  "root": "doc",
+  "title": "LLM 추론 성능 엔지니어링: 모범 사례",
+  "tags": []
+}

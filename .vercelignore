@@ -1,9 +1,10 @@
 # Source files (not for deployment)
-src/
+/src/
 *.md
 !public/**/*
 !doc/report/**/*
 !study/**/*
+!web_server/src/**/*
 
 # Config and tooling
 *.json

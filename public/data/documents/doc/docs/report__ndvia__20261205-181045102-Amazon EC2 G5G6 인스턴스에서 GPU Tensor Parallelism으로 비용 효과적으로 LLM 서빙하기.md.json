@@ -1,0 +1,11 @@
+{
+  "path": "report/ndvia/20261205-181045102-Amazon EC2 G5G6 인스턴스에서 GPU Tensor Parallelism으로 비용 효과적으로 LLM 서빙하기.md",
+  "name": "20261205-181045102-Amazon EC2 G5G6 인스턴스에서 GPU Tensor Parallelism으로 비용 효과적으로 LLM 서빙하기.md",
+  "content": "# Amazon EC2 G5/G6 인스턴스에서 GPU Tensor Parallelism으로 비용 효과적으로 LLM 서빙하기\n\n- 출처: https://aws.amazon.com/ko/blogs/tech/cost-effective-llm-serving-with-gpu-tensor-parallelism-on-ec2-g5-g6/\n- 소스: Amazon Web Services\n- 수집일: 2026-12-05T09:10:45.102Z\n- 발행일: 2026-05-26T07:00:00Z\n\n## 요약\n\n\n## 원문\n---\ntitle: \"Amazon EC2 G5/G6 인스턴스에서 GPU Tensor Parallelism으로 비용 효과적으로 LLM 서빙하기\"\nsource: \"Amazon Web Services\"\nurl: \"https://aws.amazon.com/ko/blogs/tech/cost-effective-llm-serving-with-gpu-tensor-parallelism-on-ec2-g5-g6/\"\npublishedDate: \"2026-05-26T07:00:00Z\"\nthumbnail: \"https://d2908q01vomqb2.cloudfront.net/2a459380709e2fe4ac2dae5733c73225ff6cfee1/2026/05/24/Picture1-18.png\"\nsnippet: \"\"\ntags: [\"AI\", \"LLM\", \"News\", \"GoogleNews\"]\ncollectedAt: \"2026-12-05T09:10:44.524Z\"\n---\n\n# Amazon EC2 G5/G6 인스턴스에서 GPU Tensor Parallelism으로 비용 효과적으로 LLM 서빙하기\n\n**출처:** Amazon Web Services  \n**게시일:** 2026-05-26T07:00:00Z  \n**원문:** [링크](https://aws.amazon.com/ko/blogs/tech/cost-effective-llm-serving-with-gpu-tensor-parallelism-on-ec2-g5-g6/)\n\n![썸네일](https://d2908q01vomqb2.cloudfront.net/2a459380709e2fe4ac2dae5733c73225ff6cfee1/2026/05/24/Picture1-18.png)\n\n## 요약\n\n요약 정보 없음\n\n",
+  "html": "",
+  "size": 1147,
+  "modifiedAt": "2026-12-05T09:10:45.104+00:00",
+  "root": "doc",
+  "title": "Amazon EC2 G5/G6 인스턴스에서 GPU Tensor Parallelism으로 비용 효과적으로 LLM 서빙하기",
+  "tags": []
+}

@@ -1,0 +1,11 @@
+{
+  "path": "report/ndvia/20261205-095115443-How Full-Stack NIM Optimizations Deliver 2.5x More Users on Nemotron 3 Ultra NVIDIA Technical Blog.md",
+  "name": "20261205-095115443-How Full-Stack NIM Optimizations Deliver 2.5x More Users on Nemotron 3 Ultra NVIDIA Technical Blog.md",
+  "content": "# How Full-Stack NIM Optimizations Deliver 2.5x More Users on Nemotron 3 Ultra | NVIDIA Technical Blog\n\n- 출처: https://developer.nvidia.com/blog/how-full-stack-nim-optimizations-deliver-2-5x-more-users-on-nemotron-3-ultra/\n- 소스: NVIDIA Developer\n- 수집일: 2026-12-05T00:51:15.443Z\n- 발행일: 2026-09-10T16:55:32+00:00\n\n## 요약\nDeploying a large language model is only the first step toward production-ready serving. Production teams also need to serve as many concurrent users as…\n\n## 원문\n원문 링크 참조\n",
+  "html": "",
+  "size": 487,
+  "modifiedAt": "2026-12-05T00:51:15.445+00:00",
+  "root": "doc",
+  "title": "How Full-Stack NIM Optimizations Deliver 2.5x More Users on Nemotron 3 Ultra | NVIDIA Technical Blog",
+  "tags": []
+}

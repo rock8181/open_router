@@ -197,6 +197,10 @@ async function fetchJson(url) {
   return res.json();
 }
 
+function safeFileName(path) {
+  return path.replace(/\//g, '__');
+}
+
 function calculateProgress(items) {
   const total = items.length;
   let done = 0;
@@ -454,7 +458,7 @@ async function loadDocuments(root, dir, tag) {
   docCountNum.textContent = '…';
 
   try {
-    const data = await fetchJson(`/api/documents?root=${encodeURIComponent(root)}&dir=${encodeURIComponent(dir)}`);
+    const data = await fetchJson(`/data/documents/${root}/index.json`);
     items = data.items || [];
     renderDocuments();
     renderTags();
@@ -513,9 +517,7 @@ async function openDocument(root, file) {
   history.pushState({ root, file }, '', `?root=${encodeURIComponent(root)}&file=${encodeURIComponent(file)}`);
 
   try {
-    const data = await fetchJson(
-      `/api/view?root=${encodeURIComponent(root)}&file=${encodeURIComponent(file)}`
-    );
+    const data = await fetchJson(`/data/documents/${root}/docs/${safeFileName(file)}.json`);
 
     const status = getStatus(key);
     readerTitle.textContent = data.name;
@@ -722,9 +724,7 @@ memoTextarea?.addEventListener('input', () => {
 async function copyDocument() {
   if (!currentFile) return;
   try {
-    const data = await fetchJson(
-      `/api/view?root=${encodeURIComponent(currentFile.root)}&file=${encodeURIComponent(currentFile.file)}`
-    );
+    const data = await fetchJson(`/data/documents/${currentFile.root}/docs/${safeFileName(currentFile.file)}.json`);
     if (navigator.clipboard) {
       await navigator.clipboard.writeText(data.content);
     } else {
@@ -783,9 +783,7 @@ function setupCodeCopy() {
 
 function copyDocument() {
   if (!currentFile) return;
-  fetchJson(
-    `/api/view?root=${encodeURIComponent(currentFile.root)}&file=${encodeURIComponent(currentFile.file)}`
-  ).then(data => {
+  fetchJson(`/data/documents/${currentFile.root}/docs/${safeFileName(currentFile.file)}.json`).then(data => {
     if (navigator.clipboard) {
       return navigator.clipboard.writeText(data.content);
     }
@@ -895,17 +893,13 @@ searchInput?.addEventListener('input', () => {
       loadDocuments(currentRoot, currentDir, tagFilter);
       return;
     }
-    fetchJson(`/api/search?q=${encodeURIComponent(query)}&root=${encodeURIComponent(currentRoot)}`)
-      .then(data => {
-        items = data.results || [];
-        renderDocuments();
-      })
-      .catch(e => {
-        console.error('[workspace] 검색 실패', e);
-        showToast('검색에 실패했습니다. 다시 시도해 주세요.', 'error');
-        items = [];
-        renderDocuments();
-      });
+    const q = query.toLocaleLowerCase('ko');
+    items = items.filter(item => {
+      const title = (item.title || '').toLocaleLowerCase('ko');
+      const content = (item.content || '').toLocaleLowerCase('ko');
+      return title.includes(q) || content.includes(q);
+    });
+    renderDocuments();
   }, 300);
 });
 

@@ -1,0 +1,44 @@
+/* OpenRouter Document Viewer — API: document list (Supabase REST API) */
+function buildItems(data = []) {
+  return data.map(d => ({
+    name: (d.path || '').split('/').pop(),
+    type: 'file',
+    path: d.path || '',
+    root: d.root || '',
+    size: (d.content || '').length,
+    modifiedAt: d.updated_at || d.created_at || '',
+    extension: '.md',
+    title: d.title || '',
+    tags: Array.isArray(d.tags) ? d.tags : []
+  }));
+}
+
+module.exports = async (req, res) => {
+  try {
+    res.setHeader('Content-Type', 'application/json');
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    const { root, dir = '' } = req.query || {};
+    const url = process.env.SUPABASE_URL;
+    const key = process.env.SUPABASE_API_SECRET_KEY || process.env.SUPABASE_ANON_KEY;
+    if (!url || !key) {
+      return res.end(JSON.stringify({ root, dir, items: [], total: 0, error: 'supabase_not_configured' }));
+    }
+    const apiUrl = `${url}/rest/v1/documents?select=root,path,title,tags,content,created_at,updated_at&root=eq.${encodeURIComponent(root)}&order=updated_at.desc`;
+    const response = await fetch(apiUrl, {
+      headers: {
+        apikey: key,
+        Authorization: `Bearer ${key}`,
+        Accept: 'application/json'
+      }
+    });
+    if (!response.ok) {
+      return res.status(response.status).end(JSON.stringify({ error: { code: 'db_error', message: response.statusText } }));
+    }
+    const data = await response.json();
+    const items = buildItems(data || []);
+    res.end(JSON.stringify({ root, dir, items, total: items.length }));
+  } catch (e) {
+    res.statusCode = 500;
+    res.end(JSON.stringify({ error: { code: 'internal_error', message: e.message } }));
+  }
+};

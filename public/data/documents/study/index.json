@@ -1,0 +1,267 @@
+{
+  "root": "study",
+  "items": [
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "root": "study",
+      "size": 2923,
+      "modifiedAt": "2026-12-05T17:53:08.592+00:00",
+      "extension": ".md",
+      "title": "학습 자료 목차 (study/)",
+      "tags": [
+        "학습",
+        "목차",
+        "전체"
+      ]
+    },
+    {
+      "name": "13_실제_화면_검증_원칙과_디버깅_사례.md",
+      "path": "13_실제_화면_검증_원칙과_디버깅_사례.md",
+      "root": "study",
+      "size": 3857,
+      "modifiedAt": "2026-12-05T17:46:16.576+00:00",
+      "extension": ".md",
+      "title": "13. 실제 화면 검증 원칙과 디버깅 사례",
+      "tags": []
+    },
+    {
+      "name": "06_체크리스트와_교훈.md",
+      "path": "app-build-deploy/06_체크리스트와_교훈.md",
+      "root": "study",
+      "size": 2719,
+      "modifiedAt": "2026-12-05T17:21:15.22+00:00",
+      "extension": ".md",
+      "title": "06. 체크리스트와 교훈 — 다음 프로젝트용",
+      "tags": []
+    },
+    {
+      "name": "05_ego-browser_자동화.md",
+      "path": "app-build-deploy/05_ego-browser_자동화.md",
+      "root": "study",
+      "size": 3615,
+      "modifiedAt": "2026-12-05T17:20:47.482+00:00",
+      "extension": ".md",
+      "title": "05. ego-browser 브라우저 자동화",
+      "tags": []
+    },
+    {
+      "name": "04_CI_디버깅_타임라인.md",
+      "path": "app-build-deploy/04_CI_디버깅_타임라인.md",
+      "root": "study",
+      "size": 4483,
+      "modifiedAt": "2026-12-05T17:20:23.558+00:00",
+      "extension": ".md",
+      "title": "04. GitHub Actions CI 디버깅 타임라인 — 7회 실패와 성공",
+      "tags": []
+    },
+    {
+      "name": "03_Tauri2_안드로이드.md",
+      "path": "app-build-deploy/03_Tauri2_안드로이드.md",
+      "root": "study",
+      "size": 4402,
+      "modifiedAt": "2026-12-05T17:19:50.749+00:00",
+      "extension": ".md",
+      "title": "03. Tauri 2 + Rust 안드로이드 앱 구조",
+      "tags": []
+    },
+    {
+      "name": "02_배포와_CI_인프라.md",
+      "path": "app-build-deploy/02_배포와_CI_인프라.md",
+      "root": "study",
+      "size": 3647,
+      "modifiedAt": "2026-12-05T17:19:22.612+00:00",
+      "extension": ".md",
+      "title": "02. 배포와 CI 인프라 — Vercel 설정과 GitHub Actions",
+      "tags": []
+    },
+    {
+      "name": "01_웹앱_전면개편.md",
+      "path": "app-build-deploy/01_웹앱_전면개편.md",
+      "root": "study",
+      "size": 4006,
+      "modifiedAt": "2026-12-05T17:18:54.475+00:00",
+      "extension": ".md",
+      "title": "01. 웹앱 전면개편 — 구조 분석부터 14개 기능 재구축까지",
+      "tags": []
+    },
+    {
+      "name": "index.md",
+      "path": "app-build-deploy/index.md",
+      "root": "study",
+      "size": 1816,
+      "modifiedAt": "2026-12-05T17:17:50.298+00:00",
+      "extension": ".md",
+      "title": "앱 빌드·배포 실전 기록 (app-build-deploy/)",
+      "tags": []
+    },
+    {
+      "name": "12_전체_아키텍처_요약.md",
+      "path": "12_전체_아키텍처_요약.md",
+      "root": "study",
+      "size": 5085,
+      "modifiedAt": "2026-12-05T17:17:34.63+00:00",
+      "extension": ".md",
+      "title": "12. 전체 아키텍처 및 연동 요약",
+      "tags": []
+    },
+    {
+      "name": "11_vercel_배포_환경변수_가이드.md",
+      "path": "11_vercel_배포_환경변수_가이드.md",
+      "root": "study",
+      "size": 3498,
+      "modifiedAt": "2026-12-05T17:17:15.95+00:00",
+      "extension": ".md",
+      "title": "11. Vercel 배포 + 환경변수 가이드",
+      "tags": []
+    },
+    {
+      "name": "10_supabase_데이터베이스_RLS_가이드.md",
+      "path": "10_supabase_데이터베이스_RLS_가이드.md",
+      "root": "study",
+      "size": 4178,
+      "modifiedAt": "2026-12-05T17:17:03.498+00:00",
+      "extension": ".md",
+      "title": "10. Supabase 데이터베이스 + RLS 가이드",
+      "tags": []
+    },
+    {
+      "name": "09_supabase_인증_가이드.md",
+      "path": "09_supabase_인증_가이드.md",
+      "root": "study",
+      "size": 2873,
+      "modifiedAt": "2026-12-05T17:15:32.694+00:00",
+      "extension": ".md",
+      "title": "09. Supabase 인증(로그인) 가이드",
+      "tags": []
+    },
+    {
+      "name": "01_설계.md",
+      "path": "serpapi-news-integration/01_설계.md",
+      "root": "study",
+      "size": 5975,
+      "modifiedAt": "2026-12-05T09:20:06.481+00:00",
+      "extension": ".md",
+      "title": "SerpApi Google News API 연동 설계 문서",
+      "tags": []
+    },
+    {
+      "name": "21st-mcp.md",
+      "path": "mcp/21st-mcp.md",
+      "root": "study",
+      "size": 9443,
+      "modifiedAt": "2026-11-29T17:20:56.101+00:00",
+      "extension": ".md",
+      "title": "21st.dev MCP — 분석 및 실습 가이드",
+      "tags": [
+        "MCP",
+        "서버",
+        "컴포넌트"
+      ]
+    },
+    {
+      "name": "connect_other_agents.md",
+      "path": "automation/connect_other_agents.md",
+      "root": "study",
+      "size": 3239,
+      "modifiedAt": "2026-11-29T17:20:54.435+00:00",
+      "extension": ".md",
+      "title": "Connect Other Coding Agents 분석 및 가이드",
+      "tags": [
+        "자동화",
+        "에이전트",
+        "연동"
+      ]
+    },
+    {
+      "name": "orca-bot.md",
+      "path": "automation/orca-bot.md",
+      "root": "study",
+      "size": 15386,
+      "modifiedAt": "2026-11-29T17:20:53.505+00:00",
+      "extension": ".md",
+      "title": "Orca Bot — 분석 및 실습 가이드",
+      "tags": [
+        "자동화",
+        "Orca",
+        "에이전트",
+        "Slack"
+      ]
+    },
+    {
+      "name": "overview.md",
+      "path": "analysis/overview.md",
+      "root": "study",
+      "size": 3305,
+      "modifiedAt": "2026-11-29T17:20:52.841+00:00",
+      "extension": ".md",
+      "title": "OpenRouter 서비스 순위 분석 (이미지 기반)",
+      "tags": [
+        "분석",
+        "OpenRouter",
+        "순위"
+      ]
+    },
+    {
+      "name": "freellmapi.md",
+      "path": "ai-models/freellmapi.md",
+      "root": "study",
+      "size": 10843,
+      "modifiedAt": "2026-11-29T17:20:52.264+00:00",
+      "extension": ".md",
+      "title": "FreeLLAMAPI (freellmapi.co) — 분석 및 실습 가이드",
+      "tags": [
+        "AI",
+        "모델",
+        "LLM",
+        "API",
+        "무료"
+      ]
+    },
+    {
+      "name": "elephant-goldfish.md",
+      "path": "ai-models/elephant-goldfish.md",
+      "root": "study",
+      "size": 12191,
+      "modifiedAt": "2026-11-29T17:20:51.516+00:00",
+      "extension": ".md",
+      "title": "Elephant-Goldfish Model (egm.dev) — 분석 및 실습 가이드",
+      "tags": [
+        "AI",
+        "모델",
+        "EGM",
+        "설계"
+      ]
+    },
+    {
+      "name": "claude-mem.md",
+      "path": "ai-claude/claude-mem.md",
+      "root": "study",
+      "size": 8782,
+      "modifiedAt": "2026-11-29T17:20:50.823+00:00",
+      "extension": ".md",
+      "title": "Claude-Mem (cmem.ai) — 분석 및 실습 가이드",
+      "tags": [
+        "AI",
+        "Claude",
+        "메모리"
+      ]
+    },
+    {
+      "name": "claude-code-setup.md",
+      "path": "ai-claude/claude-code-setup.md",
+      "root": "study",
+      "size": 10159,
+      "modifiedAt": "2026-11-29T17:20:49.701+00:00",
+      "extension": ".md",
+      "title": "Claude Code Setup — 분석 및 실습 가이드",
+      "tags": [
+        "AI",
+        "Claude",
+        "설정",
+        "MCP"
+      ]
+    }
+  ],
+  "total": 22
+}

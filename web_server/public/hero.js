@@ -19,11 +19,11 @@
     target.style.transition = 'opacity 0.3s ease';
 
     return Promise.all([
-      fetch('/api/documents?root=study&dir=').then(function (response) {
+      fetch('/data/documents/study/index.json').then(function (response) {
         if (!response.ok) throw new Error('study documents unavailable');
         return response.json();
       }),
-      fetch('/api/documents?root=open_router&dir=').then(function (response) {
+      fetch('/data/documents/open_router/index.json').then(function (response) {
         if (!response.ok) throw new Error('open_router documents unavailable');
         return response.json();
       })

@@ -1,0 +1,11 @@
+{
+  "path": "report/ndvia/20261205-095115442-Benchmarking LLM Inference at Scale with AIPerf NVIDIA Technical Blog.md",
+  "name": "20261205-095115442-Benchmarking LLM Inference at Scale with AIPerf NVIDIA Technical Blog.md",
+  "content": "# Benchmarking LLM Inference at Scale with AIPerf | NVIDIA Technical Blog\n\n- 출처: https://developer.nvidia.com/blog/benchmarking-llm-inference-at-scale-with-aiperf/\n- 소스: NVIDIA Developer\n- 수집일: 2026-12-05T00:51:15.442Z\n- 발행일: 2026-09-18T19:04:41+00:00\n\n## 요약\nYou&rsquo;re deploying a model on a system. It starts up, prompts are getting responses. Now the hard question: Is this fast? Your instincts might lead you to send…\n\n## 원문\n원문 링크 참조\n",
+  "html": "",
+  "size": 440,
+  "modifiedAt": "2026-12-05T00:51:15.443+00:00",
+  "root": "doc",
+  "title": "Benchmarking LLM Inference at Scale with AIPerf | NVIDIA Technical Blog",
+  "tags": []
+}

@@ -1,0 +1,11 @@
+{
+  "path": "report/ndvia/20261205-180618166-NCCL Inspector로 AI 워크로드의 통신 성능 가시성 향상하기.md",
+  "name": "20261205-180618166-NCCL Inspector로 AI 워크로드의 통신 성능 가시성 향상하기.md",
+  "content": "# NCCL Inspector로 AI 워크로드의 통신 성능 가시성 향상하기\n\n- 출처: https://developer.nvidia.com/ko-kr/blog/enhancing-communication-observability-of-ai-workloads-with-nccl-inspector/\n- 소스: NVIDIA Developer\n- 수집일: 2026-12-05T09:06:18.166Z\n- 발행일: 2025-12-10T08:00:00Z\n\n## 요약\n\n\n## 원문\n---\ntitle: \"NCCL Inspector로 AI 워크로드의 통신 성능 가시성 향상하기\"\nsource: \"NVIDIA Developer\"\nurl: \"https://developer.nvidia.com/ko-kr/blog/enhancing-communication-observability-of-ai-workloads-with-nccl-inspector/\"\npublishedDate: \"2025-12-10T08:00:00Z\"\nthumbnail: \"https://developer-blogs.nvidia.com/ko-kr/wp-content/uploads/sites/5/2025/12/computing-performance-analysis-1024x576-png-660x370.webp\"\nsnippet: \"\"\ntags: [\"AI\", \"LLM\", \"News\", \"GoogleNews\"]\ncollectedAt: \"2026-12-05T09:06:18.144Z\"\n---\n\n# NCCL Inspector로 AI 워크로드의 통신 성능 가시성 향상하기\n\n**출처:** NVIDIA Developer  \n**게시일:** 2025-12-10T08:00:00Z  \n**원문:** [링크](https://developer.nvidia.com/ko-kr/blog/enhancing-communication-observability-of-ai-workloads-with-nccl-inspector/)\n\n![썸네일](https://developer-blogs.nvidia.com/ko-kr/wp-content/uploads/sites/5/2025/12/computing-performance-analysis-1024x576-png-660x370.webp)\n\n## 요약\n\n요약 정보 없음\n\n",
+  "html": "",
+  "size": 1138,
+  "modifiedAt": "2026-12-05T09:06:18.168+00:00",
+  "root": "doc",
+  "title": "NCCL Inspector로 AI 워크로드의 통신 성능 가시성 향상하기",
+  "tags": []
+}

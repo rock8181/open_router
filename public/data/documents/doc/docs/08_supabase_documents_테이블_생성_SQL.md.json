@@ -1,0 +1,11 @@
+{
+  "path": "08_supabase_documents_테이블_생성_SQL.md",
+  "name": "08_supabase_documents_테이블_생성_SQL.md",
+  "content": "-- Supabase SQL Editor에서 실행: https://supabase.com/dashboard/project/gevxrauppwzowskzhxct/sql/new\ncreate table if not exists public.documents (\n  id uuid primary key default gen_random_uuid(),\n  root text not null,\n  path text not null,\n  title text,\n  content text,\n  html text,\n  tags text[] default '{}',\n  created_at timestamptz not null default now(),\n  updated_at timestamptz not null default now(),\n  unique (root, path)\n);\n\nalter table public.documents enable row level security;\n\ndo $$\nbegin\n  if not exists (select 1 from pg_policies where schemaname='public' and tablename='documents' and policyname='documents_select_auth') then\n    execute 'create policy documents_select_auth on public.documents for select to authenticated using (true)';\n  end if;\nend\n$$;\n\ncreate index if not exists documents_root_path_idx on public.documents(root, path);\ncreate index if not exists documents_tags_idx on public.documents using gin(tags);\n\n-- 확인\nselect count(*) as table_exists from information_schema.tables where table_schema='public' and table_name='documents';",
+  "html": "",
+  "size": 1063,
+  "modifiedAt": "2026-12-05T16:39:10+00:00",
+  "root": "doc",
+  "title": "08_supabase_documents_테이블_생성_SQL",
+  "tags": []
+}

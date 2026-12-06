@@ -23,8 +23,5 @@
   },
   "devDependencies": {
     "eslint": "^8.57.0"
-  },
-  "engines": {
-    "node": "26.x"
   }
 }

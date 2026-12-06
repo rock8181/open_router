@@ -1,0 +1,11 @@
+{
+  "path": "todo/51_youtube.md",
+  "name": "51_youtube.md",
+  "content": "# 유튜브 학습 인덱스\n\n> 2026-12-06 심층 분석 + 실제 실행 완료. 상세 문서는 `doc/todo/youtube/`, 실습 코드는 `practice/`, 원문 스크립트는 `youtube-transcript/`에 있다.\n\n## 영상 1 — 코드만으로 애니메이션 만들기\n- URL: https://youtu.be/lDm6ht0njf8 · 채널: 소스놀이터\n- 심층 분석: `doc/todo/youtube/youtube_study_01_claude_animation.md`\n- 실습 코드: `practice/claude-animation/moon-fishing-cat.html` (Canvas 절차 그래픽 + Web Audio 합성 + MediaRecorder WebM 수출, 에셋 0개)\n- 검증: ego-browser 10/10 PASS + 스크린샷 (`practice/shots/animation.png`)\n\n## 영상 2 — 클로드 앱 (유료앱 대체)\n- URL: https://youtu.be/q2yPMCrKT1M · 채널: 그린코끼리 AI\n- 심층 분석: `doc/todo/youtube/youtube_study_02_claude_demo.md`\n- 실습 코드:\n  - `practice/claude-apps/pdf-merge.html` — 광고 없는 PDF 합치기·나누기 (pdf-lib, SRI 적용)\n  - `practice/claude-apps/todo-memo.html` — 항상 위에 떠 있는 할 일 메모 (Document PiP + Notification API)\n- 검증: ego-browser PASS (PiP API 사용 가능, localStorage 영속화 확인)\n\n## 영상 3 — 모던 웹 가이던스 스킬 (구글 크롬 팀)\n- URL: https://youtube.com/shorts/HR5eKguH5fk · 채널: 빌더 조쉬\n- 심층 분석: `doc/todo/youtube/youtube_study_03_ai_education.md`\n- **스킬 실제 설치 완료**: `.agents/skills/modern-web-guidance/` (GoogleChrome/modern-web-guidance, 별 23.4k, 가이드 209개)\n- **실제 검사 실행**: `legacy-scan` → hero/index/login에서 SRI 누락 + div progressbar 발견 → 전부 수정 → 재검사 0건\n- 실습: `npx modern-web-guidance@latest list|search|retrieve|legacy-scan`\n\n## 실행 서버\n```bash\nnode web_server/src/server.js   # 메인 사이트 http://localhost:3000\nnode practice/serve.mjs         # 실습 데모 http://localhost:3010\n```\n",
+  "html": "",
+  "size": 1420,
+  "modifiedAt": "2026-12-06T05:13:53.717+00:00",
+  "root": "doc",
+  "title": "유튜브 학습 인덱스",
+  "tags": []
+}
