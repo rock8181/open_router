@@ -355,7 +355,7 @@ kbd {
 }
 .doc-card:hover { border-color: var(--border-strong); }
 .doc-card-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
-.doc-tag { padding: 2px 7px; border: 0; border-radius: 3px; background: var(--selected); color: var(--ink-soft); font-size: 11px; }
+.doc-tag { padding: 2px 7px; border: 0; border-radius: 3px; background: var(--selected); color: var(--ink-soft); font-size: 12px; }
 .doc-date { margin-left: auto; color: var(--muted); font-size: 11px; }
 .doc-title { margin: 0 0 6px; font-size: 15px; font-weight: 600; line-height: 1.45; letter-spacing: -0.01em; }
 .doc-summary { margin: 0 0 16px; color: var(--muted); font-size: 13px; line-height: 1.6; }
@@ -500,7 +500,7 @@ kbd {
   font-size: 12px;
 }
 .toc-copy:hover { background: var(--hover); }
-.toc-footer p { margin: 9px 0 0; color: var(--muted); font-size: 11px; }
+.toc-footer p { margin: 9px 0 0; color: var(--muted); font-size: 12px; }
 .reader-content {
   min-width: 0;
   min-height: 0;
@@ -584,7 +584,7 @@ kbd {
   line-height: 1.65;
 }
 .memo-textarea:focus { border-color: var(--accent); }
-.memo-help { margin: 7px 0 0; color: var(--muted); font-size: 11px; }
+.memo-help { margin: 7px 0 0; color: var(--muted); font-size: 12px; }
 .memo-actions { display: flex; gap: 8px; margin-top: 12px; }
 .memo-save, .memo-clear { flex: 1; min-height: 34px; padding: 6px 8px; border-radius: 4px; font-size: 12.5px; }
 .memo-save { border: 0; background: var(--accent-strong); color: var(--bg); font-weight: 600; }
