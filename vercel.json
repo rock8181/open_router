@@ -4,7 +4,7 @@
   "functions": {
     "web_server/src/server.js": {
       "runtime": "nodejs26.x",
-      "includeFiles": ["study/**", "open_router/**"]
+      "includeFiles": "study/**"
     }
   },
   "routes": [
