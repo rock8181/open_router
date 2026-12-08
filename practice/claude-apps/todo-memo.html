@@ -32,17 +32,17 @@
     border: 1px solid #d8d2a8; background: #fbf7dd; cursor: pointer;
   }
   .head button[aria-pressed="true"] { background: #ffd166; border-color: #e0b84f; }
-  .row { display: flex; gap: 8px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
   .row input[type="text"] {
-    flex: 1; font: inherit; font-size: 14px; padding: 9px 11px;
+    flex: 1 1 140px; min-width: 0; font: inherit; font-size: 14px; padding: 9px 11px;
     border: 1px solid #d8d2a8; border-radius: 8px; background: #fff;
   }
   .row input[type="time"] {
-    font: inherit; font-size: 13px; padding: 6px 8px;
+    flex: 0 1 auto; min-width: 0; font: inherit; font-size: 13px; padding: 6px 8px;
     border: 1px solid #d8d2a8; border-radius: 8px; background: #fff;
   }
   .row button {
-    font: inherit; font-size: 14px; padding: 8px 14px; border: none; border-radius: 8px;
+    flex: 0 0 auto; font: inherit; font-size: 14px; padding: 8px 14px; border: none; border-radius: 8px;
     background: #2f6f4f; color: #fff; cursor: pointer;
   }
   ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; }
@@ -64,6 +64,10 @@
 </style>
 </head>
 <body>
+<nav class="practice-home-nav" aria-label="사이트 내비게이션" style="position:fixed;top:8px;left:8px;z-index:2147483000;display:flex;gap:6px;font:12px/1.4 system-ui,sans-serif">
+<a href="/practice/" style="padding:6px 10px;border-radius:999px;background:rgba(15,23,42,.72);color:#fff;text-decoration:none;backdrop-filter:blur(6px)">← 실습 목록</a>
+<a href="/" style="padding:6px 10px;border-radius:999px;background:rgba(15,23,42,.72);color:#fff;text-decoration:none;backdrop-filter:blur(6px)">홈</a>
+</nav>
 <main class="memo" id="memoRoot">
   <div class="head">
     <h1>🗒️ 오늘 할 일</h1>

@@ -30,6 +30,8 @@
 | 12 | [전체 아키텍처 요약](./study/12_전체_아키텍처_요약.md): Supabase+Vercel 전체 아키텍처, 데이터 흐름, 보안 설계, 검증 결과 | 2026-12-05 | 문서 분석 + 직접 구현·배포 | 완료 | [바로가기](./study/12_전체_아키텍처_요약.md) |
 | 13 | [실제 화면 검증 원칙과 디버깅 사례](./study/13_실제_화면_검증_원칙과_디버깅_사례.md): API 정상과 화면 렌더링의 차이, 연쇄 4중 버그 추적기록 | 2026-12-05 | 브라우저 실제 화면 검증 + 디버깅 | 완료 | [바로가기](./study/13_실제_화면_검증_원칙과_디버깅_사례.md) |
 | 13 | [앱 빌드·배포 실전 기록](./study/app-build-deploy/index.md): 웹앱 전면개편 → Vercel 배포 → Tauri 2(Rust) 안드로이드 APK → CI 디버깅 7회 → ego-browser 자동화 (6편) | 2026-12-05(추가) | 실전 리팩터링 + CI 디버깅 | 완료 (APK 빌드 성공) | [바로가기](./study/app-build-deploy/index.md) |
+| 14 | [모바일 웹 디버깅 노트](./study/mobile-web-2026-12-08/index.md): 반응형 레이아웃, 내비게이션·히스토리, 뷰어 렌더링, ego-browser 자동화, 배포 불일치 (5편) | 2026-12-08 | 모바일 전수 감사 + 실브라우저 검증 | 완료 | [바로가기](./study/mobile-web-2026-12-08/index.md) |
+| 15 | [AI 트렌드 서버 구축 노트](./study/ai-trends-server-2026-12-09/index.md): superpowers 워크플로우, 수집 파이프라인, 저장소 동시성, 보안, PWA, 테스트, ego-browser, 디버깅, 스프린트 현황 (9편) | 2026-12-09 | 직접 구현 + 실브라우저 검증 | 진행 중 (약 20/30 스프린트) | [바로가기](./study/ai-trends-server-2026-12-09/index.md) |
 
 > 학습일은 현재까지의 git 추가일 기준이며, 실제 공부한 날짜로 수정해 주세요.
 
@@ -43,6 +45,16 @@
 | # | 프로젝트 | 학습일 | 방법 | 상태 | 링크 |
 |---|----------|--------|------|------|------|
 | 01 | [21st-mcp 실습 프로젝트 (Next.js)](./practice/21st-mcp/): 로그인 폼 컴포넌트 등 | 2026-11-29(추가) | 코드 실행/실습 | 진행 | [바로가기](./practice/21st-mcp/) |
+| 02 | [ai-game-16](./practice/ai-game-16/): AI 게임 16편 분석 기반 카피바라 배달 미니 게임 (Canvas 2D, Web Audio, 외부 에셋 0개) | 2026-12-08 | 코드 실행/실습 | 완료 | [바로가기](./practice/ai-game-16/) |
+| 03 | [trend-survivor](./practice/trend-survivor/): 좀비 서바이버 — 뱀서라이크 생존 게임 | 2026-12-08 | 코드 실행/실습 | 완료 | [바로가기](./practice/trend-survivor/) |
+| 04 | [trend-runner](./practice/trend-runner/): 하늘빛 러너 — 엔들리스 러너 | 2026-12-08 | 코드 실행/실습 | 완료 | [바로가기](./practice/trend-runner/) |
+| 05 | [trend-memory](./practice/trend-memory/): 컬러 다이얼 — 색·소리 기억 리듬 게임 | 2026-12-08 | 코드 실행/실습 | 완료 | [바로가기](./practice/trend-memory/) |
+| 06 | [fun-breaker](./practice/fun-breaker/): 네온 브레이커 — 벽돌깨기 + 파워업 | 2026-12-08 | 코드 실행/실습 | 완료 | [바로가기](./practice/fun-breaker/) |
+| 07 | [fun-shooter](./practice/fun-shooter/): 별의 수호자 — 종스크롤 슈팅 | 2026-12-08 | 코드 실행/실습 | 완료 | [바로가기](./practice/fun-shooter/) |
+| 08 | [fun-snake](./practice/fun-snake/): 네온 스네이크 | 2026-12-08 | 코드 실행/실습 | 완료 | [바로가기](./practice/fun-snake/) |
+| 09 | [fun-2048](./practice/fun-2048/): 2048 합치기 퍼즐 | 2026-12-08 | 코드 실행/실습 | 완료 | [바로가기](./practice/fun-2048/) |
+| 10 | [fun-flappy](./practice/fun-flappy/): 캐피 플랩 — 원버튼 플래피 | 2026-12-08 | 코드 실행/실습 | 완료 | [바로가기](./practice/fun-flappy/) |
+| 11 | [threejs-cinematic](./practice/threejs-cinematic/): Three.js 시네마틱 3편 | 2026-12-08 | 코드 실행/실습 | 완료 | [바로가기](./practice/threejs-cinematic/) |
 
 > `practice/` 폴더에는 실행 코드만 두고, 분석 문서와 빌드 캐시(`.next/`)·의존성(`node_modules/`)은 제외합니다. 자세한 내용은 [`practice/index.md`](./practice/index.md)를 참조하세요.
 
@@ -55,6 +67,7 @@
 | 개발 가이드 | [`./doc/index.md`](./doc/index.md) | 프로젝트 개발 및 사용 가이드 |
 | OpenRouter | [`./open_router/`](./open_router/) | OpenRouter API 키, AI Studio 키 가이드 |
 | 웹 서버 프로젝트 | [`./web_server/`](./web_server/) | 웹 서버 아키텍처·프론트엔드·백엔드 문서 |
+| AI 트렌드 서버 (5001) | [`./ai-trends-server/`](./ai-trends-server/) | AI 기술 주기 수집·조회 서버 (Express, PWA, 테스트 포함) |
 | 타임랩스 프로젝트 | [`./timelaps/`](./timelaps/) | 도시 타임랩스 렌더링 프로젝트 |
 | 기타 도구 | [`./api/`](./api/), [`./tool/`](./tool/), [`./youtube-transcript/`](./youtube-transcript/) | API, 도구, 유튜브 트랜스크립트 |
 

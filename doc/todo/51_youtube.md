@@ -47,6 +47,12 @@
 - 실습 코드: `practice/github-top10/index.html` — TOP10 카드 뷰 + ECC 자가 개선 사이클(계획→테스트→자가 검토→재사용) + 스킬 체이닝 + 보너스 3개(VoiceStudio·autoresearch·HyperFrames)
 - 검증: 브라우저 직접 동작 확인 (포트 3000 서빙)
 
+## 영상 8 — AI로 게임 잘 만드는 16편 (모델·도구·제작법)
+- URL: https://youtu.be/MN6H94vIF4c · 채널: 아일의 워크룸 | Asle's Workroom
+- 심층 분석: `doc/todo/youtube/youtube_study_08_ai_games.md`
+- 실습 코드: `practice/ai-game-16/index.html` — 카피바라 배달 탑다운 미니 게임 (Canvas 2D, Web Audio 합성음, localStorage 최고점수, 외부 에셋 0개)
+- 검증: 포트 3000 서빙 확인 + DOM/Canvas 스텁 스모크 테스트(시작·키 입력·300프레임 무오류)
+
 ## 실행 서버 (단일 포트 통합 — 2026-12-06)
 ```bash
 node web_server/src/server.js   # 전부 http://localhost:3000 에서 서빙
@@ -56,9 +62,9 @@ node web_server/src/server.js   # 전부 http://localhost:3000 에서 서빙
 | `/` | hero (랜딩) — 메뉴에 전체 진입점 통합 |
 | `/ndvia` | NVIDIA LLM 리포트 |
 | `/index.html?root=study` | 문서 뷰어 |
-| `/practice/` | 유튜브 실습 데모 7종 (애니메이션·PDF·할일메모·오르카 봇·Gortex·Antigravity·GitHub TOP10) |
+| `/practice/` | 유튜브 실습 데모 8종 (애니메이션·PDF·할일메모·오르카 봇·Gortex·Antigravity·GitHub TOP10·카피바라 배달) |
 
 ## 병렬 워크 ECC 스킬 적용 현황
 - ECC (영상 7, 2위 별 31만6,000개): 계획·테스트·자가 검토·재사용 사이클을 모든 분석·구현 작업에 적용
 - 스킬 체이닝: 수집 → 분석 → 작성 → 검수 단계를 레고 블록처럼 연결
-- 웹서버 메뉴 연동: `/practice/` 인덱스에 7개 실습 데모 전체 등록 완료
+- 웹서버 메뉴 연동: `/practice/` 인덱스에 8개 실습 데모 전체 등록 완료

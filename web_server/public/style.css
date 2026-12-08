@@ -492,9 +492,13 @@ a.doc-card {
 .reader-body { display: grid; grid-template-columns: 216px minmax(0, 1fr) 288px; flex: 1; min-height: 0; overflow: hidden; }
 .reader-toc, .reader-assistant { min-height: 0; overflow-y: auto; background: var(--surface); }
 .reader-toc { display: flex; flex-direction: column; padding: 24px 14px 20px; border-right: 1px solid var(--border); }
-.toc-heading { margin-bottom: 14px; }
+.toc-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+.toc-toggle { display: none; align-items: center; min-height: 32px; padding: 4px 10px; border: 1px solid var(--border); border-radius: 999px; background: transparent; color: var(--ink-soft); font-size: 12px; cursor: pointer; }
+.toc-toggle:hover { background: var(--hover); }
+.toc-list[hidden] { display: none; }
 .toc-title { margin: 0; font-size: 14px; font-weight: 600; }
 .toc-list { display: flex; flex-direction: column; gap: 1px; margin: 0; padding: 0; list-style: none; }
+.toc-empty { padding: 10px 8px; color: var(--muted); font-size: 12px; line-height: 1.5; }
 .toc-item { padding: 0; border-left: 2px solid transparent; border-radius: 0 4px 4px 0; }
 .toc-item:hover { background: var(--hover); }
 .toc-item.active { border-left-color: var(--accent); background: var(--hover); }
@@ -645,7 +649,7 @@ a.doc-card {
   background: rgba(15, 15, 15, 0.5);
   opacity: 0;
   visibility: hidden;
-  transition: opacity 160ms ease, visibility 160ms ease;
+  transition: opacity 160ms ease;
 }
 .modal-overlay[aria-hidden="false"] { opacity: 1; visibility: visible; }
 .modal-panel { width: min(520px, 100%); padding: 24px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); box-shadow: var(--shadow); }
@@ -699,6 +703,7 @@ a.doc-card {
   .navigation-section, .progress-section { border-bottom: 0; }
   .sidebar-footer { display: none; }
   .main { overflow: visible; }
+  body[data-mode="reader"] .sidebar { display: none; }
   .docs-view { padding-top: 26px; }
   .reader-view { height: auto; }
   
@@ -708,6 +713,8 @@ a.doc-card {
   .sidebar-section-toggle[aria-expanded="false"] + .tag-list,
   .sidebar-section-toggle[aria-expanded="false"] + .recent-list { max-height: 0; padding-top: 0; padding-bottom: 0; }
 }
+
+@media (max-width: 768px) {
   .reader-body { display: block; overflow: visible; }
   .reader-toc, .reader-assistant { overflow: visible; }
   .reader-toc { border-right: 0; border-bottom: 1px solid var(--border); }
@@ -719,6 +726,14 @@ a.doc-card {
 
 @media (max-width: 680px) {
   .header-inner { min-height: 50px; padding: 8px 12px; }
+  .sidebar { grid-template-columns: 1fr; }
+  .sidebar-section { padding: 10px 14px; }
+  .nav-tree { display: flex; flex-wrap: wrap; gap: 6px; }
+  .nav-item { flex: 1 1 auto; min-height: 40px; padding: 4px 10px; }
+  .nav-icon, .nav-progress { display: none; }
+  .progress-section { display: none; }
+  .toc-toggle { display: inline-flex; }
+  .reader-content table { display: block; overflow-x: auto; }
   .brand-eyebrow, .brand-subtitle, .meta-badge, .theme-toggle-text { display: none; }
   .meta-btn, .auth-login, .auth-user-btn { min-height: 44px; }
   .docs-view { padding: 22px 16px 40px; }
@@ -735,9 +750,9 @@ a.doc-card {
   .docs-grid { grid-template-columns: 1fr; }
   .navigation-section .sidebar-section-title { display: none; }
   .nav-item, .tag-item, .recent-item { min-height: 44px; }
-  .docs-grid[data-view="list"] .doc-card, .docs-grid.list .doc-card { display: flex; gap: 10px; padding: 12px 8px; }
-  .docs-grid[data-view="list"] .doc-card-meta, .docs-grid.list .doc-card-meta { order: 1; width: 100%; }
-  .docs-grid[data-view="list"] .doc-title, .docs-grid.list .doc-title { order: 2; }
+  .docs-grid[data-view="list"] .doc-card, .docs-grid.list .doc-card { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px 8px; border-bottom: 1px solid var(--border); }
+  .docs-grid[data-view="list"] .doc-card-meta, .docs-grid.list .doc-card-meta { order: 1; width: 100%; margin: 0; }
+  .docs-grid[data-view="list"] .doc-title, .docs-grid.list .doc-title { order: 2; text-align: left; }
   .docs-grid[data-view="list"] .doc-footer, .docs-grid.list .doc-footer { order: 3; width: 100%; }
   .reader-header { padding: 12px 16px 16px; }
   .reader-topline { flex-wrap: wrap; gap: 8px; }

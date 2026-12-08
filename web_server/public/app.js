@@ -167,6 +167,16 @@ const readerToggleComplete = document.getElementById('readerToggleComplete');
 const readerContent = document.getElementById('readerContent');
 const readerToc = document.getElementById('readerToc');
 const tocList = document.getElementById('tocList');
+const tocToggle = document.getElementById('tocToggle');
+
+function setTocCollapsed(collapsed) {
+  if (!tocToggle) return;
+  tocList.hidden = collapsed;
+  tocToggle.setAttribute('aria-expanded', String(!collapsed));
+  tocToggle.textContent = collapsed ? '목차 펼치기' : '목차 접기';
+}
+
+tocToggle?.addEventListener('click', () => setTocCollapsed(!tocList.hidden));
 const memoTextarea = document.getElementById('memoTextarea');
 const memoSave = document.getElementById('memoSave');
 const memoClear = document.getElementById('memoClear');
@@ -241,7 +251,10 @@ function renderNavTree() {
       <span class="nav-count">${done}/${total}</span>
       <span class="nav-progress">${percent}%</span>
     `;
-    item.addEventListener('click', () => loadDocuments(root.key, ''));
+    item.addEventListener('click', () => {
+      if (!readerView.hidden) closeReader(true);
+      loadDocuments(root.key, '');
+    });
     navTree.appendChild(item);
   });
   renderProgressBar();
@@ -279,6 +292,7 @@ function renderTags() {
       <span style="font-size:0.7rem;color:hsl(var(--color-text-muted));margin-left:auto">${count}</span>
     `;
     el.addEventListener('click', () => {
+      if (!readerView.hidden) closeReader(true);
       tagFilter = tagFilter === tag ? null : tag;
       loadDocuments(currentRoot, currentDir, tagFilter);
     });
@@ -306,16 +320,17 @@ function renderRecent() {
       <span class="tag-dot" style="background:hsl(var(--color-text-muted))"></span>
       <span>${escapeHtml(item.name)}</span>
     `;
+    const itemPath = item.file || item.path;
     el.addEventListener('click', () => {
-      loadDocuments(item.root, item.path.replace(/\/[^/]*$/, ''));
-      openDocument(item.root, item.path);
+      loadDocuments(item.root, itemPath.replace(/\/[^/]*$/, ''));
+      openDocument(item.root, itemPath);
     });
     recentList.appendChild(el);
   });
 }
 
 function addRecent(item) {
-  recent = recent.filter((r) => r.path !== item.path);
+  recent = recent.filter((r) => (r.file || r.path) !== (item.file || item.path));
   recent.unshift(item);
   recent = recent.slice(0, RECENT_LIMIT);
   saveJson(LS_RECENT, recent);
@@ -342,6 +357,12 @@ function renderDocuments(reset = true) {
         if (!itemTags.includes(tagFilter)) return false;
       }
       if (statusFilter !== 'all' && getStatus(item.path) !== statusFilter) return false;
+      if (currentSearchQuery) {
+        const haystack = [item.title, item.name, item.content, ...(Array.isArray(item.tags) ? item.tags : [])]
+          .filter(Boolean).join('\n').toLocaleLowerCase('ko');
+        const terms = currentSearchQuery.toLocaleLowerCase('ko').split(/\s+/).filter(Boolean);
+        if (!terms.every(term => haystack.includes(term))) return false;
+      }
       return true;
     }).sort((a, b) => {
       if (sortBy === 'name') {
@@ -349,9 +370,8 @@ function renderDocuments(reset = true) {
           ? a.name.localeCompare(b.name)
           : b.name.localeCompare(a.name);
       }
-      return sortDir === 'asc'
-        ? new Date(a.modifiedAt || 0) - new Date(b.modifiedAt || 0)
-        : new Date(b.modifiedAt || 0) - new Date(a.modifiedAt || 0);
+      // "최신 순" 라벨에 맞춰 항상 최신 문서가 먼저 오도록 정렬
+      return new Date(b.modifiedAt || 0) - new Date(a.modifiedAt || 0);
     });
   }
 
@@ -460,7 +480,7 @@ async function loadDocuments(root, dir, tag) {
   docCountNum.textContent = '…';
 
   try {
-    const data = await fetchJson(`/data/documents/${root}/index.json`);
+    const data = await fetchJson(`/api/documents.js?root=${encodeURIComponent(root)}`);
     items = data.items || [];
     renderDocuments();
     renderTags();
@@ -481,9 +501,10 @@ function showErrorState(title, desc) {
   errorRetryBtn.onclick = () => loadDocuments(currentRoot, currentDir, tagFilter);
 }
 
-async function openDocument(root, file) {
+async function openDocument(root, file, pushHistory = true) {
   currentFile = { root, file };
   const key = `${root}|${file}`;
+  document.body.dataset.mode = 'reader';
 
   // 즉시 리더 뷰로 전환 + 스켈레톤 표시
   docsView.hidden = true;
@@ -491,7 +512,7 @@ async function openDocument(root, file) {
   readerView.hidden = false;
   readerView.setAttribute('aria-hidden', 'false');
 
-  readerTitle.textContent = file;
+  readerTitle.textContent = String(file).split('/').pop().replace(/\.md$/i, '');
   readerTitle.setAttribute('tabindex', '-1');
   readerTitle.focus();
   readerStatusBadge.textContent = getStatusLabel(getStatus(key));
@@ -512,17 +533,17 @@ async function openDocument(root, file) {
     </div>
   `;
 
-  generateToc();
+  resetToc();
   memoTextarea.value = memos[key] || '';
   memoStatus.textContent = '';
 
-  history.pushState({ root, file }, '', `?root=${encodeURIComponent(root)}&file=${encodeURIComponent(file)}`);
+  if (pushHistory) history.pushState({ root, file }, '', `?root=${encodeURIComponent(root)}&file=${encodeURIComponent(file)}`);
 
   try {
-    const data = await fetchJson(`/data/documents/${root}/docs/${safeFileName(file)}.json`);
+    const data = await fetchJson(`/api/view.js?root=${encodeURIComponent(root)}&file=${encodeURIComponent(file)}`);
 
     const status = getStatus(key);
-    readerTitle.textContent = data.name;
+    readerTitle.textContent = String(data.name || file).replace(/\.md$/i, '');
     readerStatusBadge.textContent = getStatusLabel(status);
     readerStatusBadge.className = `status-badge status-${status}`;
     readerDate.textContent = formatDate(data.modifiedAt);
@@ -539,10 +560,14 @@ async function openDocument(root, file) {
     }
 
     setupCodeCopy();
+    generateToc();
+    setTocCollapsed(window.matchMedia('(max-width: 768px)').matches);
+    rewriteContentLinks(root, file);
 
     const checklistKey = getChecklistKey(root, file);
     const saved = getSavedChecklist(checklistKey);
     readerContent.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+      cb.disabled = false;
       const label = cb.closest('label') || cb.parentElement;
       const text = label?.textContent?.trim() || '';
       if (saved[text]) cb.checked = true;
@@ -578,48 +603,59 @@ async function openDocument(root, file) {
     generateToc();
     memoTextarea.value = '';
     memoStatus.textContent = '';
-    history.pushState({ root, file }, '', `?root=${encodeURIComponent(root)}&file=${encodeURIComponent(file)}`);
+    if (pushHistory) history.pushState({ root, file }, '', `?root=${encodeURIComponent(root)}&file=${encodeURIComponent(file)}`);
   }
 }
 
-function generateToc() {
+let tocObserver = null;
+
+function resetToc() {
+  if (tocObserver) {
+    tocObserver.disconnect();
+    tocObserver = null;
+  }
   tocList.innerHTML = '';
+}
+
+function generateToc() {
+  resetToc();
   const headings = readerContent.querySelectorAll('h1, h2, h3, h4, h5, h6');
+  if (!headings.length) {
+    const empty = document.createElement('li');
+    empty.className = 'toc-empty';
+    empty.textContent = '이 문서에는 목차가 없습니다.';
+    tocList.appendChild(empty);
+    return;
+  }
   const tocItems = [];
-  
+
   headings.forEach((h, idx) => {
     if (!h.id) h.id = `heading-${idx}`;
     const li = document.createElement('li');
     li.className = `toc-item level-${h.tagName.slice(1)}`;
-    
+
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'toc-link';
     btn.textContent = h.textContent;
-    btn.setAttribute('aria-label', h.textContent);
+    btn.setAttribute('aria-label', `${h.textContent} 섹션으로 이동`);
     btn.addEventListener('click', () => {
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       h.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+      tocItems.forEach(item => item.li.classList.toggle('active', item.heading === h));
     });
-    btn.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        btn.click();
-      }
-    });
-    
+
     li.appendChild(btn);
     tocList.appendChild(li);
     tocItems.push({ heading: h, button: btn, li });
   });
-  
-  // 키보드 내비게이션 (위/아래 화살표)
-  tocList.addEventListener('keydown', (e) => {
+
+  // 키보드 내비게이션 (위/아래 화살표) — onkeydown 할당으로 중복 리스너 방지
+  tocList.onkeydown = (e) => {
     const focusableButtons = tocList.querySelectorAll('.toc-link');
     const currentIndex = Array.from(focusableButtons).findIndex(btn => btn === document.activeElement);
-    
     if (currentIndex === -1) return;
-    
+
     let nextIndex = currentIndex;
     if (e.key === 'ArrowDown') {
       nextIndex = Math.min(currentIndex + 1, focusableButtons.length - 1);
@@ -636,45 +672,81 @@ function generateToc() {
     } else {
       return;
     }
-    
+
     focusableButtons[nextIndex].focus();
-  });
-  
-  // IntersectionObserver로 현재 읽는 섹션 감지 → TOC active 갱신
-  const observer = new IntersectionObserver((entries) => {
+  };
+
+  // 현재 읽는 섹션 감지 → TOC active 갱신 (뷰포트 기준: 데스크톱 내부 스크롤·
+  // 태블릿 reader-body 스크롤·모바일 페이지 스크롤 모두에서 동작)
+  const visible = new Set();
+  tocObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const id = entry.target.id;
-        const tocItem = tocItems.find(item => item.heading.id === id);
-        if (tocItem) {
-          tocItems.forEach(item => item.li.classList.remove('active'));
-          tocItem.li.classList.add('active');
-        }
-      }
+      if (entry.isIntersecting) visible.add(entry.target);
+      else visible.delete(entry.target);
     });
-  }, { root: readerContent, rootMargin: '0px 0px -80% 0px', threshold: 0.1 });
-  
-  tocItems.forEach(item => observer.observe(item.heading));
+    if (!visible.size) return;
+    const first = tocItems.find(item => visible.has(item.heading));
+    if (!first) return;
+    tocItems.forEach(item => item.li.classList.toggle('active', item === first));
+  }, { root: null, rootMargin: '0px 0px -70% 0px', threshold: 0 });
+
+  tocItems.forEach(item => tocObserver.observe(item.heading));
 }
 
-readerBack?.addEventListener('click', () => {
+const VIEWER_ROOTS = new Set(['doc', 'study', 'open_router']);
+
+// 문서 본문 안의 상대 링크를 실제 동작하는 URL로 변환한다.
+// - 알려진 루트의 .md → 뷰어 딥링크 (?root=…&file=…)
+// - practice/… → 정적 실습 페이지 경로
+function rewriteContentLinks(root, file) {
+  const baseSegments = [root, ...(file.includes('/') ? file.split('/').slice(0, -1) : [])];
+  readerContent.querySelectorAll('a[href]').forEach((a) => {
+    const raw = a.getAttribute('href');
+    if (!raw || /^(https?:|mailto:|tel:|javascript:|data:|#|\/)/i.test(raw)) return;
+    let pathPart = raw.split('#')[0];
+    if (!pathPart) return;
+    // 마크다운에 퍼센트 인코딩된 한글 파일명이 흔하므로 먼저 디코딩 (이중 인코딩 방지)
+    try { pathPart = decodeURIComponent(pathPart); } catch (e) { /* 원문 유지 */ }
+    const segments = [...baseSegments];
+    pathPart.split('/').forEach((seg) => {
+      if (seg === '..') segments.pop();
+      else if (seg !== '.' && seg !== '') segments.push(seg);
+    });
+    const [head, ...rest] = segments;
+    if (/\.md$/i.test(pathPart) && VIEWER_ROOTS.has(head)) {
+      const targetFile = rest.join('/');
+      a.href = `?root=${encodeURIComponent(head)}&file=${encodeURIComponent(targetFile)}`;
+      a.title = `${head} · ${targetFile}`;
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        loadDocuments(head, '');
+        openDocument(head, targetFile);
+      });
+    } else if (head === 'practice') {
+      a.href = '/' + segments.join('/');
+    }
+  });
+}
+
+function closeReader(pushHistory = true) {
   readerView.hidden = true;
   readerView.setAttribute('aria-hidden', 'true');
   docsView.hidden = false;
   docsView.setAttribute('aria-hidden', 'false');
   currentFile = null;
-  history.pushState({}, '', '?');
-});
+  document.body.dataset.mode = 'list';
+  if (pushHistory) history.pushState({}, '', '?');
+  docsTitle.setAttribute('tabindex', '-1');
+  docsTitle.focus();
+}
+
+readerBack?.addEventListener('click', () => closeReader(true));
 
 function syncViewFromState(state) {
   if (state && state.root && state.file) {
-    openDocument(state.root, state.file);
+    openDocument(state.root, state.file, false);
   } else {
-    readerView.hidden = true;
-    readerView.setAttribute('aria-hidden', 'true');
-    docsView.hidden = false;
-    docsView.setAttribute('aria-hidden', 'false');
-    currentFile = null;
+    closeReader(false);
   }
 }
 
@@ -726,7 +798,7 @@ memoTextarea?.addEventListener('input', () => {
 async function copyDocument() {
   if (!currentFile) return;
   try {
-    const data = await fetchJson(`/data/documents/${currentFile.root}/docs/${safeFileName(currentFile.file)}.json`);
+    const data = await fetchJson(`/api/view.js?root=${encodeURIComponent(currentFile.root)}&file=${encodeURIComponent(currentFile.file)}`);
     if (navigator.clipboard) {
       await navigator.clipboard.writeText(data.content);
     } else {
@@ -783,43 +855,23 @@ function setupCodeCopy() {
   });
 }
 
-function copyDocument() {
-  if (!currentFile) return;
-  fetchJson(`/data/documents/${currentFile.root}/docs/${safeFileName(currentFile.file)}.json`).then(data => {
-    if (navigator.clipboard) {
-      return navigator.clipboard.writeText(data.content);
-    }
-    const textarea = document.createElement('textarea');
-    textarea.value = data.content;
-    document.body.appendChild(textarea);
-    textarea.select();
-    document.execCommand('copy');
-    document.body.removeChild(textarea);
-  }).then(() => {
-    const feedback = document.createElement('div');
-    feedback.className = 'copy-feedback';
-    feedback.setAttribute('role', 'status');
-    feedback.setAttribute('aria-live', 'polite');
-    feedback.textContent = '문서 전체가 복사되었습니다.';
-    document.body.appendChild(feedback);
-    setTimeout(() => feedback.remove(), 2000);
-  }).catch(e => console.error('[workspace] 문서 복사 실패', e));
-}
-
 let shortcutModalLastFocus = null;
 
 function toggleShortcutModal() {
   const isHidden = shortcutModal.getAttribute('aria-hidden') === 'true';
   shortcutModal.setAttribute('aria-hidden', !isHidden);
-  
-  if (!isHidden) {
+
+  if (isHidden) {
     shortcutModalLastFocus = document.activeElement;
     const firstFocusable = shortcutModal.querySelector('.modal-close, button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
     if (firstFocusable) firstFocusable.focus();
     trapFocus(shortcutModal);
-  } else if (shortcutModalLastFocus) {
-    shortcutModalLastFocus.focus();
-    shortcutModalLastFocus = null;
+  } else {
+    releaseFocusTrap(shortcutModal);
+    if (shortcutModalLastFocus) {
+      shortcutModalLastFocus.focus();
+      shortcutModalLastFocus = null;
+    }
   }
 }
 
@@ -888,19 +940,8 @@ shortcutModal?.addEventListener('click', (e) => {
 searchInput?.addEventListener('input', () => {
   clearTimeout(searchDebounce);
   searchDebounce = setTimeout(() => {
-    const query = searchInput.value.trim();
-    currentSearchQuery = query;
-    searchClear.hidden = !query;
-    if (!query) {
-      loadDocuments(currentRoot, currentDir, tagFilter);
-      return;
-    }
-    const q = query.toLocaleLowerCase('ko');
-    items = items.filter(item => {
-      const title = (item.title || '').toLocaleLowerCase('ko');
-      const content = (item.content || '').toLocaleLowerCase('ko');
-      return title.includes(q) || content.includes(q);
-    });
+    currentSearchQuery = searchInput.value.trim();
+    searchClear.hidden = !currentSearchQuery;
     renderDocuments();
   }, 300);
 });
@@ -966,6 +1007,12 @@ function initApp() {
       btn.setAttribute('aria-expanded', !expanded);
     });
   });
+
+  // 모바일에서는 최근 문서 섹션을 접어 첫 화면을 짧게 유지
+  if (window.matchMedia('(max-width: 680px)').matches) {
+    const recentToggle = document.getElementById('recentTitle');
+    if (recentToggle) recentToggle.setAttribute('aria-expanded', 'false');
+  }
 }
 
 if (typeof window !== 'undefined') {

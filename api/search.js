@@ -4,8 +4,8 @@ module.exports = async (req, res) => {
     res.setHeader('Content-Type', 'application/json');
     res.setHeader('Access-Control-Allow-Origin', '*');
     const { root, query } = req.query || {};
-    const url = process.env.SUPABASE_URL;
-    const key = process.env.SUPABASE_API_SECRET_KEY || process.env.SUPABASE_ANON_KEY;
+    const url = process.env.SUPERBASE_URL || process.env.SUPABASE_URL;
+    const key = process.env.SUPERBASE_API_SECRET_KEY || process.env.SUPABASE_API_SECRET_KEY || process.env.SUPERBASE_API_PUBLISHABLE_KEY || process.env.SUPABASE_ANON_KEY;
     if (!url || !key) {
       return res.end(JSON.stringify({ root, items: [], total: 0, error: 'supabase_not_configured' }));
     }

@@ -42,6 +42,10 @@
 </style>
 </head>
 <body>
+<nav class="practice-home-nav" aria-label="사이트 내비게이션" style="position:fixed;top:8px;left:8px;z-index:2147483000;display:flex;gap:6px;font:12px/1.4 system-ui,sans-serif">
+<a href="/practice/" style="padding:6px 10px;border-radius:999px;background:rgba(15,23,42,.72);color:#fff;text-decoration:none;backdrop-filter:blur(6px)">← 실습 목록</a>
+<a href="/" style="padding:6px 10px;border-radius:999px;background:rgba(15,23,42,.72);color:#fff;text-decoration:none;backdrop-filter:blur(6px)">홈</a>
+</nav>
 <div class="max-w">
   <h1>🗺️ Gortex 코드 지도 시연</h1>
   <p class="sub">프로젝트 전체를 지식 그래프(코드 지도)로 만들어 AI가 필요한 부분만 가져가게 함 → 코드 탐색 토큰 94% 절감 (영상 5: AI학과 민둥이)</p>
@@ -156,7 +160,7 @@
 
   <p style="margin-top: 24px; color: #64748b; font-size: 13px;">
     원본 영상: <a href="https://www.youtube.com/watch?v=NDyzH0aPioc" target="_blank" style="color: #38bdf8;">https://www.youtube.com/watch?v=NDyzH0aPioc</a> · <br>
-    심층 분석: <a href="../../doc/todo/youtube/youtube_study_05_gortex.md" target="_blank" style="color: #38bdf8;">doc/todo/youtube/youtube_study_05_gortex.md</a>
+    심층 분석: <a href="/index.html?root=doc&file=todo/youtube/youtube_study_05_gortex.md" target="_blank" style="color: #38bdf8;">doc/todo/youtube/youtube_study_05_gortex.md</a>
   </p>
 </div>
 
@@ -213,7 +217,7 @@ const nodes = {
   log: {
     title: 'log()',
     code: `function log(level, message) {
-  console.log(\`[${new Date().toISOString()}] [${level}] ${message}\`);
+  console.log(\`[\${new Date().toISOString()}] [\${level}] \${message}\`);
 }`
   }
 };

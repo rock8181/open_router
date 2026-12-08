@@ -36,6 +36,10 @@
 </style>
 </head>
 <body>
+<nav class="practice-home-nav" aria-label="사이트 내비게이션" style="position:fixed;top:8px;left:8px;z-index:2147483000;display:flex;gap:6px;font:12px/1.4 system-ui,sans-serif">
+<a href="/practice/" style="padding:6px 10px;border-radius:999px;background:rgba(15,23,42,.72);color:#fff;text-decoration:none;backdrop-filter:blur(6px)">← 실습 목록</a>
+<a href="/" style="padding:6px 10px;border-radius:999px;background:rgba(15,23,42,.72);color:#fff;text-decoration:none;backdrop-filter:blur(6px)">홈</a>
+</nav>
 <canvas id="stage" width="960" height="540" aria-label="밤바다 위 달을 낚는 고양이 애니메이션"></canvas>
 <div class="controls">
   <button id="musicBtn" type="button">🎵 음악 켜기</button>
@@ -343,7 +347,13 @@
   });
 
   musicBtn.addEventListener('click', () => {
-    startMusic();
+    if (musicPlaying) {
+      musicPlaying = false;
+      clearInterval(arpTimer);
+      arpTimer = null;
+    } else {
+      startMusic();
+    }
     musicBtn.textContent = musicPlaying ? '🎵 음악 재생 중' : '🎵 음악 켜기';
   });
   bellBtn.addEventListener('click', () => {

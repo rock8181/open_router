@@ -25,8 +25,8 @@ module.exports = async (req, res) => {
     if (!file) {
       return res.status(400).end(JSON.stringify({ error: { code: 'invalid_parameter', message: 'file이 필요합니다.' } }));
     }
-    const url = process.env.SUPABASE_URL;
-    const key = process.env.SUPABASE_API_SECRET_KEY || process.env.SUPABASE_ANON_KEY;
+    const url = process.env.SUPERBASE_URL || process.env.SUPABASE_URL;
+    const key = process.env.SUPERBASE_API_SECRET_KEY || process.env.SUPABASE_API_SECRET_KEY || process.env.SUPERBASE_API_PUBLISHABLE_KEY || process.env.SUPABASE_ANON_KEY;
     if (!url || !key) {
       return res.status(503).end(JSON.stringify({ error: { code: 'supabase_not_configured', message: 'Supabase가 설정되지 않았습니다.' } }));
     }

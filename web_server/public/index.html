@@ -14,7 +14,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" crossorigin="anonymous" referrerpolicy="no-referrer" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=20261206h">
+  <link rel="stylesheet" href="style.css?v=20261208d">
   <link rel="stylesheet" href="mobile.css?v=20261206h" media="screen">
   <link rel="stylesheet" href="a11y.css?v=20261206h" media="screen">
   <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
@@ -22,7 +22,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="config.js?v=20261206f"></script>
   <script defer src="auth.js?v=20261206f"></script>
-  <script defer src="notes.js?v=20261206f"></script>
+  <script defer src="notes.js?v=20261208c"></script>
 </head>
 <body>
   <a href="#main" class="skip-link">본문으로 걸어너뛰기</a>
@@ -45,6 +45,7 @@
             <span class="divider" aria-hidden="true"></span>
             <span>완료 <strong id="completedCountNum">0</strong></span>
           </div>
+          <a class="meta-btn home-link" href="/" aria-label="홈으로 이동" title="홈으로 이동">홈</a>
           <button type="button" class="meta-btn theme-toggle" id="themeToggle" aria-label="색상 테마 전환" title="색상 테마 전환">
             <span class="theme-symbol" aria-hidden="true"></span>
             <span class="theme-icon visually-hidden" aria-hidden="true">라이트</span>
@@ -122,6 +123,7 @@
 
         <footer class="sidebar-footer">
           <p><kbd>?</kbd> 를 눌러 단축키 보기</p>
+          <p class="footer-links"><a href="/">홈</a> · <a href="/practice/">실습 게임</a> · <a href="/ndvia.html">NVIDIA 리포트</a></p>
           <span>완료·메모·체크리스트는 이 브라우저에 저장됩니다.</span>
         </footer>
       </aside>
@@ -239,8 +241,11 @@
           <div class="reader-body" id="readerBody">
             <aside class="reader-toc" id="readerToc" aria-label="문서 목차">
               <div class="toc-heading">
-                <p class="section-kicker">이 문서 안에서</p>
-                <h2 class="toc-title">목차</h2>
+                <div>
+                  <p class="section-kicker">이 문서 안에서</p>
+                  <h2 class="toc-title">목차</h2>
+                </div>
+                <button type="button" class="toc-toggle" id="tocToggle" aria-expanded="true" aria-controls="tocList">목차 접기</button>
               </div>
               <nav class="toc-nav" aria-label="본문 목차">
                 <ul class="toc-list" id="tocList"></ul>
@@ -335,6 +340,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=20261206f"></script>
+  <script src="app.js?v=20261208c"></script>
 </body>
 </html>

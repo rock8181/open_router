@@ -3,14 +3,19 @@
   "version": 2,
   "builds": [
     { "src": "public/**", "use": "@vercel/static" },
+    { "src": "practice/**", "use": "@vercel/static" },
     { "src": "doc/report/**", "use": "@vercel/static" },
-    { "src": "api/(.*)", "use": "@vercel/node" }
+    { "src": "api/*.js", "use": "@vercel/node" }
   ],
   "routes": [
     { "src": "/", "status": 302, "headers": { "location": "/hero.html" } },
     { "src": "/bonus", "status": 302, "headers": { "location": "/bonus/index.html" } },
     { "src": "/bonus/(.*)", "dest": "/public/bonus/$1", "check": true },
+    { "src": "/practice", "dest": "/practice/index.html" },
+    { "src": "/practice/", "dest": "/practice/index.html" },
+    { "src": "/practice/(.+)", "dest": "/practice/$1" },
     { "src": "/doc/report/(.*)", "dest": "/doc/report/$1" },
+    { "src": "/api/(health|documents|view|search|tags|recent|favorites)", "dest": "/api/$1.js" },
     { "src": "/api/(.*)", "dest": "/api/$1" },
     { "src": "/(.+\\.(html|css|js|json|md|ico|png|jpg|jpeg|webp|svg|woff2))", "dest": "/public/$1", "check": true }
   ],

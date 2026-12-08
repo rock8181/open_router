@@ -207,6 +207,11 @@ function createDocumentRouter() {
       .catch(listFromFilesystem);
   });
 
+  router.get('/documents.js', (req, res) => {
+    req.url = '/documents';
+    router.handle(req, res);
+  });
+
   router.get('/view', (req, res) => {
     const { root, file } = req.query;
     if (!file) return sendError(res, 400, 'invalid_parameter', 'file이 필요합니다.');
@@ -238,6 +243,11 @@ function createDocumentRouter() {
         return readFromFilesystem();
       })
       .catch(readFromFilesystem);
+  });
+
+  router.get('/view.js', (req, res) => {
+    req.url = '/view';
+    router.handle(req, res);
   });
 
   router.get('/search', (req, res) => {

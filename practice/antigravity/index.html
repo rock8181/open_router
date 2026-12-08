@@ -49,6 +49,10 @@
 </style>
 </head>
 <body>
+<nav class="practice-home-nav" aria-label="사이트 내비게이션" style="position:fixed;top:8px;left:8px;z-index:2147483000;display:flex;gap:6px;font:12px/1.4 system-ui,sans-serif">
+<a href="/practice/" style="padding:6px 10px;border-radius:999px;background:rgba(15,23,42,.72);color:#fff;text-decoration:none;backdrop-filter:blur(6px)">← 실습 목록</a>
+<a href="/" style="padding:6px 10px;border-radius:999px;background:rgba(15,23,42,.72);color:#fff;text-decoration:none;backdrop-filter:blur(6px)">홈</a>
+</nav>
 <div class="max-w">
   <h1>🐜 Antigravity 2.0 Top7 시연</h1>
   <p class="sub">구글 안티그래비티 공식 개발팀 63분 라이브 스트림에서 공개된 숨은 신기능 Top7 (영상 6: 인공지능아재의 슈퍼인공지능아카데미)</p>
@@ -234,7 +238,7 @@ A: 컴포넌트 리팩토링 70% 완료 — 버튼 3개 완료, 모달 진행 �
 
   <p style="margin-top: 24px; color: #64748b; font-size: 13px;">
     원본 영상: <a href="https://www.youtube.com/watch?v=Xskn7GACiiE" target="_blank" style="color: #38bdf8;">https://www.youtube.com/watch?v=Xskn7GACiiE</a> · <br>
-    심층 분석: <a href="../../doc/todo/youtube/youtube_study_06_antigravity.md" target="_blank" style="color: #38bdf8;">doc/todo/youtube/youtube_study_06_antigravity.md</a>
+    심층 분석: <a href="/index.html?root=doc&file=todo/youtube/youtube_study_06_antigravity.md" target="_blank" style="color: #38bdf8;">doc/todo/youtube/youtube_study_06_antigravity.md</a>
   </p>
 </div>
 
@@ -265,6 +269,14 @@ function runSearch() {
   result.innerHTML = `✅ 0.01초 만에 찾음<br>🔍 질의: "${q}"<br>📄 문서: 스키마 정의 가이드<br>💻 CLI 예제: antigravity schema --init`;
   log(`검색 실행: "${q}"`);
 }
+
+document.querySelectorAll('.slash').forEach((el) => {
+  el.addEventListener('click', async () => {
+    const text = el.textContent.trim();
+    try { await navigator.clipboard.writeText(text); } catch (e) {}
+    log(`복사: ${text}`);
+  });
+});
 </script>
 </body>
 </html>

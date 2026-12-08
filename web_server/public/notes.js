@@ -43,6 +43,19 @@
       userBtn.setAttribute('aria-expanded', String(open));
     });
 
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && userMenu && !userMenu.hidden) {
+        userMenu.hidden = true;
+        userBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (userMenu && !userMenu.hidden && !userMenu.contains(e.target) && !userBtn.contains(e.target)) {
+        userMenu.hidden = true;
+        userBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
     signOutBtn && signOutBtn.addEventListener('click', async () => {
       try { await window.authAPI.signOut(); } catch (e) { /* ignore */ }
       userMenu.hidden = true;
@@ -66,6 +79,9 @@
     }
     notesClose && notesClose.addEventListener('click', closeNotes);
     notesModal && notesModal.addEventListener('click', (e) => { if (e.target === notesModal) closeNotes(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && notesModal && !notesModal.hidden) closeNotes();
+    });
 
     async function loadNotes() {
       notesList.innerHTML = '<p class="rail-empty">불러오는 중...</p>';
