@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>AI 트렌드 허브</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#4338ca">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-label">AI TREND HUB</span>
+      <h1>최신 AI 기술</h1>
+    </div>
+    <div class="topbar-actions">
+      <a id="statusLink" class="btn btn-ghost" href="/status.html">상태</a>
+      <button id="collectBtn" class="btn btn-primary" type="button">새로 수집</button>
+      <button id="themeBtn" class="btn btn-ghost" type="button" aria-pressed="false">테마</button>
+    </div>
+  </header>
+
+  <section class="controls" aria-label="검색과 필터">
+    <input id="searchInput" class="search" type="search" placeholder="검색: 제목 · 요약 · 태그" aria-label="검색" autocomplete="off">
+    <select id="sourceSelect" class="select" aria-label="소스 필터">
+      <option value="">모든 소스</option>
+    </select>
+    <div id="tagChips" class="chips" role="group" aria-label="태그 필터"></div>
+  </section>
+
+  <main class="main">
+    <p id="meta" class="meta" aria-live="polite"></p>
+    <ul id="itemList" class="cards"></ul>
+    <p id="empty" class="empty" hidden>표시할 항목이 없습니다. “새로 수집”을 눌러 데이터를 가져오세요.</p>
+    <button id="moreBtn" class="btn btn-more" type="button" hidden>더 보기</button>
+  </main>
+
+  <footer id="statusBar" class="status" aria-live="polite"></footer>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

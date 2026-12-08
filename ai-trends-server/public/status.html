@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>수집 상태 · AI 트렌드 허브</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-label">AI TREND HUB</span>
+      <h1>수집 상태</h1>
+    </div>
+    <div class="topbar-actions">
+      <a class="btn btn-ghost" href="/">대시보드</a>
+      <button id="refreshBtn" class="btn btn-primary" type="button">새로고침</button>
+    </div>
+  </header>
+  <main class="main">
+    <section class="card" aria-label="저장소 통계">
+      <h2 class="section-title">저장소</h2>
+      <dl id="storeStats" class="stats-grid"></dl>
+    </section>
+    <section class="card mt" aria-label="소스 상태">
+      <h2 class="section-title">소스</h2>
+      <ul id="sourceList" class="source-list"></ul>
+    </section>
+  </main>
+  <script src="/status.js"></script>
+</body>
+</html>
