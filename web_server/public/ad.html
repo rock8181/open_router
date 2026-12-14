@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="조용한 독서실 광고 영상 — 공부 도구를 한 곳에 모은 학습 허브">
+  <title>광고 보기 · 조용한 독서실</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/site-nav.css">
+  <style>
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-ui); }
+    .ad-main { max-width: 960px; margin: 0 auto; padding: var(--space-6, 2rem) var(--space-4, 1rem) var(--space-8, 3rem); }
+    .ad-eyebrow { color: var(--accent-strong); font-size: var(--text-sm); font-weight: var(--weight-semibold); letter-spacing: .08em; }
+    .ad-title { font-family: var(--font-read); font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.2; margin: .4rem 0 .6rem; }
+    .ad-lead { color: var(--ink-soft); line-height: var(--leading-normal, 1.6); margin: 0 0 var(--space-5, 1.5rem); }
+    .ad-video-wrap { border: 1px solid var(--border); border-radius: var(--radius-lg, 16px); overflow: hidden; background: #000; box-shadow: var(--shadow-md, 0 12px 32px rgba(0,0,0,.12)); }
+    .ad-video { display: block; width: 100%; aspect-ratio: 16 / 9; }
+    .ad-actions { display: flex; flex-wrap: wrap; gap: var(--space-2, .5rem); margin-top: var(--space-5, 1.5rem); }
+    .ad-button { display: inline-flex; align-items: center; min-height: 40px; padding: 0 1rem; border-radius: var(--radius-full, 999px); border: 1px solid var(--border); color: var(--ink); text-decoration: none; }
+    .ad-button-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent, #fff); font-weight: var(--weight-semibold); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="site-nav">
+    <a class="site-nav-brand" href="/hub.html" aria-label="학습 허브 홈">조용한 독서실</a>
+    <nav class="site-nav-links" aria-label="주요 메뉴">
+      <a class="site-nav-link" href="/hub.html">홈</a>
+      <a class="site-nav-link" href="/index.html">문서</a>
+      <a class="site-nav-link" href="/practice/">실습</a>
+      <a class="site-nav-link" href="/bonuschip/">보너스칩</a>
+      <a class="site-nav-link" href="/ad.html" aria-current="page">광고 보기</a>
+    </nav>
+  </header>
+
+  <main class="ad-main" id="main">
+    <p class="ad-eyebrow">조용한 독서실 · 광고 영상</p>
+    <h1 class="ad-title">공부 도구를<br>한 곳에 모았습니다.</h1>
+    <p class="ad-lead">학습 문서 읽기, AI 트렌드 수집, NVIDIA 리포트, 보너스칩 계산기와 실습 데모까지 — 하나의 학습 흐름으로 이어지는 조용한 독서실을 소개합니다.</p>
+
+    <div class="ad-video-wrap">
+      <video class="ad-video" id="adVideo" controls autoplay muted loop playsinline preload="metadata" aria-label="조용한 독서실 광고 영상">
+        브라우저가 동영상 재생을 지원하지 않습니다.
+      </video>
+    </div>
+
+    <div class="ad-actions">
+      <a class="ad-button ad-button-primary" href="/index.html?root=study">학습 문서 열기</a>
+      <a class="ad-button" href="/hub.html">학습 허브로 돌아가기</a>
+    </div>
+  </main>
+
+  <script>
+    (async () => {
+      const video = document.getElementById('adVideo');
+      async function headOk(url) {
+        try { const r = await fetch(url, { method: 'HEAD' }); return r.ok; } catch { return false; }
+      }
+      async function b64Blob(url, type) {
+        const text = await (await fetch(url)).text();
+        const bin = atob(text.replace(/\s/g, ''));
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return URL.createObjectURL(new Blob([bytes], { type }));
+      }
+      try {
+        video.poster = (await headOk('/ad-poster.jpg')) ? '/ad-poster.jpg' : await b64Blob('/ad-poster.jpg.b64', 'image/jpeg');
+        video.src = (await headOk('/ad.mp4')) ? '/ad.mp4' : await b64Blob('/ad.mp4.b64', 'video/mp4');
+        await video.play().catch(() => {});
+      } catch (e) { console.error('광고 영상 로드 실패', e); }
+    })();
+  </script>
+</body>
+</html>
