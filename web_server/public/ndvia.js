@@ -25,6 +25,24 @@ const API = {
   },
 };
 
+// 배포본(Vercel)에는 /api/documents, /api/view 만 있으므로 로컬 API 실패 시 이쪽으로 폴백한다.
+const DOC_ROOT = 'doc';
+const NDVIA_DIR = 'report/ndvia/';
+
+function httpStatus(err) {
+  const m = String((err && err.message) || '').match(/HTTP\s+(\d{3})/);
+  return m ? Number(m[1]) : 0;
+}
+
+// 내부 상태 코드(HTTP 404 등)를 그대로 노출하지 않는다.
+function friendlyError(err) {
+  const code = httpStatus(err);
+  if (code === 404) return '요청한 기능을 사용할 수 없습니다';
+  if (code === 401 || code === 403) return '접근 권한이 없습니다';
+  if (code >= 500) return '서버 오류가 발생했습니다';
+  return String((err && err.message) || err || '알 수 없는 오류');
+}
+
 // ==================== LLM API 연동 ====================
 async function summarizeDoc(filename) {
   return API.post('/api/summarize', { filename });
@@ -137,7 +155,7 @@ const el = {
 };
 
 // ==================== 상태 ====================
-const S = { docs: [], status: null, term: '', sort: 'date', fn: null, toastT: null, collecting: false };
+const S = { docs: [], status: null, term: '', sort: 'date', fn: null, toastT: null, collecting: false, restricted: false };
 
 // ==================== 유틸 ====================
 function on(node, ev, fn) { if (node) node.addEventListener(ev, fn); }
@@ -266,6 +284,7 @@ function setCardResult(card, node) {
 }
 
 async function handleSummary(card, d) {
+  if (S.restricted) return;
   const btn = card.querySelector('.card-ai-summary');
   if (btn) btn.disabled = true;
   const loading = document.createElement('span');
@@ -279,15 +298,16 @@ async function handleSummary(card, d) {
     setCardResult(card, p);
   } catch (e) {
     const err = document.createElement('div');
-    err.textContent = '요약 실패: ' + e.message;
+    err.textContent = '요약 실패: ' + friendlyError(e);
     setCardResult(card, err);
-    toast('요약 실패: ' + e.message);
+    toast('요약 실패: ' + friendlyError(e));
   } finally {
     if (btn) btn.disabled = false;
   }
 }
 
 async function handleTag(card, d) {
+  if (S.restricted) return;
   const btn = card.querySelector('.card-ai-tag');
   if (btn) btn.disabled = true;
   const loading = document.createElement('span');
@@ -312,9 +332,9 @@ async function handleTag(card, d) {
     setCardResult(card, row);
   } catch (e) {
     const err = document.createElement('div');
-    err.textContent = '태그 실패: ' + e.message;
+    err.textContent = '태그 실패: ' + friendlyError(e);
     setCardResult(card, err);
-    toast('태그 실패: ' + e.message);
+    toast('태그 실패: ' + friendlyError(e));
   } finally {
     if (btn) btn.disabled = false;
   }
@@ -350,9 +370,14 @@ function buildCard(d) {
   if (openBtn) openBtn.addEventListener('click', (e) => { e.stopPropagation(); open(); });
 
   const sumBtn = card.querySelector('.card-ai-summary');
-  if (sumBtn) sumBtn.addEventListener('click', (e) => { e.stopPropagation(); handleSummary(card, d); });
   const tagBtn = card.querySelector('.card-ai-tag');
-  if (tagBtn) tagBtn.addEventListener('click', (e) => { e.stopPropagation(); handleTag(card, d); });
+  if (S.restricted) {
+    if (sumBtn) sumBtn.remove();
+    if (tagBtn) tagBtn.remove();
+  } else {
+    if (sumBtn) sumBtn.addEventListener('click', (e) => { e.stopPropagation(); handleSummary(card, d); });
+    if (tagBtn) tagBtn.addEventListener('click', (e) => { e.stopPropagation(); handleTag(card, d); });
+  }
 
   card.addEventListener('click', open);
   card.addEventListener('keydown', (e) => {
@@ -373,7 +398,13 @@ function render() {
       const t = el.empty.querySelector('.empty-title');
       const d = el.empty.querySelector('.empty-desc');
       if (t) t.textContent = S.term ? '검색 결과 없음' : '수집된 보고서가 없습니다';
-      if (d) d.textContent = S.term ? '다른 검색어로 시도해 보세요.' : '수집 버튼을 눌러 NVIDIA LLM 관련 글을 가져오세요.';
+      if (d) {
+        d.textContent = S.term
+          ? '다른 검색어로 시도해 보세요.'
+          : (S.restricted
+            ? '읽기 전용 모드입니다. AI 기능은 로컬 서버에서 사용할 수 있습니다.'
+            : '수집 버튼을 눌러 NVIDIA LLM 관련 글을 가져오세요.');
+      }
     }
     return;
   }
@@ -460,10 +491,26 @@ function buildThinking(raw) {
 }
 
 // ==================== 액션 ====================
+async function fetchDoc(fn) {
+  try {
+    return await API.get(`/api/docs/${encodeURIComponent(fn)}`);
+  } catch (e) {
+    const v = await API.get(`/api/view?root=${DOC_ROOT}&file=${NDVIA_DIR}${encodeURIComponent(fn)}`);
+    return {
+      filename: fn,
+      title: v.title || v.name || fn,
+      html: v.html || '',
+      raw: v.content || '',
+      modifiedAt: v.modifiedAt || '',
+      tags: Array.isArray(v.tags) ? v.tags : [],
+    };
+  }
+}
+
 async function openDoc(fn) {
   if (!fn) return;
   try {
-    const d = await API.get(`/api/docs/${encodeURIComponent(fn)}`);
+    const d = await fetchDoc(fn);
     S.fn = fn;
     if (el.reader) el.reader.dataset.filename = fn;
     setText(el.rTitle, d.title || fn);
@@ -472,21 +519,46 @@ async function openDoc(fn) {
       el.rSource.className = 'badge ' + srcClass(docSource(d));
       el.rSource.textContent = src.label;
     }
-    setText(el.rDate, fmtDate((S.docs.find((x) => x.filename === fn) || {}).modifiedAt));
+    setText(el.rDate, fmtDate(d.modifiedAt || (S.docs.find((x) => x.filename === fn) || {}).modifiedAt));
     buildThinking(d.raw);
     if (el.thinkingBody) el.thinkingBody.hidden = true;
     if (el.thinkingToggle) el.thinkingToggle.setAttribute('aria-expanded', 'false');
     if (el.rBody) el.rBody.innerHTML = sanitizeHtml(d.html);
     if (el.list) el.list.hidden = true;
     if (el.reader) { el.reader.hidden = false; el.reader.scrollTop = 0; }
-  } catch (e) { toast('문서를 불러오지 못했습니다: ' + e.message); }
+  } catch (e) { toast('문서를 불러오지 못했습니다: ' + friendlyError(e)); }
+}
+
+function mapFallbackDocs(payload) {
+  const items = (payload && Array.isArray(payload.items)) ? payload.items : [];
+  return items
+    .filter((it) => it && typeof it.path === 'string' && it.path.startsWith(NDVIA_DIR))
+    .map((it) => {
+      const filename = it.path.split('/').pop();
+      return {
+        filename,
+        title: it.title || filename,
+        summary: '',
+        modifiedAt: it.modifiedAt || '',
+        source: 'nvidia-blog',
+      };
+    });
+}
+
+async function fetchDocs() {
+  try {
+    const d = await API.get('/api/docs');
+    return Array.isArray(d.docs) ? d.docs : [];
+  } catch (e) {
+    const d = await API.get(`/api/documents?root=${DOC_ROOT}`);
+    return mapFallbackDocs(d);
+  }
 }
 
 async function loadDocs() {
   renderSkeleton(6);
   try {
-    const d = await API.get('/api/docs');
-    S.docs = Array.isArray(d.docs) ? d.docs : [];
+    S.docs = await fetchDocs();
     updateHero(S.docs, S.status || {});
     render();
   } catch (e) {
@@ -497,13 +569,32 @@ async function loadDocs() {
       const t = el.empty.querySelector('.empty-title');
       const desc = el.empty.querySelector('.empty-desc');
       if (t) t.textContent = '문서를 불러오지 못했습니다';
-      if (desc) desc.textContent = e.message;
+      if (desc) desc.textContent = friendlyError(e);
     }
-    toast('문서 목록 로드 실패: ' + e.message);
+    toast('문서 목록 로드 실패: ' + friendlyError(e));
   }
 }
 
+function hideControl(node) {
+  if (!node) return;
+  node.hidden = true;
+  node.style.display = 'none';
+}
+
+// /api/status 가 없으면(Vercel 배포본) 수집·AI 기능을 숨기고 읽기 전용 안내를 보여준다.
+function applyRestrictedMode() {
+  if (S.restricted) return;
+  S.restricted = true;
+  setStatus('읽기 전용 · AI 기능은 로컬 서버에서', 'status-idle');
+  ['collect', 'briefingBtn', 'chatToggle', 'del'].forEach((k) => hideControl(el[k]));
+  if (el.chatPanel) el.chatPanel.hidden = true;
+  if (el.briefingModal) el.briefingModal.hidden = true;
+  if (el.parallelStatus) el.parallelStatus.textContent = '읽기 전용 모드';
+  render();
+}
+
 async function loadStatus() {
+  if (S.restricted) return;
   try {
     const s = await API.get('/api/status');
     S.status = s;
@@ -514,7 +605,11 @@ async function loadStatus() {
     else if (n.lastRun) setStatus('수집됨 ' + fmtTime(n.lastRun), 'status-ok');
     else setStatus('대기', 'status-idle');
     if (!S.collecting) setParallelIdle();
-  } catch (e) { console.error(e); setStatus('상태 오류', 'status-error'); }
+  } catch (e) {
+    if (httpStatus(e) === 404) { applyRestrictedMode(); return; }
+    console.error(e);
+    setStatus('상태 오류', 'status-error');
+  }
 }
 
 // ---- 병렬 작업(EV 충전) 상태 바 ----
@@ -534,7 +629,7 @@ function setParallelIdle() {
 }
 
 async function collect() {
-  if (S.collecting) return;
+  if (S.restricted || S.collecting) return;
   S.collecting = true;
   if (el.collect) el.collect.disabled = true;
   setStatus('수집 중', 'status-running');
@@ -546,7 +641,7 @@ async function collect() {
     await loadStatus();
     toast('수집 완료');
   } catch (e) {
-    toast('수집 실패: ' + e.message);
+    toast('수집 실패: ' + friendlyError(e));
     setStatus('수집 오류', 'status-error');
   } finally {
     S.collecting = false;
@@ -556,6 +651,7 @@ async function collect() {
 }
 
 async function del() {
+  if (S.restricted) return;
   const fn = el.reader && el.reader.dataset.filename;
   if (!fn) { toast('삭제할 문서가 없습니다.'); return; }
   if (!window.confirm(`"${fn}" 문서를 삭제하시겠습니까?`)) return;
@@ -566,7 +662,7 @@ async function del() {
     await loadDocs();
     await loadStatus();
     toast('삭제 완료');
-  } catch (e) { toast('삭제 실패: ' + e.message); }
+  } catch (e) { toast('삭제 실패: ' + friendlyError(e)); }
   finally { if (el.del) el.del.disabled = false; }
 }
 
@@ -578,7 +674,7 @@ function back() {
 
 // ==================== 브리핑 ====================
 function openBriefing() {
-  if (!el.briefingModal) return;
+  if (S.restricted || !el.briefingModal) return;
   el.briefingModal.hidden = false;
   if (el.briefingContent) {
     el.briefingContent.textContent = '';
@@ -590,8 +686,8 @@ function openBriefing() {
   generateBriefing()
     .then((r) => { setMarkdown(el.briefingContent, r && r.briefing); })
     .catch((e) => {
-      if (el.briefingContent) el.briefingContent.textContent = '브리핑 생성 실패: ' + e.message;
-      toast('브리핑 생성 실패: ' + e.message);
+      if (el.briefingContent) el.briefingContent.textContent = '브리핑 생성 실패: ' + friendlyError(e);
+      toast('브리핑 생성 실패: ' + friendlyError(e));
     });
 }
 function closeBriefing() {
@@ -650,6 +746,7 @@ function setChatOpen(open) {
 function toggleChat() { setChatOpen(!chat.open); }
 
 async function sendChat() {
+  if (S.restricted) return;
   const q = ((el.chatInput && el.chatInput.value) || '').trim();
   if (!q) return;
   chat.history.push({ role: 'user', text: q });
@@ -666,11 +763,11 @@ async function sendChat() {
     if (thinking) { thinking.innerHTML = ''; setMarkdown(thinking, answer); }
     saveChatHistory();
   } catch (e) {
-    const msg = '오류: ' + e.message;
+    const msg = '오류: ' + friendlyError(e);
     chat.history.push({ role: 'bot', text: msg });
     if (thinking) thinking.textContent = msg;
     saveChatHistory();
-    toast('채팅 실패: ' + e.message);
+    toast('채팅 실패: ' + friendlyError(e));
   } finally {
     if (el.chatHistory) el.chatHistory.scrollTop = el.chatHistory.scrollHeight;
   }

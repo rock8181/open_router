@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인터넷-사이트 갤러리 - 커뮤니티 포털 디시인사이드</title>
+<meta name="description" content="디지털/IT 카테고리로 분류된 인터넷-사이트 갤러리입니다.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="hub-home-link" href="/hub.html" style="position:fixed;top:8px;left:8px;z-index:2147483647;padding:6px 10px;border-radius:999px;background:rgba(15,23,42,.72);color:#fff;text-decoration:none;font:12px/1.4 system-ui,sans-serif;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)">허브</a>
+
+<div class="skip">
+  <a href="#search_wrap"><span>통합검색 바로가기</span></a>
+  <a href="#container"><span>본문영역 바로가기</span></a>
+  <a href="#bottom_listwrap"><span>페이지 하단 게시물 리스트 바로가기</span></a>
+  <a href="#login_box"><span>페이지 하단 로그인영역 바로가기</span></a>
+</div>
+<div id="top" class="dcwrap width1160 list_wrap">
+  <header class="dcheader typea">
+    <div class="dchead">
+      <h1 class="dclogo">
+        <a href="#" class="logo_img"><span class="logo_dc">dc</span><span class="logo_inside">inside</span><span class="blind">디시인사이드</span></a>
+        <a href="#" class="logo_img2">갤러리</a>
+      </h1>
+      <div id="search_wrap" class="wrap_search">
+        <h2 class="blind">갤러리 검색</h2>
+        <form id="searchform" name="search_process" class="sch_smit" method="get" action="" role="search">
+          <fieldset>
+            <legend class="blind">통합검색</legend>
+            <div class="top_search clear">
+              <div class="inner_search">
+                <input class="in_keyword" id="preSWord" type="search" title="검색어 입력" placeholder="갤러리 &amp; 통합검색" autocomplete="off">
+              </div>
+              <button type="submit" class="bnt_search" id="searchSubmit"><span class="blind">검색</span></button>
+            </div>
+          </fieldset>
+        </form>
+      </div>
+      <div class="area_links clear">
+        <ul class="fl clear">
+          <li><a href="#">마이너갤</a></li>
+          <li><a href="#">미니갤</a></li>
+          <li><a href="#">인물갤</a></li>
+          <li><a href="#">갤로그</a></li>
+          <li><a href="#">이벤트</a></li>
+          <li><a href="#">디시콘</a></li>
+          <li><a class="btn_top_loginout" href="#">로그인</a></li>
+        </ul>
+        <div class="fl darkmodebox">
+          <a href="#" class="darkonoff" id="darkToggle"><em class="icon_tdark"></em>야간모드</a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="gnb_bar">
+    <nav class="gnb clear">
+      <h2 class="blind">GNB</h2>
+      <ul class="gnb_list clear">
+        <li>
+          <a class="link_gnb on" href="#">갤러리</a>
+          <div class="depth2 gall">
+            <span class="depth_bg"></span>
+            <ul class="depth2_list">
+              <li><a href="#">게임</a></li>
+              <li><a href="#">연예/방송</a></li>
+              <li><a href="#">스포츠</a></li>
+              <li><a href="#">교육/금융/IT</a></li>
+              <li><a href="#">여행/음식/생물</a></li>
+              <li><a href="#">취미/생활</a></li>
+            </ul>
+          </div>
+        </li>
+        <li><a class="link_gnb" href="#">마이너갤</a></li>
+        <li><a class="link_gnb" href="#">미니갤</a></li>
+        <li><a class="link_gnb" href="#">인물갤</a></li>
+        <li><a class="link_gnb" href="#">갤로그</a></li>
+        <li><a class="link_gnb" href="#">이벤트</a></li>
+        <li><a class="link_gnb" href="#">디시콘</a></li>
+        <li><a class="link_gnb" href="#">광고문의</a></li>
+      </ul>
+      <div class="gall_exposure">
+        <div class="posts">어제 <em class="num">804,832개</em> 게시글 등록</div>
+        <div class="reply">어제 <em class="num">2,552,876개</em> 댓글 등록</div>
+        <div class="gall">총 갤러리 수 <em class="num">99,404개</em></div>
+      </div>
+    </nav>
+  </div>
+  <div class="visit_bookmark" id="visit_history">
+    <div class="newvisit_history vst">
+      <h3 class="tit vst_title">최근 방문</h3>
+      <button type="button" class="btn_open"><span class="blind">레이어 열기</span><em class="icon_listmore"></em></button>
+      <div class="newvisit_box">
+        <ul class="newvisit_list vst_listbox"></ul>
+      </div>
+    </div>
+  </div>
+  <div class="wrap_inner">
+    <main id="container" class="listwrap clear">
+      <section class="left_content">
+        <header>
+          <div class="page_head clear">
+            <div class="fl clear">
+              <h2><a href="#">인터넷-사이트 갤러리</a></h2>
+            </div>
+            <div class="fr gall_issuebox">
+              <div class="bundle">
+                <button type="button" class="issue_gallinfo">갤러리 정보</button>
+              </div>
+              <div class="bundle">
+                <button type="button" class="issue_setting" id="issue_setting">설정</button>
+              </div>
+              <button type="button" class="adr_copy">갤주소 복사</button>
+              <button type="button" class="gall_useinfo">이용안내</button>
+            </div>
+          </div>
+        </header>
+        <div class="issue_wrap">
+          <div class="issuebox gallery_box">
+            <div id="gall_top_recom" class="concept_wrap">
+              <h3 class="blind">개념글 리스트</h3>
+              <div class="pageing_box">
+                <div class="page_num"><strong class="now_num">1</strong>/<span class="total_num">3</span></div>
+                <button type="button" class="btn_blueprev"><span class="blind">이전</span></button>
+                <button type="button" class="btn_bluenext on"><span class="blind">다음</span></button>
+              </div>
+              <ul class="concept_txtlist">
+                <!-- DOCS_CONCEPT_LIST_START -->
+                <li><a href="#">실습: Three.js 시네마틱 장면 3편</a><span class="writer">doc</span></li>
+                <li><a href="#">영상 9 심층 분석: 그림 한 장이 3D 영화로 — Three.js 시네마틱 스킬</a><span class="writer">doc</span></li>
+                <li><a href="#">실습: 카피바라 배달 미니 게임 (AI 게임 16편)</a><span class="writer">doc</span></li>
+                <li><a href="#">영상 8 심층 분석: AI로 게임 잘 만드는 사람들은 어떤 게임을 만들었을까? (실제 작품 16편)</a><span class="writer">doc</span></li>
+                <li><a href="#">2026-12-06 — 유튜브 3편 심층 분석 + 실습 실행 + 스킬 설치</a><span class="writer">doc</span></li>
+                <li><a href="#">유튜브 학습 인덱스</a><span class="writer">doc</span></li>
+                <li><a href="#">영상 3 심층 분석: 모던 웹 가이던스 — 구글 크롬 팀 무료 스킬 (가이드 209개)</a><span class="writer">doc</span></li>
+                <li><a href="#">영상 2 심층 분석: 유료앱 구독 그만하세요 | 클로드 신기능 사용법</a><span class="writer">doc</span></li>
+                <li><a href="#">영상 1 심층 분석: 클로드에게 애니메이션을 만들라고 했더니</a><span class="writer">doc</span></li>
+                <li><a href="#">2026-12-05 | Supabase 연동·Vercel 배포 및 실제 화면 검증 디버깅</a><span class="writer">doc</span></li>
+                <!-- DOCS_CONCEPT_LIST_END -->
+              </ul>
+              <div class="concept_img">
+                <a href="#" class="concept_imgbox"><span class="img_ph">이미지</span></a>
+                <div class="concept_txtbox">
+                  <!-- DOCS_CONCEPT_IMG_START -->
+                  <strong><a href="#">학습 자료 목차 (study/)</a></strong>
+                  <a href="#">- study</a>
+                  <span class="writer_info"><b>작성자</b> : study</span>
+                  <!-- DOCS_CONCEPT_IMG_END -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <article>
+          <form name="frm" id="frm">
+            <input type="hidden" name="gallery_id" value="internet_site">
+            <input type="hidden" name="page" value="1">
+            <input type="hidden" name="list_num" value="50">
+          </form>
+          <div class="list_array_option clear">
+            <div class="array_tab left_box">
+              <button type="button" class="on">전체글</button>
+              <button type="button">개념글</button>
+              <button type="button">공지</button>
+            </div>
+            <div class="right_box">
+              <div class="output_array clear">
+                <div class="select_box array_num">
+                  <div class="select_area"><a href="#" id="listSizeBtn">50개<span class="blind">페이지당 게시물 노출 옵션</span><em class="icon_option_more"></em></a></div>
+                  <ul id="listSizeLayer" class="option_box">
+                    <li><a href="#">30개</a></li>
+                    <li><a href="#">50개</a></li>
+                    <li><a href="#">100개</a></li>
+                  </ul>
+                </div>
+                <div class="switch_btnbox">
+                  <a class="btn_write txt" href="#">글쓰기</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="gall_listwrap list" id="bottom_listwrap">
+            <table class="gall_list">
+              <caption>갤러리 리스트</caption>
+              <colgroup>
+                <col style="width:7%">
+                <col>
+                <col style="width:18%">
+                <col style="width:6%">
+                <col style="width:6%">
+                <col style="width:6%">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">번호</th>
+                  <th scope="col">제목</th>
+                  <th scope="col">글쓴이</th>
+                  <th scope="col">작성일</th>
+                  <th scope="col">조회</th>
+                  <th scope="col">추천</th>
+                </tr>
+              </thead>
+              <tbody class="listwrap2">
+                <tr class="ub-content">
+                  <td class="gall_num">설문</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#" class="font_orangefa6"><em class="icon_img icon_n_survey"></em><b>다음에 클론할 사이트는 어디가 좋을까?</b></a>
+                  </td>
+                  <td class="gall_writer ub-writer"><b>운영자</b></td>
+                  <td class="gall_date"><!-- DOCS_SURVEY_DATE_START -->26/12/09<!-- DOCS_SURVEY_DATE_END --></td>
+                  <td class="gall_count">-</td>
+                  <td class="gall_recommend">-</td>
+                </tr>
+                <!-- DOCS_NOTICE_START -->
+                <tr class="ub-content">
+                  <td class="gall_num">공지</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_notice"></em><b>학습용 클론입니다 - 목록은 Supabase documents 데이터로 채워집니다</b></a>
+                    <a class="reply_numbox" href="#"><span class="reply_num">[200]</span></a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><b>운영자</b></div>
+                  </td>
+                  <td class="gall_date" title="2026-12-09 13:19:56">26/12/09</td>
+                  <td class="gall_count">200</td>
+                  <td class="gall_recommend">3</td>
+                </tr>
+                <!-- DOCS_NOTICE_END -->
+                <!-- DOCS_ROWS_START -->
+                <tr class="ub-content us-post">
+                  <td class="gall_num">50</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">doc</span>실습: Three.js 시네마틱 장면 3편</a>
+                    <a class="reply_numbox" href="#"><span class="reply_num">[4]</span></a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>doc</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/08</td>
+                  <td class="gall_count">4903</td>
+                  <td class="gall_recommend">8</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">49</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">doc</span>영상 9 심층 분석: 그림 한 장이 3D 영화로 — Three.js 시네마틱 스킬</a>
+                    <a class="reply_numbox" href="#"><span class="reply_num">[4]</span></a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>doc</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/08</td>
+                  <td class="gall_count">5740</td>
+                  <td class="gall_recommend">11</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">48</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">doc</span>실습: 카피바라 배달 미니 게임 (AI 게임 16편)</a>
+                    <a class="reply_numbox" href="#"><span class="reply_num">[4]</span></a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>doc</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/08</td>
+                  <td class="gall_count">3563</td>
+                  <td class="gall_recommend">8</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">47</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">doc</span>영상 8 심층 분석: AI로 게임 잘 만드는 사람들은 어떤 게임을 만들었을까? (실제 작품 16편)</a>
+                    <a class="reply_numbox" href="#"><span class="reply_num">[4]</span></a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>doc</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/08</td>
+                  <td class="gall_count">6922</td>
+                  <td class="gall_recommend">11</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">46</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">doc</span>2026-12-06 — 유튜브 3편 심층 분석 + 실습 실행 + 스킬 설치</a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>doc</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/06</td>
+                  <td class="gall_count">8005</td>
+                  <td class="gall_recommend">3</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">45</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">doc</span>유튜브 학습 인덱스</a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>doc</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/06</td>
+                  <td class="gall_count">9501</td>
+                  <td class="gall_recommend">2</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">44</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">doc</span>영상 3 심층 분석: 모던 웹 가이던스 — 구글 크롬 팀 무료 스킬 (가이드 209개)</a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>doc</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/06</td>
+                  <td class="gall_count">8856</td>
+                  <td class="gall_recommend">2</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">43</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">doc</span>영상 2 심층 분석: 유료앱 구독 그만하세요 | 클로드 신기능 사용법</a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>doc</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/06</td>
+                  <td class="gall_count">6876</td>
+                  <td class="gall_recommend">2</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">42</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">doc</span>영상 1 심층 분석: 클로드에게 애니메이션을 만들라고 했더니</a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>doc</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/06</td>
+                  <td class="gall_count">5378</td>
+                  <td class="gall_recommend">2</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">41</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">doc</span>2026-12-05 | Supabase 연동·Vercel 배포 및 실제 화면 검증 디버깅</a>
+                    <a class="reply_numbox" href="#"><span class="reply_num">[1]</span></a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>doc</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/05</td>
+                  <td class="gall_count">3785</td>
+                  <td class="gall_recommend">3</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">40</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">study</span>학습 자료 목차 (study/)</a>
+                    <a class="reply_numbox" href="#"><span class="reply_num">[3]</span></a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>study</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/05</td>
+                  <td class="gall_count">5462</td>
+                  <td class="gall_recommend">8</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">39</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">study</span>13. 실제 화면 검증 원칙과 디버깅 사례</a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>study</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/05</td>
+                  <td class="gall_count">2989</td>
+                  <td class="gall_recommend">0</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">38</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">doc</span>2026-12-05 일일 학습 기록 — 안드로이드 앱 CI 빌드 성공</a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>doc</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/05</td>
+                  <td class="gall_count">1291</td>
+                  <td class="gall_recommend">1</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">37</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">study</span>06. 체크리스트와 교훈 — 다음 프로젝트용</a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>study</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/05</td>
+                  <td class="gall_count">8327</td>
+                  <td class="gall_recommend">4</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">36</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">study</span>05. ego-browser 브라우저 자동화</a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>study</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/05</td>
+                  <td class="gall_count">6493</td>
+                  <td class="gall_recommend">0</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">35</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">study</span>04. GitHub Actions CI 디버깅 타임라인 — 7회 실패와 성공</a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>study</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/05</td>
+                  <td class="gall_count">5557</td>
+                  <td class="gall_recommend">4</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">34</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">study</span>03. Tauri 2 + Rust 안드로이드 앱 구조</a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>study</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/05</td>
+                  <td class="gall_count">3881</td>
+                  <td class="gall_recommend">3</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">33</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">study</span>02. 배포와 CI 인프라 — Vercel 설정과 GitHub Actions</a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>study</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/05</td>
+                  <td class="gall_count">2764</td>
+                  <td class="gall_recommend">0</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">32</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">study</span>01. 웹앱 전면개편 — 구조 분석부터 14개 기능 재구축까지</a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>study</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/05</td>
+                  <td class="gall_count">5482</td>
+                  <td class="gall_recommend">3</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">31</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">study</span>앱 빌드·배포 실전 기록 (app-build-deploy/)</a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>study</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/05</td>
+                  <td class="gall_count">2491</td>
+                  <td class="gall_recommend">2</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">30</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">study</span>12. 전체 아키텍처 및 연동 요약</a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>study</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/05</td>
+                  <td class="gall_count">5536</td>
+                  <td class="gall_recommend">1</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">29</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">study</span>11. Vercel 배포 + 환경변수 가이드</a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>study</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/05</td>
+                  <td class="gall_count">1328</td>
+                  <td class="gall_recommend">2</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">28</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">study</span>10. Supabase 데이터베이스 + RLS 가이드</a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>study</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/05</td>
+                  <td class="gall_count">7170</td>
+                  <td class="gall_recommend">1</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">27</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">doc</span>NVIDIA LLM News Collection Web Application - Work Summary</a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>doc</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/05</td>
+                  <td class="gall_count">8769</td>
+                  <td class="gall_recommend">1</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">26</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">study</span>09. Supabase 인증(로그인) 가이드</a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>study</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/05</td>
+                  <td class="gall_count">3465</td>
+                  <td class="gall_recommend">3</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">25</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">doc</span>08_supabase_documents_테이블_생성_SQL</a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>doc</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/05</td>
+                  <td class="gall_count">1013</td>
+                  <td class="gall_recommend">3</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">24</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">doc</span>Opinion | The Fake A.I. Freakout We Fall for Every Time</a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>doc</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/05</td>
+                  <td class="gall_count">1866</td>
+                  <td class="gall_recommend">0</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">23</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">doc</span>Mistral Crash Dynamics (Crashtral): physics foundation model</a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>doc</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/05</td>
+                  <td class="gall_count">3585</td>
+                  <td class="gall_recommend">4</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">22</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">doc</span>Supabase 로그인 + 데이터 저장 연동 가이드</a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>doc</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/05</td>
+                  <td class="gall_count">1334</td>
+                  <td class="gall_recommend">0</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">21</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">doc</span>Intellectual Debt After Generative AI</a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>doc</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/05</td>
+                  <td class="gall_count">3183</td>
+                  <td class="gall_recommend">2</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">20</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">doc</span>Opinion | The Real Way A.I. Is Going to Ruin Our Lives</a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>doc</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/05</td>
+                  <td class="gall_count">9607</td>
+                  <td class="gall_recommend">0</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">19</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">doc</span>MI6 Chief Urges AI Crisis Hotlines for ‘Unprecedented Danger’</a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>doc</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/05</td>
+                  <td class="gall_count">6816</td>
+                  <td class="gall_recommend">4</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">18</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">doc</span>AI is changing the labor market — even if it’s not killing jobs</a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>doc</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/05</td>
+                  <td class="gall_count">6942</td>
+                  <td class="gall_recommend">4</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">17</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">doc</span>LLM 추론 성능 엔지니어링: 모범 사례</a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>doc</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/05</td>
+                  <td class="gall_count">8791</td>
+                  <td class="gall_recommend">4</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">16</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">doc</span>LLM 기술 마스터하기: 인퍼런스 최적화</a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>doc</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/05</td>
+                  <td class="gall_count">130</td>
+                  <td class="gall_recommend">0</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">15</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">doc</span>[AI 용어] LLM 라우터·LLM 오케스트레이션</a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>doc</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/05</td>
+                  <td class="gall_count">2052</td>
+                  <td class="gall_recommend">3</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">14</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">doc</span>새로운 NVIDIA Megatron-Core 기능으로 생성형 AI 모델을 더 효율적으로 훈련하기</a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>doc</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/05</td>
+                  <td class="gall_count">8592</td>
+                  <td class="gall_recommend">4</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">13</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">doc</span>Evo 2와 함께 진화 전반에서 새로운 규모로 생명체의 생체 분자 언어 이해</a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>doc</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/05</td>
+                  <td class="gall_count">685</td>
+                  <td class="gall_recommend">0</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">12</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">doc</span>Tensor 병렬 처리 방식의 자율 주행 차량을 위한 인식 모델 훈련</a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>doc</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/05</td>
+                  <td class="gall_count">5353</td>
+                  <td class="gall_recommend">2</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">11</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">doc</span>텐센트, LLM에 &#39;병렬 사고&#39; 가르치는 강화 학습법 공개</a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>doc</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/05</td>
+                  <td class="gall_count">8567</td>
+                  <td class="gall_recommend">3</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">10</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">doc</span>NCCL Inspector로 AI 워크로드의 통신 성능 가시성 향상하기</a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>doc</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/05</td>
+                  <td class="gall_count">4628</td>
+                  <td class="gall_recommend">0</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">9</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">doc</span>Amazon EC2 G5/G6 인스턴스에서 GPU Tensor Parallelism으로 비용 효과적으로 LLM 서빙하기</a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>doc</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/05</td>
+                  <td class="gall_count">8812</td>
+                  <td class="gall_recommend">3</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">8</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">doc</span>Qwen3.8-27B vLLM: GPU 래더, 서빙 명령어, 솔직한 성능</a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>doc</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/05</td>
+                  <td class="gall_count">9697</td>
+                  <td class="gall_recommend">3</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">7</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">doc</span>A Zimbabwean writer won a prestigious literary award, then came the AI allegations</a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>doc</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/05</td>
+                  <td class="gall_count">9012</td>
+                  <td class="gall_recommend">0</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">6</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">doc</span>China-linked hackers behind AI-powered breaches at US agencies, NYT reports</a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>doc</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/05</td>
+                  <td class="gall_count">5257</td>
+                  <td class="gall_recommend">4</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">5</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">doc</span>I leaned on AI so heavily at work that I became deskilled. Here’s how I&#39;m trying to reskill.</a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>doc</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/05</td>
+                  <td class="gall_count">1654</td>
+                  <td class="gall_recommend">2</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">4</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">doc</span>AI in oncology has entered the reasoning era</a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>doc</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/05</td>
+                  <td class="gall_count">6284</td>
+                  <td class="gall_recommend">0</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">3</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">doc</span>Keep AI under human control or risk extinction, Anthropic investor warns</a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>doc</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/05</td>
+                  <td class="gall_count">5407</td>
+                  <td class="gall_recommend">4</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">2</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">doc</span>UK MI6 spy chief warns of AI peril, says conflict with Russia not &#39;inexorable&#39;</a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>doc</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/05</td>
+                  <td class="gall_count">6973</td>
+                  <td class="gall_recommend">2</td>
+                </tr>
+                <tr class="ub-content us-post">
+                  <td class="gall_num">1</td>
+                  <td class="gall_tit ub-word">
+                    <a href="#"><em class="icon_img icon_txt"></em><span class="gall_subject">doc</span>테스트 케이스: 배포 환경 간 UI/동작 비교 검토</a>
+                  </td>
+                  <td class="gall_writer ub-writer">
+                    <div class="addbox"><span class="nickname"><em>doc</em></span></div>
+                  </td>
+                  <td class="gall_date">26/12/05</td>
+                  <td class="gall_count">8521</td>
+                  <td class="gall_recommend">3</td>
+                </tr>
+                <!-- DOCS_ROWS_END -->
+              </tbody>
+            </table>
+          </div>
+          <div class="list_bottom_btnbox clear">
+            <div class="fl">
+              <button type="button" class="list_bottom btn_blue">전체글</button>
+              <button type="button" class="list_bottom btn_white">개념글</button>
+            </div>
+            <div class="fr">
+              <button type="button" id="btn_write" class="btn_blue write">글쓰기</button>
+            </div>
+          </div>
+          <div class="bottom_paging_wrap">
+            <div class="bottom_paging_box iconpaging" id="pagingBox">
+              <em>1</em><a href="#">2</a><a href="#">3</a><a href="#">4</a><a href="#">5</a><a href="#">6</a><a href="#">7</a><a href="#">8</a><a href="#">9</a><a href="#">10</a><a href="#">11</a><a href="#">12</a><a href="#">13</a><a href="#">14</a><a href="#">15</a><a href="#" class="page_next">다음</a><a href="#" class="page_end">끝</a>
+            </div>
+            <div class="bottom_movebox">
+              <button type="button" class="btn_grey_roundbg btn_schmove">페이지 이동<span class="icon_schmove"></span></button>
+            </div>
+          </div>
+          <form name="frmSearch" method="post" action="">
+            <fieldset>
+              <legend class="blind">갤러리 내부 검색</legend>
+              <div class="buttom_search_wrap clear">
+                <div class="select_box bottom_array fl">
+                  <div class="select_area">
+                    <span id="search_type_txt">제목+내용</span><span class="blind">게시물 정렬 옵션</span>
+                    <span class="inner"><em class="icon_option_more"></em></span>
+                  </div>
+                  <ul id="searchTypeLayer" class="option_box">
+                    <li>제목+내용</li>
+                    <li>제목</li>
+                    <li>내용</li>
+                    <li>글쓴이</li>
+                    <li>댓글</li>
+                  </ul>
+                </div>
+                <div class="bottom_search fl clear">
+                  <div class="inner_search">
+                    <input class="in_keyword" type="text" name="search_keyword" title="검색어 입력" value="">
+                  </div>
+                  <button class="bnt_search" type="button"><span class="blind">검색</span></button>
+                </div>
+              </div>
+            </fieldset>
+          </form>
+        </article>
+      </section>
+      <section class="right_content">
+        <h2 class="blind">오른쪽 컨텐츠 영역</h2>
+        <div id="login_box" class="login_box">
+          <div class="user_info newarea">
+            <a href="#"><strong>로그인해 주세요.</strong></a>
+          </div>
+          <div class="user_option">
+            <span><a href="#">즐겨찾기<span class="blind">리스트 보기</span></a></span>
+            <span><a href="#">스크랩</a></span>
+            <span><a href="#"><em class="icon_noti"></em>알림</a></span>
+          </div>
+        </div>
+        <article>
+          <!-- DOCS_TIMEBEST_START -->
+          <div class="content_box r_timebest">
+            <header>
+              <h3 class="tit on"><a href="#">실시간 베스트</a></h3>
+              <div class="pageing_box">
+                <div class="page_num"><strong class="now_num">1</strong>/<span class="total_num">8</span></div>
+                <button type="button" class="btn_blueprev"><span class="blind">이전</span></button>
+                <button type="button" class="btn_bluenext on"><span class="blind">다음</span></button>
+              </div>
+            </header>
+            <div class="rcont_imgtxt_box">
+              <div class="img">
+                <div class="rcontimg_box">
+                  <a class="inner" href="#">
+                    <span class="img_box">이미지</span>
+                    <div class="txt_box"><strong>13. 실제 화면 검증 원칙과 디버깅 사례</strong></div>
+                  </a>
+                </div>
+              </div>
+              <ul class="txt">
+                <li><a href="#">2026-12-05 일일 학습 기록 — 안드로이드 앱 CI 빌드 성공</a></li>
+                <li><a href="#">06. 체크리스트와 교훈 — 다음 프로젝트용</a></li>
+                <li><a href="#">05. ego-browser 브라우저 자동화</a></li>
+                <li><a href="#">04. GitHub Actions CI 디버깅 타임라인 — 7회 실패와 성공</a></li>
+                <li><a href="#">03. Tauri 2 + Rust 안드로이드 앱 구조</a></li>
+              </ul>
+            </div>
+          </div>
+          <!-- DOCS_TIMEBEST_END -->
+        </article>
+        <article>
+          <!-- DOCS_DCMEDIA_START -->
+          <div class="content_box r_dcmedia">
+            <header>
+              <h3 class="tit mediaTab on"><a href="#">디시미디어</a></h3>
+              <h3 class="tit issueTab"><a href="#">디시이슈</a></h3>
+              <div class="pageing_box">
+                <div class="page_num"><strong class="now_num">1</strong>/<span class="total_num">2</span></div>
+                <button type="button" class="btn_blueprev"><span class="blind">이전</span></button>
+                <button type="button" class="btn_bluenext on"><span class="blind">다음</span></button>
+              </div>
+            </header>
+            <div class="rcont_imgtxt_box r_media_box">
+              <div class="img clear">
+                <div class="rcontimg_box">
+                  <a class="inner" href="#">
+                    <span class="img_box">이미지</span>
+                    <div class="txt_box"><strong>02. 배포와 CI 인프라 — Vercel 설정과 GitHub Actions</strong></div>
+                  </a>
+                </div>
+              </div>
+              <ul class="txt">
+                <li><a href="#">01. 웹앱 전면개편 — 구조 분석부터 14개 기능 재구축까지</a></li>
+                <li><a href="#">앱 빌드·배포 실전 기록 (app-build-deploy/)</a></li>
+                <li><a href="#">12. 전체 아키텍처 및 연동 요약</a></li>
+              </ul>
+            </div>
+          </div>
+          <!-- DOCS_DCMEDIA_END -->
+        </article>
+        <article>
+          <!-- DOCS_RECOMMEND_START -->
+          <div class="content_box r_recommend">
+            <header>
+              <h3 class="tit on"><a href="#">개념글<span class="sub">[<em>documents</em>]</span></a></h3>
+              <div class="pageing_box">
+                <div class="page_num"><strong class="now_num">1</strong>/<span class="total_num">25</span></div>
+                <button type="button" class="btn_blueprev"><span class="blind">이전</span></button>
+                <button type="button" class="btn_bluenext on"><span class="blind">다음</span></button>
+              </div>
+            </header>
+            <ul id="rightRecom" class="rcont_list">
+              <li><a href="#">11. Vercel 배포 + 환경변수 가이드</a></li>
+              <li><a href="#">10. Supabase 데이터베이스 + RLS 가이드</a></li>
+              <li><a href="#">NVIDIA LLM News Collection Web Application - Work Summary</a></li>
+              <li><a href="#">09. Supabase 인증(로그인) 가이드</a></li>
+              <li><a href="#">08_supabase_documents_테이블_생성_SQL</a></li>
+              <li><a href="#">Opinion | The Fake A.I. Freakout We Fall for Every Time</a></li>
+            </ul>
+          </div>
+          <!-- DOCS_RECOMMEND_END -->
+        </article>
+      </section>
+    </main>
+  </div>
+  <footer class="dcfoot type1">
+    <div class="dc_all">
+      <div class="all_box">
+        <div class="all_list">
+          <dl>
+            <dt>게임</dt>
+            <dd><a href="#">리그 오브 레전드</a></dd>
+            <dd><a href="#">그랑블루 판타지</a></dd>
+            <dd><a href="#">배틀그라운드</a></dd>
+            <dd><a href="#">검은사막</a></dd>
+            <dd><a href="#">던전앤파이터</a></dd>
+          </dl>
+          <dl>
+            <dt>연예/방송</dt>
+            <dd><a href="#">블랙핑크</a></dd>
+            <dd><a href="#">러블리즈</a></dd>
+            <dd><a href="#">강다니엘</a></dd>
+            <dd><a href="#">방탄소년단</a></dd>
+            <dd><a href="#">TWICE</a></dd>
+          </dl>
+          <dl>
+            <dt>스포츠</dt>
+            <dd><a href="#">국내야구</a></dd>
+            <dd><a href="#">한화 이글스</a></dd>
+            <dd><a href="#">KIA 타이거즈</a></dd>
+            <dd><a href="#">롯데 자이언츠</a></dd>
+            <dd><a href="#">해외축구</a></dd>
+          </dl>
+          <dl>
+            <dt>교육/금융/IT</dt>
+            <dd><a href="#">정치, 사회(구 주식)</a></dd>
+            <dd><a href="#">비트코인</a></dd>
+            <dd><a href="#">안철수</a></dd>
+            <dd><a href="#">바둑</a></dd>
+            <dd><a href="#">역학</a></dd>
+          </dl>
+          <dl>
+            <dt>여행/음식/생물</dt>
+            <dd><a href="#">멍멍이</a></dd>
+            <dd><a href="#">야옹이</a></dd>
+            <dd><a href="#">물고기</a></dd>
+            <dd><a href="#">주류</a></dd>
+            <dd><a href="#">기타음식</a></dd>
+          </dl>
+          <dl>
+            <dt>취미/생활</dt>
+            <dd><a href="#">인터넷방송</a></dd>
+            <dd><a href="#">연극, 뮤지컬 갤러리</a></dd>
+            <dd><a href="#">판타지</a></dd>
+            <dd><a href="#">카툰-연재</a></dd>
+            <dd><a href="#">카툰-단편</a></dd>
+          </dl>
+        </div>
+        <div class="all_bottom">
+          <span class="bottom_menu">
+            <a class="menu_link" href="#" id="footerDark"><em class="icon_sdark"></em>야간모드</a>
+            <a class="menu_link" href="#top"><em class="icon_up"></em>맨위로</a>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="info_policy">
+      <a href="#">회사소개</a>
+      <a href="#">제휴안내</a>
+      <a href="#">광고안내</a>
+      <a href="#">이용약관</a>
+      <a href="#"><b>개인정보처리방침</b></a>
+      <a href="#">청소년보호정책</a>
+    </div>
+    <div class="copyright">Copyright ⓒ 1999 - 2026 dcinside. All rights reserved.</div>
+  </footer>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -151,4 +151,23 @@ export function updateFiveYearSummary(plan) {
   setText("result-average", formatManwon(plan.average));
   setText("result-five-year-after-tax", formatManwon(plan.fiveYearAfterTax));
   if (typeof plan.psuNote === "string") setText("psu-note", plan.psuNote);
+
+  const spark = document.getElementById("spark-line");
+  if (spark && Array.isArray(plan.yearly) && plan.yearly.length > 1) {
+    const values = plan.yearly.map((entry) => toFinite(entry && entry.total));
+    const max = Math.max(...values);
+    const min = Math.min(...values);
+    const span = max - min || 1;
+    const step = 280 / (values.length - 1);
+    spark.setAttribute(
+      "points",
+      values
+        .map((value, index) => {
+          const x = Math.round(index * step);
+          const y = Math.round(52 - ((value - min) / span) * 40);
+          return `${x},${y}`;
+        })
+        .join(" ")
+    );
+  }
 }

@@ -13,10 +13,12 @@
   syncTheme();
   window.addEventListener('storage', syncTheme);
 
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   function fetchCounts() {
     target.textContent = '문서 수를 불러오는 중…';
     target.style.opacity = '0.6';
-    target.style.transition = 'opacity 0.3s ease';
+    target.style.transition = reduceMotion ? 'none' : 'opacity 0.3s ease';
 
     return Promise.all([
       fetch('/data/documents/study/index.json').then(function (response) {

@@ -1,0 +1,712 @@
+[
+  {
+    "text": "A capybara is riding a scooter through the city, delivering food.",
+    "start": "00:00:00",
+    "end": "00:00:06"
+  },
+  {
+    "text": "The developer who created this game was making a game for the very first time.",
+    "start": "00:00:04",
+    "end": "00:00:11"
+  },
+  {
+    "text": "But they built it with AI in just one week, winning first place at Vive Jam 2026 and a $ 25,000 prize.",
+    "start": "00:00:08",
+    "end": "00:00:18"
+  },
+  {
+    "text": "\"I want to try making a game, but can I really do it?",
+    "start": "00:00:16",
+    "end": "00:00:19"
+  },
+  {
+    "text": "\" Many of you have probably wondered that, right?",
+    "start": "00:00:19",
+    "end": "00:00:24"
+  },
+  {
+    "text": "So today, I've gathered 16 actual AI games, ranging from single HTML files to those that earned prizes and revenue.",
+    "start": "00:00:21",
+    "end": "00:00:32"
+  },
+  {
+    "text": "These are hit titles that have combined for over 44 million views on X.",
+    "start": "00:00:30",
+    "end": "00:00:35"
+  },
+  {
+    "text": "I’ve organized which tools each creator used , how they made them, and the tips they shared, so make sure to take away these golden nuggets of advice.",
+    "start": "00:00:35",
+    "end": "00:00:44"
+  },
+  {
+    "text": "To help those interested in game development, I researched 230 AI games and compiled the models and tools creators actually used the most.",
+    "start": "00:00:42",
+    "end": "00:00:53"
+  },
+  {
+    "text": "We’ll look into the honest struggles and limitations of the creators, and even the single secret that runs through all 16 titles.",
+    "start": "00:00:51",
+    "end": "00:00:59"
+  },
+  {
+    "text": "I've also prepared production notes containing tools, methods, and tips for each project, so watch until the end to get them.",
+    "start": "00:00:58",
+    "end": "00:01:07"
+  },
+  {
+    "text": "Part one: One file, half a day.",
+    "start": "00:01:04",
+    "end": "00:01:08"
+  },
+  {
+    "text": "Let's start with three games that run after just half a day of work, without any elaborate development environment.",
+    "start": "00:01:08",
+    "end": "00:01:15"
+  },
+  {
+    "text": "A Fiat Uno with a ladder on its roof is driving along a forest path.",
+    "start": "00:01:12",
+    "end": "00:01:19"
+  },
+  {
+    "text": "But this browser game has no game engine , no 3D library, and no texture files.",
+    "start": "00:01:17",
+    "end": "00:01:25"
+  },
+  {
+    "text": "Using Claude and Fable 5.",
+    "start": "00:01:22",
+    "end": "00:01:26"
+  },
+  {
+    "text": "2, they packed everything into a single 603KB HTML file in just 7 hours.",
+    "start": "00:01:26",
+    "end": "00:01:31"
+  },
+  {
+    "text": "The car, forest, sky, and even the engine sounds were all written entirely in code.",
+    "start": "00:01:29",
+    "end": "00:01:36"
+  },
+  {
+    "text": "The creator said they didn't just ask to \"make a game like this,\" but set clear passing criteria from the start on how to test and clear the visuals, performance, and controls.",
+    "start": "00:01:34",
+    "end": "00:01:46"
+  },
+  {
+    "text": "This is a pixel-art fighter jet flying over islands on the sea.",
+    "start": "00:01:44",
+    "end": "00:01:49"
+  },
+  {
+    "text": "It was also made with just 32KB of code, without any 3D engines or polygons.",
+    "start": "00:01:49",
+    "end": "00:01:54"
+  },
+  {
+    "text": "It was made with Fable 5.",
+    "start": "00:01:52",
+    "end": "00:01:55"
+  },
+  {
+    "text": "2, and while the draft was generated almost at once, most of the work went into refining the feel and adjusting the camera transitions multiple times.",
+    "start": "00:01:55",
+    "end": "00:02:02"
+  },
+  {
+    "text": "It's okay if your first attempt looks a bit rough.",
+    "start": "00:02:02",
+    "end": "00:02:05"
+  },
+  {
+    "text": "The real work is in testing it yourself and polishing the clunky controls and screen transitions over and over.",
+    "start": "00:02:04",
+    "end": "00:02:12"
+  },
+  {
+    "text": "Under a swirling starry night sky, Van Gogh rides his bicycle.",
+    "start": "00:02:09",
+    "end": "00:02:16"
+  },
+  {
+    "text": "They say it was made in 6 to 8 hours using Fable 5.",
+    "start": "00:02:14",
+    "end": "00:02:17"
+  },
+  {
+    "text": "2, while juggling other work.",
+    "start": "00:02:17",
+    "end": "00:02:21"
+  },
+  {
+    "text": "It received mixed reviews—some called it relaxing, others criticized it for defacing a masterpiece—and after release , they immediately added walking mode, viewing mode, and controller support based on user requests.",
+    "start": "00:02:19",
+    "end": "00:02:30"
+  },
+  {
+    "text": "It’s a case where they didn't pack every feature in from the start, but released it, and grew it by adding requested features one by one.",
+    "start": "00:02:30",
+    "end": "00:02:41"
+  },
+  {
+    "text": "Part two: 3D Action.",
+    "start": "00:02:38",
+    "end": "00:02:41"
+  },
+  {
+    "text": "Now, let's scale things up and take a look at three games featuring 3D spaces, physics, and puzzles.",
+    "start": "00:02:41",
+    "end": "00:02:49"
+  },
+  {
+    "text": "This graphic demo of a dystopian 3D city was created in a 45-minute one-shot.",
+    "start": "00:02:46",
+    "end": "00:02:54"
+  },
+  {
+    "text": "It didn't use Claude, but rather GPT-6 Astra and Codex, connecting the 3D tool Blender with image generation features.",
+    "start": "00:02:52",
+    "end": "00:03:00"
+  },
+  {
+    "text": "I first created a target concept image with Codex, then captured the game screen and had it self-correct until it resembled the image.",
+    "start": "00:02:58",
+    "end": "00:03:06"
+  },
+  {
+    "text": "However, the creator admitted this after expanding it throughout the night.",
+    "start": "00:03:06",
+    "end": "00:03:11"
+  },
+  {
+    "text": "Things like flickering or whether it gets boring after a few minutes, which AI can't catch from screenshots alone, must ultimately be checked by a human playing it.",
+    "start": "00:03:10",
+    "end": "00:03:20"
+  },
+  {
+    "text": "This is Salt Line, a first-person shooter set in a dark, rainy port.",
+    "start": "00:03:18",
+    "end": "00:03:24"
+  },
+  {
+    "text": "It is a demo uploaded by an Anthropic employee using Fable 5.",
+    "start": "00:03:22",
+    "end": "00:03:28"
+  },
+  {
+    "text": "2.",
+    "start": "00:03:28",
+    "end": "00:03:28"
+  },
+  {
+    "text": "It ran for 8 hours without human feedback to generate 3D models, textures , and even sound from scratch, costing about $ 550 in API fees.",
+    "start": "00:03:26",
+    "end": "00:03:36"
+  },
+  {
+    "text": "The revealed prompt consists of just three sentences.",
+    "start": "00:03:35",
+    "end": "00:03:38"
+  },
+  {
+    "text": "Create a first-person shooter.",
+    "start": "00:03:38",
+    "end": "00:03:39"
+  },
+  {
+    "text": "Make it detailed like a masterpiece.",
+    "start": "00:03:39",
+    "end": "00:03:41"
+  },
+  {
+    "text": "But keep the size to just one small map.",
+    "start": "00:03:41",
+    "end": "00:03:45"
+  },
+  {
+    "text": "This is Sumiro, an adventure game where a character runs through a 3D world solving puzzles.",
+    "start": "00:03:43",
+    "end": "00:03:49"
+  },
+  {
+    "text": "It was made in 24 hours using Opus 5.",
+    "start": "00:03:49",
+    "end": "00:03:50"
+  },
+  {
+    "text": "5 and Claude Code as the core.",
+    "start": "00:03:50",
+    "end": "00:03:54"
+  },
+  {
+    "text": "The screen you are seeing now is a recording of a Claude bot playing it directly.",
+    "start": "00:03:52",
+    "end": "00:03:59"
+  },
+  {
+    "text": "I first created a reference video with Flux and turned the character drawn with GPT image into a 3D model using Tripo.",
+    "start": "00:03:57",
+    "end": "00:04:06"
+  },
+  {
+    "text": "Then, I had multiple Claude Code agents build and test it simultaneously.",
+    "start": "00:04:03",
+    "end": "00:04:10"
+  },
+  {
+    "text": "The workflow released by the creator includes a specific step to play and verify the prototype before adding more features.",
+    "start": "00:04:08",
+    "end": "00:04:19"
+  },
+  {
+    "text": "The third part features viral works.",
+    "start": "00:04:17",
+    "end": "00:04:20"
+  },
+  {
+    "text": "We will take a quick look at six highly discussed projects, ranging from 48- hour autonomous runs to fan games, 3D stories, and MMO demos.",
+    "start": "00:04:20",
+    "end": "00:04:28"
+  },
+  {
+    "text": "This is a 3D shooter demo that AI reportedly created on its own for 48 hours without stopping.",
+    "start": "00:04:26",
+    "end": "00:04:32"
+  },
+  {
+    "text": "They said they ran it by attaching a Gauntlet Loop and Grok bot to Grok 4.",
+    "start": "00:04:32",
+    "end": "00:04:36"
+  },
+  {
+    "text": "6.",
+    "start": "00:04:36",
+    "end": "00:04:36"
+  },
+  {
+    "text": "The Gauntlet Loop is a prompt technique that splits tasks between a creating AI and an evaluating AI until the result is satisfactory; I’ve included it in the production notes at the end of the video for you to use.",
+    "start": "00:04:36",
+    "end": "00:04:48"
+  },
+  {
+    "text": "This is a first-person fan game demo made with the goal of porting a classic zombie map to a web browser.",
+    "start": "00:04:46",
+    "end": "00:04:54"
+  },
+  {
+    "text": "It used both Opus 5.",
+    "start": "00:04:54",
+    "end": "00:04:54"
+  },
+  {
+    "text": "5 and GPT-6 Astra Codex.",
+    "start": "00:04:54",
+    "end": "00:04:57"
+  },
+  {
+    "text": "The game rules referenced the original script, and the engine was rebuilt by analyzing the original program.",
+    "start": "00:04:56",
+    "end": "00:05:04"
+  },
+  {
+    "text": "This is also a fan game.",
+    "start": "00:05:01",
+    "end": "00:05:04"
+  },
+  {
+    "text": "It is Fallout New York, a browser game that moves the Fallout universe to New York.",
+    "start": "00:05:04",
+    "end": "00:05:09"
+  },
+  {
+    "text": "It was coded entirely with Opus 5.",
+    "start": "00:05:09",
+    "end": "00:05:10"
+  },
+  {
+    "text": "5 without any external texture or sound files.",
+    "start": "00:05:10",
+    "end": "00:05:14"
+  },
+  {
+    "text": "They used the Gauntlet Loop prompt for the first instruction to build the framework and planned to collect user bug reports to send to Claude for fixes .",
+    "start": "00:05:12",
+    "end": "00:05:21"
+  },
+  {
+    "text": "However, they eventually announced that they had to take the game down due to copyright issues.",
+    "start": "00:05:19",
+    "end": "00:05:26"
+  },
+  {
+    "text": "It is a 3D story game featuring the planets from the novel The Little Prince .",
+    "start": "00:05:24",
+    "end": "00:05:28"
+  },
+  {
+    "text": "It was built in 16 days using Opus 5.",
+    "start": "00:05:28",
+    "end": "00:05:33"
+  },
+  {
+    "text": "5 , Tripo, and Blender.",
+    "start": "00:05:33",
+    "end": "00:05:33"
+  },
+  {
+    "text": "Even after release , the creator personally gathered feedback and polished it by fixing bugs .",
+    "start": "00:05:33",
+    "end": "00:05:39"
+  },
+  {
+    "text": "Age of Dragons is an open-world adventure where you fly across a vast world on a dragon.",
+    "start": "00:05:37",
+    "end": "00:05:43"
+  },
+  {
+    "text": "It is the work of a solo developer who quit their job to start making games with AI.",
+    "start": "00:05:43",
+    "end": "00:05:48"
+  },
+  {
+    "text": "After building the framework alone in a few days, they are reportedly expanding and refining the world daily.",
+    "start": "00:05:48",
+    "end": "00:05:55"
+  },
+  {
+    "text": "They clearly divided roles, using Fable 5.",
+    "start": "00:05:52",
+    "end": "00:05:55"
+  },
+  {
+    "text": "2 and Opus 5.",
+    "start": "00:05:55",
+    "end": "00:05:57"
+  },
+  {
+    "text": "5 for code, Tripo for 3D models, and Blender for animation.",
+    "start": "00:05:57",
+    "end": "00:06:02"
+  },
+  {
+    "text": "World of Worldcraft features villages and combat demonstrations that resemble WoW.",
+    "start": "00:06:00",
+    "end": "00:06:05"
+  },
+  {
+    "text": "It was reportedly made in 36 hours by combining Opus 5.",
+    "start": "00:06:05",
+    "end": "00:06:09"
+  },
+  {
+    "text": "5 with Unity, Blender, and PixField.",
+    "start": "00:06:09",
+    "end": "00:06:11"
+  },
+  {
+    "text": "They said they used up a full week's worth of cloud subscription limits and spent an extra $ 230 on image and 3D music generation.",
+    "start": "00:06:11",
+    "end": "00:06:19"
+  },
+  {
+    "text": "They reportedly assigned asset work, character rigging, and code reviews to 161 auxiliary agents.",
+    "start": "00:06:17",
+    "end": "00:06:26"
+  },
+  {
+    "text": "Having watched all 12 entries so far, you probably have one main question.",
+    "start": "00:06:24",
+    "end": "00:06:30"
+  },
+  {
+    "text": "Which AI models and tools were actually used the most?",
+    "start": "00:06:28",
+    "end": "00:06:34"
+  },
+  {
+    "text": "While preparing this video, I tallied the tools mentioned by creators across the 230 candidates reviewed.",
+    "start": "00:06:32",
+    "end": "00:06:40"
+  },
+  {
+    "text": "Of the 171 entries where the model was confirmed, Opus 5.",
+    "start": "00:06:38",
+    "end": "00:06:42"
+  },
+  {
+    "text": "5 was the overwhelming leader with 99, followed by Fable 5.",
+    "start": "00:06:42",
+    "end": "00:06:47"
+  },
+  {
+    "text": "2 with 35.",
+    "start": "00:06:47",
+    "end": "00:06:46"
+  },
+  {
+    "text": "Coding tools were split almost evenly between Claude Code and Codex.",
+    "start": "00:06:46",
+    "end": "00:06:51"
+  },
+  {
+    "text": "Tripo was used most for 3D models, and ElevenLabs for sound effects.",
+    "start": "00:06:49",
+    "end": "00:06:56"
+  },
+  {
+    "text": "In the end, there is no special secret tool.",
+    "start": "00:06:53",
+    "end": "00:06:58"
+  },
+  {
+    "text": "The standard approach seems to be building the framework with Claude Code and Codex, and filling in 3D and sound gaps with Tripo and ElevenLabs.",
+    "start": "00:06:57",
+    "end": "00:07:05"
+  },
+  {
+    "text": "So, will these games end up as mere spectacles for social media?",
+    "start": "00:07:05",
+    "end": "00:07:10"
+  },
+  {
+    "text": "In the fourth part, we will look at three titles that actually led to prize money and sales.",
+    "start": "00:07:10",
+    "end": "00:07:15"
+  },
+  {
+    "text": "It is Capybara Delivery, which you saw at the very beginning of the video.",
+    "start": "00:07:14",
+    "end": "00:07:18"
+  },
+  {
+    "text": "It was made in two weeks by someone who had 9 years of experience as an iOS developer but was new to game creation.",
+    "start": "00:07:18",
+    "end": "00:07:25"
+  },
+  {
+    "text": "By combining Opus 4.",
+    "start": "00:07:22",
+    "end": "00:07:25"
+  },
+  {
+    "text": "7 and Claude Code with Tripo, Suno, and ElevenLabs, they took 1st place in Vibe Jam 2026 and a $ 25,000 prize.",
+    "start": "00:07:25",
+    "end": "00:07:34"
+  },
+  {
+    "text": "Instead of struggling with prompts like \"move this road to the left,\" they had the AI build a custom editor to place terrain and buildings directly.",
+    "start": "00:07:32",
+    "end": "00:07:41"
+  },
+  {
+    "text": "The developer then personally hand-crafted the map design, which is the key to the game's fun.",
+    "start": "00:07:40",
+    "end": "00:07:46"
+  },
+  {
+    "text": "Om-Dialed is a short game where you remember and match colors, sounds, and timing.",
+    "start": "00:07:44",
+    "end": "00:07:49"
+  },
+  {
+    "text": "It started with a product designer father and his son creating the first game draft in 6 hours using Claude , Cursor, and Figma.",
+    "start": "00:07:49",
+    "end": "00:07:58"
+  },
+  {
+    "text": "As users flocked in, they rebuilt the foundation with external engineers, now reaching over 26 million cumulative plays and tens of thousands of dollars in monthly ad revenue.",
+    "start": "00:07:56",
+    "end": "00:08:07"
+  },
+  {
+    "text": "The start of the word-of-mouth success was a simple, intuitive rule—like color matching in a few seconds—that let people play instantly via a link, with no sign-ups or installations required.",
+    "start": "00:08:05",
+    "end": "00:08:17"
+  },
+  {
+    "text": "This is \"Slot Bound,\" a roguelike defense game by Korean solo developer Kim Min.",
+    "start": "00:08:15",
+    "end": "00:08:20"
+  },
+  {
+    "text": "As his first game after dropping out of computer engineering, he spent just over a year making it, selling 200,000 copies on Steam in the first week and generating over $ 1.",
+    "start": "00:08:20",
+    "end": "00:08:31"
+  },
+  {
+    "text": "33 million, or about 1.",
+    "start": "00:08:31",
+    "end": "00:08:31"
+  },
+  {
+    "text": "8 billion won.",
+    "start": "00:08:31",
+    "end": "00:08:33"
+  },
+  {
+    "text": "He appropriately mixed Codex and Claude with image and sound effect tools, purchased assets, and music from a composer.",
+    "start": "00:08:31",
+    "end": "00:08:37"
+  },
+  {
+    "text": "This developer, who had given up after installing Unity and Unreal multiple times, says the first thing he asked the AI to do was to \"make a box that moves with WASD keys.",
+    "start": "00:08:37",
+    "end": "00:08:48"
+  },
+  {
+    "text": "\" Once the box moved as instructed, he felt this was it and began developing the game.",
+    "start": "00:08:48",
+    "end": "00:08:52"
+  },
+  {
+    "text": "Even after that, he boldly scrapped boring core rules and continued making fixes until the day before launch based on feedback from players who spent over 100 hours on the demo.",
+    "start": "00:08:52",
+    "end": "00:09:02"
+  },
+  {
+    "text": "Looking at this, it might seem like just turning on AI is enough, but the creators face clear, realistic challenges.",
+    "start": "00:09:00",
+    "end": "00:09:08"
+  },
+  {
+    "text": "Critics argued that while works like \" Sumiro\" make for great demos, they can't become complete games.",
+    "start": "00:09:06",
+    "end": "00:09:13"
+  },
+  {
+    "text": "Creators also admit that tasks like managing multiplayer servers and anti-cheat systems still require human effort.",
+    "start": "00:09:12",
+    "end": "00:09:19"
+  },
+  {
+    "text": "\"Pixel Darts,\" which took 1,000 hours to develop and was released on Steam, only sold 202 copies in about 10 weeks, totaling $ 1,165 in revenue.",
+    "start": "00:09:18",
+    "end": "00:09:28"
+  },
+  {
+    "text": "Another Claude-coded game had 664 plays , but the next-day retention rate was only 0.",
+    "start": "00:09:25",
+    "end": "00:09:33"
+  },
+  {
+    "text": "7%.",
+    "start": "00:09:33",
+    "end": "00:09:34"
+  },
+  {
+    "text": "Under the 45-minute graphical demo post we saw earlier, a user complained their five-hour quota ran out in just seven minutes, and a Fallout fan game was taken down due to copyright.",
+    "start": "00:09:32",
+    "end": "00:09:44"
+  },
+  {
+    "text": "One developer even said that the final 10%required for launch consumes 90%of the effort.",
+    "start": "00:09:41",
+    "end": "00:09:49"
+  },
+  {
+    "text": "Then, how were those who finally overcame this wall different?",
+    "start": "00:09:47",
+    "end": "00:09:54"
+  },
+  {
+    "text": "Now, for the final, 16th work.",
+    "start": "00:09:51",
+    "end": "00:09:55"
+  },
+  {
+    "text": "I believe the answer that runs through all 16 projects today is contained in this creator’s working method.",
+    "start": "00:09:54",
+    "end": "00:10:01"
+  },
+  {
+    "text": "This is \"Zombie Super Minute,\" a game about stopping zombies and building automated factories.",
+    "start": "00:09:59",
+    "end": "00:10:06"
+  },
+  {
+    "text": "The creator, Nicolas, previously tried his hand at Steam after making a flight game in 20 hours with 500 prompts; as seen in his demo, he works with the game running directly inside Codex.",
+    "start": "00:10:04",
+    "end": "00:10:16"
+  },
+  {
+    "text": "When he points to a UI element on the screen and takes a screenshot to give instructions, the game changes instantly without even a refresh.",
+    "start": "00:10:14",
+    "end": "00:10:21"
+  },
+  {
+    "text": "He also built his own building editor to reduce iteration time.",
+    "start": "00:10:21",
+    "end": "00:10:24"
+  },
+  {
+    "text": "Over three months, he reportedly used over 10,000 prompts and built up more than 2,000 commits.",
+    "start": "00:10:24",
+    "end": "00:10:31"
+  },
+  {
+    "text": "Before building any features, I had the AI ask me questions first, resulting in 70 project proposals, and I pushed through to the end by using everyday language like \"make the smoke spread like a stone thrown into dust.",
+    "start": "00:10:29",
+    "end": "00:10:43"
+  },
+  {
+    "text": "\" Looking at all 16 projects today, this is what creating games with AI seems to be like.",
+    "start": "00:10:43",
+    "end": "00:10:46"
+  },
+  {
+    "text": "There were graphic demos and experiments that started with a single prompt, but hardly any of the polished, playable games were done in one shot.",
+    "start": "00:10:46",
+    "end": "00:10:56"
+  },
+  {
+    "text": "I tweaked the controls of the 32KB fighter over and over, overhauled the core of Slot Bound several times, and made Nicholas try 10,000 times.",
+    "start": "00:10:54",
+    "end": "00:11:05"
+  },
+  {
+    "text": "They didn't achieve this because they were geniuses, but because they stuck with it and kept refining until they were satisfied.",
+    "start": "00:11:03",
+    "end": "00:11:13"
+  },
+  {
+    "text": "From the HTML one-armed racing game to titles that generated prizes and revenue , how did you find these 16 AI games?",
+    "start": "00:11:11",
+    "end": "00:11:19"
+  },
+  {
+    "text": "If you've ever had the thought that you wanted to make a game, I hope today's video gives you the courage to take that first step.",
+    "start": "00:11:18",
+    "end": "00:11:27"
+  },
+  {
+    "text": "I’ve organized the tools, methods, and ready-to-use prompts for the projects you just saw into a single page of AI developer notes.",
+    "start": "00:11:24",
+    "end": "00:11:33"
+  },
+  {
+    "text": "Leave a comment about a game you'd like to create or a small goal you have, and I will reply with the link.",
+    "start": "00:11:33",
+    "end": "00:11:38"
+  },
+  {
+    "text": "The original links for each project are organized in the description box.",
+    "start": "00:11:38",
+    "end": "00:11:44"
+  },
+  {
+    "text": "If this was helpful, please like and subscribe.",
+    "start": "00:11:42",
+    "end": "00:11:46"
+  },
+  {
+    "text": "I'll see you in the next video.",
+    "start": "00:11:46",
+    "end": "00:11:47"
+  },
+  {
+    "text": "Have a wonderful day.",
+    "start": "00:11:47",
+    "end": "00:11:50"
+  }
+]

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>수집 상태 · AI 트렌드 허브</title>
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="topbar">
@@ -14,7 +14,8 @@
       <h1>수집 상태</h1>
     </div>
     <div class="topbar-actions">
-      <a class="btn btn-ghost" href="/">대시보드</a>
+      <a id="hubLink" class="btn btn-ghost" href="../hub.html" hidden>허브</a>
+      <a class="btn btn-ghost" href="index.html">대시보드</a>
       <button id="refreshBtn" class="btn btn-primary" type="button">새로고침</button>
     </div>
   </header>
@@ -28,6 +29,6 @@
       <ul id="sourceList" class="source-list"></ul>
     </section>
   </main>
-  <script src="/status.js"></script>
+  <script src="status.js"></script>
 </body>
 </html>

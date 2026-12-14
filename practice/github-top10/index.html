@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>GitHub AI 오픈소스 TOP10 — ECC 자가 개선 습관 및 스킬 체이닝 시연</title>
 <style>
   * { box-sizing: border-box; }
@@ -44,12 +44,25 @@
   .log .ts { color: #64748b; margin-right: 8px; }
   .log .ok { color: #22c55e; }
   .log .info { color: #38bdf8; }
+  @media (max-width: 640px) {
+    body { padding: 16px; padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+    a, .log .entry { overflow-wrap: anywhere; }
+    .practice-home-nav { position: static !important; z-index: auto !important; margin-bottom: 16px; }
+    .practice-home-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 14px !important; }
+    h1 { font-size: 20px; }
+    .ecc-cycle { flex-wrap: wrap; }
+    .step { flex: 1 1 calc(50% - 8px); }
+    .chain { flex-wrap: wrap; }
+    .bonus { flex-direction: column; }
+    .desc { font-size: 13px; }
+    .step-desc { font-size: 12px; }
+  }
 </style>
 </head>
 <body>
 <nav class="practice-home-nav" aria-label="사이트 내비게이션" style="position:fixed;top:8px;left:8px;z-index:2147483000;display:flex;gap:6px;font:12px/1.4 system-ui,sans-serif">
 <a href="/practice/" style="padding:6px 10px;border-radius:999px;background:rgba(15,23,42,.72);color:#fff;text-decoration:none;backdrop-filter:blur(6px)">← 실습 목록</a>
-<a href="/" style="padding:6px 10px;border-radius:999px;background:rgba(15,23,42,.72);color:#fff;text-decoration:none;backdrop-filter:blur(6px)">홈</a>
+<a href="/hub.html" style="padding:6px 10px;border-radius:999px;background:rgba(15,23,42,.72);color:#fff;text-decoration:none;backdrop-filter:blur(6px)">허브</a>
 </nav>
 <div class="max-w">
   <h1>📊 GitHub AI 오픈소스 TOP10 시연</h1>

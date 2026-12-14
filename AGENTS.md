@@ -30,12 +30,13 @@ Kilo 에이전트용 저장소 지침. 개인 학습·실습 모노레포이며 
 
 ## 배포 (Vercel)
 - 프로덕션: https://openrouter-ten-sooty.vercel.app/ — `vercel deploy --prod`
-- `vercel.json`: `public/`, `practice/`, `doc/report/`는 정적, `api/*.js`는 서버리스. `/` → `/hero.html` 302.
+- `vercel.json`: `public/`, `practice/`, `doc/report/`는 정적, `api/*.js`는 서버리스. `/` → `/hub.html` 302.
 - 새 API 엔드포인트는 `api/<이름>.js` 생성과 `/api/(health|documents|...|<이름>)` 라우트 등록을 함께 해야 한다.
 - 배포 후 라이브 URL에서 UI·API를 재검증한다.
 
 ## 데이터·생성 파일
 - `scripts/build-static-api.js`, `scripts/embed-app-data.js`는 Supabase(`SUPABASE_URL`, `SUPABASE_API_SECRET_KEY`)에서 `public/data/*`와 `web_server/public/app.js` 일부를 다시 쓴다. 손으로 고치기 전에 스크립트가 덮어쓰는 범위를 확인한다.
+- `scripts/sync-documents.js`는 로컬 `doc/`·`study/`·`open_router/` 마크다운을 Supabase `documents`에 동기화한다(기본 미리보기, `--apply`로 insert/update, 삭제 없음). 실서버 viewer는 이 테이블을 읽으므로 문서가 라이브에 안 보이면 이 스크립트로 확인한다.
 - `api/*.js`는 `SUPABASE_*`와 오타 별칭 `SUPERBASE_*` 환경변수를 모두 읽는다.
 - 로컬 Express API는 Supabase(설정 시) 또는 파일시스템 문서를 쓰고, Vercel `api/*.js`는 Supabase REST를 쓴다. 같은 경로라도 데이터 소스가 다를 수 있다.
 
@@ -46,25 +47,21 @@ Kilo 에이전트용 저장소 지침. 개인 학습·실습 모노레포이며 
 - 커밋 메시지는 한국어로 간결하게. 커밋 후 `git push origin master` (origin: rock8181/open_router).
 - 프로젝트 스킬은 `.agents/skills/<name>/SKILL.md`에 둔다.
 
-## 0. 브라우저 검증: VS Code AI Browser 확장 (필수)
-`agent-browser` CLI는 쓰지 않는다. VS Code 확장 **AI Browser**(`DenysDavydov.tab-browser-ultimate`)의 내장 브라우저로 검증해 사용자가 실시간으로 볼 수 있게 한다.
+## 작업 방식 (필수)
+- **가능하면 모든 작업은 병렬 워크로 한다**: 서로 독립적인 영역(페이지 그룹, 폴더, 테스트 파일)은 `dispatching-parallel-agents` 스킬로 서브에이전트를 동시에 파견하고, 내가 결과를 통합·검증한다. 같은 파일을 공유하거나 앞 결과에 의존하는 작업만 순차로 한다.
+- 독립 문제를 발견하면 하나씩 처리하지 말고 문제 영역별로 나눠 병렬로 조사·수정한다.
+- 통합 후에는 항상 전체 테스트·lint·브라우저 검증으로 다시 확인한다.
 
-### 0.1 최초 설정
-1. VS Code 1.112+에 VSIX 수동 설치 (`web_server/DenysDavydov.tab-browser-ultimate-1.0.2.vsix`).
-2. Command Palette → `AI Browser: Enable Integrated Browser API`.
-3. VS Code를 **완전 종료 후 재실행** (`Reload Window`로는 부족).
-
-### 0.2 Kilo 연결 (MCP)
-AI Browser는 로컬 MCP 서버(`http://127.0.0.1:43110/mcp`, Streamable HTTP)를 띄운다. 확장 메뉴 → **Connect Other Agent** → 설정을 복사해 전역 `kilo.jsonc`의 `mcp`에 넣고 Kilo를 재시작한다. 토큰은 워크스페이스마다 다르며 저장소에 커밋하지 않는다(`.mcp.json`은 gitignored).
-
-### 0.3 검증 절차
-1. 서버 기동: `node web_server/src/server.js`
-2. `AI Browser: Show` → `http://localhost:3000/...`
-3. MCP 도구(`browser_navigate`, `browser_snapshot`, `browser_click`, `browser_fill`, `browser_console` 등)로 스냅샷 → 조작 → 콘솔 에러 확인
+## 0. 브라우저 검증: ego-lite (ego-browser) (필수)
+실제 UI 검증은 **ego-lite(ego-browser)** 로 한다. `agent-browser` CLI는 쓰지 않는다.
+1. 먼저 `ego-browser skill`로 설치된 버전의 사용 가이드를 확인한다.
+2. PowerShell에서는 UTF-8 `.mjs` 파일을 만들어 `ego-browser nodejs -e "await import('file:///C:/.../task.mjs')"`로 실행한다(여러 줄·큰따옴표 스크립트를 `-e`에 직접 넣지 않는다).
+3. 서버 기동 → `page.goto(url)` → `snapshot()`/`evaluate()`/`click()`으로 실제 화면 확인 → 콘솔 오류·404 확인.
 4. API는 HTTP 클라이언트로 확인: `curl http://localhost:3000/api/health`
-5. 기능 체크리스트 14항목: `doc/todo/05_기능_체크리스트_및_자동_검증_가이드.md`, 브라우저 시나리오: `web_server/TESTING.md` §2
-6. 결과를 일일 기록에 남기고, 전 항목 통과 후에만 커밋·푸시. 실패 시 수정 → 서버 재시작 → 재검증.
+5. 검증 결과를 일일 기록에 남기고, 통과 후에만 배포한다. 실패 시 수정 → 재검증.
+6. 참고: VS Code AI Browser 확장(`DenysDavydov.tab-browser-ultimate`)은 사용자가 화면을 실시간으로 보고 싶을 때 보조로 쓴다.
 
 ## 현재 배포 사이트
-- `/` → `/hero.html` 리다이렉트, 문서 뷰어 `/index.html?root=<root>`
+- `/` → `/hub.html` 리다이렉트(학습 허브가 홈), 문서 뷰어 `/index.html?root=<root>`
 - API: `/api/documents?root=<root>&dir=<dir>`, `/api/view?root=<root>&file=<파일>`
+

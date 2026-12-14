@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="문서 읽기, AI 트렌드 수집, 계산기 실습을 한 서버에서 이어가는 OpenRouter 학습 허브">
+  <title>학습 허브 · 조용한 독서실</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/site-nav.css">
+  <link rel="stylesheet" href="hub.css">
+  <script defer src="hub.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="site-nav">
+    <a class="site-nav-brand" href="/hub.html" aria-label="학습 허브 홈">조용한 독서실</a>
+    <nav class="site-nav-links" aria-label="주요 메뉴">
+      <a class="site-nav-link" href="/hub.html" aria-current="page">홈</a>
+      <a class="site-nav-link" href="/index.html">문서</a>
+      <a class="site-nav-link" href="/practice/">실습</a>
+      <a class="site-nav-link" href="/bonuschip/">보너스칩</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="intro" aria-labelledby="introTitle">
+      <p class="eyebrow">ONE SERVER · ONE STUDY FLOW</p>
+      <h1 id="introTitle">공부 도구를<br>한 곳에 모았습니다.</h1>
+      <p class="intro-lead">문서를 읽고, 최신 AI 흐름을 확인하고, 계산기 코드로 손을 풀고 — 세 개의 서버로 나뉘어 있던 흐름을 하나의 학습 서버로 합쳤습니다.</p>
+      <div class="status-strip" role="status" aria-live="polite" aria-label="학습 서버 상태">
+        <span class="status-chip" data-status="server"><span class="status-dot" aria-hidden="true"></span><span class="status-text">서버 확인 중</span></span>
+        <span class="status-chip" data-status="docs"><span class="status-dot" aria-hidden="true"></span><span class="status-text">문서 확인 중</span></span>
+        <span class="status-chip" data-status="trends"><span class="status-dot" aria-hidden="true"></span><span class="status-text">트렌드 확인 중</span></span>
+        <span class="status-chip" data-status="bonuschip"><span class="status-dot" aria-hidden="true"></span><span class="status-text">계산기 확인 중</span></span>
+      </div>
+    </section>
+
+    <section class="tools" aria-labelledby="toolsTitle">
+      <div class="section-head">
+        <h2 id="toolsTitle">오늘 바로 쓰는 도구</h2>
+        <p>모두 <code>http://localhost:3000</code> 하나에서 열립니다.</p>
+      </div>
+      <ul class="tool-grid">
+        <li class="tool-card" data-tool="docs">
+          <span class="tool-index" aria-hidden="true">01</span>
+          <h3>학습 문서 읽기</h3>
+          <p>study·practice 문서를 목차로 찾아 읽고, 읽기 진도와 메모, 체크리스트를 남깁니다.</p>
+          <a class="tool-link" href="index.html?root=study">문서 뷰어 열기 <span aria-hidden="true">→</span></a>
+          <span class="tool-badge" data-badge="docs">확인 중</span>
+        </li>
+        <li class="tool-card" data-tool="trends">
+          <span class="tool-index" aria-hidden="true">02</span>
+          <h3>AI 트렌드 수집</h3>
+          <p>Hacker News, arXiv, RSS, 뉴스에서 최신 AI 소식을 주기적으로 모아 검색·요약합니다.</p>
+          <a class="tool-link" href="trends/" data-hub-tool="trends">트렌드 허브 열기 <span aria-hidden="true">→</span></a>
+          <span class="tool-badge" data-badge="trends">확인 중</span>
+        </li>
+        <li class="tool-card" data-tool="ndvia">
+          <span class="tool-index" aria-hidden="true">03</span>
+          <h3>NVIDIA 리포트</h3>
+          <p>수집된 NVIDIA·Google News 문서를 카테고리별로 모아 봅니다.</p>
+          <a class="tool-link" href="ndvia.html">리포트 보기 <span aria-hidden="true">→</span></a>
+          <span class="tool-badge is-static">상시 제공</span>
+        </li>
+        <li class="tool-card" data-tool="bonuschip">
+          <span class="tool-index" aria-hidden="true">04</span>
+          <h3>보너스칩 계산기</h3>
+          <p>성과급·월별 급여·유동성 계산기. 화면과 계산 로직을 직접 뜯어보는 실습 대상입니다.</p>
+          <a class="tool-link" href="bonuschip/" data-hub-tool="bonuschip">계산기 열기 <span aria-hidden="true">→</span></a>
+          <span class="tool-badge" data-badge="bonuschip">확인 중</span>
+        </li>
+        <li class="tool-card" data-tool="practice">
+          <span class="tool-index" aria-hidden="true">05</span>
+          <h3>실습 데모</h3>
+          <p>practice 폴더의 실행 예제를 브라우저에서 바로 열어 확인합니다.</p>
+          <a class="tool-link" href="practice/">실습 목록 열기 <span aria-hidden="true">→</span></a>
+          <span class="tool-badge is-static">상시 제공</span>
+        </li>
+        <li class="tool-card" data-tool="hero">
+          <span class="tool-index" aria-hidden="true">06</span>
+          <h3>소개 페이지</h3>
+          <p>이 학습 공간이 만들어진 이유와 읽기 화면 미리보기를 봅니다.</p>
+          <a class="tool-link" href="hero.html">소개 보기 <span aria-hidden="true">→</span></a>
+          <span class="tool-badge is-static">상시 제공</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="routine" aria-labelledby="routineTitle">
+      <div class="section-head">
+        <h2 id="routineTitle">공부할 때 이렇게 씁니다</h2>
+        <p>하루 4단계, 주간 1회 복습.</p>
+      </div>
+      <ol class="routine-list">
+        <li>
+          <span class="routine-time">아침 · 15분</span>
+          <h3>트렌드 훑기</h3>
+          <p><a href="trends/" data-hub-tool="trends">AI 트렌드</a>에서 새 항목만 검색어로 좁혀 읽고, 궁금한 글은 북마크해 둡니다.</p>
+        </li>
+        <li>
+          <span class="routine-time">집중 · 50분</span>
+          <h3>문서 읽기</h3>
+          <p><a href="index.html?root=study">문서 뷰어</a>로 한 편을 끝까지 읽고, 완료 표시와 한 줄 메모를 남깁니다.</p>
+        </li>
+        <li>
+          <span class="routine-time">저녁 · 30분</span>
+          <h3>손으로 확인</h3>
+          <p><a href="practice/">실습 데모</a>나 <a href="bonuschip/" data-hub-tool="bonuschip">보너스칩 계산기</a> 코드를 열어 읽은 개념을 직접 만져 봅니다.</p>
+        </li>
+        <li>
+          <span class="routine-time">주말 · 1회</span>
+          <h3>복습과 정리</h3>
+          <p><a href="ndvia.html">NVIDIA 리포트</a>와 트렌드 요약을 다시 보고, 메모를 study 문서로 정리합니다.</p>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>조용한 독서실 · 하나의 학습 서버에서 문서, 트렌드, 실습을 이어갑니다.</p>
+    <p class="footer-meta">Express · /trends · /bonuschip · /practice</p>
+  </footer>
+  <script src="/study-buddies.js" defer></script>
+</body>
+</html>

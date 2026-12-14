@@ -1,0 +1,44 @@
+{
+  "videoId": "aMlWMxNzuH8",
+  "title": "이번 주 깃허브 AI 도구 TOP3 — 디자인 규칙 DESIGN.md · 로컬 대형AI Magnitude · 그림 설명서 Archify | 12.12",
+  "channel": "Jaevis Buildlog",
+  "channelId": "UC-9qzFw3y582J8AuwP_Ateg",
+  "description": "이번 주 GitHub에서 스타가 가장 빠르게 늘어난 무료 오픈소스 AI 도구 3가지를 정리했습니다.\n134개 브랜드 디자인 파일 awesome-design-md, 일반 맥·PC에서 대형 AI를 돌리는 Magnitude, 긴 글을 그림 설명서로 바꾸는 Archify까지 확인해 보세요.\n\n⏱ 챕터\n0:00 이번 주 GitHub AI 도구 TOP 3\n0:03 #1 awesome-design-md — 134개 브랜드 디자인 규칙 파일 (★ 139,360 · +7,360)\n0:21 #2 Magnitude — GPU·RAM·SSD 분할 로컬 대형 AI 엔진 (★ 17,869 · +6,347)\n0:41 #3 Archify — 긴 글 답변을 눌러 보는 그림 설명서로 (★ 108,041 · +4,378)\n1:01 링크 안내 및 요약\n\n🔗 공식 GitHub 저장소\n1. awesome-design-md (★ 139,360 · 2026.03 공개 · MIT): https://github.com/VoltAgent/awesome-design-md\n2. Magnitude (★ 17,869 · 2026.06 공개 · Apache 2.0): https://github.com/magnitudedev/magnitude\n3. Archify (★ 108,041 · 2026.04 공개 · Apache 2.0): https://github.com/tt-a1i/archify\n\n🎬 주간 GitHub AI 도구 재생목록: https://www.youtube.com/playlist?list=PLChsjB0A6iAg\n\n※ 이 영상의 음성은 본인 목소리 기반 AI 클론 음성으로 제작되었습니다.\n#Shorts #AI #깃허브 #오픈소스 #코딩에이전트",
+  "duration": 67,
+  "publishDate": "",
+  "url": "https://www.youtube.com/watch?v=aMlWMxNzuH8",
+  "coverImage": "imgs/cover.jpg",
+  "thumbnailUrl": "https://i.ytimg.com/vi/aMlWMxNzuH8/maxresdefault.jpg",
+  "language": {
+    "code": "ko",
+    "name": "Korean (auto-generated)",
+    "isGenerated": true
+  },
+  "chapters": [
+    {
+      "title": "이번 주 GitHub AI 도구 TOP 3",
+      "start": 0,
+      "end": 3
+    },
+    {
+      "title": "#1 awesome-design-md — 134개 브랜드 디자인 규칙 파일 (★ 139,360 · +7,360)",
+      "start": 3,
+      "end": 21
+    },
+    {
+      "title": "#2 Magnitude — GPU·RAM·SSD 분할 로컬 대형 AI 엔진 (★ 17,869 · +6,347)",
+      "start": 21,
+      "end": 41
+    },
+    {
+      "title": "#3 Archify — 긴 글 답변을 눌러 보는 그림 설명서로 (★ 108,041 · +4,378)",
+      "start": 41,
+      "end": 61
+    },
+    {
+      "title": "링크 안내 및 요약",
+      "start": 61,
+      "end": 67
+    }
+  ]
+}

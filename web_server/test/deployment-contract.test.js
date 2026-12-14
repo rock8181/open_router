@@ -70,20 +70,20 @@ test('vercel.json — 문서 뷰어, API, 히어로 라우트를 유지한다', 
   const routes = Array.isArray(vercel.routes) ? vercel.routes : [];
   const root = routes.find((route) => route.src === '/');
   const api = routes.find((route) => route.src === '/api/(.*)');
-  const assets = routes.find((route) => route.src === '/(.+)');
+  const assets = routes.find((route) => route.src === '/(.+\\.(html|css|js|json|md|ico|png|jpg|jpeg|webp|svg|woff2))');
 
   assert.ok(root, '/ 라우트가 필요합니다');
   assert.strictEqual(root.status, 302);
-  assert.strictEqual(root.headers && root.headers.location, '/hero.html');
+  assert.strictEqual(root.headers && root.headers.location, '/hub.html');
   assert.ok(api, '/api/(.*) 라우트가 필요합니다');
-  assert.strictEqual(api.dest, '/web_server/src/server.js');
+  assert.strictEqual(api.dest, '/api/$1');
   assert.ok(assets, '정적 자산 catch-all 라우트가 필요합니다');
   assert.strictEqual(assets.dest, '/public/$1');
   assert.ok(routes.indexOf(api) < routes.indexOf(assets), 'API 라우트가 정적 라우트보다 먼저 와야 합니다');
 
   const builds = Array.isArray(vercel.builds) ? vercel.builds : [];
   assert.ok(builds.some((build) => build.src === 'public/**' && build.use === '@vercel/static'));
-  assert.ok(builds.some((build) => build.src === 'web_server/src/server.js' && build.use === '@vercel/node'));
+  assert.ok(builds.some((build) => build.src === 'api/*.js' && build.use === '@vercel/node'));
   assert.ok(fs.statSync(path.join(REPO_ROOT, 'web_server', 'src', 'server.js')).isFile());
 });
 

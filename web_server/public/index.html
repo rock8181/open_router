@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#FAF8F4">
   <meta name="description" content="OpenRouter 학습 워크스페이스 - 마크다운 문서를 읽고, 학습 진도를 기록하며, 메모와 체크리스트로 지식을 체계적으로 관리하는 개인 학습 공간">
   <title>조용한 독서실 · OpenRouter 학습 기록</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -14,7 +14,9 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" crossorigin="anonymous" referrerpolicy="no-referrer" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=20261208d">
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/site-nav.css">
+  <link rel="stylesheet" href="style.css?v=20261213a">
   <link rel="stylesheet" href="mobile.css?v=20261206h" media="screen">
   <link rel="stylesheet" href="a11y.css?v=20261206h" media="screen">
   <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
@@ -28,40 +30,35 @@
   <a href="#main" class="skip-link">본문으로 걸어너뛰기</a>
 
   <div class="workspace" id="workspace">
-    <header class="site-header" id="siteHeader">
-      <div class="header-inner">
-        <div class="site-brand">
-          <span class="brand-mark" aria-hidden="true">OR</span>
-          <div class="brand-text">
-            <p class="brand-eyebrow">OPENROUTER · STUDY ARCHIVE</p>
-            <h1>조용한 독서실</h1>
-            <p class="brand-subtitle">찾고, 읽고, 기록하는 개인 학습 공간</p>
-          </div>
+    <header class="site-nav" id="siteHeader">
+      <a class="site-nav-brand" href="/hub.html" aria-label="학습 허브 홈">조용한 독서실</a>
+      <nav class="site-nav-links" aria-label="주요 메뉴">
+        <a class="site-nav-link" href="/hub.html">홈</a>
+        <a class="site-nav-link" href="/index.html" aria-current="page">문서</a>
+        <a class="site-nav-link" href="/practice/">실습</a>
+        <a class="site-nav-link" href="/bonuschip/">보너스칩</a>
+      </nav>
+      <div class="site-nav-controls">
+        <div class="meta-badge" id="docCountBadge" role="group" aria-label="문서 및 완료 수">
+          <span>문서 <strong id="docCountNum">0</strong></span>
+          <span class="divider" aria-hidden="true"></span>
+          <span>완료 <strong id="completedCountNum">0</strong></span>
         </div>
-
-        <div class="site-meta">
-          <div class="meta-badge" id="docCountBadge" role="group" aria-label="문서 및 완료 수">
-            <span>문서 <strong id="docCountNum">0</strong></span>
-            <span class="divider" aria-hidden="true"></span>
-            <span>완료 <strong id="completedCountNum">0</strong></span>
-          </div>
-          <a class="meta-btn home-link" href="/" aria-label="홈으로 이동" title="홈으로 이동">홈</a>
-          <button type="button" class="meta-btn theme-toggle" id="themeToggle" aria-label="색상 테마 전환" title="색상 테마 전환">
-            <span class="theme-symbol" aria-hidden="true"></span>
-            <span class="theme-icon visually-hidden" aria-hidden="true">라이트</span>
-            <span class="theme-toggle-text">테마</span>
-          </button>
-          <div class="auth-area" id="authArea">
-            <a class="meta-btn auth-login" id="authLogin" href="login.html">로그인</a>
-            <div class="auth-user" id="authUser" hidden>
-              <button type="button" class="meta-btn auth-user-btn" id="authUserBtn" aria-haspopup="true" aria-expanded="false">
-                <span class="auth-avatar" id="authAvatar" aria-hidden="true">U</span>
-                <span class="auth-user-name" id="authUserName">내 계정</span>
-              </button>
-              <div class="auth-menu" id="authMenu" hidden>
-                <button type="button" class="auth-menu-item" id="openNotesBtn">내 메모</button>
-                <button type="button" class="auth-menu-item" id="signOutBtn">로그아웃</button>
-              </div>
+        <button type="button" class="meta-btn theme-toggle" id="themeToggle" aria-label="색상 테마 전환" title="색상 테마 전환">
+          <span class="theme-symbol" aria-hidden="true"></span>
+          <span class="theme-icon visually-hidden" aria-hidden="true">라이트</span>
+          <span class="theme-toggle-text">테마</span>
+        </button>
+        <div class="auth-area" id="authArea">
+          <a class="meta-btn auth-login" id="authLogin" href="login.html">로그인</a>
+          <div class="auth-user" id="authUser" hidden>
+            <button type="button" class="meta-btn auth-user-btn" id="authUserBtn" aria-haspopup="true" aria-expanded="false">
+              <span class="auth-avatar" id="authAvatar" aria-hidden="true">U</span>
+              <span class="auth-user-name" id="authUserName">내 계정</span>
+            </button>
+            <div class="auth-menu" id="authMenu" hidden>
+              <button type="button" class="auth-menu-item" id="openNotesBtn">내 메모</button>
+              <button type="button" class="auth-menu-item" id="signOutBtn">로그아웃</button>
             </div>
           </div>
         </div>
@@ -123,7 +120,7 @@
 
         <footer class="sidebar-footer">
           <p><kbd>?</kbd> 를 눌러 단축키 보기</p>
-          <p class="footer-links"><a href="/">홈</a> · <a href="/practice/">실습 게임</a> · <a href="/ndvia.html">NVIDIA 리포트</a></p>
+          <p class="footer-links"><a href="/hub.html">허브</a> · <a href="/practice/">실습 게임</a> · <a href="/ndvia.html">NVIDIA 리포트</a></p>
           <span>완료·메모·체크리스트는 이 브라우저에 저장됩니다.</span>
         </footer>
       </aside>
@@ -212,7 +209,7 @@
             </div>
             <p class="empty-title" id="errorTitle">문서를 불러오지 못했습니다.</p>
             <p class="empty-desc" id="errorDesc">잠시 후 다시 시도해 주세요.</p>
-            <button type="button" class="retry-btn" id="errorRetryBtn" style="margin-top:12px;min-height:36px;padding:8px 16px;border:1px solid var(--danger);border-radius:4px;background:transparent;color:var(--danger);font:inherit;cursor:pointer;">다시 시도</button>
+            <button type="button" class="retry-btn" id="errorRetryBtn" style="margin-top:var(--space-3);min-height:var(--tap-target);padding:var(--space-2) var(--space-4);border:1px solid var(--danger);border-radius:var(--radius-xs);background:transparent;color:var(--danger);font:inherit;cursor:pointer;">다시 시도</button>
           </div>
         </section>
 
@@ -341,5 +338,6 @@
   </div>
 
   <script src="app.js?v=20261208c"></script>
+  <script src="/study-buddies.js" defer></script>
 </body>
 </html>

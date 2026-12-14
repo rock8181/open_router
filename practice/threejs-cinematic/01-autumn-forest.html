@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>가을 숲 — Three.js 시네마틱</title>
+<style>
+  html, body { margin: 0; height: 100%; height: 100dvh; background: #000; overflow: hidden; overscroll-behavior: none; }
+  canvas { display: block; }
+  .vignette { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 52%, rgba(0, 0, 0, .6) 100%); }
+  .bar { position: fixed; left: 0; right: 0; height: 6vh; background: #000; pointer-events: none; z-index: 2; }
+  .bar.top { top: 0; }
+  .bar.bottom { bottom: 0; }
+  .hud { position: fixed; left: calc(18px + env(safe-area-inset-left)); bottom: calc(6vh + 16px + env(safe-area-inset-bottom)); color: #f2e6d8; font-family: system-ui, sans-serif; pointer-events: none; text-shadow: 0 1px 10px rgba(0, 0, 0, .9); z-index: 3; }
+  .hud h1 { margin: 0; font-size: 15px; letter-spacing: .06em; }
+  .hud p { margin: 3px 0 0; font-size: 12px; color: #c9b6a2; }
+  .cut { position: fixed; right: calc(18px + env(safe-area-inset-right)); top: calc(6vh + 14px); color: #f2e6d8; font: 700 11px/1.5 system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase; opacity: .85; z-index: 3; text-shadow: 0 1px 10px rgba(0, 0, 0, .9); pointer-events: none; }
+  .topbar { position: fixed; left: calc(18px + env(safe-area-inset-left)); top: 6vh; display: flex; gap: 4px; z-index: 3; }
+  .back { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; color: #f2e6d8; font: 600 12px system-ui, sans-serif; text-decoration: none; opacity: .8; text-shadow: 0 1px 10px rgba(0, 0, 0, .9); touch-action: manipulation; }
+  .back:hover { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="bar top"></div>
+<div class="bar bottom"></div>
+<div class="vignette"></div>
+<div class="topbar"><a class="back" href="/practice/">← 실습 목록</a><a class="back" href="/hub.html">허브</a></div>
+<div class="cut" id="cut">CUT 1 / 4</div>
+<div class="hud">
+  <h1>가을 숲 · LAST AUTUMN</h1>
+  <p>three.js r187 · 외부 이미지/영상 없이 코드로 그린 시네마틱 장면</p>
+</div>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x1a120c);
+scene.fog = new THREE.FogExp2(0x8a5a33, 0.02);
+
+const camera = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, 0.1, 400);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.2;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xffd9a0, 0x2a1a10, 0.9));
+
+const sun = new THREE.DirectionalLight(0xffb36b, 3.2);
+sun.position.set(-30, 14, -40);
+scene.add(sun);
+
+const backLight = new THREE.DirectionalLight(0x6a8aff, 0.5);
+backLight.position.set(20, 8, 30);
+scene.add(backLight);
+
+const ground = new THREE.Mesh(
+  new THREE.PlaneGeometry(400, 400),
+  new THREE.MeshStandardMaterial({ color: 0x3a2817, roughness: 1 })
+);
+ground.rotation.x = -Math.PI / 2;
+scene.add(ground);
+
+const sunDisk = new THREE.Mesh(
+  new THREE.SphereGeometry(6, 24, 16),
+  new THREE.MeshBasicMaterial({ color: 0xffd9a0 })
+);
+sunDisk.position.set(-40, 18, -60);
+scene.add(sunDisk);
+
+const rayMat = new THREE.MeshBasicMaterial({
+  color: 0xffc27a,
+  transparent: true,
+  opacity: 0.07,
+  blending: THREE.AdditiveBlending,
+  depthWrite: false,
+  side: THREE.DoubleSide
+});
+for (let i = 0; i < 7; i++) {
+  const ray = new THREE.Mesh(new THREE.PlaneGeometry(2.5 + Math.random() * 4, 36 + Math.random() * 30), rayMat);
+  ray.position.set(-26 + i * 3.4, 9, -36 + i * 1.5);
+  ray.rotation.z = 0.4;
+  ray.rotation.y = 0.45;
+  scene.add(ray);
+}
+
+const trunkMat = new THREE.MeshStandardMaterial({ color: 0x2a1a10, roughness: 0.95 });
+const leafColors = [0xb3541e, 0xc9752a, 0x8a3b14, 0xd99a3d];
+const trees = new THREE.Group();
+for (let i = 0; i < 46; i++) {
+  const x = (Math.random() - 0.5) * 90;
+  const z = (Math.random() - 0.5) * 90;
+  const h = 4 + Math.random() * 7;
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.26, h, 6), trunkMat);
+  trunk.position.set(x, h / 2, z);
+  trees.add(trunk);
+  const crown = new THREE.Mesh(
+    new THREE.ConeGeometry(1.2 + Math.random() * 1.6, 2.4 + Math.random() * 2.4, 7),
+    new THREE.MeshStandardMaterial({ color: leafColors[i % leafColors.length], roughness: 1 })
+  );
+  crown.position.set(x, h + 0.6, z);
+  trees.add(crown);
+}
+scene.add(trees);
+
+const LEAF_COUNT = 500;
+const leafPositions = new Float32Array(LEAF_COUNT * 3);
+const leafSeeds = [];
+for (let i = 0; i < LEAF_COUNT; i++) {
+  leafPositions[i * 3] = (Math.random() - 0.5) * 70;
+  leafPositions[i * 3 + 1] = Math.random() * 20;
+  leafPositions[i * 3 + 2] = (Math.random() - 0.5) * 70;
+  leafSeeds.push({ speed: 0.4 + Math.random() * 1.2, sway: Math.random() * Math.PI * 2, drift: (Math.random() - 0.5) * 0.6 });
+}
+const leafGeo = new THREE.BufferGeometry();
+leafGeo.setAttribute('position', new THREE.BufferAttribute(leafPositions, 3));
+const leaves = new THREE.Points(leafGeo, new THREE.PointsMaterial({
+  color: 0xd98a3d,
+  size: 0.22,
+  transparent: true,
+  opacity: 0.9,
+  depthWrite: false
+}));
+scene.add(leaves);
+
+const shots = [
+  { from: new THREE.Vector3(0, 3, 26), to: new THREE.Vector3(0, 2.6, 12), look: new THREE.Vector3(0, 3, 0), label: '숲의 입구' },
+  { from: new THREE.Vector3(-14, 1.6, 6), to: new THREE.Vector3(-10, 2.2, -6), look: new THREE.Vector3(4, 4, -10), label: '빛줄기 사이' },
+  { from: new THREE.Vector3(10, 6, 10), to: new THREE.Vector3(4, 5, -4), look: new THREE.Vector3(-6, 4, -18), label: '황혼의 언덕' },
+  { from: new THREE.Vector3(0, 1.2, -4), to: new THREE.Vector3(0, 1.5, -14), look: new THREE.Vector3(-8, 6, -34), label: '해 질 무렵' }
+];
+const CUT_DURATION = 7;
+let shotIndex = 0;
+let cutTime = 0;
+const cutLabel = document.getElementById('cut');
+
+function updateCamera(dt) {
+  cutTime += dt;
+  if (cutTime >= CUT_DURATION) {
+    cutTime = 0;
+    shotIndex = (shotIndex + 1) % shots.length;
+    cutLabel.textContent = 'CUT ' + (shotIndex + 1) + ' / ' + shots.length + ' · ' + shots[shotIndex].label;
+  }
+  const s = shots[shotIndex];
+  const t = cutTime / CUT_DURATION;
+  const ease = t * t * (3 - 2 * t);
+  camera.position.lerpVectors(s.from, s.to, ease);
+  camera.lookAt(s.look);
+}
+
+const clock = new THREE.Clock();
+let time = 0;
+
+function animateLeaves(dt) {
+  const attr = leafGeo.attributes.position;
+  for (let i = 0; i < LEAF_COUNT; i++) {
+    const s = leafSeeds[i];
+    let y = attr.getY(i) - s.speed * dt;
+    if (y < 0) y = 18 + Math.random() * 4;
+    attr.setY(i, y);
+    attr.setX(i, attr.getX(i) + Math.sin(time * 1.5 + s.sway) * 0.4 * dt + s.drift * dt);
+  }
+  attr.needsUpdate = true;
+}
+
+function animate() {
+  requestAnimationFrame(animate);
+  const dt = Math.min(clock.getDelta(), 0.05);
+  time += dt;
+  updateCamera(dt);
+  animateLeaves(dt);
+  renderer.render(scene, camera);
+}
+animate();
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+{
+  "$meta": {
+    "project": "craft-anything-dcinside",
+    "sourceUrl": "https://gall.dcinside.com/board/lists/?id=internet_site",
+    "captured": "2026-12-09",
+    "snapshot": "practice/craft-anything-dcinside/original/snapshot.html",
+    "stylesheets": [
+      "original/css/reset.css",
+      "original/css/common.css",
+      "original/css/minor.css",
+      "original/css/contents.css"
+    ],
+    "alsoLinkedButExcluded": [
+      "popup.css (레이어/팝업 전용)",
+      "research.css",
+      "og.css"
+    ],
+    "themeNote": "캡처 시 <html lang=\"ko\" class=\"darkmode\"> 상태였다. 다만 다크 테마의 본체 CSS는 런타임에 주입되는 별도 스타일시트라서 캡처에 포함되지 않았다. 아래 라이트 테마 값은 실제로 읽은 reset/common/minor/contents.css 규칙에서, 다크 테마 값은 스냅샷 인라인 <style>에서 관측된 것만 기록한다.",
+    "traceability": "각 색상 토큰의 source는 파일:줄 번호 형식이며 실제로 연 규칙이다."
+  },
+  "colors": {
+    "brand": {
+      "primary": { "value": "#3b4890", "source": "common.css:235 .top_search background / common.css:366 .gnb_bar background-color / common.css:1023 .btn_blue background / contents.css:202 .array_tab button.on background" },
+      "primaryDark": { "value": "#29367c", "source": "common.css:172 .dc_all border / common.css:475 .login_box border / common.css:529 .page_head h2 color / contents.css:280 .gall_list border-bottom / contents.css:281 th border-color" },
+      "primaryDeep": { "value": "#2d3575", "source": "common.css:402 .gnb_list li a.deco background" },
+      "gnbTextShadow": { "value": "#1f2552", "source": "common.css:372 .gnb_list li a text-shadow" },
+      "buttonTextShadow": { "value": "#1d2761", "source": "common.css:1023 .btn_blue text-shadow" }
+    },
+    "text": {
+      "default": { "value": "#333", "source": "reset.css:28 a color / contents.css:281 th color / contents.css:283 td color" },
+      "secondary": { "value": "#555", "source": "common.css:217 .area_links a / common.css:2078 .all_list dl a" },
+      "tertiary": { "value": "#666", "source": "common.css:1027 .btn_lightgrey color" },
+      "muted": { "value": "#999", "source": "common.css:107 .ip / contents.css:316 .reply_num" },
+      "visitBar": { "value": "#444", "source": "common.css:737 .newvisit_history color" },
+      "pageNum": { "value": "#444", "source": "common.css:946 .page_num color" },
+      "title": { "value": "#29367c", "source": "common.css:529 .page_head h2 color" },
+      "visitedTitle": { "value": "#770088", "source": "contents.css:307 .list .gall_tit a:visited" },
+      "gnbActive": { "value": "#ffed44", "source": "common.css:373 .gnb_list li a.on" },
+      "white": { "value": "#fff", "source": "common.css:372 .gnb_list li a color / common.css:1023 .btn_blue color" }
+    },
+    "surface": {
+      "page": { "value": "#ffffff", "source": "common.css:181 .left_content background / common.css:2065 .dcfoot background" },
+      "rowHover": { "value": "#f3f3f3", "source": "contents.css:285 tbody tr:hover background" },
+      "bar": { "value": "#f3f3f3", "source": "common.css:737 .newvisit_history background / common.css:479 .user_option background" },
+      "optionBox": { "value": "#f3f3f3", "source": "common.css:1168 .output_array .option_box background" },
+      "bestRow": { "value": "#edf1fa", "source": "contents.css:292 .tbt.bg background (실시간 베스트 행)" },
+      "loginBox": { "value": "#fff", "source": "common.css:475 .login_box background" },
+      "contentBox": { "value": "#fff", "source": "contents.css:815 .content_box background" }
+    },
+    "border": {
+      "strong": { "value": "#29367c", "source": "common.css:172 .dc_all border-top/bottom / contents.css:280" },
+      "default": { "value": "#ccc", "source": "common.css:172 .dc_all 좌우 border / common.css:211 .area_links li::before" },
+      "row": { "value": "#eee", "source": "contents.css:283 td border-top" },
+      "visitBar": { "value": "#d5d5d5", "source": "common.css:741 .newvisit_history::before border" },
+      "dashed": { "value": "#aaa", "source": "contents.css:816 .content_box header border-bottom dashed" },
+      "separator": { "value": "#d7d7d7", "source": "common.css:2088 .all_bottom .list a:before / common.css:2098 .info_policy a:before / common.css:830 .box_menu a:before" },
+      "footerInner": { "value": "#f1f1f1", "source": "common.css:2074 .all_list dl border-left" },
+      "footerRow": { "value": "#ccc", "source": "common.css:2073 .all_list border-bottom / common.css:2072 .notice border-bottom" }
+    },
+    "state": {
+      "currentPage": { "value": "#d31900", "source": "common.css:909 .bottom_paging_box em (현재 페이지, 밑줄)" },
+      "red": { "value": "#d31900", "source": "common.css:46 .font_red" },
+      "surveyOrange": { "value": "#fa6400", "source": "common.css:57 .font_orangefa6 / 적용: snapshot 2178 설문 제목" },
+      "spoilerGreen": { "value": "#059a25", "source": "contents.css:217 .spoiler" },
+      "markBackground": { "value": "#fff200", "source": "contents.css:216 .mark background" },
+      "gnbDepthHover": { "value": "#fff200", "source": "common.css:389 .depth2 li a.on,:hover" }
+    },
+    "gnbCounters": {
+      "posts": { "value": "#ffff99", "source": "common.css:452 .posts .num" },
+      "comments": { "value": "#86e1f0", "source": "common.css:453 .reply .num" },
+      "galleries": { "value": "#ffbbee", "source": "common.css:454 .gall_exposure .gall .num" }
+    },
+    "list": {
+      "rowText": { "value": "#333", "source": "contents.css:283 td color" },
+      "noticeRowBackground": { "value": "not defined (일반 행과 동일: #fff, hover #f3f3f3)", "source": "contents.css:283-285 — 캡처된 CSS에 공지 행 전용 배경 규칙 없음. 공지 구분은 gall_num 텍스트('공지')와 icon_notice 아이콘으로만 표현" },
+      "adminWriter": { "value": "#333", "source": "gall_writer 셀 공통 td 색" },
+      "replyCount": { "value": "#999", "source": "contents.css:316 .reply_num" },
+      "ip": { "value": "#999", "source": "common.css:107 .ip" }
+    },
+    "darkMode": {
+      "htmlClass": { "value": "darkmode", "source": "snapshot.html:2 <html lang=\"ko\" class=\"darkmode\">" },
+      "observedInputBackground": { "value": "#151515", "source": "snapshot.html:139 html:has(#css-darkmode) .cmt_write_box .kap_codeimg background" },
+      "observedBorder": { "value": "#484848", "source": "snapshot.html:129 html:has(#css-darkmode) #write_wrap .kap_codeimg border-color" },
+      "observedPlaceholder": { "value": "#777", "source": "snapshot.html:136 html:has(#css-darkmode) ... ::placeholder" },
+      "pageBackground": { "value": "transparent", "source": "snapshot.html:3974 html.darkmode background" },
+      "transparentSurfaces": { "value": "content_box, wk_box, .darkmode .listwrap .issuebox, .darkmode .dcfoot, .darkmode .left_content, .width1160 .left_content, .login_box", "source": "snapshot.html:3953-3956 인라인 <style>" },
+      "note": "다크 테마의 전체 팔레트는 런타임 주입 CSS에 있어 캡처되지 않았다. 위 값이 캡처에서 확인 가능한 전부이며, 라이트 팔레트(#fff 표면, #333 텍스트 등)가 다크에서 어떤 색으로 치환되는지는 원본 재캡처 없이는 확정할 수 없다."
+    }
+  },
+  "typography": {
+    "fontFamilies": {
+      "base": "-apple-system, BlinkMacSystemFont, \"Apple SD Gothic Neo\", \"Malgun Gothic\", \"맑은 고딕\", arial, Dotum, 돋움, sans-serif",
+      "baseSource": "reset.css:23 body,button,input,select,table,textarea",
+      "gallList": "-apple-system, BlinkMacSystemFont, \"Apple SD Gothic Neo\", \"Malgun Gothic\", \"맑은 고딕\", arial, 굴림, Gulim, sans-serif",
+      "gallListSource": "contents.css:280 .gall_list",
+      "galleryTitle": "\"Nanum Gothic\", sans-serif",
+      "galleryTitleSource": "common.css:528 .page_head h2",
+      "logoSub": "Pretendard, sans-serif",
+      "logoSubSource": "common.css:203 .dclogo .logo_img2",
+      "numericMeta": "tahoma, sans-serif",
+      "numericMetaSource": "contents.css:295 .gall_num/.gall_date/.gall_count/.gall_recommend / common.css:107 .ip / common.css:186 .copyright"
+    },
+    "importedWebfonts": [
+      { "value": "NanumGothic", "source": "common.css:2 @import fonts.googleapis.com/earlyaccess/nanumgothic.css" },
+      { "value": "Pretendard v1.3.9 (dynamic subset)", "source": "common.css:3 @import cdn.jsdelivr.net/gh/orioncactus/pretendard" },
+      { "value": "Noto Sans KR 400/700", "source": "common.css:4 @import fonts.googleapis.com/css2?family=Noto+Sans+KR" }
+    ],
+    "sizes": {
+      "base": { "value": "12px", "source": "reset.css:23" },
+      "topLinks": { "value": "11px", "source": "common.css:217 .area_links a" },
+      "loginTopButton": { "value": "11px", "source": "common.css:219 .btn_top_loginout" },
+      "logoSub": { "value": "18px", "source": "common.css:203" },
+      "searchInput": { "value": "14px", "source": "common.css:237 .in_keyword" },
+      "gnb": { "value": "14px", "source": "common.css:372 .gnb_list li a" },
+      "gnbCounters": { "value": "14px", "source": "common.css:448 .gall_exposure" },
+      "visitBar": { "value": "12px", "source": "common.css:737 .newvisit_history / 747 .newvisit_list li" },
+      "galleryTitle": { "value": "24px", "source": "common.css:528 .page_head h2" },
+      "issuePageNum": { "value": "11px", "source": "common.css:947 .concept_wrap .page_num" },
+      "arrayTab": { "value": "14px", "source": "contents.css:197 .array_tab button" },
+      "selectArea": { "value": "11px", "source": "common.css:1166 .output_array .select_area" },
+      "writeTextButton": { "value": "12px", "source": "contents.css:267 .btn_write.txt" },
+      "th": { "value": "12px (상속)", "source": "contents.css:281 th — font-size 미지정, body 12px 상속" },
+      "listTitle": { "value": "13px", "source": "contents.css:298 .gall_tit" },
+      "writer": { "value": "13px", "source": "contents.css:309 .gall_writer" },
+      "metaNumeric": { "value": "11px", "source": "contents.css:295 .gall_num/.gall_date/.gall_count/.gall_recommend" },
+      "ip": { "value": "11px", "source": "common.css:107 .ip" },
+      "replyCount": { "value": "12px", "source": "contents.css:316 .reply_num" },
+      "listButton": { "value": "14px", "source": "common.css:1017 .btn_blue 등" },
+      "paging": { "value": "14px", "source": "common.css:904 .bottom_paging_box a, em, span" },
+      "loginStrong": { "value": "14px", "source": "common.css:476 .user_info / 491 .newarea.user_info a" },
+      "loginOption": { "value": "12px", "source": "common.css:480 .user_option span a" },
+      "contentBoxTitle": { "value": "14px", "source": "contents.css:817 .content_box .tit" },
+      "footerLink": { "value": "11px", "source": "common.css:2078 .all_list dl a" },
+      "footerDt": { "value": "12px", "source": "common.css:2081 .all_list dt" },
+      "copyright": { "value": "12px", "source": "common.css:186 .copyright" }
+    },
+    "weights": {
+      "normal": { "value": 400, "source": "reset 기본" },
+      "bold": { "value": 700, "source": "common.css:372 .gnb_list li a / common.css:904 .bottom_paging_box / contents.css:197 .array_tab button / common.css:1023 .btn_blue" }
+    },
+    "lineHeights": {
+      "gnb": { "value": "44px", "source": "common.css:372 .gnb_list li a" },
+      "visitBar": { "value": "38px", "source": "common.css:737 .newvisit_history" },
+      "listConcept": { "value": "22px", "source": "common.css:659 .concept_txtlist li" },
+      "row": { "value": "25px (td height)", "source": "contents.css:291 .list .gall_list td" },
+      "th": { "value": "37px (height)", "source": "contents.css:281 th" },
+      "paging": { "value": "20px", "source": "common.css:900 .bottom_paging_box" }
+    }
+  },
+  "layout": {
+    "page": {
+      "contentWidth": { "value": "1160px", "source": "common.css:166 .width1160 .dchead/.gnb/#container" },
+      "minWidth": { "value": "1515px", "source": "common.css:163 .list_wrap,.view_wrap min-width (좌우 날개 광고 120→160px 수정 이력)" },
+      "containerMarginTop": { "value": "20px", "source": "common.css:178 .width1160 #container margin:20px auto 0" },
+      "dcwrapClasses": { "value": "dcwrap width1160 list_wrap", "source": "snapshot.html:819 #top" }
+    },
+    "header": {
+      "headHeight": { "value": "105px", "source": "common.css:168 .dchead" },
+      "logo": { "value": "absolute left:0 top:40px + margin-top:10px, 162×22 워드마크 + '갤러리' 18px", "source": "common.css:198-203" },
+      "searchWrap": { "value": "typea: left:50% margin-left:-182px top:37px", "source": "common.css:250 .typea .wrap_search" },
+      "searchBox": { "value": "364×46, 배경 #3b4890", "source": "common.css:247 .typea .top_search" },
+      "searchInner": { "value": "315px", "source": "common.css:248 .typea .inner_search" },
+      "searchInput": { "value": "297×38, padding 0 9px", "source": "common.css:249 + 237" },
+      "searchButton": { "value": "45×44", "source": "common.css:240 .bnt_search" },
+      "topLinks": { "value": "absolute top:9px right:0", "source": "common.css:207 .area_links" }
+    },
+    "gnb": {
+      "barHeight": { "value": "44px", "source": "common.css:170 .gnb height / 366 .gnb_bar" },
+      "listWidth": { "value": "840px", "source": "common.css:368 .width1160 .gnb_list" },
+      "itemGap": { "value": "20px", "source": "common.css:370 .gnb_list li margin-left" },
+      "exposureBox": { "value": "306×44, float right", "source": "common.css:448 .gall_exposure" }
+    },
+    "visitBar": {
+      "width": { "value": "1160px", "source": "common.css:707 .width1160 .visit_bookmark" },
+      "height": { "value": "38px", "source": "common.css:737 .newvisit_history" },
+      "marginBottom": { "value": "10px", "source": "common.css:710 .visit_bookmark .newvisit_history margin:0 0 10px" }
+    },
+    "content": {
+      "leftWidth": { "value": "840px", "source": "common.css:182 .width1160 .left_content" },
+      "rightWidth": { "value": "300px", "source": "common.css:185 .right_content" },
+      "columnGap": { "value": "20px (1160 - 840 - 300)", "source": "common.css:166/182/185 계산" },
+      "pageHead": { "value": "height 37px, padding-top 4px, margin-bottom 3px", "source": "common.css:525 .page_head" },
+      "issuebox": { "value": "840px, margin-bottom 15px, border-top 2px #29367c", "source": "common.css:642 + 632 .issue_wrap" },
+      "conceptColumns": { "value": "50% / 50% (텍스트 리스트 | 이미지)", "source": "common.css:654 .concept_txtlist,.concept_img" },
+      "bannerBoxMaxHeight": { "value": "90px", "source": "common.css:677 .banner_box (광고, 클론 제외)" }
+    },
+    "list": {
+      "toolbar": { "value": "840×32, margin 15px 0 5px", "source": "contents.css:192 .list_array_option" },
+      "tableWidth": { "value": "100% (좌측 840px 영역)", "source": "contents.css:280 .gall_list" },
+      "columns": {
+        "value": ["번호 7%", "제목 auto", "글쓴이 18%", "작성일 6%", "조회 6%", "추천 6%"],
+        "source": "snapshot.html:2151-2158 colgroup"
+      },
+      "rowHeight": { "value": "25px td height (+1px border-top)", "source": "contents.css:291" },
+      "cellPadding": { "value": "0 4px", "source": "contents.css:290 .gall_list td" },
+      "thHeight": { "value": "37px", "source": "contents.css:281" },
+      "titleMaxWidth": { "value": "82%", "source": "contents.css:299 .gall_tit a" },
+      "nicknameMaxWidth": { "value": "64% (addbox 컨텍스트 62%)", "source": "contents.css:311 / common.css:2549" },
+      "bottomButtons": { "value": "82×35, margin-top 12px, 버튼 간 3px", "source": "common.css:1019 + contents.css:184-186" },
+      "pagingWrap": { "value": "inline-block width 100%, padding 0 121px", "source": "contents.css:1685 .listwrap .bottom_paging_wrap" },
+      "bottomSearch": { "value": "451px, margin 20px auto 0 (리스트에서는 margin-top 18px)", "source": "common.css:259 + contents.css:1693" }
+    },
+    "rightColumn": {
+      "banner": { "value": "300px, min-height 250px", "source": "common.css:2105 .rightbanner,.rightbanner1 (광고, 클론 제외)" },
+      "contentBox": { "value": "padding 0 13px 16px, border 1px #ccc, margin-top 15px", "source": "contents.css:815 .content_box" },
+      "contentBoxTitle": { "value": "height 44px, line-height 48px", "source": "contents.css:817" }
+    },
+    "footer": {
+      "allBoxWidth": { "value": "1158px", "source": "common.css:173 .width1160 .dc_all" },
+      "allList": { "value": "min-height 108px, padding 21px 0 30px", "source": "common.css:2075 .dcfoot.type1 .all_list" },
+      "allListColumn": { "value": "170px, padding-left 20px", "source": "common.css:2076 .dcfoot.type1 .all_list dl" },
+      "infoPolicy": { "value": "padding-top 28px, text-align center", "source": "common.css:174 .info_policy" },
+      "footerPaddingBottom": { "value": "50px", "source": "common.css:2065 .dcfoot" }
+    },
+    "breakpoints": {
+      "pcOnly": { "value": "고정 PC 레이아웃. 실제 반응형 @media 규칙 없음(print/브라우저 핵만 존재)", "source": "common.css:2118,2592,2599 / minor.css:1615 / contents.css:2108,2126" },
+      "mobileRedirect": { "value": "only screen and (max-width: 640px) → https://m.dcinside.com/board/internet_site", "source": "snapshot.html:99 <link rel=\"alternate\" media=...>" }
+    }
+  }
+}

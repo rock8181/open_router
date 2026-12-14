@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f4f6f8">
+  <meta name="theme-color" content="#faf8f4">
   <meta name="description" content="AI와 OpenRouter 학습 문서를 읽고 진도, 메모, 체크리스트를 기록하는 개인 독서실입니다.">
   <title>조용한 독서실 · OpenRouter 학습 기록</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -14,21 +14,20 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" crossorigin="anonymous" referrerpolicy="no-referrer" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/site-nav.css">
   <link rel="stylesheet" href="hero.css">
   <script defer src="hero.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">본문으로 걸어너뛰기</a>
-  <header class="topbar">
-    <a class="brand" href="/" aria-label="조용한 독서실 홈">
-      <span class="brand-mark" aria-hidden="true">OR</span>
-      <span class="brand-copy"><strong>조용한 독서실</strong><span>OpenRouter study archive</span></span>
-    </a>
-    <nav class="topnav" aria-label="주요 메뉴">
-      <a href="#workflow">사용 방법</a>
-      <a href="/ndvia.html">NVIDIA 리포트</a>
-      <a href="/practice/">실습 데모</a>
-      <a class="nav-cta" href="/index.html?root=study">학습 문서 열기</a>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-nav">
+    <a class="site-nav-brand" href="/hub.html" aria-label="학습 허브 홈">조용한 독서실</a>
+    <nav class="site-nav-links" aria-label="주요 메뉴">
+      <a class="site-nav-link" href="/hub.html">홈</a>
+      <a class="site-nav-link" href="/index.html">문서</a>
+      <a class="site-nav-link" href="/practice/">실습</a>
+      <a class="site-nav-link" href="/bonuschip/">보너스칩</a>
     </nav>
   </header>
 
@@ -123,5 +122,6 @@
   </main>
 
   <footer class="footer"><span>OpenRouter Learning Workspace</span><span>읽기 · 진도 · 메모 · 체크리스트</span></footer>
+  <script src="/study-buddies.js" defer></script>
 </body>
 </html>

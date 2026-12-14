@@ -1,0 +1,64 @@
+{
+  "videoId": "MN6H94vIF4c",
+  "title": "AI로 게임 잘 만드는 사람들은 어떤 게임을 만들었을까? (실제 작품 16편)",
+  "channel": "아일의 워크룸 | Asle's Workroom",
+  "channelId": "UCqgJ-oiXr79xWvTtdkxBZgA",
+  "description": "HTML 파일 1개짜리 브라우저 게임부터 대회 상금·스팀 매출을 낸 작품까지, AI로 만든 실제 게임 16편과 제작법을 모았어요.\nX 합산 조회수 약 4,400만 회를 넘긴 화제작들과 후보 230편에서 집계한 모델·도구 순위, 만든 사람들의 솔직한 고민까지 함께 정리했어요.\n\n0:00 오프닝\n1:04 PART 1 한 파일, 한나절\n2:37 PART 2 3D 액션\n4:16 PART 3 화제작\n6:23 모델·도구 집계\n7:04 PART 4 상금과 매출\n8:59 만든 사람들의 고민과 한계\n9:51 피날레\n11:09 마무리\n\n영상 속 제작 기간·비용·프롬프트 수·매출 등 수치는 각 제작자 공개 기준이고, X 조회수는 2026-11-30~12-01 기준이에요.\nAPI 환산 비용(05번 Saltline, 12번 World of Oldcraft)은 토큰 사용량을 API 가격으로 계산한 값이라 실제 구독 결제액과 다르고, 15번 Slotbound 총매출은 수수료·세금·환불 전 기준이에요.\n원작 팬 게임 두 편(08번 콜 오브 듀티 좀비, 09번 Fallout: New York)은 원작 소리를 껐고, 09번은 이후 저작권 사유로 제작자가 게임을 내렸어요.\n\n🎁 댓글에 만들어 보고 싶은 게임이나 작은 각오를 남겨 주시면, 'AI 게임 개발자들의 제작 노트' 링크를 답글로 보내 드려요.\n\n영상에 나온 16편 원본\n\n01. 지붕에 사다리를 얹은 피아트 경주 · @ViktorKav https://x.com/ViktorKav/status/2122647483281015155\n02. 32KB 전투기 · @creativedash https://x.com/creativedash/status/2122000830895386680\n03. 별이 빛나는 밤을 달리는 반 고흐 · @ebbyamir https://x.com/ebbyamir/status/2120284261089673376\n04. Astra 3D 그래픽 데모 · @anshuc https://x.com/anshuc/status/2096008083826725132\n05. Saltline · @felixrieseberg https://x.com/felixrieseberg/status/2119925633564463609\n06. Sumiro · @xikhar https://x.com/xikhar/status/2117776295534997818\n07. 48시간 자율 루프 슈터 · @mattshumer_ https://x.com/mattshumer_/status/2088303001299529981\n08. 콜 오브 듀티 월드 앳 워 좀비 웹 이식 · @p_e_cooper https://x.com/p_e_cooper/status/2104980433972703483\n09. Fallout: New York · @chrisfirst https://x.com/chrisfirst/status/2104644598626934858\n10. 어린 왕자: Across the Stars · @Saccc_c https://x.com/Saccc_c/status/2109962425512734739\n11. Age of Dragon · @M__Houser https://x.com/M__Houser/status/2124153573718307003\n12. World of Oldcraft · @Stefan_3D_AI https://x.com/Stefan_3D_AI/status/2103778468660162615\n13. 카피바라 배달 · @leocooout https://x.com/leocooout/status/2049610251381756307\n14. Dialed · Geoff Teehan, Sam Teehan https://betakit.com/meet-the-father-son-duo-hoping-to-turn-their-ai-side-project-into-a-gaming-company/\n15. Slotbound · @OptimaArchGames https://x.com/OptimaArchGames/status/2121818614571622489\n16. Zombies Per Minute · @NicolasZu https://x.com/NicolasZu/status/2045494495546835416\n\n모든 작품의 저작권은 각 제작자와 원작 권리자에게 있고, 위 원본 링크로 출처를 밝혀요.\n\n#AI게임 #AI게임개발 #바이브코딩",
+  "duration": 708,
+  "publishDate": "",
+  "url": "https://www.youtube.com/watch?v=MN6H94vIF4c",
+  "coverImage": "imgs/cover.jpg",
+  "thumbnailUrl": "https://i.ytimg.com/vi/MN6H94vIF4c/maxresdefault.jpg",
+  "language": {
+    "code": "en",
+    "name": "English (auto-generated)",
+    "isGenerated": true
+  },
+  "chapters": [
+    {
+      "title": "오프닝",
+      "start": 0,
+      "end": 64
+    },
+    {
+      "title": "PART 1 한 파일, 한나절",
+      "start": 64,
+      "end": 157
+    },
+    {
+      "title": "PART 2 3D 액션",
+      "start": 157,
+      "end": 256
+    },
+    {
+      "title": "PART 3 화제작",
+      "start": 256,
+      "end": 383
+    },
+    {
+      "title": "모델·도구 집계",
+      "start": 383,
+      "end": 424
+    },
+    {
+      "title": "PART 4 상금과 매출",
+      "start": 424,
+      "end": 539
+    },
+    {
+      "title": "만든 사람들의 고민과 한계",
+      "start": 539,
+      "end": 591
+    },
+    {
+      "title": "피날레",
+      "start": 591,
+      "end": 669
+    },
+    {
+      "title": "마무리",
+      "start": 669,
+      "end": 708
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>PDF 합치기·나누기 — 광고 없는 미니 앱</title>
 <!--
   유튜브 영상 2 실습: "유료앱 구독 그만하세요 | 클로드 신기능 사용법" (youtu.be/q2yPMCrKT1M)
@@ -14,9 +14,10 @@
   :root { color-scheme: light dark; }
   * { box-sizing: border-box; }
   body {
-    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center;
     font-family: 'Pretendard', ui-sans-serif, system-ui, sans-serif;
-    background: #f4f6f8; color: #1c2733; padding: 24px;
+    background: #f4f6f8; color: #1c2733;
+    padding: calc(24px + env(safe-area-inset-top)) calc(24px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left));
   }
   .app {
     width: min(680px, 100%); background: #fff; border-radius: 14px;
@@ -57,7 +58,7 @@
     border: 1px solid #cfd8e2;
   }
   dialog {
-    border: none; border-radius: 14px; padding: 24px; max-width: 420px;
+    border: none; border-radius: 14px; padding: 24px; max-width: min(420px, calc(100vw - 24px));
     box-shadow: 0 24px 80px rgba(0,0,0,.3);
   }
   dialog::backdrop { background: rgba(10,20,40,.5); }
@@ -71,12 +72,27 @@
     .row .primary { background: #2563eb !important; border-color: #2563eb !important; }
     .extract input { background: #10161f; border-color: #34465e; color: #dbe4ef; }
   }
+  .practice-home-nav { position: fixed; top: 8px; left: 8px; z-index: 50; display: flex; gap: 6px; font: 12px/1.4 system-ui, sans-serif; }
+  .practice-home-nav a { display: inline-flex; align-items: center; padding: 6px 10px; border-radius: 999px; background: rgba(15, 23, 42, .72); color: #fff; text-decoration: none; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); touch-action: manipulation; }
+  .drop, button { touch-action: manipulation; }
+  @media (max-width: 640px), (max-height: 500px) {
+    body { flex-direction: column; gap: 12px; padding: calc(12px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left)); }
+    .practice-home-nav { position: static; }
+    .practice-home-nav a { min-height: 44px; }
+    .app { padding: 16px; }
+    .drop { padding: 22px 12px; }
+    ul.files button, .row button, .row label, .extract input, .extract button { min-height: 44px; }
+    ul.files li { flex-wrap: wrap; }
+    ul.files li .name { flex: 1 1 100%; white-space: normal; overflow-wrap: anywhere; }
+    .extract input { font-size: 16px; }
+    dialog { padding: 18px; }
+  }
 </style>
 </head>
 <body>
-<nav class="practice-home-nav" aria-label="사이트 내비게이션" style="position:fixed;top:8px;left:8px;z-index:2147483000;display:flex;gap:6px;font:12px/1.4 system-ui,sans-serif">
-<a href="/practice/" style="padding:6px 10px;border-radius:999px;background:rgba(15,23,42,.72);color:#fff;text-decoration:none;backdrop-filter:blur(6px)">← 실습 목록</a>
-<a href="/" style="padding:6px 10px;border-radius:999px;background:rgba(15,23,42,.72);color:#fff;text-decoration:none;backdrop-filter:blur(6px)">홈</a>
+<nav class="practice-home-nav" aria-label="사이트 내비게이션">
+<a href="/practice/">← 실습 목록</a>
+<a href="/hub.html">허브</a>
 </nav>
 <main class="app">
   <h1>📄 PDF 합치기 · 나누기</h1>

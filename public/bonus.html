@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" color-scheme="dark">
+<html lang="ko" data-tone="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,11 +10,33 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Sans:wght@400;500;600;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/site-nav.css">
   <link rel="stylesheet" href="bonus.css">
+  <style>
+    .site-nav-controls .tone-toggle { min-width: var(--tap-target); min-height: var(--tap-target); }
+    .bonus-bar { font-family: var(--font-ui); }
+    @media (max-width: 640px) {
+      .site-nav-brand { min-height: var(--tap-target); }
+    }
+  </style>
   <title>보너스칩 | 삼성전자·SK하이닉스 성과급·총보상 계산기</title>
 </head>
 <body>
   <a href="#start" class="skip-link">본문 콘텐츠로 건너뛰기</a>
+
+  <header class="site-nav">
+    <a class="site-nav-brand" href="/hub.html" aria-label="학습 허브 홈">조용한 독서실</a>
+    <nav class="site-nav-links" aria-label="주요 메뉴">
+      <a class="site-nav-link" href="/hub.html">홈</a>
+      <a class="site-nav-link" href="/index.html">문서</a>
+      <a class="site-nav-link" href="/practice/">실습</a>
+      <a class="site-nav-link" href="/bonuschip/" aria-current="page">보너스칩</a>
+    </nav>
+    <div class="site-nav-controls">
+      <button class="tone-toggle" id="toneToggle" aria-label="테마 전환" aria-pressed="false">테마</button>
+    </div>
+  </header>
 
   <main class="bonus" id="start">
     <header class="bonus-bar">
@@ -27,7 +49,7 @@
         <span class="name-sub">BonusCHIP</span>
       </div>
       <nav class="bonus-nav">
-        <button class="tone-toggle" id="toneToggle" aria-label="테마 전환" aria-pressed="false">테마</button>
+        <a href="/hub.html" style="padding:6px 10px;border-radius:999px;background:rgba(15,23,42,.72);color:#fff;text-decoration:none;font:12px/1.4 system-ui,sans-serif">허브</a>
       </nav>
     </header>
 
@@ -134,5 +156,6 @@
   </main>
 
   <script src="bonus.js"></script>
+  <script src="/study-buddies.js" defer></script>
 </body>
 </html>

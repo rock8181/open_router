@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="imgTitle imgDesc">
+  <title id="imgTitle">조용한 독서실 - 프로젝트 분석 이미지</title>
+  <desc id="imgDesc">OpenRouter 학습 문서 아카이브. Supabase DB에서 Vercel Express API를 거쳐 문서 뷰어로 전달되는 구조와 주요 기능 요약.</desc>
+
+  <defs>
+    <linearGradient id="rule" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2f6bff"/>
+      <stop offset="100%" stop-color="#08705e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 배경 -->
+  <rect width="1200" height="630" fill="#f4f6f8"/>
+  <rect width="1200" height="6" fill="url(#rule)"/>
+
+  <!-- 헤더: 브랜드 -->
+  <rect x="60" y="44" width="40" height="40" rx="4" fill="#ffffff" stroke="#17212b" stroke-width="1.2"/>
+  <text x="80" y="69" font-family="'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif" font-size="12" font-weight="800" fill="#17212b" text-anchor="middle">OR</text>
+  <text x="112" y="61" font-family="'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif" font-size="16" font-weight="800" fill="#17212b">조용한 독서실</text>
+  <text x="112" y="79" font-family="'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif" font-size="10" letter-spacing="0.08em" fill="#506274">OPENROUTER · STUDY ARCHIVE</text>
+  <text x="1140" y="61" font-family="'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif" font-size="11" fill="#506274" text-anchor="end">개인 학습 문서 아카이브</text>
+  <text x="1140" y="79" font-family="'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif" font-size="10" letter-spacing="0.04em" fill="#a8b9c8" text-anchor="end">study · practice · doc/todo</text>
+
+  <!-- 헤드라인 -->
+  <text x="60" y="162" font-family="'Noto Serif KR', 'Nanum Myeongjo', serif" font-size="42" font-weight="600" letter-spacing="-1" fill="#17212b">공부한 페이지가 기억으로 남도록.</text>
+  <text x="60" y="198" font-family="'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif" font-size="15" fill="#506274">AI·OpenRouter 학습 노트를 찾아 읽고, 진도·메모·체크리스트로 남기는 개인 독서실</text>
+
+  <!-- 아키텍처 -->
+  <text x="60" y="242" font-family="'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif" font-size="11" font-weight="700" letter-spacing="0.08em" fill="#2f6bff">ARCHITECTURE · 데이터 흐름</text>
+
+  <!-- 카드 1: Supabase -->
+  <rect x="60" y="256" width="320" height="100" rx="6" fill="#ffffff" stroke="#c8d4e0"/>
+  <text x="84" y="284" font-family="'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif" font-size="10" font-weight="700" letter-spacing="0.06em" fill="#2f6bff">01 · DATA</text>
+  <text x="84" y="309" font-family="'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif" font-size="17" font-weight="700" fill="#17212b">Supabase DB</text>
+  <text x="84" y="330" font-family="'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif" font-size="11" fill="#506274">documents 테이블 · RLS · Auth</text>
+  <text x="84" y="346" font-family="'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif" font-size="11" fill="#506274">root · path · title · tags · content</text>
+
+  <!-- 화살표 1 -->
+  <line x1="384" y1="306" x2="424" y2="306" stroke="#2f6bff" stroke-width="2"/>
+  <path d="M424 300 L436 306 L424 312 Z" fill="#2f6bff"/>
+
+  <!-- 카드 2: API -->
+  <rect x="440" y="256" width="320" height="100" rx="6" fill="#ffffff" stroke="#c8d4e0"/>
+  <text x="464" y="284" font-family="'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif" font-size="10" font-weight="700" letter-spacing="0.06em" fill="#2f6bff">02 · API</text>
+  <text x="464" y="309" font-family="'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif" font-size="17" font-weight="700" fill="#17212b">Vercel Serverless</text>
+  <text x="464" y="330" font-family="'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif" font-size="11" fill="#506274">Express 라우트 · /api/documents</text>
+  <text x="464" y="346" font-family="'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif" font-size="11" fill="#506274">/api/view · /api/health</text>
+
+  <!-- 화살표 2 -->
+  <line x1="764" y1="306" x2="804" y2="306" stroke="#2f6bff" stroke-width="2"/>
+  <path d="M804 300 L816 306 L804 312 Z" fill="#2f6bff"/>
+
+  <!-- 카드 3: Viewer -->
+  <rect x="820" y="256" width="320" height="100" rx="6" fill="#ffffff" stroke="#c8d4e0"/>
+  <text x="844" y="284" font-family="'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif" font-size="10" font-weight="700" letter-spacing="0.06em" fill="#08705e">03 · VIEWER</text>
+  <text x="844" y="309" font-family="'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif" font-size="17" font-weight="700" fill="#17212b">문서 뷰어</text>
+  <text x="844" y="330" font-family="'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif" font-size="11" fill="#506274">index.html + app.js · marked</text>
+  <text x="844" y="346" font-family="'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif" font-size="11" fill="#506274">DOMPurify · localStorage 진도/메모</text>
+
+  <!-- 기능 -->
+  <text x="60" y="402" font-family="'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif" font-size="11" font-weight="700" letter-spacing="0.08em" fill="#2f6bff">FEATURES · 주요 기능</text>
+
+  <g font-family="'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif" font-size="12" fill="#2d3d4d">
+    <!-- 1행 -->
+    <rect x="60" y="414" width="270" height="34" rx="17" fill="#ffffff" stroke="#c8d4e0"/>
+    <text x="195" y="436" text-anchor="middle">3단 뷰어 · ToC + 본문 + 메모</text>
+    <rect x="350" y="414" width="210" height="34" rx="17" fill="#ffffff" stroke="#c8d4e0"/>
+    <text x="455" y="436" text-anchor="middle">학습 완료 · 진도율 바</text>
+    <rect x="580" y="414" width="180" height="34" rx="17" fill="#ffffff" stroke="#c8d4e0"/>
+    <text x="670" y="436" text-anchor="middle">태그 필터 · 정렬</text>
+    <rect x="780" y="414" width="260" height="34" rx="17" fill="#ffffff" stroke="#c8d4e0"/>
+    <text x="910" y="436" text-anchor="middle">통합 검색 (제목·본문·태그)</text>
+
+    <!-- 2행 -->
+    <rect x="60" y="458" width="190" height="34" rx="17" fill="#ffffff" stroke="#c8d4e0"/>
+    <text x="155" y="480" text-anchor="middle">다크 모드 · 테마 전환</text>
+    <rect x="270" y="458" width="220" height="34" rx="17" fill="#ffffff" stroke="#c8d4e0"/>
+    <text x="380" y="480" text-anchor="middle">ToC 자동 생성 · 코드 복사</text>
+    <rect x="510" y="458" width="170" height="34" rx="17" fill="#ffffff" stroke="#c8d4e0"/>
+    <text x="595" y="480" text-anchor="middle">최근 읽은 문서 5개</text>
+    <rect x="700" y="458" width="160" height="34" rx="17" fill="#ffffff" stroke="#c8d4e0"/>
+    <text x="780" y="480" text-anchor="middle">Supabase 로그인</text>
+  </g>
+
+  <!-- 푸터 -->
+  <line x1="60" y1="556" x2="1140" y2="556" stroke="#c8d4e0"/>
+  <text x="60" y="588" font-family="'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif" font-size="11" fill="#506274">스택 · HTML/CSS/JS · Express · Supabase · Vercel · Tauri 2 (Android)</text>
+  <text x="1140" y="588" font-family="'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif" font-size="11" fill="#506274" text-anchor="end">openrouter-ten-sooty.vercel.app · 2026-12-08</text>
+</svg>

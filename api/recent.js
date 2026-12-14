@@ -6,7 +6,8 @@ module.exports = async (req, res) => {
     res.setHeader('Content-Type', 'application/json');
     res.setHeader('Access-Control-Allow-Origin', '*');
     if (req.method === 'GET') {
-      return res.end(JSON.stringify({ recent: recent.slice(0, 10), total: recent.length }));
+      const items = recent.slice(0, 10);
+      return res.end(JSON.stringify({ items, recent: items, total: recent.length }));
     }
     if (req.method === 'POST') {
       let body = '';

@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>항상 위에 떠 있는 할 일 메모</title>
 <!--
   유튜브 영상 2 실습: 두 번째 앱 "항상 위에 떠 있는 할 일 메모" (youtu.be/q2yPMCrKT1M)
@@ -16,9 +16,10 @@
   :root { color-scheme: light dark; }
   * { box-sizing: border-box; }
   body {
-    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center;
     font-family: 'Pretendard', ui-sans-serif, system-ui, sans-serif;
-    background: linear-gradient(160deg, #eef2f7, #dfe7f1); color: #1c2733; padding: 24px;
+    background: linear-gradient(160deg, #eef2f7, #dfe7f1); color: #1c2733;
+    padding: calc(24px + env(safe-area-inset-top)) calc(24px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left));
   }
   .memo {
     width: min(380px, 100%); background: #fffef2; border-radius: 12px;
@@ -60,13 +61,26 @@
   }
   .empty { color: #b6ad7e; font-size: 13px; text-align: center; padding: 18px 0; }
   .pip-body { padding: 12px; }
+  .practice-home-nav { position: fixed; top: 8px; left: 8px; z-index: 50; display: flex; gap: 6px; font: 12px/1.4 system-ui, sans-serif; }
+  .practice-home-nav a { display: inline-flex; align-items: center; padding: 6px 10px; border-radius: 999px; background: rgba(15, 23, 42, .72); color: #fff; text-decoration: none; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); touch-action: manipulation; }
+  button { touch-action: manipulation; }
+  @media (max-width: 640px), (max-height: 500px) {
+    body { flex-direction: column; gap: 12px; padding: calc(12px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left)); }
+    .practice-home-nav { position: static; }
+    .practice-home-nav a { min-height: 44px; }
+    .memo { padding: 16px; }
+    button, .row input { min-height: 44px; }
+    li button { min-width: 44px; }
+    li input[type="checkbox"] { width: 22px; height: 22px; }
+    .row input[type="text"], .row input[type="time"] { font-size: 16px; }
+  }
   @media (prefers-reduced-motion: reduce) { li { animation: none; } }
 </style>
 </head>
 <body>
-<nav class="practice-home-nav" aria-label="사이트 내비게이션" style="position:fixed;top:8px;left:8px;z-index:2147483000;display:flex;gap:6px;font:12px/1.4 system-ui,sans-serif">
-<a href="/practice/" style="padding:6px 10px;border-radius:999px;background:rgba(15,23,42,.72);color:#fff;text-decoration:none;backdrop-filter:blur(6px)">← 실습 목록</a>
-<a href="/" style="padding:6px 10px;border-radius:999px;background:rgba(15,23,42,.72);color:#fff;text-decoration:none;backdrop-filter:blur(6px)">홈</a>
+<nav class="practice-home-nav" aria-label="사이트 내비게이션">
+<a href="/practice/">← 실습 목록</a>
+<a href="/hub.html">허브</a>
 </nav>
 <main class="memo" id="memoRoot">
   <div class="head">

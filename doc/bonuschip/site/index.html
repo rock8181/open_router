@@ -1,29 +1,38 @@
 <!doctype html>
-<html lang="ko-KR" data-theme="dark">
+<html lang="ko-KR" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>보너스칩 | 삼성전자·SK하이닉스 성과급 5년 총보상 계산기</title>
   <meta name="description" content="삼성전자 DS와 SK하이닉스 성과급을 연봉으로 계산해 5년 총보상과 지급 시점을 보여 줍니다. 성과급을 넣은 대출 한도와 반도체 주가·업황도 함께 봅니다.">
-  <meta name="theme-color" content="#0e0e0f">
+  <meta name="theme-color" content="#ececee">
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/site-nav.css">
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
+  <style>
+    .site-nav-controls .icon-btn { min-width: var(--tap-target); min-height: var(--tap-target); }
+    .tab-bar { font-family: var(--font-ui); border-bottom-color: var(--border); }
+    .tab { min-height: var(--tap-target); }
+    @media (max-width: 640px) {
+      .site-nav-brand { min-height: var(--tap-target); }
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">본문 콘텐츠로 건너뛰기</a>
 
-  <header class="site-header">
-    <div class="brand">
-      <span class="brand-wordmark">BonusCHIP</span>
-      <span class="brand-tagline">반도체 호황 5년, 우리 통장엔?</span>
-    </div>
-    <div class="header-controls">
-      <button id="share-btn" class="icon-btn" type="button" aria-label="결과 공유" aria-haspopup="dialog" aria-expanded="false">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
-        <span class="visually-hidden">공유</span>
-      </button>
+  <header class="site-nav">
+    <a class="site-nav-brand" href="/hub.html" aria-label="학습 허브 홈">조용한 독서실</a>
+    <nav class="site-nav-links" aria-label="주요 메뉴">
+      <a class="site-nav-link" href="/hub.html">홈</a>
+      <a class="site-nav-link" href="/index.html">문서</a>
+      <a class="site-nav-link" href="/practice/">실습</a>
+      <a class="site-nav-link" href="/bonuschip/" aria-current="page">보너스칩</a>
+    </nav>
+    <div class="site-nav-controls">
       <button id="theme-toggle" class="icon-btn" type="button" aria-label="테마 전환" aria-pressed="false">
         <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -32,20 +41,43 @@
     </div>
   </header>
 
-  <nav class="home-tools" aria-label="주요 도구">
-    <a class="tool-link is-active" href="#" aria-current="page">홈</a>
-    <a class="tool-link" href="#calculator">DSR</a>
-    <a class="tool-link" href="#hope-panel">주가</a>
-    <a class="tool-link" href="#guides">가이드</a>
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-wordmark">Bonus<em>CHIP</em></span>
+      <span class="brand-tagline">반도체 호황 5년, 우리 통장엔?</span>
+    </div>
+    <div class="header-controls">
+      <button id="share-btn" class="icon-btn" type="button" aria-label="결과 공유" aria-haspopup="dialog" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+        <span class="visually-hidden">공유</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="tab-bar" aria-label="주요 도구">
+    <a class="tab is-active" href="#main-content" aria-current="page">총보상</a>
+    <span class="tab is-disabled" aria-disabled="true" title="부동산 계산기는 준비 중입니다">부동산</span>
+    <span class="tab is-disabled" aria-disabled="true" title="반도체 지표는 준비 중입니다">지표</span>
+    <a class="tab" href="#more-calculators">메뉴</a>
+    <a class="tab tab-hub" href="/hub.html">학습 허브</a>
   </nav>
 
   <main id="main-content">
-    <section id="calculator" class="card calculator" aria-labelledby="calc-title">
-      <h1 id="calc-title" class="section-title">반도체 호황 5년, 총보상은?</h1>
+    <h1 class="visually-hidden">보너스칩 성과급 계산기</h1>
 
+    <div class="notice-bar" id="update-notice">
+      <p class="notice-copy"><strong>업데이트 11.23</strong> 대표 전망 가중 중앙값으로</p>
+      <a class="notice-more" href="#method-basis">전체 보기 <span aria-hidden="true">›</span></a>
+      <button id="notice-close-btn" class="notice-close" type="button" aria-label="업데이트 안내 닫기">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <section id="calculator" class="card calculator" aria-label="성과급 입력">
       <div class="company-tab-row" role="tablist" aria-label="회사 선택">
         <button class="company-tab is-active" id="tab-samsung" role="tab" aria-selected="true" aria-controls="calc-panel" data-company="samsung-ds" type="button">삼성전자 DS</button>
         <button class="company-tab" id="tab-hynix" role="tab" aria-selected="false" aria-controls="calc-panel" data-company="sk-hynix" type="button">SK하이닉스</button>
+        <button class="company-tab" role="tab" aria-selected="false" aria-disabled="true" title="다른 회사 계산기는 준비 중입니다" type="button">다른 회사</button>
       </div>
 
       <div id="calc-panel" role="tabpanel" aria-labelledby="tab-samsung">
@@ -57,7 +89,7 @@
 
         <div class="input-grid">
           <label class="field" for="op-input">
-            <span class="field-label">2026 영업이익</span>
+            <span class="field-label">회사 성과</span>
             <span class="field-control">
               <input id="op-input" name="operatingProfit" autocomplete="off" type="number" inputmode="numeric" min="0" max="1000" step="1" value="383">
               <span class="field-unit" aria-hidden="true">조 원</span>
@@ -66,75 +98,123 @@
           </label>
 
           <label class="field" for="salary-input">
-            <span class="field-label">기본 연봉</span>
+            <span class="field-label">내 연봉</span>
             <span class="field-control">
               <input id="salary-input" name="salary" autocomplete="off" type="number" inputmode="numeric" min="0" max="100000" step="100" value="8000" aria-describedby="salary-hint">
               <span class="field-unit" aria-hidden="true">만 원</span>
             </span>
-            <span id="salary-hint" class="field-hint">연봉 프리셋을 선택하거나 직접 입력하세요.</span>
+            <span id="salary-hint" class="field-hint">프리셋을 고르거나 직접 입력하세요. <a class="field-link" href="#guides">직급표 <span aria-hidden="true">›</span></a></span>
           </label>
-
-          <div class="preset-row" id="preset-row" role="group" aria-label="연봉 프리셋">
-            <button type="button" class="chip" data-preset="5000">5,000만</button>
-            <button type="button" class="chip" data-preset="6500">6,500만</button>
-            <button type="button" class="chip is-active" data-preset="8000">8,000만</button>
-            <button type="button" class="chip" data-preset="10000">1억</button>
-            <button type="button" class="chip" data-preset="12000">1.2억</button>
-          </div>
         </div>
 
-        <div id="hero-card" class="hero-result-card" aria-live="polite">
-          <p class="result-question">2026년 성과, 세전 총보상은?</p>
-          <p class="hero-value" id="result-annual">8억 6,451만 원</p>
-          <div class="hero-metrics">
-            <span class="metric">연봉 대비 <strong id="result-multiple">10.8배</strong></span>
-            <span class="metric">세후 <strong id="result-after-tax">4억 6,774만 원</strong></span>
-          </div>
-          <details class="breakdown" open>
-            <summary>세부 내역</summary>
-            <dl class="breakdown-list">
-              <div class="breakdown-row"><dt>기본 연봉</dt><dd id="bd-salary">8,000만 원</dd></div>
-              <div class="breakdown-row"><dt>OPI 1회차</dt><dd id="bd-opi">4,800만 원</dd></div>
-              <div class="breakdown-row"><dt>TAI 1회차</dt><dd id="bd-tai">800만 원</dd></div>
-              <div class="breakdown-row"><dt>특별성과급</dt><dd id="bd-special">7억 2,851만 원</dd></div>
-              <div class="breakdown-row"><dt>세전 총액</dt><dd id="bd-gross">8억 6,451만 원</dd></div>
-              <div class="breakdown-row"><dt>공제 (46%)</dt><dd id="bd-tax">3억 9,677만 원</dd></div>
-              <div class="breakdown-row breakdown-row-total"><dt>세후 추정</dt><dd id="bd-net">4억 6,774만 원</dd></div>
-            </dl>
-          </details>
-          <button id="share-annual-btn" class="share-button" type="button" aria-label="예상 총보상 공유">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
-            공유
-          </button>
+        <div class="preset-row" id="preset-row" role="group" aria-label="연봉 프리셋">
+          <button type="button" class="chip" data-preset="5000">5,000만</button>
+          <button type="button" class="chip" data-preset="6500">6,500만</button>
+          <button type="button" class="chip is-active" data-preset="8000">8,000만</button>
+          <button type="button" class="chip" data-preset="10000">1억</button>
+          <button type="button" class="chip" data-preset="12000">1.2억</button>
         </div>
 
-        <div class="five-year-head">
-          <h2 class="subsection-title">2027~2031 연도별 보상</h2>
-        </div>
-        <table class="yearly-table">
-          <caption class="visually-hidden">연도별 영업이익, 총보상, 세후 금액</caption>
-          <thead>
-            <tr><th scope="col">성과연도</th><th scope="col">성과 (조)</th><th scope="col">총보상 (억)</th><th scope="col">세후</th><th scope="col"><span class="visually-hidden">상세</span></th></tr>
-          </thead>
-          <tbody id="yearly-table-body"></tbody>
-        </table>
-
-        <div class="five-year-summary" aria-live="polite">
-          <p class="five-year-label">5년 총보상</p>
-          <p class="five-year-total" id="result-five-year">61.5억 원</p>
-          <p class="five-year-meta">평균 <span id="result-average">12.3억 원</span></p>
-          <p class="five-year-meta">세후 추정 <span id="result-five-year-after-tax">33.2억 원</span></p>
-          <p class="five-year-meta" id="psu-note">PSU 600주 가정 포함, 2028년부터 3년간 분할 지급</p>
-          <button id="share-five-btn" class="share-button" type="button" aria-label="5년 예상 총보상 공유">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
-            공유
-          </button>
+        <div class="card-bar">
+          <button id="reset-btn" type="button" class="bar-action">초기화</button>
         </div>
       </div>
     </section>
 
+    <section id="hero-panel" class="card hero-card" aria-labelledby="hero-title" aria-live="polite">
+      <h2 id="hero-title" class="card-title">올해 총보상은?</h2>
+      <p class="card-sub">2026년 성과 · 2027년 예상 세전 보상</p>
+      <p class="card-note">증권가 전망과 언론 보도를 참고했어요</p>
+
+      <div class="hero-layout">
+        <div class="hero-main">
+          <p class="hero-value-line">
+            <span class="hero-approx">약</span>
+            <strong class="hero-value" id="result-annual">8억 6,451만 원</strong>
+          </p>
+          <div class="badge-row">
+            <span class="badge">연봉 <strong id="result-multiple">10.8배</strong></span>
+            <span class="metric">세후 추정 <strong id="result-after-tax">4억 6,774만 원</strong></span>
+          </div>
+        </div>
+
+        <dl class="hero-side">
+          <div class="side-row"><dt>계약연봉</dt><dd id="bd-salary">8,000만 원</dd></div>
+          <div class="side-row"><dt>현금 성과급</dt><dd><span id="bd-opi">4,800만 원</span> + <span id="bd-tai">800만 원</span></dd></div>
+          <div class="side-row"><dt>주식·특별 보상</dt><dd id="bd-special">7억 2,851만 원</dd></div>
+        </dl>
+      </div>
+
+      <div class="card-bar">
+        <button class="bar-action" type="button" disabled title="근무일 계산기는 준비 중입니다">근무일 계산</button>
+        <details class="breakdown bar-breakdown">
+          <summary>상세 내역</summary>
+          <dl class="breakdown-list">
+            <div class="breakdown-row"><dt>세전 총보상</dt><dd id="bd-gross">8억 6,451만 원</dd></div>
+            <div class="breakdown-row"><dt>세금·보험 공제</dt><dd id="bd-tax">3억 9,677만 원</dd></div>
+            <div class="breakdown-row breakdown-row-total"><dt>세후 추정</dt><dd id="bd-net">4억 6,774만 원</dd></div>
+          </dl>
+        </details>
+        <button id="share-annual-btn" class="bar-action" type="button" aria-label="예상 총보상 공유" aria-haspopup="dialog" aria-expanded="false">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+          공유
+        </button>
+      </div>
+      <p class="card-footnote">월급, 현금 성과급, 당일 매도 가능한 주식을 합치면 총보상의 43% 수준이에요.</p>
+    </section>
+
+    <section id="five-year" class="card five-card" aria-labelledby="five-title">
+      <h2 id="five-title" class="card-title">반도체 호황 5년, 총보상은?</h2>
+      <p class="card-sub">2027~2031년 예상 세전 보상</p>
+      <p class="card-note">증권사 전망 중앙값을 참고했어요</p>
+
+      <div class="five-layout">
+        <div class="five-main">
+          <p class="hero-value-line">
+            <span class="hero-approx">약</span>
+            <strong class="five-year-total" id="result-five-year">61.5억 원</strong>
+          </p>
+          <div class="badge-row">
+            <span class="badge">연평균 <strong id="result-average">12.3억 원</strong></span>
+            <span class="metric">세후 추정 <strong id="result-five-year-after-tax">33.2억 원</strong></span>
+          </div>
+
+          <figure class="sparkline">
+            <svg viewBox="0 0 280 60" aria-hidden="true" focusable="false">
+              <polyline class="spark-grid" points="0,56 280,56"></polyline>
+              <polyline id="spark-line" class="spark-line" points="0,48 70,40 140,42 210,26 280,18"></polyline>
+            </svg>
+            <figcaption class="sparkline-label">연도별 총보상 흐름</figcaption>
+          </figure>
+        </div>
+
+        <div class="five-side">
+          <h3 class="subsection-title">2027~2031 연도별 보상</h3>
+          <table class="yearly-table">
+            <caption class="visually-hidden">연도별 영업이익, 총보상, 세후 금액</caption>
+            <thead>
+              <tr><th scope="col">연도</th><th scope="col">성과 (조)</th><th scope="col">총보상</th><th scope="col">세후</th><th scope="col"><span class="visually-hidden">상세</span></th></tr>
+            </thead>
+            <tbody id="yearly-table-body"></tbody>
+          </table>
+          <p class="psu-note" id="psu-note">PSU 600주 가정 포함, 2028년부터 3년간 분할 지급</p>
+        </div>
+      </div>
+
+      <div class="card-bar">
+        <details class="breakdown bar-breakdown">
+          <summary>상세 내역</summary>
+          <p class="bar-note">5년 총보상의 대부분은 성과주식과 PSU예요. 세후는 소득세와 사회보험 본인 부담을 단순 비율로 추정했어요.</p>
+        </details>
+        <button id="share-five-btn" class="bar-action" type="button" aria-label="5년 예상 총보상 공유" aria-haspopup="dialog" aria-expanded="false">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+          공유
+        </button>
+      </div>
+    </section>
+
     <section id="hope-panel" class="card hope-panel" aria-labelledby="hope-title">
-      <h2 id="hope-title" class="section-title">내 주식은 얼마가 될까?</h2>
+      <h2 id="hope-title" class="card-title">내 주식은 얼마가 될까?</h2>
       <p class="hope-price-line"><span id="current-price" class="current-price">12월 8일 종가 18.7만 원</span></p>
 
       <div class="hope-price-group">
@@ -193,7 +273,7 @@
     </section>
 
     <section id="liquidity" class="card liquidity" aria-labelledby="liquidity-title">
-      <h2 id="liquidity-title" class="section-title">매년 성과급 얼마나 풀릴까?</h2>
+      <h2 id="liquidity-title" class="card-title">매년 성과급 얼마나 풀릴까?</h2>
       <p class="liquidity-headline" id="liquidity-headline">2030년에 가장 많이 풀려요 · 12.8억</p>
 
       <div class="toggle-row" role="tablist" aria-label="세전 세후 선택">
@@ -219,7 +299,7 @@
     </section>
 
     <section id="monthly" class="card monthly-impact" aria-labelledby="monthly-title">
-      <h2 id="monthly-title" class="section-title">월급날 통장엔?</h2>
+      <h2 id="monthly-title" class="card-title">월급날 통장엔?</h2>
       <p class="monthly-headline" id="monthly-headline">성과급 보험료로 29년엔 106만 원까지 줄어요</p>
 
       <div class="monthly-summary" aria-live="polite">
@@ -248,11 +328,66 @@
       </details>
     </section>
 
+    <section id="more-calculators" class="card more-tools" aria-labelledby="more-title">
+      <h2 id="more-title" class="card-title">더 계산해 보기</h2>
+      <div class="tool-tiles">
+        <a class="tool-tile" href="#reading">
+          <span class="tool-tile-title">우리 회사 성과급 순위는?</span>
+          <span class="tool-tile-desc">연봉별 성과급을 같은 조건으로 비교해요</span>
+        </a>
+        <a class="tool-tile" href="#monthly">
+          <span class="tool-tile-title">내 월급은 상위 몇 %?</span>
+          <span class="tool-tile-desc">월 실수령액과 공제 항목을 확인해요</span>
+        </a>
+        <a class="tool-tile" href="#liquidity">
+          <span class="tool-tile-title">이 돈이면 어디까지?</span>
+          <span class="tool-tile-desc">지급 시점별 현금과 주식 흐름을 봐요</span>
+        </a>
+        <a class="tool-tile" href="#hope-panel">
+          <span class="tool-tile-title">기업과 수출</span>
+          <span class="tool-tile-desc">주가와 업황을 성과급에 연결해요</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="blog" class="card blog" aria-labelledby="blog-title">
+      <h2 id="blog-title" class="card-title">블로그</h2>
+      <ul class="post-list">
+        <li><p class="post-title">11월 반도체 수출과 메모리 비중</p><p class="post-meta">수출 · 26-12-04</p></li>
+        <li><p class="post-title">삼성전자·SK하이닉스 네 거래일 주가</p><p class="post-meta">주가 · 26-11-28</p></li>
+        <li><p class="post-title">D램 고정거래가격 10월 결산</p><p class="post-meta">업황 · 26-11-08</p></li>
+        <li><p class="post-title">3분기 실적과 성과급 재원</p><p class="post-meta">실적 · 26-11-03</p></li>
+        <li><p class="post-title">증권사 목표주가가 바뀐 이유</p><p class="post-meta">전망 · 26-11-17</p></li>
+        <li><p class="post-title">SK하이닉스 신입 채용 일정</p><p class="post-meta">채용 · 26-11-12</p></li>
+        <li><p class="post-title">LPDDR5X 인증이 의미하는 것</p><p class="post-meta">기술 · 26-11-13</p></li>
+        <li><p class="post-title">집 예산, 중위가와 실거래 격차</p><p class="post-meta">부동산 · 26-11-15</p></li>
+      </ul>
+    </section>
+
+    <section id="guides" class="card guides" aria-labelledby="guides-title">
+      <h2 id="guides-title" class="card-title">성과급 제도 설명</h2>
+      <ul class="post-list">
+        <li>
+          <p class="post-title">사내 주택대출과 새마을금고 대출</p>
+          <p class="post-meta">사내대출 한도, 금리와 월 상환액을 정리했어요 · 26-09-07 발행</p>
+        </li>
+        <li>
+          <p class="post-title">PS 분할 지급과 자사주 선택</p>
+          <p class="post-meta">이연 지급과 매도 가능 시점을 구분해 봐요</p>
+        </li>
+        <li>
+          <p class="post-title">성과급 지급 시점과 세금</p>
+          <p class="post-meta">OPI·TAI·PS 지급일과 다음 해 건보 정산</p>
+        </li>
+      </ul>
+    </section>
+
     <section id="reading" class="card reading" aria-labelledby="reading-title">
-      <h2 id="reading-title" class="section-title">총보상과 당해 쓸 수 있는 돈은 달라요</h2>
+      <h2 id="reading-title" class="card-title">총보상과 당해 쓸 수 있는 돈은 달라요</h2>
       <p>성과급을 포함한 총보상은 한 해에 귀속되는 보상 가치예요. 계약금이나 생활비를 계획할 때는 그중 현금으로 받는 몫과 주식 매도 제한이 풀리는 몫을 따로 봐야 해요.</p>
 
-      <h3>연봉 8,000만 원의 5년 총보상 비교</h3>
+      <h3>같은 연봉 8,000만 원의 2027년 예시</h3>
+      <p>삼성전자 DS 메모리는 2026년 회사 성과 383조 원, 하이닉스는 영업이익 284조 원을 넣은 대표 전망이에요. 과거 지급률로 확정한 개인 수령액이 아니라 같은 조건에서 두 회사를 비교하기 위한 값이에요.</p>
       <table class="reading-table">
         <thead><tr><th scope="col">항목</th><th scope="col">삼성전자 DS</th><th scope="col">SK하이닉스</th></tr></thead>
         <tbody>
@@ -264,6 +399,7 @@
       </table>
 
       <h3>기준 연봉별 2027년 총보상</h3>
+      <p>같은 전망에 기준 연봉만 바꿔 넣은 표예요. 연봉이 오르면 성과급도 함께 커지지만 세율과 공제도 달라져서 세후 증가폭은 세전보다 작아요.</p>
       <table class="reading-table">
         <thead><tr><th scope="col">기준 연봉</th><th scope="col">삼성전자 DS 세전</th><th scope="col">세후</th><th scope="col">SK하이닉스 세전</th><th scope="col">세후</th></tr></thead>
         <tbody>
@@ -279,6 +415,7 @@
       <p>연봉 8,000만 원의 2027년 예시에서 세금과 사회보험 본인 부담 추정은 삼성 3억 9,677만 원, 하이닉스 3억 8,140만 원이에요. 성과급 몫의 건강보험료는 지급 때가 아니라 다음 해 4월 정산에서 걷혀요.</p>
 
       <h3>성과급은 언제 들어오나요?</h3>
+      <p>지급일은 최근 공개된 사례의 월·일이고, 회사가 다음 지급일로 알린 날짜는 아니에요. 현금 지급과 주식 매도 가능 시점이 다르므로 큰 돈이 필요한 날짜를 계획할 때는 두 날짜를 나눠 봐야 해요.</p>
       <table class="reading-table">
         <thead><tr><th scope="col">회사</th><th scope="col">항목</th><th scope="col">무엇에 대한 돈</th><th scope="col">시기</th></tr></thead>
         <tbody>
@@ -292,44 +429,31 @@
           <tr><td>SK하이닉스</td><td>PS 이연 잔여 지급분</td><td>이미 확정된 PS의 나머지</td><td>공개되지 않음</td></tr>
         </tbody>
       </table>
-    </section>
 
-    <section id="blog" class="card link-list" aria-labelledby="blog-title">
-      <h2 id="blog-title" class="section-title">블로그</h2>
-      <ul>
-        <li><a href="#">11월 27일 삼성전자 +4.55%, SK하이닉스 +5.41%: 24일 종가까지 남은 폭</a></li>
-        <li><a href="#">11월 25일 삼성전자 -9.87%, SK하이닉스 -11.05%: 성과급 계산에서 바뀌는 것</a></li>
-        <li><a href="#">키움증권, 삼성전자 29만 원·SK하이닉스 180만 원으로 목표주가 하향</a></li>
-        <li><a href="#">10월 업황 결산: D램 가격과 양사 실적을 성과급에 연결하기</a></li>
-      </ul>
-    </section>
+      <h3 id="method-basis">회사 성과 숫자는 어디서 오나요?</h3>
+      <p>기본값은 증권사 영업이익 전망의 가중 중앙값이에요. 화면 위 회사 성과 칸에 다른 숫자를 넣으면 모든 결과가 그 숫자로 다시 계산돼요. 삼성전자 DS는 반도체 부문, SK하이닉스는 연결 영업이익 추정이에요.</p>
+      <p>증권사마다 가장 최근 전망 한 편만 세고, 오래된 전망일수록 비중을 줄여요. 2026년 11월 23일을 기준으로 정리했어요.</p>
 
-    <section id="guides" class="card link-list" aria-labelledby="guides-title">
-      <h2 id="guides-title" class="section-title">성과급 제도 설명</h2>
-      <ul>
-        <li><a href="#">사내 주택대출과 새마을금고 대출</a></li>
-        <li><a href="#">PS 분할 지급과 자사주 선택</a></li>
-        <li><a href="#">성과급 지급 시점과 세금</a></li>
-      </ul>
-    </section>
+      <h3>지급률 숫자만 바로 비교해도 되나요?</h3>
+      <p>OPI는 연봉, TAI·PS는 월 기본급처럼 곱하는 기준이 달라요. 같은 연봉과 같은 실적연도로 맞춘 뒤 현금·주식·이연분을 구분해야 공정하게 비교할 수 있어요.</p>
 
-    <div class="action-row">
-      <button id="reset-btn" type="button" class="btn-ghost">초기화</button>
-    </div>
+      <h3>주식은 지급받은 해에 모두 쓸 수 있나요?</h3>
+      <p>삼성 특별경영성과급은 매도 제한이 단계적으로 풀리고, 하이닉스 PS는 현금·주식·이연분으로 나뉘어요. 지급일과 매도 가능일이 달라서 전세 만기나 잔금일에 쓸 수 있는 돈도 달라져요.</p>
+    </section>
   </main>
 
   <footer class="site-footer">
     <nav aria-label="푸터 링크">
       <a href="#guides">성과급 제도 설명</a>
       <a href="#reading">계산 방법</a>
-      <a href="#">업데이트 소식</a>
+      <span class="footer-link" aria-disabled="true" title="준비 중입니다">업데이트 소식</span>
       <a href="#blog">블로그</a>
-      <a href="#">소개</a>
-      <a href="#">이용약관</a>
-      <a href="#">개인정보처리방침</a>
-      <a href="#">제보 및 문의</a>
+      <span class="footer-link" aria-disabled="true" title="준비 중입니다">소개</span>
+      <span class="footer-link" aria-disabled="true" title="준비 중입니다">이용약관</span>
+      <span class="footer-link" aria-disabled="true" title="준비 중입니다">개인정보처리방침</span>
+      <span class="footer-link" aria-disabled="true" title="준비 중입니다">제보 및 문의</span>
     </nav>
-    <p>운영: Banbanworks Studio</p>
+    <p class="footer-copy">© Banbanworks Studio</p>
   </footer>
 
   <dialog id="share-dialog" class="share-dialog" aria-labelledby="share-title">
@@ -346,5 +470,6 @@
   </dialog>
 
   <script type="module" src="js/main.js"></script>
+  <script src="/study-buddies.js" defer></script>
 </body>
 </html>

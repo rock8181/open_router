@@ -1,0 +1,18 @@
+{
+  "videoId": "RagnQnRX9sA",
+  "title": "불법이 아닌 게 이상한 클로드 도구 | 주소만 넣으면 사이트를 다시 만드는 Craft Anything 4단계",
+  "channel": "PICKIT",
+  "channelId": "UC6Ra_71xvUSlA7zT6Pu3fCg",
+  "description": "깃허브에 공개된 Craft Anything(크래프트 애니싱 · storytold/craft-anything · ArtCraft 팀)은 웹사이트 · 앱 · 게임이 어떻게 생겼고 어떻게 움직이는지 살펴본 뒤, 내 컴퓨터의 클로드 코드로 내 것을 새로 만들어 주는 오픈소스예요(10월 31일 저장소 · 11월 1일 공개 · 12월 6일 별 4.95만 · 포크 9.8천 · MIT 또는 Apache-2.0). 첫 화면에서 웹사이트 · 앱 · 게임을 고르고, 주소를 넣은 뒤 'Recreate this website'처럼 한 문장을 쓰고 Start를 누르면 네 단계로 일해요. ① 살펴보기(Study) — 화면 폭마다(컴퓨터 1440 · 태블릿 768 · 폰 390) 찍고, 보이는 글 · 배치 · 색 · 글꼴 · 간격 · 메뉴를 봐요. ② 만들기(Build) — 내 클로드 코드(내 로그인)가 새 프로젝트를 짜서 코딩해요. ③ 검사(Check) — 원본과 나란히 비교해 닮은 정도(Likeness)를 매기고 아직 안 맞는 곳을 찾아 다시 다듬어요(앱 기본 첫 빌드 + 최대 6번 · CLI 2번). ④ 완성(Ready) — Open으로 바로 열고, 게임은 'Play the game'으로 바로 플레이해요. 기본값인 클린룸(Clean room)에서는 원본의 코드 · 파일 · 페이지 소스를 읽지 않고 보이는 것만으로 만들고, 남의 로고 · 사진 · 글은 내 것이거나 허락받았다고 확인하기 전엔 쓰지 않도록 질문 카드로 물어봐요. 쓰는 곳: 클로드 코드(유료 요금제) — 앱은 무료지만 만드는 데는 클로드 사용량이 들어요. 그림 · 3D 만들기(선택)는 내 fal.ai 키로 따로 유료예요. 꼭 알아 둘 것: 내 소프트웨어이거나 살펴봐도 된다고 허락받은 것에만 쓰세요(로그인 · DRM · 안티치트는 뚫지 않음). 남의 로고 · 사진 · 글 · 코드를 그대로 쓰면 저작권 · 상표 문제가 될 수 있어요. '똑같이'가 아니라 원본에 가까워질 때까지이고, 점수는 겉모습 기준이에요. 원본 안까지 읽는 Deep 모드는 원문이 '개인 용도'라고 적어 둔 기능이고, 패키지 설치를 허락하면 내 컴퓨터에서 그 코드가 실행돼요. 아직 얼리 알파 버전이에요. 영상 속 Craft Anything 창 · 점수 · PICK IT 화면은 이해를 돕는 예시예요. (2026년 12월 8일 기준) 설치 · 첫 요청 문장 · 점수 보는 법 · 꼭 알아 둘 것은 PICK IT 앱 SNS 자료실 135번(무료) · 앱 받기 → litt.ly/pickit.official · 인스타 @pickit_.official\n\n#클로드 #클로드코드 #CraftAnything #AI코딩",
+  "duration": 60,
+  "publishDate": "",
+  "url": "https://www.youtube.com/watch?v=RagnQnRX9sA",
+  "coverImage": "imgs/cover.jpg",
+  "thumbnailUrl": "https://i.ytimg.com/vi/RagnQnRX9sA/maxresdefault.jpg",
+  "language": {
+    "code": "ko",
+    "name": "Korean (auto-generated)",
+    "isGenerated": true
+  },
+  "chapters": []
+}

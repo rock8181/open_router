@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>오르카 봇 시연 — 슬랙 '고쳐 줘' AI 에이전트 팀</title>
 <style>
   * { box-sizing: border-box; }
@@ -41,12 +41,25 @@
   .log .ok { color: #22c55e; }
   .log .info { color: #38bdf8; }
   .badge { display: inline-block; font-size: 11px; padding: 2px 6px; border-radius: 4px; background: #334155; color: #cbd5e1; margin-right: 6px; }
+  @media (max-width: 640px) {
+    body { padding: 16px; padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+    a, .log .entry { overflow-wrap: anywhere; }
+    .practice-home-nav { position: static !important; z-index: auto !important; margin-bottom: 16px; }
+    .practice-home-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 14px !important; }
+    h1 { font-size: 20px; }
+    .card { padding: 16px; }
+    .slack-input { flex-direction: column; }
+    .slack-input button { min-height: 44px; }
+    .agent { flex: 1 1 140px; min-width: 0; }
+    .pr-header { flex-wrap: wrap; gap: 6px; }
+    .btn-approve, .btn-reject { min-height: 44px; }
+  }
 </style>
 </head>
 <body>
 <nav class="practice-home-nav" aria-label="사이트 내비게이션" style="position:fixed;top:8px;left:8px;z-index:2147483000;display:flex;gap:6px;font:12px/1.4 system-ui,sans-serif">
 <a href="/practice/" style="padding:6px 10px;border-radius:999px;background:rgba(15,23,42,.72);color:#fff;text-decoration:none;backdrop-filter:blur(6px)">← 실습 목록</a>
-<a href="/" style="padding:6px 10px;border-radius:999px;background:rgba(15,23,42,.72);color:#fff;text-decoration:none;backdrop-filter:blur(6px)">홈</a>
+<a href="/hub.html" style="padding:6px 10px;border-radius:999px;background:rgba(15,23,42,.72);color:#fff;text-decoration:none;backdrop-filter:blur(6px)">허브</a>
 </nav>
 <div class="max-w">
   <h1>🤖 오르카 봇 시연</h1>

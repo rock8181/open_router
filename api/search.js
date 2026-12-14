@@ -43,7 +43,8 @@ module.exports = async (req, res) => {
       });
     });
     results.sort((a, b) => b.score - a.score);
-    res.end(JSON.stringify({ root, items: results.slice(0, 100), total: results.length }));
+    const items = results.slice(0, 100);
+    res.end(JSON.stringify({ query: query || '', root, items, results: items, total: results.length }));
   } catch (e) {
     res.statusCode = 500;
     res.end(JSON.stringify({ error: { code: 'internal_error', message: e.message } }));

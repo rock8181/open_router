@@ -30,7 +30,7 @@ const state = {
 };
 
 let saveTimer = null;
-let theme = "dark";
+let theme = "light";
 
 const hopePanel = createHopePanel();
 const liquidityPanel = createLiquidityPanel();
@@ -391,6 +391,14 @@ function bindEvents() {
     });
   }
 
+  const noticeClose = document.getElementById("notice-close-btn");
+  if (noticeClose) {
+    noticeClose.addEventListener("click", () => {
+      const notice = document.getElementById("update-notice");
+      if (notice) notice.hidden = true;
+    });
+  }
+
   SHARE_TRIGGER_IDS.forEach((id) => {
     const button = document.getElementById(id);
     if (button) button.addEventListener("click", openShareDialog);
@@ -431,7 +439,7 @@ function bindEvents() {
 }
 
 initState();
-applyTheme(loadTheme() || "dark");
+applyTheme(loadTheme() || "light");
 syncControls();
 bindEvents();
 recompute();

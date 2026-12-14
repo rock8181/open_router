@@ -20,5 +20,6 @@
 | 09 | [fun-2048](./fun-2048/): 2048 합치기 — DOM 퍼즐·되돌리기 | 2026-12-08 | 코드 실행/실습 | 완료 | [바로가기](./fun-2048/) |
 | 10 | [fun-flappy](./fun-flappy/): 캐피 플랩 — 원버튼 플래피·메달 | 2026-12-08 | 코드 실행/실습 | 완료 | [바로가기](./fun-flappy/) |
 | 11 | [threejs-cinematic](./threejs-cinematic/): Three.js 시네마틱 3편 (가을 숲·폭풍 등대·우주 정거장) | 2026-12-08 | 코드 실행/실습 | 완료 | [바로가기](./threejs-cinematic/) |
+| 12 | [craft-anything-dcinside](./craft-anything-dcinside/index.md): Craft Anything 4단계 실습 — DCInside 갤러리 목록 클론, 목록은 Supabase 문서 200건으로 교체 (분석→제작→자기검증→수정, 유사도 100/100 + ego-lite 검증) | 2026-12-09 | 병렬 에이전트 팀워크 + 정적 클론 | 완료 | [바로가기](./craft-anything-dcinside/index.md) |
 
 > 각 프로젝트의 상세 내용은 해당 폴더의 `index.md`를 참조하세요.

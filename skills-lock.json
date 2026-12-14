@@ -63,6 +63,13 @@
       "source": "anthropics/skills",
       "sourceType": "github"
     },
+    "game-development": {
+      "commit": "7682ca77710e0971eab4e0ae5dddfa281aea0ba5",
+      "computedHash": "94296a8da669502da5e89732ca5e7cd801f6dc8756fedf41a38d457d15f66c54",
+      "skillPath": "game-development/SKILL.md",
+      "source": "Mindrally/skills",
+      "sourceType": "github"
+    },
     "grill-me": {
       "commit": "f72828b1963140a33111a18bb3c4c64ebac305bc",
       "computedHash": "ab1acb9fbd9eaee03da254abb8a8de228d1e7a07475fe959da4a5eefa34ea4b9",
@@ -159,6 +166,13 @@
       "computedHash": "09b0e3a4689c1c38a3b8fc6ef57a1d4165aa33c0013d546dbde9dd348941a319",
       "skillPath": "skills/verification-before-completion/SKILL.md",
       "source": "obra/superpowers",
+      "sourceType": "github"
+    },
+    "web-game-development": {
+      "commit": "53d7c146b63f35003af997f61b9183c5443aee6d",
+      "computedHash": "5955043a110953351ad6c01bd0ac1393a82615997f539b19bad37b63796cda17",
+      "skillPath": ".agent-skills/web-game-development/SKILL.md",
+      "source": "akillness/jeo-skills",
       "sourceType": "github"
     },
     "web-security-architect": {

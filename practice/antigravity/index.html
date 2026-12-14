@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Antigravity 2.0 Top7 — 구글 개발자 숨은 신기능 시연</title>
 <style>
   * { box-sizing: border-box; }
@@ -46,12 +46,28 @@
   .search-box input { width: 100%; padding: 10px 14px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #f1f5f9; font-size: 14px; }
   .search-result { margin-top: 8px; background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 12px; font-size: 12px; color: #cbd5e1; font-family: monospace; display: none; }
   .search-result.visible { display: block; }
+  @media (max-width: 640px) {
+    body { padding: 16px; padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+    a, .log .entry { overflow-wrap: anywhere; }
+    .practice-home-nav { position: static !important; z-index: auto !important; margin-bottom: 16px; }
+    .practice-home-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 14px !important; }
+    h1 { font-size: 20px; }
+    .card { padding: 14px; }
+    .tab { min-height: 44px; }
+    .slash { display: inline-flex; align-items: center; min-height: 44px; }
+    .btn { min-height: 44px; padding: 12px 20px; }
+    .swarm { overflow-x: auto; justify-content: flex-start; }
+    .swarm svg { flex: 0 0 auto; }
+    .split { flex-direction: column; }
+    .search-box input { font-size: 16px; }
+    .log { height: 120px; }
+  }
 </style>
 </head>
 <body>
 <nav class="practice-home-nav" aria-label="사이트 내비게이션" style="position:fixed;top:8px;left:8px;z-index:2147483000;display:flex;gap:6px;font:12px/1.4 system-ui,sans-serif">
 <a href="/practice/" style="padding:6px 10px;border-radius:999px;background:rgba(15,23,42,.72);color:#fff;text-decoration:none;backdrop-filter:blur(6px)">← 실습 목록</a>
-<a href="/" style="padding:6px 10px;border-radius:999px;background:rgba(15,23,42,.72);color:#fff;text-decoration:none;backdrop-filter:blur(6px)">홈</a>
+<a href="/hub.html" style="padding:6px 10px;border-radius:999px;background:rgba(15,23,42,.72);color:#fff;text-decoration:none;backdrop-filter:blur(6px)">허브</a>
 </nav>
 <div class="max-w">
   <h1>🐜 Antigravity 2.0 Top7 시연</h1>
@@ -74,7 +90,7 @@
         전체 계획·설계·최종 리뷰는 <strong>오케스트레이터</strong> (최상위 추론 모델)가 전담하고,<br>
         실제 파일 검색·코드 수정·빌드·테스트는 <strong>익스큐터</strong> (빠르고 저렴한 모델)가 수행합니다.
       </p>
-      <div style="display: flex; gap: 16px;">
+      <div class="split" style="display: flex; gap: 16px;">
         <div style="flex: 1; background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 16px;">
           <div style="color: #ef4444; font-size: 12px; font-weight: 600; margin-bottom: 8px;">오케스트레이터 모델</div>
           <div style="font-size: 14px; color: #f1f5f9; margin-bottom: 6px;">제미나이 포 네온 하이</div>
@@ -137,7 +153,7 @@
         메인 작업(스웜 팀 개발)을 멈추지 않고,<br>
         <strong>/BTW</strong>로 현재 진행 상황을 질문하면 독립된 사이드 탭이 병렬로 답변합니다.
       </p>
-      <div style="display: flex; gap: 12px; margin-bottom: 12px;">
+      <div class="split" style="display: flex; gap: 12px; margin-bottom: 12px;">
         <div style="flex: 1; background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 14px;">
           <div style="font-size: 12px; color: #94a3b8; margin-bottom: 4px;">메인 작업 (스웜 팀)</div>
           <div style="font-size: 13px; color: #f1f5f9;">컴포넌트 리팩토링 중...</div>

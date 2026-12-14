@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>난로 생존 — 성장형 게임 실습</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --panel: #161d26;
+    --panel-2: #0f1620;
+    --line: #2a3540;
+    --text: #e8eef3;
+    --muted: #93a3b0;
+    --ember: #f6a54a;
+    --ember-2: #ffd08a;
+    --ice: #8fd0ff;
+    --mint: #7bd88f;
+    --danger: #ff8a8a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: radial-gradient(1200px 700px at 50% -10%, #17222e 0%, var(--bg) 60%);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  .page-head { text-align: center; padding: 36px 16px 6px; }
+  .page-head h1 { margin: 0; font-size: clamp(24px, 4vw, 34px); letter-spacing: -0.02em; }
+  .page-head .sub { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+  main {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 16px 16px 48px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+  .stage {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: #0a1220;
+    min-width: 0;
+  }
+  .stage canvas { display: block; width: 100%; height: clamp(280px, 48vh, 440px); }
+  .stage::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    box-shadow: inset 0 0 70px rgba(100, 170, 255, 0);
+    transition: box-shadow .6s ease;
+  }
+  .stage[data-cold="cold"]::after { box-shadow: inset 0 0 90px rgba(100, 170, 255, .26); }
+  .stage[data-cold="freeze"]::after { box-shadow: inset 0 0 120px rgba(130, 195, 255, .48); }
+  .stage[data-phase="storm"]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(120, 160, 210, .08), rgba(200, 220, 245, .1));
+    pointer-events: none;
+  }
+  .stage-hud {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    pointer-events: none;
+  }
+  .stage-hud > * { pointer-events: auto; }
+  .day-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(8, 14, 22, .66);
+    border: 1px solid rgba(255, 255, 255, .14);
+    font-size: 13px;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+  .day-chip b { font-variant-numeric: tabular-nums; }
+  .day-chip .goal { color: var(--muted); font-size: 12px; }
+  .phase {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: rgba(255, 208, 138, .14);
+    color: var(--ember-2);
+  }
+  .phase[data-phase="night"] { background: rgba(140, 180, 255, .14); color: #b9d4ff; }
+  .phase[data-phase="storm"] { background: rgba(180, 210, 255, .2); color: #e2f0ff; }
+  .hud-buttons { display: flex; gap: 6px; }
+  .chip-btn {
+    appearance: none;
+    min-height: 36px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, .16);
+    background: rgba(8, 14, 22, .66);
+    color: var(--text);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+  .chip-btn:hover { background: rgba(30, 44, 60, .8); }
+  .chip-btn:focus-visible { outline: 3px solid var(--ice); outline-offset: 2px; }
+  .pops {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .pop {
+    position: absolute;
+    bottom: 26%;
+    transform: translateX(-50%);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--ember-2);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, .7);
+    white-space: nowrap;
+    animation: pop-rise 1.3s ease-out forwards;
+  }
+  .pop.wood { color: #e4c79b; }
+  .pop.food { color: #a6e8b4; }
+  .pop.warm { color: #ffb067; }
+  .pop.good { color: #b8f0c4; }
+  .pop.bad { color: #ff9d9d; }
+  @keyframes pop-rise {
+    from { opacity: 0; transform: translate(-50%, 10px) scale(.8); }
+    15% { opacity: 1; transform: translate(-50%, 0) scale(1.06); }
+    100% { opacity: 0; transform: translate(-50%, -70px) scale(1); }
+  }
+  .end {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(5, 9, 14, .74);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+  }
+  .end-card {
+    width: min(340px, 100%);
+    text-align: center;
+    background: linear-gradient(180deg, #1a2431, #131a24);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 22px 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
+  }
+  .end-kicker { margin: 0; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+  .end-card h2 { margin: 6px 0 4px; font-size: 26px; }
+  .end-card p { margin: 6px 0; color: var(--muted); font-size: 14px; }
+  .end-stats { color: var(--text) !important; font-weight: 700; }
+  .end-btn { margin-top: 12px; justify-content: center !important; }
+  .panel { display: grid; gap: 12px; min-width: 0; }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 12px 14px;
+    min-width: 0;
+  }
+  .card-title {
+    margin: 0 0 8px;
+    font-size: 13px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .card-title b { color: var(--text); letter-spacing: 0; font-size: 15px; text-transform: none; font-variant-numeric: tabular-nums; }
+  .live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--mint);
+    box-shadow: 0 0 0 4px rgba(123, 216, 143, .12);
+  }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .stat {
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 8px 10px;
+    min-width: 0;
+  }
+  .stat .k { display: block; font-size: 11px; color: var(--muted); letter-spacing: .06em; }
+  .stat .v { display: flex; align-items: baseline; gap: 4px; }
+  .stat b { font-size: 19px; font-variant-numeric: tabular-nums; }
+  .stat em { font-style: normal; font-size: 12px; color: var(--muted); }
+  .stat.wide { grid-column: 1 / -1; }
+  .bar { height: 10px; margin-top: 6px; border-radius: 999px; background: #0a0f16; overflow: hidden; }
+  .bar > i {
+    display: block;
+    height: 100%;
+    width: 65%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #f6a54a, #ffd08a);
+    transition: width .4s ease, background .4s ease;
+  }
+  .stat.warmth[data-cold="cold"] .bar > i { background: linear-gradient(90deg, #7cc0ff, #cfe9ff); }
+  .stat.warmth[data-cold="freeze"] .bar > i { background: linear-gradient(90deg, #6aa5ff, #a8d4ff); }
+  .roles { display: grid; }
+  .role {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dashed rgba(255, 255, 255, .07);
+  }
+  .role:last-child { border-bottom: 0; padding-bottom: 0; }
+  .role-info { display: grid; min-width: 0; }
+  .role-info strong { font-size: 14px; }
+  .role-info span { font-size: 12px; color: var(--muted); }
+  .stepper { display: flex; align-items: center; gap: 6px; }
+  .stepper strong { min-width: 22px; text-align: center; font-variant-numeric: tabular-nums; font-size: 16px; }
+  .step {
+    appearance: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #1a2330;
+    color: var(--text);
+    font: inherit;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .step:hover:not(:disabled) { background: #22303f; }
+  .step:focus-visible { outline: 3px solid var(--ice); outline-offset: 2px; }
+  .step:disabled { opacity: .32; cursor: default; }
+  .count-sick { color: var(--ice); font-size: 16px; font-variant-numeric: tabular-nums; }
+  .count-idle { font-size: 16px; font-variant-numeric: tabular-nums; }
+  .actions { display: grid; gap: 8px; }
+  .action-btn {
+    appearance: none;
+    width: 100%;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #1a2330;
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+  }
+  .action-btn .cost { font-size: 12px; font-weight: 400; color: var(--muted); text-align: right; }
+  .action-btn.primary {
+    border-color: rgba(246, 165, 74, .5);
+    background: linear-gradient(180deg, rgba(246, 165, 74, .2), rgba(246, 165, 74, .06));
+  }
+  .action-btn:hover:not(:disabled) { filter: brightness(1.12); }
+  .action-btn:focus-visible { outline: 3px solid var(--ice); outline-offset: 2px; }
+  .action-btn:disabled { opacity: .42; cursor: default; filter: none; }
+  .log { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 13px; color: var(--muted); }
+  .log li { display: flex; gap: 8px; min-width: 0; }
+  .log li .t { flex: none; color: #5c6b78; font-variant-numeric: tabular-nums; font-size: 12px; padding-top: 1px; }
+  .log li.warn { color: #ffc38a; }
+  .log li.bad { color: #ff9d9d; }
+  .log li.good { color: #a6e8b4; }
+  .help { margin: 0; color: var(--muted); font-size: 12px; text-align: center; }
+  [hidden] { display: none !important; }
+  @media (max-width: 900px) {
+    main { grid-template-columns: 1fr; padding: 12px 12px 32px; gap: 12px; }
+    .stage canvas { height: 250px; }
+    .chip-btn { min-height: 44px; }
+    .page-head { padding: 16px 12px 0; }
+    .practice-home-nav {
+      position: static !important;
+      z-index: auto !important;
+      padding: 10px 12px 0;
+      flex-wrap: wrap;
+    }
+    .practice-home-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .001ms !important;
+    }
+    .pop { display: none; }
+  }
+</style>
+</head>
+<body>
+<nav class="practice-home-nav" aria-label="사이트 내비게이션" style="position:fixed;top:8px;left:8px;z-index:2147483000;display:flex;gap:6px;font:12px/1.4 system-ui,sans-serif">
+<a href="/practice/" style="padding:6px 10px;border-radius:999px;background:rgba(15,23,42,.72);color:#fff;text-decoration:none;backdrop-filter:blur(6px)">← 실습 목록</a>
+<a href="/hub.html" style="padding:6px 10px;border-radius:999px;background:rgba(15,23,42,.72);color:#fff;text-decoration:none;backdrop-filter:blur(6px)">허브</a>
+</nav>
+<header class="page-head">
+  <h1>난로 생존</h1>
+  <p class="sub">눈보라 치는 설원 마을에서 8일을 버티거나 생존자 20명을 모으세요</p>
+</header>
+<main>
+  <section class="stage" id="stage" aria-label="설원 마을 장면" data-phase="day" data-cold="warm">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="stage-hud">
+      <div class="day-chip"><b id="day">1일차</b><span class="goal" id="day-goal">/ 8일</span><span class="phase" id="phase" data-phase="day">낮</span></div>
+      <div class="hud-buttons">
+        <button class="chip-btn" id="btn-sound" type="button" aria-pressed="true">소리 켜짐</button>
+        <button class="chip-btn" id="btn-restart" type="button">새 게임</button>
+      </div>
+    </div>
+    <div class="pops" id="pops" aria-hidden="true"></div>
+    <div class="end" id="overlay" hidden>
+      <div class="end-card">
+        <p class="end-kicker" id="end-kicker">결과</p>
+        <h2 id="end-title">생존 성공</h2>
+        <p id="end-desc"></p>
+        <p class="end-stats" id="end-stats"></p>
+        <button class="action-btn primary end-btn" id="btn-again" type="button"><span>다시 도전</span></button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="panel">
+    <div class="card">
+      <h3 class="card-title">자원 <span class="live-dot" aria-hidden="true"></span></h3>
+      <div class="stats">
+        <div class="stat">
+          <span class="k">장작</span>
+          <span class="v"><b id="wood">30</b><em id="wood-max">/ 100</em></span>
+        </div>
+        <div class="stat">
+          <span class="k">식량</span>
+          <span class="v"><b id="food">20</b><em id="food-max">/ 100</em></span>
+        </div>
+        <div class="stat wide warmth" id="warmth-stat" data-cold="warm">
+          <span class="k">온기</span>
+          <span class="v"><b id="warmth">65</b><em>/ 100</em></span>
+          <div class="bar" role="progressbar" aria-label="온기" aria-valuemin="0" aria-valuemax="100" aria-valuenow="65" id="warmth-bar"><i id="warmth-fill"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title">생존자 <b id="people">3 / 6</b></h3>
+      <div class="roles" id="roles">
+        <div class="role">
+          <div class="role-info"><strong>벌목꾼</strong><span>장작을 캐옵니다</span></div>
+          <div class="stepper">
+            <button class="step" type="button" data-role="lumber" data-delta="-1" aria-label="벌목꾼 한 명 줄이기">−</button>
+            <strong id="count-lumber">0</strong>
+            <button class="step" type="button" data-role="lumber" data-delta="1" aria-label="벌목꾼 한 명 늘리기">+</button>
+          </div>
+        </div>
+        <div class="role">
+          <div class="role-info"><strong>채집꾼</strong><span>식량을 모읍니다</span></div>
+          <div class="stepper">
+            <button class="step" type="button" data-role="gather" data-delta="-1" aria-label="채집꾼 한 명 줄이기">−</button>
+            <strong id="count-gather">0</strong>
+            <button class="step" type="button" data-role="gather" data-delta="1" aria-label="채집꾼 한 명 늘리기">+</button>
+          </div>
+        </div>
+        <div class="role">
+          <div class="role-info"><strong>대기</strong><span>배치를 기다리는 중</span></div>
+          <strong class="count-idle" id="count-idle">0</strong>
+        </div>
+        <div class="role">
+          <div class="role-info"><strong>환자</strong><span>온기 40 이상에서 회복</span></div>
+          <strong class="count-sick" id="count-sick">0</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title">행동</h3>
+      <div class="actions">
+        <button class="action-btn primary" id="btn-feed" type="button">
+          <span>장작 넣기</span><span class="cost" id="cost-feed">장작 5 · 온기 +14</span>
+        </button>
+        <button class="action-btn" id="btn-recruit" type="button">
+          <span>생존자 모집</span><span class="cost" id="cost-recruit">식량 12 · 장작 10</span>
+        </button>
+        <button class="action-btn" id="btn-hearth" type="button">
+          <span id="hearth-name">난로 강화</span><span class="cost" id="cost-hearth">장작 40</span>
+        </button>
+        <button class="action-btn" id="btn-shelter" type="button">
+          <span id="shelter-name">쉼터 확장</span><span class="cost" id="cost-shelter">장작 25 · 식량 10</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title">기록</h3>
+      <ul class="log" id="log" aria-live="polite"></ul>
+    </div>
+
+    <p class="help">단축키: <b>F</b> 장작 넣기 · 0.5초마다 한 틱씩 진행됩니다</p>
+  </aside>
+</main>
+<script>
+(() => {
+  'use strict';
+
+  const B = {
+    tickMs: 500,
+    ticksPerDay: 40,
+    nightStart: 24,
+    stormTicks: 20,
+    goalDays: 8,
+    goalSurvivors: 20,
+    foodPerSurvivor: 0.05,
+    lumberRate: 0.5,
+    gatherRate: 0.28,
+    coldDay: 0.35,
+    coldNight: 1.05,
+    coldPerSurvivor: 0.03,
+    stormCold: 1.9,
+    dayScale: 0.07,
+    feedWood: 5,
+    feedWarmth: 14,
+    recruit: { wood: 10, food: 12 },
+    hearth: [
+      null,
+      { name: '모닥불', out: 0.95, burn: 0.2 },
+      { name: '화덕', out: 1.7, burn: 0.3 },
+      { name: '대화로', out: 2.6, burn: 0.45 }
+    ],
+    hearthCost: [null, { wood: 40, food: 0 }, { wood: 90, food: 30 }],
+    shelter: [
+      null,
+      { name: '천막', cap: 6, store: 100 },
+      { name: '통나무집', cap: 12, store: 160 },
+      { name: '산장', cap: 20, store: 240 }
+    ],
+    shelterCost: [null, { wood: 25, food: 10 }, { wood: 60, food: 30 }]
+  };
+
+  const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const byId = (id) => document.getElementById(id);
+
+  const el = {
+    stage: byId('stage'),
+    canvas: byId('scene'),
+    pops: byId('pops'),
+    overlay: byId('overlay'),
+    endKicker: byId('end-kicker'),
+    endTitle: byId('end-title'),
+    endDesc: byId('end-desc'),
+    endStats: byId('end-stats'),
+    btnAgain: byId('btn-again'),
+    btnSound: byId('btn-sound'),
+    btnRestart: byId('btn-restart'),
+    day: byId('day'),
+    dayGoal: byId('day-goal'),
+    phase: byId('phase'),
+    wood: byId('wood'),
+    woodMax: byId('wood-max'),
+    food: byId('food'),
+    foodMax: byId('food-max'),
+    warmth: byId('warmth'),
+    warmthBar: byId('warmth-bar'),
+    warmthFill: byId('warmth-fill'),
+    warmthStat: byId('warmth-stat'),
+    people: byId('people'),
+    lumberCount: byId('count-lumber'),
+    gatherCount: byId('count-gather'),
+    idleCount: byId('count-idle'),
+    sickCount: byId('count-sick'),
+    roles: byId('roles'),
+    btnFeed: byId('btn-feed'),
+    btnRecruit: byId('btn-recruit'),
+    btnHearth: byId('btn-hearth'),
+    btnShelter: byId('btn-shelter'),
+    hearthName: byId('hearth-name'),
+    hearthCost: byId('cost-hearth'),
+    shelterName: byId('shelter-name'),
+    shelterCost: byId('cost-shelter'),
+    log: byId('log')
+  };
+
+  const ctx = el.canvas.getContext('2d');
+  const stepButtons = Array.from(document.querySelectorAll('.step'));
+  const view = { w: 0, h: 0, dpr: 1, snow: [], burst: 0, darkness: 0 };
+  const ui = {};
+
+  let state = null;
+  let gesture = false;
+
+  const sound = {
+    ctx: null,
+    noise: null,
+    enabled: true,
+    ensure() {
+      if (!this.ctx) {
+        if (!gesture) return null;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        this.ctx = new AC();
+      }
+      if (this.ctx.state === 'suspended') this.ctx.resume();
+      return this.ctx;
+    },
+    tone(freq, dur, opts) {
+      if (!this.enabled) return;
+      const o = opts || {};
+      const ctxA = this.ensure();
+      if (!ctxA) return;
+      const t0 = ctxA.currentTime + (o.delay || 0);
+      const osc = ctxA.createOscillator();
+      const gain = ctxA.createGain();
+      osc.type = o.type || 'sine';
+      osc.frequency.setValueAtTime(freq, t0);
+      if (o.slide) osc.frequency.exponentialRampToValueAtTime(Math.max(40, freq + o.slide), t0 + dur);
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.linearRampToValueAtTime(o.gain || 0.04, t0 + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(gain).connect(ctxA.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.03);
+    },
+    click() { this.tone(460, 0.06, { type: 'square', gain: 0.02 }); },
+    gain() {
+      this.tone(660, 0.09, { gain: 0.035 });
+      this.tone(880, 0.11, { gain: 0.03, delay: 0.07 });
+    },
+    spend() { this.tone(300, 0.09, { type: 'triangle', gain: 0.03 }); },
+    warn() {
+      this.tone(230, 0.18, { type: 'sawtooth', gain: 0.026 });
+      this.tone(175, 0.24, { type: 'sawtooth', gain: 0.026, delay: 0.2 });
+    },
+    crackle() {
+      if (!this.enabled) return;
+      const ctxA = this.ensure();
+      if (!ctxA) return;
+      if (!this.noise) {
+        const len = Math.floor(ctxA.sampleRate * 0.12);
+        this.noise = ctxA.createBuffer(1, len, ctxA.sampleRate);
+        const data = this.noise.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+      }
+      const src = ctxA.createBufferSource();
+      src.buffer = this.noise;
+      const filter = ctxA.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.value = 700 + Math.random() * 1600;
+      filter.Q.value = 1.2;
+      const gain = ctxA.createGain();
+      gain.gain.value = 0.012 + Math.random() * 0.02;
+      src.connect(filter).connect(gain).connect(ctxA.destination);
+      src.start();
+    },
+    win() { [523, 659, 784, 1046].forEach((f, i) => this.tone(f, 0.24, { gain: 0.04, delay: i * 0.12 })); },
+    lose() { [392, 330, 262, 196].forEach((f, i) => this.tone(f, 0.3, { type: 'triangle', gain: 0.04, delay: i * 0.16 })); }
+  };
+
+  function totalSurvivors() {
+    return state.lumber + state.gather + state.idle + state.sick;
+  }
+
+  function capacity() {
+    return B.shelter[state.shelterLevel].cap;
+  }
+
+  function isNight() {
+    return state.tickInDay >= B.nightStart;
+  }
+
+  function phaseKey() {
+    if (state.storm > 0) return 'storm';
+    return isNight() ? 'night' : 'day';
+  }
+
+  function phaseName() {
+    const key = phaseKey();
+    return key === 'storm' ? '폭풍' : key === 'night' ? '밤' : '낮';
+  }
+
+  function clamp(v, min, max) {
+    return Math.max(min, Math.min(max, v));
+  }
+
+  function costText(cost) {
+    const parts = [];
+    if (cost.wood) parts.push('장작 ' + cost.wood);
+    if (cost.food) parts.push('식량 ' + cost.food);
+    return parts.join(' · ');
+  }
+
+  function newGame() {
+    state = {
+      day: 1,
+      tickInDay: 0,
+      elapsed: 0,
+      wood: 30,
+      food: 20,
+      warmth: 65,
+      woodCap: B.shelter[1].store,
+      foodCap: B.shelter[1].store,
+      hearthLevel: 1,
+      shelterLevel: 1,
+      lumber: 1,
+      gather: 1,
+      idle: 1,
+      sick: 0,
+      coldExposure: 0,
+      recover: 0,
+      deaths: 0,
+      storm: 0,
+      stormQueued: false,
+      woodWarned: false,
+      over: false,
+      won: false
+    };
+    el.overlay.hidden = true;
+    el.log.textContent = '';
+    Object.keys(ui).forEach((k) => { delete ui[k]; });
+    view.darkness = 0;
+    view.burst = 0;
+    log('설원 마을에 도착했습니다. 난로를 지키며 살아남으세요.', 'good');
+    renderHud();
+  }
+
+  function log(message, tone) {
+    const li = document.createElement('li');
+    if (tone) li.className = tone;
+    const stamp = document.createElement('span');
+    stamp.className = 't';
+    stamp.textContent = state ? state.day + '일 ' + (isNight() ? '밤' : '낮') : '';
+    const text = document.createElement('span');
+    text.textContent = message;
+    li.append(stamp, text);
+    el.log.prepend(li);
+    while (el.log.children.length > 5) el.log.lastElementChild.remove();
+  }
+
+  function pop(text, kind) {
+    if (REDUCED) return;
+    const node = document.createElement('span');
+    node.className = 'pop' + (kind ? ' ' + kind : '');
+    node.textContent = text;
+    node.style.left = (32 + Math.random() * 36) + '%';
+    el.pops.appendChild(node);
+    node.addEventListener('animationend', () => node.remove(), { once: true });
+    setTimeout(() => node.remove(), 1700);
+  }
+
+  function setText(node, key, value) {
+    if (ui[key] === value) return;
+    ui[key] = value;
+    node.textContent = value;
+  }
+
+  function renderHud() {
+    const s = state;
+    setText(el.wood, 'wood', String(Math.floor(s.wood)));
+    setText(el.food, 'food', String(Math.floor(s.food)));
+    setText(el.woodMax, 'woodMax', '/ ' + s.woodCap);
+    setText(el.foodMax, 'foodMax', '/ ' + s.foodCap);
+
+    const warmth = Math.round(s.warmth);
+    setText(el.warmth, 'warmth', String(warmth));
+    if (ui.warmthBar !== warmth) {
+      ui.warmthBar = warmth;
+      el.warmthFill.style.width = warmth + '%';
+      el.warmthBar.setAttribute('aria-valuenow', String(warmth));
+    }
+
+    setText(el.day, 'day', s.day + '일차');
+    setText(el.dayGoal, 'dayGoal', '/ ' + B.goalDays + '일');
+    setText(el.phase, 'phase', phaseName());
+    el.phase.dataset.phase = phaseKey();
+
+    setText(el.people, 'people', totalSurvivors() + ' / ' + capacity());
+    setText(el.lumberCount, 'lumber', String(s.lumber));
+    setText(el.gatherCount, 'gather', String(s.gather));
+    setText(el.idleCount, 'idle', String(s.idle));
+    setText(el.sickCount, 'sick', String(s.sick));
+
+    renderActions();
+    renderMood();
+  }
+
+  function renderActions() {
+    const s = state;
+    el.btnFeed.disabled = s.over || s.wood < B.feedWood || s.warmth >= 99.5;
+    el.btnRecruit.disabled = s.over || totalSurvivors() >= capacity() || s.food < B.recruit.food || s.wood < B.recruit.wood;
+
+    const hc = s.hearthLevel < 3 ? B.hearthCost[s.hearthLevel] : null;
+    el.btnHearth.disabled = s.over || !hc || s.wood < hc.wood || s.food < hc.food;
+    const hearthLabel = hc ? '난로 강화 → ' + B.hearth[s.hearthLevel + 1].name : '난로 최대 (' + B.hearth[3].name + ')';
+    setText(el.hearthName, 'hearthName', hearthLabel);
+    setText(el.hearthCost, 'hearthCost', hc ? costText(hc) : '최고 등급');
+
+    const sc = s.shelterLevel < 3 ? B.shelterCost[s.shelterLevel] : null;
+    el.btnShelter.disabled = s.over || !sc || s.wood < sc.wood || s.food < sc.food;
+    const shelterLabel = sc ? '쉼터 확장 → ' + B.shelter[s.shelterLevel + 1].name : '쉼터 최대 (' + B.shelter[3].name + ')';
+    setText(el.shelterName, 'shelterName', shelterLabel);
+    setText(el.shelterCost, 'shelterCost', sc ? costText(sc) : '최대 ' + B.shelter[3].cap + '명');
+
+    for (const btn of stepButtons) {
+      const role = btn.dataset.role;
+      const delta = Number(btn.dataset.delta);
+      btn.disabled = s.over || (delta > 0 ? s.idle <= 0 : s[role] <= 0);
+    }
+  }
+
+  function renderMood() {
+    const phase = phaseKey();
+    const cold = state.warmth < 10 ? 'freeze' : state.warmth < 25 ? 'cold' : 'warm';
+    const key = phase + '|' + cold;
+    if (ui.mood === key) return;
+    ui.mood = key;
+    el.stage.dataset.phase = phase;
+    el.stage.dataset.cold = cold;
+    el.warmthStat.dataset.cold = cold;
+  }
+
+  function assignRole(role, delta) {
+    if (state.over) return;
+    if (delta > 0) {
+      if (state.idle <= 0) return;
+      state.idle -= 1;
+      state[role] += 1;
+    } else {
+      if (state[role] <= 0) return;
+      state[role] -= 1;
+      state.idle += 1;
+    }
+    sound.click();
+    renderHud();
+  }
+
+  function feedFire() {
+    const s = state;
+    if (s.over || s.wood < B.feedWood || s.warmth >= 99.5) return;
+    s.wood -= B.feedWood;
+    const before = s.warmth;
+    s.warmth = Math.min(100, s.warmth + B.feedWarmth);
+    const gained = Math.round(s.warmth - before);
+    view.burst = 1;
+    pop('+' + gained + ' 온기', 'warm');
+    pop('−' + B.feedWood + ' 장작', 'wood');
+    sound.crackle();
+    sound.gain();
+    renderHud();
+  }
+
+  function recruit() {
+    const s = state;
+    if (s.over || totalSurvivors() >= capacity()) return;
+    if (s.food < B.recruit.food || s.wood < B.recruit.wood) {
+      sound.warn();
+      return;
+    }
+    s.food -= B.recruit.food;
+    s.wood -= B.recruit.wood;
+    s.idle += 1;
+    log('새 생존자가 합류했습니다. 역할을 배치하세요.', 'good');
+    pop('+1 생존자', 'good');
+    sound.gain();
+    renderHud();
+    if (totalSurvivors() >= B.goalSurvivors) endGame(true, 'survivors');
+  }
+
+  function upgradeHearth() {
+    const s = state;
+    if (s.over || s.hearthLevel >= 3) return;
+    const cost = B.hearthCost[s.hearthLevel];
+    if (s.wood < cost.wood || s.food < cost.food) {
+      sound.warn();
+      return;
+    }
+    s.wood -= cost.wood;
+    s.food -= cost.food;
+    s.hearthLevel += 1;
+    log('난로를 ' + B.hearth[s.hearthLevel].name + '(으)로 키웠습니다. 온기가 더 빨리 오릅니다.', 'good');
+    pop('난로 Lv.' + s.hearthLevel, 'warm');
+    sound.gain();
+    renderHud();
+  }
+
+  function upgradeShelter() {
+    const s = state;
+    if (s.over || s.shelterLevel >= 3) return;
+    const cost = B.shelterCost[s.shelterLevel];
+    if (s.wood < cost.wood || s.food < cost.food) {
+      sound.warn();
+      return;
+    }
+    s.wood -= cost.wood;
+    s.food -= cost.food;
+    s.shelterLevel += 1;
+    s.woodCap = B.shelter[s.shelterLevel].store;
+    s.foodCap = B.shelter[s.shelterLevel].store;
+    log('쉼터를 ' + B.shelter[s.shelterLevel].name + '(으)로 넓혔습니다. 최대 ' + capacity() + '명, 저장 한도가 늘었습니다.', 'good');
+    pop('최대 ' + capacity() + '명', 'good');
+    sound.gain();
+    renderHud();
+  }
+
+  function updateColdRisk(total, hungry) {
+    const s = state;
+    if (total <= 0) return;
+    const freezing = s.warmth <= 0.5;
+    const cold = s.warmth < 15 || hungry;
+
+    if (cold) s.coldExposure += freezing ? 2 : 1;
+    else s.coldExposure = Math.max(0, s.coldExposure - 2);
+
+    if (s.coldExposure >= 10 && s.sick === 0) {
+      const from = s.idle > 0 ? 'idle' : s.gather > 0 ? 'gather' : 'lumber';
+      if (s[from] > 0) {
+        s[from] -= 1;
+        s.sick += 1;
+        s.coldExposure = 4;
+        log('한 사람이 얼어붙어 쓰러졌습니다. 난로를 키우고 온기 40 이상을 유지하세요.', 'warn');
+        sound.warn();
+      }
+    }
+
+    if (s.sick > 0 && s.warmth >= 40) {
+      s.recover += 1;
+      if (s.recover >= 10) {
+        s.sick -= 1;
+        s.idle += 1;
+        s.recover = 0;
+        log('환자가 몸을 녹이고 회복했습니다.', 'good');
+      }
+    } else {
+      s.recover = Math.max(0, s.recover - 1);
+    }
+
+    if (s.sick > 0 && s.coldExposure >= 30) {
+      s.sick -= 1;
+      s.deaths += 1;
+      s.coldExposure = 10;
+      log('한 생존자가 추위를 견디지 못했습니다…', 'bad');
+      shake();
+    }
+  }
+
+  function shake() {
+    if (REDUCED || !el.stage.animate) return;
+    el.stage.animate(
+      [
+        { transform: 'translateX(0)' },
+        { transform: 'translateX(-5px)' },
+        { transform: 'translateX(5px)' },
+        { transform: 'translateX(-3px)' },
+        { transform: 'translateX(0)' }
+      ],
+      { duration: 320, easing: 'ease-out' }
+    );
+  }
+
+  function rollEvent() {
+    const s = state;
+    if (s.over) return;
+    const r = Math.random();
+    if (r < 0.34) {
+      const add = 6;
+      s.wood = Math.min(s.woodCap, s.wood + add);
+      log('눈밭에서 마른 나뭇가지를 주웠습니다. (장작 +' + add + ')', 'good');
+      pop('+' + add + ' 장작', 'wood');
+      sound.gain();
+    } else if (r < 0.64) {
+      const add = 5;
+      s.food = Math.min(s.foodCap, s.food + add);
+      log('떨어진 보급 상자를 발견했습니다. (식량 +' + add + ')', 'good');
+      pop('+' + add + ' 식량', 'food');
+      sound.gain();
+    } else if (r < 0.78) {
+      if (totalSurvivors() < capacity()) {
+        s.idle += 1;
+        log('길 잃은 여행자가 난로를 보고 합류했습니다.', 'good');
+        pop('+1 생존자', 'good');
+        sound.gain();
+      }
+    } else if (r < 0.9) {
+      const loss = Math.min(4, Math.floor(s.food));
+      if (loss > 0) {
+        s.food -= loss;
+        log('늑대가 식량을 훔쳐 달아났습니다. (식량 −' + loss + ')', 'bad');
+        pop('−' + loss + ' 식량', 'bad');
+        sound.warn();
+      }
+    }
+  }
+
+  function simulateTick() {
+    const s = state;
+    if (s.over) return;
+    s.tickInDay += 1;
+    s.elapsed += 1;
+
+    const total = totalSurvivors();
+
+    if (s.tickInDay === B.nightStart) {
+      log('밤이 찾아왔습니다. 온기가 빠르게 빠져나갑니다.', 'warn');
+      if (s.stormQueued || Math.random() < 0.26 + 0.05 * (s.day - 1)) {
+        s.storm = B.stormTicks;
+        s.warmth = Math.max(0, s.warmth - 10);
+        log('눈보라가 몰아칩니다! 장작을 넣어 온기를 지키세요.', 'bad');
+        sound.warn();
+      }
+      s.stormQueued = false;
+    }
+
+    const night = isNight();
+    const storming = s.storm > 0;
+
+    s.wood = Math.min(s.woodCap, s.wood + s.lumber * B.lumberRate);
+    s.food = Math.min(s.foodCap, s.food + s.gather * B.gatherRate);
+
+    const need = total * B.foodPerSurvivor;
+    let hungry = false;
+    if (s.food >= need) {
+      s.food -= need;
+    } else {
+      hungry = need > 0;
+      s.food = 0;
+    }
+
+    const hearth = B.hearth[s.hearthLevel];
+    let heat = 0;
+    if (s.wood > 0) {
+      const used = Math.min(s.wood, hearth.burn);
+      s.wood -= used;
+      heat = hearth.out * (used / hearth.burn);
+      if (s.wood < 0.001 && !s.woodWarned) {
+        s.woodWarned = true;
+        log('장작이 바닥났습니다! 벌목꾼을 배치하세요.', 'bad');
+        sound.warn();
+      }
+    }
+
+    let cold = (night ? B.coldNight : B.coldDay) + total * B.coldPerSurvivor;
+    cold *= 1 + (s.day - 1) * B.dayScale;
+    if (storming) cold += B.stormCold;
+    if (hungry) cold += 0.25;
+
+    s.warmth = clamp(s.warmth + heat - cold, 0, 100);
+
+    updateColdRisk(total, hungry);
+
+    if (s.storm > 0) s.storm -= 1;
+
+    if (s.tickInDay === 20 && Math.random() < 0.3) rollEvent();
+
+    if (s.tickInDay >= B.ticksPerDay) {
+      s.tickInDay = 0;
+      s.day += 1;
+      s.storm = 0;
+      if (s.day > B.goalDays) {
+        endGame(true, 'days');
+        return;
+      }
+      s.woodWarned = false;
+      log(s.day + '일차 아침이 밝았습니다.', 'good');
+      if (Math.random() < 0.25 + 0.05 * s.day) s.stormQueued = true;
+    }
+
+    if (s.wood > 0 && Math.random() < 0.3) sound.crackle();
+
+    if (totalSurvivors() <= 0) {
+      endGame(false, 'frozen');
+      return;
+    }
+    if (totalSurvivors() >= B.goalSurvivors) {
+      endGame(true, 'survivors');
+      return;
+    }
+    renderHud();
+  }
+
+  function endGame(won, reason) {
+    const s = state;
+    if (s.over) return;
+    s.over = true;
+    s.won = won;
+    el.overlay.hidden = false;
+    el.endKicker.textContent = won ? '생존 성공' : '생존 실패';
+    el.endTitle.textContent = won ? '불꽃을 지켜냈습니다' : '난로가 꺼졌습니다';
+    if (!won) {
+      el.endDesc.textContent = '모든 생존자가 추위를 견디지 못했습니다. 벌목꾼과 난로 업그레이드를 먼저 챙겨 보세요.';
+    } else if (reason === 'days') {
+      el.endDesc.textContent = B.goalDays + '일을 버텨냈습니다. 마을이 다시 일어섰습니다.';
+    } else {
+      el.endDesc.textContent = '생존자 ' + B.goalSurvivors + '명을 모았습니다. 작은 난로가 마을이 되었습니다.';
+    }
+    el.endStats.textContent = '마지막 날 ' + s.day + '일 · 생존자 ' + totalSurvivors() + '명 · 잃은 사람 ' + s.deaths + '명';
+    if (won) sound.win();
+    else sound.lose();
+    renderHud();
+  }
+
+  function sceneScale() {
+    return clamp(Math.min(view.w / 620, view.h / 380), 0.62, 1.35);
+  }
+
+  function hexRgb(hex) {
+    const n = parseInt(hex.slice(1), 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+
+  function mixHex(a, b, t) {
+    const A = hexRgb(a);
+    const C = hexRgb(b);
+    const c = A.map((v, i) => Math.round(v + (C[i] - v) * t));
+    return 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')';
+  }
+
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function makeFlake(anywhere) {
+    return {
+      x: Math.random() * view.w,
+      y: anywhere ? Math.random() * view.h : -6,
+      r: 0.7 + Math.random() * 1.9,
+      vy: 14 + Math.random() * 40,
+      drift: 5 + Math.random() * 20,
+      phase: Math.random() * Math.PI * 2,
+      alpha: 0.25 + Math.random() * 0.55
+    };
+  }
+
+  function initSnow() {
+    const count = Math.round(Math.min(REDUCED ? 45 : 120, Math.max(30, view.w / 8)));
+    view.snow = [];
+    for (let i = 0; i < count; i++) view.snow.push(makeFlake(true));
+  }
+
+  function resizeCanvas() {
+    const rect = el.canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    view.w = rect.width;
+    view.h = rect.height;
+    view.dpr = dpr;
+    el.canvas.width = Math.round(rect.width * dpr);
+    el.canvas.height = Math.round(rect.height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    initSnow();
+  }
+
+  function updateSnow(dt, t) {
+    if (REDUCED) return;
+    const storming = state && state.storm > 0;
+    const wind = storming ? 130 : 16;
+    const boost = storming ? 1.7 : 1;
+    for (const f of view.snow) {
+      f.y += f.vy * boost * dt;
+      f.x += (Math.sin(t * 0.8 + f.phase) * f.drift + wind) * dt;
+      if (f.y > view.h + 6 || f.x > view.w + 10) {
+        f.y = -6 - Math.random() * 20;
+        f.x = -10 + Math.random() * 30;
+      }
+      if (f.x < -12) f.x = view.w + 8;
+    }
+  }
+
+  function drawSky(t) {
+    const { w, h } = view;
+    const d = view.darkness;
+    const g = ctx.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, mixHex('#2b4762', '#050a12', d));
+    g.addColorStop(0.6, mixHex('#5a7a93', '#0d1826', d));
+    g.addColorStop(1, mixHex('#9fb8c9', '#162538', d));
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+
+    if (d > 0.15) {
+      ctx.save();
+      ctx.fillStyle = '#e8f2ff';
+      for (let i = 0; i < 26; i++) {
+        const x = (((i * 73) % 100) / 100) * w;
+        const y = (((i * 37) % 55) / 100) * h * 0.6;
+        const tw = 0.5 + 0.5 * Math.sin(t * 1.5 + i);
+        ctx.globalAlpha = Math.max(0, d - 0.2) * (0.25 + tw * 0.5);
+        ctx.fillRect(x, y, 1.5, 1.5);
+      }
+      ctx.restore();
+    }
+  }
+
+  function drawGround() {
+    const { w, h } = view;
+    const d = view.darkness;
+    const base = mixHex('#c6d8e6', '#243447', d);
+    const shade = mixHex('#9fb6c9', '#1a2838', d);
+
+    ctx.fillStyle = shade;
+    ctx.beginPath();
+    ctx.moveTo(0, h * 0.74);
+    ctx.quadraticCurveTo(w * 0.3, h * 0.68, w * 0.55, h * 0.73);
+    ctx.quadraticCurveTo(w * 0.8, h * 0.78, w, h * 0.71);
+    ctx.lineTo(w, h);
+    ctx.lineTo(0, h);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = base;
+    ctx.beginPath();
+    ctx.moveTo(0, h * 0.82);
+    ctx.quadraticCurveTo(w * 0.28, h * 0.76, w * 0.5, h * 0.81);
+    ctx.quadraticCurveTo(w * 0.74, h * 0.86, w, h * 0.79);
+    ctx.lineTo(w, h);
+    ctx.lineTo(0, h);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function drawTree(x, baseY, s, d) {
+    const trunk = mixHex('#4a3324', '#1c1410', d);
+    const leaf = mixHex('#2f4a3e', '#0f1d1a', d);
+    const snow = mixHex('#e6eef6', '#3a4a5a', d);
+    ctx.fillStyle = trunk;
+    ctx.fillRect(x - 2 * s, baseY - 10 * s, 4 * s, 10 * s);
+    for (let i = 0; i < 3; i++) {
+      const ty = baseY - (12 + i * 15) * s;
+      const tw = (26 - i * 7) * s;
+      ctx.fillStyle = leaf;
+      ctx.beginPath();
+      ctx.moveTo(x - tw / 2, ty);
+      ctx.lineTo(x, ty - 22 * s);
+      ctx.lineTo(x + tw / 2, ty);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = snow;
+      ctx.beginPath();
+      ctx.moveTo(x - tw * 0.22, ty - 9 * s);
+      ctx.lineTo(x, ty - 22 * s);
+      ctx.lineTo(x + tw * 0.22, ty - 9 * s);
+      ctx.closePath();
+      ctx.fill();
+    }
+  }
+
+  function drawTrees() {
+    const { w, h } = view;
+    const s = sceneScale();
+    const d = view.darkness;
+    const base = h * 0.82;
+    drawTree(w * 0.08, base, s * 1.1, d);
+    drawTree(w * 0.17, base + 4, s * 0.8, d);
+    drawTree(w * 0.31, base - 2, s * 0.62, d);
+    drawTree(w * 0.9, base, s * 0.95, d);
+  }
+
+  function drawCabin(x, y, s, d, t) {
+    const bw = 56 * s;
+    const bh = 36 * s;
+    const wall = mixHex('#6d5138', '#221a14', d);
+    const roof = mixHex('#3d4a55', '#101820', d);
+    const snow = mixHex('#e9f1f8', '#3d4d5e', d);
+
+    ctx.fillStyle = wall;
+    ctx.fillRect(x - bw / 2, y - bh, bw, bh);
+
+    ctx.fillStyle = roof;
+    ctx.beginPath();
+    ctx.moveTo(x - bw / 2 - 6 * s, y - bh);
+    ctx.lineTo(x, y - bh - 20 * s);
+    ctx.lineTo(x + bw / 2 + 6 * s, y - bh);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = snow;
+    ctx.beginPath();
+    ctx.moveTo(x - bw / 2 - 4 * s, y - bh - 1 * s);
+    ctx.lineTo(x, y - bh - 19 * s);
+    ctx.lineTo(x + bw / 2 + 4 * s, y - bh - 1 * s);
+    ctx.closePath();
+    ctx.fill();
+
+    const glow = 0.6 + Math.sin(t * 2.4) * 0.15;
+    ctx.fillStyle = 'rgba(255, 196, 110, ' + (0.5 + glow * 0.4) + ')';
+    ctx.fillRect(x - 16 * s, y - bh + 12 * s, 15 * s, 12 * s);
+
+    ctx.fillStyle = mixHex('#4a3424', '#181008', d);
+    ctx.fillRect(x + 6 * s, y - 17 * s, 11 * s, 17 * s);
+  }
+
+  function drawCabins(t) {
+    const { w, h } = view;
+    const s = sceneScale();
+    const d = view.darkness;
+    const y = h * 0.82;
+    if (state && state.shelterLevel >= 2) drawCabin(w * 0.68, y - 4 * s, s * 0.72, d, t);
+    if (state && state.shelterLevel >= 3) drawCabin(w * 0.93, y - 2 * s, s * 0.82, d, t);
+    drawCabin(w * 0.8, y, s, d, t);
+  }
+
+  function flameNoise(t, i) {
+    if (REDUCED) return 0.5;
+    return 0.5 + Math.sin(t * (7 + i * 2.3) + i * 1.7) * 0.3 + Math.sin(t * (13 + i) + i) * 0.2;
+  }
+
+  function drawFire(t) {
+    const { w, h } = view;
+    const s = sceneScale();
+    const cx = w / 2;
+    const cy = h * 0.77;
+    view.burst = Math.max(0, view.burst - 0.02);
+
+    const level = state ? state.hearthLevel : 1;
+    const warmth = state ? state.warmth : 60;
+    const glowR = (70 + level * 26 + warmth * 0.55 + view.burst * 40) * s;
+
+    const g = ctx.createRadialGradient(cx, cy - 8 * s, 4, cx, cy - 8 * s, glowR);
+    g.addColorStop(0, 'rgba(255, 176, 84, ' + (0.4 + view.burst * 0.2) + ')');
+    g.addColorStop(0.55, 'rgba(255, 140, 60, 0.14)');
+    g.addColorStop(1, 'rgba(255, 140, 60, 0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(cx, cy - 8 * s, glowR, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.fillStyle = '#4a2f1e';
+    for (const rot of [-0.35, 0.35]) {
+      ctx.save();
+      ctx.rotate(rot);
+      roundRect(-20 * s, -3 * s, 40 * s, 7 * s, 3 * s);
+      ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+
+    const burning = state ? state.wood > 0 : true;
+    const baseH = (26 + level * 12 + view.burst * 22) * s;
+    const baseW = (18 + level * 5) * s;
+    const layers = [
+      { color: '#ff6a1f', k: 1, a: 0.9 },
+      { color: '#ffa63d', k: 0.72, a: 0.95 },
+      { color: '#ffe3a1', k: 0.42, a: 1 }
+    ];
+    if (burning || view.burst > 0) {
+      layers.forEach((layer, i) => {
+        const hh = baseH * layer.k * (0.85 + flameNoise(t, i) * 0.25);
+        const ww = baseW * (1 - i * 0.18);
+        ctx.globalAlpha = layer.a;
+        ctx.fillStyle = layer.color;
+        ctx.beginPath();
+        ctx.moveTo(cx - ww / 2, cy);
+        ctx.quadraticCurveTo(cx - ww * 0.62, cy - hh * 0.55, cx + Math.sin(t * 3 + i) * ww * 0.12, cy - hh);
+        ctx.quadraticCurveTo(cx + ww * 0.62, cy - hh * 0.5, cx + ww / 2, cy);
+        ctx.closePath();
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+    }
+
+    if (!REDUCED) {
+      for (let i = 0; i < 6; i++) {
+        const life = (t * 0.6 + i * 0.37) % 1;
+        const ex = cx + Math.sin((t + i) * 2.1) * (10 + life * 24) * s;
+        const ey = cy - 10 * s - life * 70 * s;
+        ctx.globalAlpha = (1 - life) * 0.7;
+        ctx.fillStyle = '#ffb35c';
+        ctx.beginPath();
+        ctx.arc(ex, ey, (1.6 - life) * s, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  function drawPerson(x, y, s, sick, t, i) {
+    const bob = REDUCED ? 0 : Math.sin(t * 3 + i * 1.3) * 1.1 * s;
+    const bodyH = 9 * s;
+    const coat = sick ? '#6f8aa3' : ['#e0a25b', '#d98a4f', '#c9b46a', '#a3b985'][i % 4];
+
+    ctx.fillStyle = 'rgba(0,0,0,0.25)';
+    ctx.beginPath();
+    ctx.ellipse(x, y + 1, 4.5 * s, 1.6 * s, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = coat;
+    roundRect(x - 2.6 * s, y - bodyH + bob, 5.2 * s, bodyH, 2 * s);
+    ctx.fill();
+
+    ctx.fillStyle = sick ? '#9fb6c9' : '#f2d3ac';
+    ctx.beginPath();
+    ctx.arc(x, y - bodyH - 2 * s + bob, 2.2 * s, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function drawSurvivors(t) {
+    const { w, h } = view;
+    const s = sceneScale();
+    const cx = w / 2;
+    const cy = h * 0.77;
+    const total = state ? Math.min(totalSurvivors(), B.goalSurvivors) : 0;
+    const sick = state ? state.sick : 0;
+
+    for (let i = 0; i < total; i++) {
+      const angle = Math.PI * (0.06 + 0.88 * ((i + 0.5) / Math.max(total, 1)));
+      const ring = i % 2;
+      const rx = (64 + ring * 26) * s;
+      const ry = (22 + ring * 8) * s;
+      const x = cx + Math.cos(angle) * rx;
+      const y = cy + 14 * s + Math.sin(angle) * ry;
+      drawPerson(x, y, s, i < sick, t, i);
+    }
+  }
+
+  function drawSnow() {
+    ctx.save();
+    ctx.fillStyle = '#eaf3fb';
+    for (const f of view.snow) {
+      ctx.globalAlpha = f.alpha;
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawStorm(t) {
+    if (!state || state.storm <= 0 || REDUCED) return;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(210, 230, 250, 0.22)';
+    ctx.lineWidth = 1;
+    for (let i = 0; i < 18; i++) {
+      const y = ((t * 260 + i * 53) % (view.h + 60)) - 30;
+      const x = ((i * 97 + t * 120) % (view.w + 80)) - 40;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x + 26, y + 10);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function draw(t) {
+    if (!view.w || !view.h) return;
+    const target = state && isNight() ? 1 : 0;
+    view.darkness += (target - view.darkness) * (REDUCED ? 1 : 0.05);
+    ctx.clearRect(0, 0, view.w, view.h);
+    drawSky(t);
+    drawTrees();
+    drawCabins(t);
+    drawGround();
+    drawSurvivors(t);
+    drawFire(t);
+    drawSnow();
+    drawStorm(t);
+  }
+
+  let lastTs = 0;
+  let acc = 0;
+
+  function loop(ts) {
+    if (!lastTs) lastTs = ts;
+    const dt = Math.min(0.08, (ts - lastTs) / 1000);
+    lastTs = ts;
+    const t = ts / 1000;
+
+    if (state && !state.over) {
+      acc += dt * 1000;
+      let guard = 0;
+      while (acc >= B.tickMs && guard < 4) {
+        acc -= B.tickMs;
+        simulateTick();
+        guard += 1;
+        if (state.over) break;
+      }
+      if (guard >= 4) acc = 0;
+    }
+
+    updateSnow(dt, t);
+    draw(t);
+    requestAnimationFrame(loop);
+  }
+
+  el.roles.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-role]');
+    if (!btn) return;
+    assignRole(btn.dataset.role, Number(btn.dataset.delta));
+  });
+
+  el.btnFeed.addEventListener('click', feedFire);
+  el.btnRecruit.addEventListener('click', recruit);
+  el.btnHearth.addEventListener('click', upgradeHearth);
+  el.btnShelter.addEventListener('click', upgradeShelter);
+  el.btnRestart.addEventListener('click', () => {
+    sound.click();
+    newGame();
+  });
+  el.btnAgain.addEventListener('click', () => {
+    sound.click();
+    newGame();
+  });
+  el.btnSound.addEventListener('click', () => {
+    sound.enabled = !sound.enabled;
+    el.btnSound.setAttribute('aria-pressed', String(sound.enabled));
+    el.btnSound.textContent = sound.enabled ? '소리 켜짐' : '소리 꺼짐';
+    if (sound.enabled) sound.click();
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.repeat) return;
+    if (e.key === 'f' || e.key === 'F') {
+      const target = e.target;
+      const typing = target && target.closest && target.closest('input, textarea');
+      if (!typing) feedFire();
+    }
+  });
+
+  window.addEventListener('pointerdown', () => {
+    gesture = true;
+    sound.ensure();
+  }, { once: true });
+  window.addEventListener('keydown', () => {
+    gesture = true;
+    sound.ensure();
+  }, { once: true });
+
+  if (window.ResizeObserver) new ResizeObserver(resizeCanvas).observe(el.canvas);
+  else window.addEventListener('resize', resizeCanvas);
+
+  newGame();
+  resizeCanvas();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

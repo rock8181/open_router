@@ -1,0 +1,18 @@
+{
+  "videoId": "1SwiCfJQCHY",
+  "title": "픽셀 한 칸 안 그려요, 게임 이펙트 244개가 전부 코드 | Claude Code pixelfx",
+  "channel": "Claudical",
+  "channelId": "UCd4ABAUw_dGoB4XgIx9UlBQ",
+  "description": "📚 영상 설명\npixelfx는 픽셀 아트 이펙트 244개를 각각 작은 코드 파일로 담은 라이브러리이자, 새 이펙트를 만드는 Claude Code 스킬입니다. 이미지 파일 없이 코드로 그리기 때문에 색을 바꾸거나 뒤집고, 게임 엔진용 스프라이트 시트로 내보낼 수 있습니다.\n\n- 초안을 쓰고 렌더한 다음 결과를 직접 보고 고치는 과정을 반복해 이펙트를 다듬습니다.\n- 색 목록 하나만 넘기면 코드를 고치지 않고도 같은 이펙트를 다른 색으로 씁니다.\n- 캐릭터가 나오는 이펙트는 준비 동작, 맞는 순간의 멈춤, 상대의 반응까지 함께 재생합니다.\n- Godot, Unity 같은 엔진에는 투명 PNG 스프라이트 시트와 프레임 정보 JSON으로 가져갑니다.\n\n영상 속 이펙트는 pixelfx를 직접 받아 렌더한 화면이고, 서리 마법진은 Claude Code에 목록에 없는 이펙트를 직접 부탁해 만든 결과입니다. 2026년 11월 4일에 실행했습니다.\n\n\n👀 이 영상을 보면 더 좋은 분들\n- 게임은 만들고 싶은데 픽셀 이펙트를 직접 그릴 시간이 없는 분\n- AI에게 이펙트를 한 번에 뽑아 달라고 했다가 밋밋한 결과에 실망한 분\n- Godot나 Unity 프로젝트에 넣을 스프라이트 시트가 필요한 분\n\n\n설치 방법\n- Claude Code와 Node.js 18 이상이 필요합니다.\n- 설치 명령은 고정 댓글에 정리해 두었습니다.\n\n\n참고\n- https://github.com/patch-gg/pixelfx\n- https://patch-gg.github.io/pixelfx/\n- 영상 기준: GitHub 별 4,020개, 2026년 11월 4일 GitHub API 기준이며 저장소 공개는 2026년 10월 30일입니다.\n\n\n🤝 클로디컬과 더 가까이\n오픈카톡방 (PW opus48) → https://open.kakao.com/o/git6sEwi\nInstagram → https://www.instagram.com/claudical_official/\nThreads → https://threads.com/@claudical_official\n\n---\nClaudical - Your daily dose of Claude\n\n#claudecode #게임이펙트 #픽셀아트",
+  "duration": 53,
+  "publishDate": "",
+  "url": "https://www.youtube.com/watch?v=1SwiCfJQCHY",
+  "coverImage": "imgs/cover.jpg",
+  "thumbnailUrl": "https://i.ytimg.com/vi/1SwiCfJQCHY/maxresdefault.jpg",
+  "language": {
+    "code": "ko",
+    "name": "Korean (auto-generated)",
+    "isGenerated": true
+  },
+  "chapters": []
+}

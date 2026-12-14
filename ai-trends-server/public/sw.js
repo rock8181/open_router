@@ -1,5 +1,5 @@
 const CACHE = 'ai-trends-v1';
-const ASSETS = ['/', '/index.html', '/app.js', '/style.css', '/manifest.webmanifest', '/status.html', '/status.js', '/icon.svg'];
+const ASSETS = ['./', './index.html', './app.js', './style.css', './manifest.webmanifest', './status.html', './status.js', './icon.svg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -21,7 +21,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || url.origin !== self.location.origin) return;
 
-  if (url.pathname.startsWith('/api/')) {
+  if (url.pathname.includes('/api/')) {
     event.respondWith(
       fetch(event.request)
         .then((response) => {

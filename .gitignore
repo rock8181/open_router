@@ -32,3 +32,9 @@ web_server/sync-docs.js
 
 # OS
 .DS_Store
+
+.kilo/worktrees/
+**/.env
+**/.env.*
+!.env.example
+.vercel/

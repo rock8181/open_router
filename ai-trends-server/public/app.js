@@ -1,4 +1,7 @@
 (() => {
+  const hubLink = document.getElementById('hubLink');
+  if (hubLink && location.pathname.startsWith('/trends')) hubLink.hidden = false;
+
   const state = { q: '', source: '', tag: '', limit: 20, offset: 0, total: 0, tags: [] };
 
   const els = {
@@ -109,7 +112,7 @@
       summarizeBtn.disabled = true;
       summarizeBtn.textContent = '요약 중…';
       try {
-        const res = await fetch(`/api/items/${encodeURIComponent(item.id)}/summarize`, { method: 'POST' });
+        const res = await fetch(`api/items/${encodeURIComponent(item.id)}/summarize`, { method: 'POST' });
         const data = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error((data.error && data.error.message) || `HTTP ${res.status}`);
         const paragraph = el('p', { class: 'llm-summary' }, data.summary);
@@ -160,7 +163,7 @@
     if (state.tag) params.set('tag', state.tag);
 
     try {
-      const res = await fetch(`/api/items?${params}`);
+      const res = await fetch(`api/items?${params}`);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       state.total = data.total;
@@ -176,7 +179,7 @@
 
   async function loadSources() {
     try {
-      const res = await fetch('/api/sources');
+      const res = await fetch('api/sources');
       if (!res.ok) return;
       const data = await res.json();
       const names = Object.keys(data.collected || {});
@@ -192,7 +195,7 @@
 
   async function loadStatus() {
     try {
-      const res = await fetch('/api/status');
+      const res = await fetch('api/status');
       if (!res.ok) return;
       const data = await res.json();
       els.status.replaceChildren();
@@ -235,7 +238,7 @@
     els.collect.disabled = true;
     els.collect.textContent = '수집 중…';
     try {
-      const res = await fetch('/api/collect', { method: 'POST', headers: { 'Content-Type': 'application/json' } });
+      const res = await fetch('api/collect', { method: 'POST', headers: { 'Content-Type': 'application/json' } });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error((data.error && data.error.message) || `HTTP ${res.status}`);
       const saved = (data.results || []).reduce((sum, r) => sum + (r.saved || 0), 0);
@@ -256,7 +259,7 @@
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/sw.js').catch(() => { /* 오프라인 캐시는 부가 기능 */ });
+      navigator.serviceWorker.register('sw.js').catch(() => { /* 오프라인 캐시는 부가 기능 */ });
     });
   }
 })();

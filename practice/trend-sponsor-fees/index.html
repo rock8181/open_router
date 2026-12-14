@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>후원 수수료 계산기 · GitHub Sponsors 논란</title>
+<style>
+  :root {
+    --paper: #faf8f4;
+    --ink: #222;
+    --accent: #b4552f;
+    --line: #ddd;
+    --muted: #6b645c;
+    --net: #6f7f5f;
+    --card: #fffdf9;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    line-height: 1.55;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+  a { color: var(--accent); }
+  .topbar { border-bottom: 1px solid var(--line); }
+  .topbar nav {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 6px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .topbar a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 8px;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .topbar a:hover { background: #f0ebe3; color: var(--accent); }
+  main { width: 100%; max-width: 820px; margin: 0 auto; padding: 20px 16px 40px; }
+  h1 { font-size: clamp(1.5rem, 5vw, 2rem); line-height: 1.25; margin: 8px 0; }
+  .lede { color: var(--muted); margin: 0 0 20px; font-size: 0.95rem; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+    margin: 0 0 16px;
+  }
+  .card h2 { font-size: 1.15rem; margin: 0 0 12px; }
+  .card h3 { font-size: 1rem; margin: 16px 0 8px; }
+  .field { margin: 0 0 18px; padding: 0; border: 0; }
+  .field:last-child { margin-bottom: 0; }
+  label, legend { font-weight: 600; font-size: 0.95rem; }
+  legend { padding: 0; margin: 0 0 8px; }
+  .hint, .sub { color: var(--muted); font-weight: 400; font-size: 0.82rem; }
+  .row { display: flex; align-items: center; gap: 12px; }
+  .row input[type="range"] { flex: 1 1 auto; min-width: 0; }
+  input[type="range"] { width: 100%; min-height: 44px; accent-color: var(--accent); }
+  output { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
+  .opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-height: 44px;
+    padding: 10px 8px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 400;
+  }
+  .opt:hover { background: #f6f1ea; }
+  .opt input {
+    flex: 0 0 auto;
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    accent-color: var(--accent);
+  }
+  .opt .sub { display: block; margin-top: 2px; }
+  .sub-control {
+    margin: 6px 0 12px 38px;
+    padding: 10px 12px;
+    background: #f6f1ea;
+    border-radius: 10px;
+  }
+  .sub-control label { display: block; margin-bottom: 4px; font-size: 0.88rem; }
+  .sub-control input[type="range"] { display: block; }
+  @media (max-width: 480px) { .sub-control { margin-left: 0; } }
+  .figures dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0 0 16px;
+  }
+  .figures dl > div { background: #f6f1ea; border-radius: 10px; padding: 10px 12px; min-width: 0; }
+  .figures dt { font-size: 0.78rem; color: var(--muted); }
+  .figures dd {
+    margin: 2px 0 0;
+    font-size: clamp(1.05rem, 4vw, 1.35rem);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  .figures dd.negative { color: #a4262c; }
+  @media (min-width: 600px) { .figures dl { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .bar {
+    display: flex;
+    width: 100%;
+    height: 30px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #eeeae3;
+  }
+  .bar-fee { background: var(--accent); transition: width 0.18s ease; }
+  .bar-net { background: var(--net); transition: width 0.18s ease; }
+  .bar-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin-top: 8px;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .bar-legend > span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+  .sw-fee { background: var(--accent); }
+  .sw-net { background: var(--net); }
+  .note {
+    margin: 10px 0 0;
+    padding: 8px 10px;
+    border-left: 3px solid var(--accent);
+    background: #fbf1eb;
+    font-size: 0.85rem;
+  }
+  .src { margin: 0 0 8px; font-size: 0.82rem; color: var(--muted); }
+  .card ul { margin: 0 0 0 1.1em; padding: 0; }
+  .card li { margin: 0 0 8px; }
+  .card ul:last-child { margin-bottom: 0; }
+  .toggle {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #f6f1ea;
+    color: var(--ink);
+    font: inherit;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+  }
+  .toggle:hover { border-color: var(--accent); color: var(--accent); }
+  .compare { list-style: none; margin: 12px 0 0; padding: 0; }
+  .compare li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 10px;
+    margin-bottom: 8px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+  }
+  .compare .m-name { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+  .compare .m-net { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .compare li.best { border-color: var(--accent); background: #fbf1eb; }
+  .badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.72rem;
+    vertical-align: middle;
+  }
+  footer { max-width: 820px; margin: 0 auto; padding: 0 16px 32px; color: var(--muted); font-size: 0.8rem; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition: none !important;
+      animation: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <nav aria-label="사이트 이동">
+    <a href="/practice/">← 실습 목록</a>
+    <a href="/hub.html">허브</a>
+  </nav>
+</header>
+<main>
+  <h1>후원 수수료 계산기</h1>
+  <p class="lede">기부금에서 수수료를 빼면 크리에이터에게 얼마가 남을까요? GitHub Sponsors 수수료 논란 사례를 네 가지 모델로 직접 계산해 봅니다.</p>
+
+  <section class="card" aria-labelledby="calc-title">
+    <h2 id="calc-title">계산기</h2>
+
+    <div class="field">
+      <label for="donation">기부 금액 <span class="hint">($1 – $1,000)</span></label>
+      <div class="row">
+        <input type="range" id="donation" min="1" max="1000" step="1" value="1000">
+        <output id="donation-out" for="donation">$1,000</output>
+      </div>
+    </div>
+
+    <fieldset class="field">
+      <legend>수수료 모델</legend>
+
+      <label class="opt">
+        <input type="radio" name="model" value="headline" checked>
+        <span>
+          <strong>논란 사례</strong>: $1k 기부 → $1k 수수료
+          <span class="sub">커뮤니티에서 보고된 사례 · 검증된 정책 아님</span>
+        </span>
+      </label>
+
+      <label class="opt">
+        <input type="radio" name="model" value="percent">
+        <span><strong>비율 모델</strong>: 설정한 비율만큼 수수료</span>
+      </label>
+      <div class="sub-control" id="percent-control" hidden>
+        <label for="percent">수수료 비율 <output id="percent-out" for="percent">5%</output></label>
+        <input type="range" id="percent" min="0" max="30" step="0.5" value="5">
+      </div>
+
+      <label class="opt">
+        <input type="radio" name="model" value="processing">
+        <span>
+          <strong>결제 처리 모델</strong>: 2.9% + $0.30
+          <span class="sub">일반적인 카드 결제 수수료 예시 · 특정 서비스 기준 아님</span>
+        </span>
+      </label>
+
+      <label class="opt">
+        <input type="radio" name="model" value="custom">
+        <span><strong>직접 설정</strong>: 고정 수수료 + 비율</span>
+      </label>
+      <div class="sub-control" id="custom-control" hidden>
+        <label for="flat">고정 수수료 <output id="flat-out" for="flat">$0.30</output></label>
+        <input type="range" id="flat" min="0" max="50" step="0.1" value="0.3">
+        <label for="custom-percent">비율 수수료 <output id="custom-percent-out" for="custom-percent">3%</output></label>
+        <input type="range" id="custom-percent" min="0" max="30" step="0.5" value="3">
+      </div>
+    </fieldset>
+  </section>
+
+  <section class="card" aria-labelledby="result-title" aria-live="polite">
+    <h2 id="result-title">결과</h2>
+    <div class="figures">
+      <dl>
+        <div>
+          <dt>기부금 (gross)</dt>
+          <dd id="r-gross">$1,000.00</dd>
+        </div>
+        <div>
+          <dt>수수료 (fees)</dt>
+          <dd id="r-fee">$1,000.00</dd>
+        </div>
+        <div>
+          <dt>크리에이터 수령 (net)</dt>
+          <dd id="r-net">$0.00</dd>
+        </div>
+        <div>
+          <dt>수수료율</dt>
+          <dd id="r-rate">100.0%</dd>
+        </div>
+      </dl>
+    </div>
+    <div class="bar" id="bar" role="img" aria-label="수수료와 크리에이터 수령액 비율 막대">
+      <div class="bar-fee" id="bar-fee" style="width: 100%"></div>
+      <div class="bar-net" id="bar-net" style="width: 0%"></div>
+    </div>
+    <div class="bar-legend">
+      <span><i class="sw sw-fee"></i>수수료 <span id="legend-fee">100.0%</span></span>
+      <span><i class="sw sw-net"></i>크리에이터 수령 <span id="legend-net">0.0%</span></span>
+    </div>
+    <p class="note" id="overflow-note">수수료가 기부금보다 큽니다. 실제 서비스라면 기부가 거절되거나 음수 수령이 발생하지 않도록 정산 방식을 확인해야 합니다.</p>
+  </section>
+
+  <section class="card" aria-labelledby="why-title">
+    <h2 id="why-title">왜 논란이었나</h2>
+    <p class="src">2026-12-10 리서치 기준 · HN 토론 “GitHub Sponsors took a $1k fee on a $1k donation” (댓글 512, 1,885점)</p>
+    <ul>
+      <li><strong>플랫폼 경제학:</strong> 호스팅·결제·정산 비용이 실제로 들고, 플랫폼은 수수료로 이를 회수합니다. 수수료율이 크면 크리에이터 몫이 급감합니다.</li>
+      <li><strong>규제·컴플라이언스:</strong> 상위 댓글은 독일에서 BaFin(연방금융감독청)이 이런 관행을 이유로 회사를 폐쇄할 수 있다고 경고했습니다. 이는 커뮤니티의 주장이며 법률 자문이 아닙니다.</li>
+      <li><strong>공개성:</strong> 수수료 구조가 사전에 명확히 공개되지 않으면 사용자는 실제 부담을 체감하기 어렵습니다.</li>
+      <li><strong>사례의 한계:</strong> $1k 기부에 $1k 수수료가 붙었다는 것은 검증된 정책이 아니라 커뮤니티에서 보고된 사례입니다.</li>
+    </ul>
+
+    <h3>플랫폼을 고르기 전에 확인할 것</h3>
+    <ul>
+      <li>수수료 공개: 고정·비율·부가세 포함 여부</li>
+      <li>지급(payout) 방식과 시점, 최소 지급액</li>
+      <li>통화 변환 수수료와 환율 기준</li>
+      <li>환불·분쟁 발생 시 수수료 처리 방식</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="fair-title">
+    <h2 id="fair-title">공정한 수수료는?</h2>
+    <button type="button" id="compare-toggle" class="toggle" aria-expanded="false" aria-controls="compare-panel">모델별 순수령액 비교하기</button>
+    <div id="compare-panel" hidden>
+      <p class="sub">같은 기부금($<span id="compare-gross">1,000</span>) 기준, 모델별 크리에이터 순수령액입니다.</p>
+      <ul id="compare-list" class="compare"></ul>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>학습용 데모 · 사실은 2026-12-10 리서치 기준 · 투자·법률 자문이 아닙니다.</p>
+</footer>
+<script>
+(function () {
+  'use strict';
+
+  const $ = function (id) { return document.getElementById(id); };
+  const money = new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+  const money0 = new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    maximumFractionDigits: 0
+  });
+  const MODELS = ['headline', 'percent', 'processing', 'custom'];
+
+  const els = {
+    donation: $('donation'),
+    donationOut: $('donation-out'),
+    percent: $('percent'),
+    percentOut: $('percent-out'),
+    percentControl: $('percent-control'),
+    flat: $('flat'),
+    flatOut: $('flat-out'),
+    customPercent: $('custom-percent'),
+    customPercentOut: $('custom-percent-out'),
+    customControl: $('custom-control'),
+    gross: $('r-gross'),
+    fee: $('r-fee'),
+    net: $('r-net'),
+    rate: $('r-rate'),
+    bar: $('bar'),
+    barFee: $('bar-fee'),
+    barNet: $('bar-net'),
+    legendFee: $('legend-fee'),
+    legendNet: $('legend-net'),
+    overflowNote: $('overflow-note'),
+    compareToggle: $('compare-toggle'),
+    comparePanel: $('compare-panel'),
+    compareGross: $('compare-gross'),
+    compareList: $('compare-list')
+  };
+
+  function selectedModel() {
+    const checked = document.querySelector('input[name="model"]:checked');
+    return checked ? checked.value : 'headline';
+  }
+
+  function feeFor(model, gross) {
+    if (model === 'headline') return gross;
+    if (model === 'percent') return gross * (Number(els.percent.value) / 100);
+    if (model === 'processing') return gross * 0.029 + 0.3;
+    return Number(els.flat.value) + gross * (Number(els.customPercent.value) / 100);
+  }
+
+  function modelLabel(model) {
+    if (model === 'headline') return '논란 사례 (수수료 = 기부금)';
+    if (model === 'percent') return '비율 ' + els.percent.value + '%';
+    if (model === 'processing') return '결제 처리 (2.9% + $0.30)';
+    return '직접 설정 (' + money.format(Number(els.flat.value)) + ' + ' + els.customPercent.value + '%)';
+  }
+
+  function clamp(value, min, max) {
+    return Math.min(max, Math.max(min, value));
+  }
+
+  function render() {
+    const gross = Number(els.donation.value);
+    const model = selectedModel();
+    const fee = feeFor(model, gross);
+    const net = gross - fee;
+    const rate = gross > 0 ? (fee / gross) * 100 : 0;
+    const feeShare = gross > 0 ? clamp((fee / gross) * 100, 0, 100) : 0;
+    const netShare = 100 - feeShare;
+
+    els.donationOut.textContent = money0.format(gross);
+    els.percentOut.textContent = els.percent.value + '%';
+    els.flatOut.textContent = money.format(Number(els.flat.value));
+    els.customPercentOut.textContent = els.customPercent.value + '%';
+
+    els.percentControl.hidden = model !== 'percent';
+    els.customControl.hidden = model !== 'custom';
+
+    els.gross.textContent = money.format(gross);
+    els.fee.textContent = money.format(fee);
+    els.net.textContent = money.format(net);
+    els.net.classList.toggle('negative', net < 0);
+    els.rate.textContent = rate.toFixed(1) + '%';
+
+    els.barFee.style.width = feeShare.toFixed(2) + '%';
+    els.barNet.style.width = netShare.toFixed(2) + '%';
+    els.legendFee.textContent = feeShare.toFixed(1) + '%';
+    els.legendNet.textContent = netShare.toFixed(1) + '%';
+    els.bar.setAttribute(
+      'aria-label',
+      '수수료 ' + money.format(fee) + ' (' + feeShare.toFixed(1) + '%), 크리에이터 수령 ' + money.format(net)
+    );
+    els.overflowNote.hidden = fee <= gross;
+
+    renderCompare(gross);
+  }
+
+  function renderCompare(gross) {
+    if (els.comparePanel.hidden) return;
+    els.compareGross.textContent = money0.format(gross);
+    const rows = MODELS.map(function (model) {
+      const fee = feeFor(model, gross);
+      return { model: model, net: gross - fee };
+    });
+    const bestNet = Math.max.apply(null, rows.map(function (row) { return row.net; }));
+    els.compareList.innerHTML = '';
+    rows.forEach(function (row) {
+      const li = document.createElement('li');
+      if (row.net === bestNet) li.className = 'best';
+      const name = document.createElement('span');
+      name.className = 'm-name';
+      name.textContent = modelLabel(row.model);
+      if (row.net === bestNet) {
+        const badge = document.createElement('span');
+        badge.className = 'badge';
+        badge.textContent = '최대';
+        name.appendChild(badge);
+      }
+      const net = document.createElement('span');
+      net.className = 'm-net';
+      net.textContent = money.format(row.net);
+      li.appendChild(name);
+      li.appendChild(net);
+      els.compareList.appendChild(li);
+    });
+  }
+
+  els.donation.addEventListener('input', render);
+  els.percent.addEventListener('input', render);
+  els.flat.addEventListener('input', render);
+  els.customPercent.addEventListener('input', render);
+
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="model"]'), function (radio) {
+    radio.addEventListener('change', render);
+  });
+
+  els.compareToggle.addEventListener('click', function () {
+    const willOpen = els.comparePanel.hidden;
+    els.comparePanel.hidden = !willOpen;
+    els.compareToggle.setAttribute('aria-expanded', String(willOpen));
+    els.compareToggle.textContent = willOpen ? '모델별 순수령액 비교 접기' : '모델별 순수령액 비교하기';
+    if (willOpen) renderCompare(Number(els.donation.value));
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,863 @@
+{
+  "schema_version": "1.0",
+  "kind": "discovery-nominations",
+  "bundle_id": "0fc1856011aa8652",
+  "generated_at": "2026-12-10T15:12:03.303087Z",
+  "from_date": "2026-11-10",
+  "to_date": "2026-12-10",
+  "domain": "",
+  "tier": "deep",
+  "mock": false,
+  "warnings": [],
+  "source_status": {
+    "digg": {
+      "source": "digg",
+      "state": "skipped-unconfigured",
+      "items_returned": 0,
+      "attempted": false,
+      "detail": "Source is not configured for discovery.",
+      "at": "2026-12-10T15:12:03.252493Z",
+      "fix_hint": "doctor"
+    },
+    "x": {
+      "source": "x",
+      "state": "skipped-unconfigured",
+      "items_returned": 0,
+      "attempted": false,
+      "detail": "Source is not configured for discovery.",
+      "at": "2026-12-10T15:12:03.252504Z",
+      "fix_hint": "doctor"
+    },
+    "hackernews": {
+      "source": "hackernews",
+      "state": "ok",
+      "items_returned": 68,
+      "attempted": true,
+      "at": "2026-12-10T15:12:03.252199Z"
+    },
+    "reddit": {
+      "source": "reddit",
+      "state": "schema-drift",
+      "items_returned": 0,
+      "attempted": true,
+      "detail": "r/all rising: Unrecognized response (Reddit r/all listing schema drift: HTTP 2xx with no post cards): https://www.reddit.com/r/all/rising/; r/all top: Unrecognized response (Reddit r/all listing schema drift: HTTP 2xx with no post cards): https://www.reddit.com/r/all/top/?t=week",
+      "at": "2026-12-10T15:12:03.252397Z",
+      "fix_hint": "doctor"
+    }
+  },
+  "context": {
+    "enrichment_source_boundary": null,
+    "requested_sources": null,
+    "lookback_days": 30
+  },
+  "nominations": [
+    {
+      "id": "n1",
+      "cluster_id": "cluster-1",
+      "heuristic_name": "GitHub Sponsors 1k 1k",
+      "heuristic_junk": false,
+      "sources": [
+        "hackernews"
+      ],
+      "engagement_by_source": {
+        "hackernews": {
+          "comments": 287,
+          "points": 1322
+        }
+      },
+      "nomination": {
+        "name": "GitHub Sponsors 1k 1k",
+        "seed_score": 2413.5,
+        "summary": "GitHub Sponsors took a $1k fee on a $1k donation",
+        "junk_shape": false,
+        "worthiness": null,
+        "items": [
+          {
+            "item_id": "50837118",
+            "source": "hackernews",
+            "title": "GitHub Sponsors took a $1k fee on a $1k donation",
+            "body": "GitHub Sponsors took a $1k fee on a $1k donation",
+            "url": "https://hyperknot.com/blog/github-sponsors-fee-bug/",
+            "author": "hyperknot",
+            "container": "Hacker News",
+            "published_at": "2026-12-10",
+            "date_confidence": "high",
+            "engagement": {
+              "points": 1322,
+              "comments": 287
+            },
+            "relevance_hint": 0.5,
+            "why_relevant": "HN story about GitHub Sponsors took a $1k fee on a $1k donation",
+            "snippet": "GitHub Sponsors took a $1k fee on a $1k donation",
+            "metadata": {
+              "hn_url": "https://news.ycombinator.com/item?id=50837118",
+              "top_comments": [],
+              "comment_insights": []
+            },
+            "local_relevance": 0.0,
+            "freshness": 90,
+            "engagement_score": 100,
+            "source_quality": 0.8,
+            "local_rank_score": 0.325
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "cluster_id": "cluster-4",
+      "heuristic_name": "Nvidia Reinstates Jensen Huang as CEO",
+      "heuristic_junk": false,
+      "sources": [
+        "hackernews"
+      ],
+      "engagement_by_source": {
+        "hackernews": {
+          "comments": 3842,
+          "points": 4586
+        }
+      },
+      "nomination": {
+        "name": "Nvidia Reinstates Jensen Huang as CEO",
+        "seed_score": 1986.4987,
+        "summary": "Nvidia Reinstates Jensen Huang as CEO",
+        "junk_shape": false,
+        "worthiness": null,
+        "items": [
+          {
+            "item_id": "50611576",
+            "source": "hackernews",
+            "title": "Nvidia Reinstates Jensen Huang as CEO",
+            "body": "Nvidia Reinstates Jensen Huang as CEO",
+            "url": "https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-ceo.html",
+            "author": "jaz",
+            "container": "Hacker News",
+            "published_at": "2026-11-23",
+            "date_confidence": "high",
+            "engagement": {
+              "points": 2871,
+              "comments": 3838
+            },
+            "relevance_hint": 0.5,
+            "why_relevant": "HN story about Nvidia Reinstates Jensen Huang as CEO",
+            "snippet": "Nvidia Reinstates Jensen Huang as CEO",
+            "metadata": {
+              "hn_url": "https://news.ycombinator.com/item?id=50611576",
+              "top_comments": [],
+              "comment_insights": []
+            },
+            "local_relevance": 0.0,
+            "freshness": 44,
+            "engagement_score": 100,
+            "source_quality": 0.8,
+            "local_rank_score": 0.21000000000000002
+          },
+          {
+            "item_id": "50611588",
+            "source": "hackernews",
+            "title": "Jensen Huang Reinstated as Nvidia CEO",
+            "body": "Jensen Huang Reinstated as Nvidia CEO",
+            "url": "https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director",
+            "author": "alanwong",
+            "container": "Hacker News",
+            "published_at": "2026-11-23",
+            "date_confidence": "high",
+            "engagement": {
+              "points": 1715,
+              "comments": 4
+            },
+            "relevance_hint": 0.5,
+            "why_relevant": "HN story about Jensen Huang Reinstated as Nvidia CEO",
+            "snippet": "Jensen Huang Reinstated as Nvidia CEO",
+            "metadata": {
+              "hn_url": "https://news.ycombinator.com/item?id=50611588",
+              "top_comments": [],
+              "comment_insights": []
+            },
+            "local_relevance": 0.0,
+            "freshness": 44,
+            "engagement_score": 78,
+            "source_quality": 0.8,
+            "local_rank_score": 0.188
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "cluster_id": "cluster-2",
+      "heuristic_name": "NSA",
+      "heuristic_junk": false,
+      "sources": [
+        "hackernews"
+      ],
+      "engagement_by_source": {
+        "hackernews": {
+          "comments": 490,
+          "points": 1217
+        }
+      },
+      "nomination": {
+        "name": "NSA",
+        "seed_score": 1810.5469,
+        "summary": "The internet needs new locks. Don't let NSA pick them",
+        "junk_shape": false,
+        "worthiness": null,
+        "items": [
+          {
+            "item_id": "50826306",
+            "source": "hackernews",
+            "title": "The internet needs new locks. Don't let NSA pick them",
+            "body": "The internet needs new locks. Don't let NSA pick them",
+            "url": "https://soghoian.net/blog/internet-needs-new-locks/",
+            "author": "charlieok",
+            "container": "Hacker News",
+            "published_at": "2026-12-09",
+            "date_confidence": "high",
+            "engagement": {
+              "points": 1217,
+              "comments": 490
+            },
+            "relevance_hint": 0.5,
+            "why_relevant": "HN story about The internet needs new locks. Don't let NSA pick them",
+            "snippet": "The internet needs new locks. Don't let NSA pick them",
+            "metadata": {
+              "hn_url": "https://news.ycombinator.com/item?id=50826306",
+              "top_comments": [],
+              "comment_insights": []
+            },
+            "local_relevance": 0.0,
+            "freshness": 86,
+            "engagement_score": 100,
+            "source_quality": 0.8,
+            "local_rank_score": 0.315
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "cluster_id": "cluster-3",
+      "heuristic_name": "Nano Banana 3",
+      "heuristic_junk": false,
+      "sources": [
+        "hackernews"
+      ],
+      "engagement_by_source": {
+        "hackernews": {
+          "comments": 590,
+          "points": 1303
+        }
+      },
+      "nomination": {
+        "name": "Nano Banana 3",
+        "seed_score": 1639.3861,
+        "summary": "Nano Banana 3",
+        "junk_shape": false,
+        "worthiness": null,
+        "items": [
+          {
+            "item_id": "50810966",
+            "source": "hackernews",
+            "title": "Nano Banana 3",
+            "body": "Nano Banana 3",
+            "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+            "author": "ollin",
+            "container": "Hacker News",
+            "published_at": "2026-12-08",
+            "date_confidence": "high",
+            "engagement": {
+              "points": 1303,
+              "comments": 590
+            },
+            "relevance_hint": 0.5,
+            "why_relevant": "HN story about Nano Banana 3",
+            "snippet": "Nano Banana 3",
+            "metadata": {
+              "hn_url": "https://news.ycombinator.com/item?id=50810966",
+              "top_comments": [],
+              "comment_insights": []
+            },
+            "local_relevance": 0.0,
+            "freshness": 84,
+            "engagement_score": 100,
+            "source_quality": 0.8,
+            "local_rank_score": 0.31
+          }
+        ]
+      }
+    },
+    {
+      "id": "n5",
+      "cluster_id": "cluster-5",
+      "heuristic_name": "Ten HN",
+      "heuristic_junk": false,
+      "sources": [
+        "hackernews"
+      ],
+      "engagement_by_source": {
+        "hackernews": {
+          "comments": 260,
+          "points": 1542
+        }
+      },
+      "nomination": {
+        "name": "Ten HN",
+        "seed_score": 1560.5778,
+        "summary": "Tell HN: Ten years ago I asked HN for help",
+        "junk_shape": false,
+        "worthiness": null,
+        "items": [
+          {
+            "item_id": "50805617",
+            "source": "hackernews",
+            "title": "Tell HN: Ten years ago I asked HN for help",
+            "body": "Tell HN: Ten years ago I asked HN for help",
+            "url": "https://news.ycombinator.com/item?id=50805617",
+            "author": "throwAwayXYZ69",
+            "container": "Hacker News",
+            "published_at": "2026-12-08",
+            "date_confidence": "high",
+            "engagement": {
+              "points": 1542,
+              "comments": 260
+            },
+            "relevance_hint": 0.5,
+            "why_relevant": "HN story about Tell HN: Ten years ago I asked HN for help",
+            "snippet": "Tell HN: Ten years ago I asked HN for help",
+            "metadata": {
+              "hn_url": "https://news.ycombinator.com/item?id=50805617",
+              "top_comments": [],
+              "comment_insights": []
+            },
+            "local_relevance": 0.0,
+            "freshness": 84,
+            "engagement_score": 100,
+            "source_quality": 0.8,
+            "local_rank_score": 0.31
+          }
+        ]
+      }
+    },
+    {
+      "id": "n6",
+      "cluster_id": "cluster-6",
+      "heuristic_name": "Cloudflare 1.1.1.1 Belgium",
+      "heuristic_junk": false,
+      "sources": [
+        "hackernews"
+      ],
+      "engagement_by_source": {
+        "hackernews": {
+          "comments": 342,
+          "points": 604
+        }
+      },
+      "nomination": {
+        "name": "Cloudflare 1.1.1.1 Belgium",
+        "seed_score": 1419.0,
+        "summary": "Cloudflare's forced withdrawal of 1.1.1.1 from Belgium",
+        "junk_shape": false,
+        "worthiness": null,
+        "items": [
+          {
+            "item_id": "50836021",
+            "source": "hackernews",
+            "title": "Cloudflare's forced withdrawal of 1.1.1.1 from Belgium",
+            "body": "Cloudflare's forced withdrawal of 1.1.1.1 from Belgium",
+            "url": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/",
+            "author": "janee",
+            "container": "Hacker News",
+            "published_at": "2026-12-10",
+            "date_confidence": "high",
+            "engagement": {
+              "points": 604,
+              "comments": 342
+            },
+            "relevance_hint": 0.5,
+            "why_relevant": "HN story about Cloudflare's forced withdrawal of 1.1.1.1 from Belgium",
+            "snippet": "Cloudflare's forced withdrawal of 1.1.1.1 from Belgium",
+            "metadata": {
+              "hn_url": "https://news.ycombinator.com/item?id=50836021",
+              "top_comments": [],
+              "comment_insights": []
+            },
+            "local_relevance": 0.0,
+            "freshness": 90,
+            "engagement_score": 99,
+            "source_quality": 0.8,
+            "local_rank_score": 0.324
+          }
+        ]
+      }
+    },
+    {
+      "id": "n7",
+      "cluster_id": "cluster-7",
+      "heuristic_name": "Jensen Huang resigns",
+      "heuristic_junk": false,
+      "sources": [
+        "hackernews"
+      ],
+      "engagement_by_source": {
+        "hackernews": {
+          "comments": 3493,
+          "points": 4060
+        }
+      },
+      "nomination": {
+        "name": "Jensen Huang resigns",
+        "seed_score": 1402.5569,
+        "summary": "Jensen Huang resigns",
+        "junk_shape": false,
+        "worthiness": null,
+        "items": [
+          {
+            "item_id": "50467087",
+            "source": "hackernews",
+            "title": "Jensen Huang resigns",
+            "body": "Jensen Huang resigns",
+            "url": "https://apnews.com/article/nvidia-megaspeed-china-singapore-huang-5403f152a601cf82ce939f1d24fffa0f",
+            "author": "lldb",
+            "container": "Hacker News",
+            "published_at": "2026-11-12",
+            "date_confidence": "high",
+            "engagement": {
+              "points": 4060,
+              "comments": 3493
+            },
+            "relevance_hint": 0.5,
+            "why_relevant": "HN story about Jensen Huang resigns",
+            "snippet": "Jensen Huang resigns",
+            "metadata": {
+              "hn_url": "https://news.ycombinator.com/item?id=50467087",
+              "top_comments": [],
+              "comment_insights": []
+            },
+            "local_relevance": 0.0,
+            "freshness": 14,
+            "engagement_score": 100,
+            "source_quality": 0.8,
+            "local_rank_score": 0.135
+          }
+        ]
+      }
+    },
+    {
+      "id": "n8",
+      "cluster_id": "cluster-8",
+      "heuristic_name": "NSA advises",
+      "heuristic_junk": false,
+      "sources": [
+        "hackernews"
+      ],
+      "engagement_by_source": {
+        "hackernews": {
+          "comments": 1300,
+          "points": 2783
+        }
+      },
+      "nomination": {
+        "name": "NSA advises",
+        "seed_score": 1361.0,
+        "summary": "NSA advises immediate transition to post-quantum cryptography",
+        "junk_shape": false,
+        "worthiness": null,
+        "items": [
+          {
+            "item_id": "50730738",
+            "source": "hackernews",
+            "title": "NSA advises immediate transition to post-quantum cryptography",
+            "body": "NSA advises immediate transition to post-quantum cryptography",
+            "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+            "author": "intunderflow",
+            "container": "Hacker News",
+            "published_at": "2026-12-02",
+            "date_confidence": "high",
+            "engagement": {
+              "points": 2783,
+              "comments": 1300
+            },
+            "relevance_hint": 0.5,
+            "why_relevant": "HN story about NSA advises immediate transition to post-quantum cryptograph",
+            "snippet": "NSA advises immediate transition to post-quantum cryptography",
+            "metadata": {
+              "hn_url": "https://news.ycombinator.com/item?id=50730738",
+              "top_comments": [],
+              "comment_insights": []
+            },
+            "local_relevance": 0.0,
+            "freshness": 68,
+            "engagement_score": 100,
+            "source_quality": 0.8,
+            "local_rank_score": 0.27
+          }
+        ]
+      }
+    },
+    {
+      "id": "n9",
+      "cluster_id": "cluster-9",
+      "heuristic_name": "Joint Anthropic OpenAI",
+      "heuristic_junk": false,
+      "sources": [
+        "hackernews"
+      ],
+      "engagement_by_source": {
+        "hackernews": {
+          "comments": 837,
+          "points": 1260
+        }
+      },
+      "nomination": {
+        "name": "Joint Anthropic OpenAI",
+        "seed_score": 1284.145,
+        "summary": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+        "junk_shape": false,
+        "worthiness": null,
+        "items": [
+          {
+            "item_id": "50775641",
+            "source": "hackernews",
+            "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+            "body": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+            "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+            "author": "aghuang",
+            "container": "Hacker News",
+            "published_at": "2026-12-05",
+            "date_confidence": "high",
+            "engagement": {
+              "points": 1260,
+              "comments": 837
+            },
+            "relevance_hint": 0.5,
+            "why_relevant": "HN story about Joint statement from Anthropic and OpenAI on recent advances",
+            "snippet": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+            "metadata": {
+              "hn_url": "https://news.ycombinator.com/item?id=50775641",
+              "top_comments": [],
+              "comment_insights": []
+            },
+            "local_relevance": 0.0,
+            "freshness": 76,
+            "engagement_score": 100,
+            "source_quality": 0.8,
+            "local_rank_score": 0.29000000000000004
+          }
+        ]
+      }
+    },
+    {
+      "id": "n10",
+      "cluster_id": "cluster-10",
+      "heuristic_name": "Levent Alp\u00f6ge Generalized Riemann Hypothesis",
+      "heuristic_junk": false,
+      "sources": [
+        "hackernews"
+      ],
+      "engagement_by_source": {
+        "hackernews": {
+          "comments": 2128,
+          "points": 2935
+        }
+      },
+      "nomination": {
+        "name": "Levent Alp\u00f6ge Generalized Riemann Hypothesis",
+        "seed_score": 1104.8372,
+        "summary": "Levent Alp\u00f6ge claims proof of the Generalized Riemann Hypothesis [pdf]",
+        "junk_shape": false,
+        "worthiness": null,
+        "items": [
+          {
+            "item_id": "50574968",
+            "source": "hackernews",
+            "title": "Levent Alp\u00f6ge claims proof of the Generalized Riemann Hypothesis [pdf]",
+            "body": "Levent Alp\u00f6ge claims proof of the Generalized Riemann Hypothesis [pdf]",
+            "url": "https://alpo.ge/remark.pdf",
+            "author": "iamronaldo",
+            "container": "Hacker News",
+            "published_at": "2026-11-20",
+            "date_confidence": "high",
+            "engagement": {
+              "points": 2935,
+              "comments": 2128
+            },
+            "relevance_hint": 0.5,
+            "why_relevant": "HN story about Levent Alp\u00f6ge claims proof of the Generalized Riemann Hypoth",
+            "snippet": "Levent Alp\u00f6ge claims proof of the Generalized Riemann Hypothesis [pdf]",
+            "metadata": {
+              "hn_url": "https://news.ycombinator.com/item?id=50574968",
+              "top_comments": [],
+              "comment_insights": []
+            },
+            "local_relevance": 0.0,
+            "freshness": 36,
+            "engagement_score": 100,
+            "source_quality": 0.8,
+            "local_rank_score": 0.19
+          }
+        ]
+      }
+    },
+    {
+      "id": "n11",
+      "cluster_id": "cluster-11",
+      "heuristic_name": "Attention Costs 100k",
+      "heuristic_junk": false,
+      "sources": [
+        "hackernews"
+      ],
+      "engagement_by_source": {
+        "hackernews": {
+          "comments": 505,
+          "points": 1286
+        }
+      },
+      "nomination": {
+        "name": "Attention Costs 100k",
+        "seed_score": 1096.759,
+        "summary": "Your Attention Costs $100k",
+        "junk_shape": false,
+        "worthiness": null,
+        "items": [
+          {
+            "item_id": "50772169",
+            "source": "hackernews",
+            "title": "Your Attention Costs $100k",
+            "body": "Your Attention Costs $100k",
+            "url": "https://tornikeo.com/your-attention-costs-100k/",
+            "author": "tornikeo",
+            "container": "Hacker News",
+            "published_at": "2026-12-05",
+            "date_confidence": "high",
+            "engagement": {
+              "points": 1286,
+              "comments": 505
+            },
+            "relevance_hint": 0.5,
+            "why_relevant": "HN story about Your Attention Costs $100k",
+            "snippet": "Your Attention Costs $100k",
+            "metadata": {
+              "hn_url": "https://news.ycombinator.com/item?id=50772169",
+              "top_comments": [],
+              "comment_insights": []
+            },
+            "local_relevance": 0.0,
+            "freshness": 76,
+            "engagement_score": 100,
+            "source_quality": 0.8,
+            "local_rank_score": 0.29000000000000004
+          }
+        ]
+      }
+    },
+    {
+      "id": "n12",
+      "cluster_id": "cluster-12",
+      "heuristic_name": "HN Six Years Mathematics",
+      "heuristic_junk": false,
+      "sources": [
+        "hackernews"
+      ],
+      "engagement_by_source": {
+        "hackernews": {
+          "comments": 170,
+          "points": 1279
+        }
+      },
+      "nomination": {
+        "name": "HN Six Years Mathematics",
+        "seed_score": 1086.75,
+        "summary": "Thank You HN: Six Years of Mathematics",
+        "junk_shape": false,
+        "worthiness": null,
+        "items": [
+          {
+            "item_id": "50798828",
+            "source": "hackernews",
+            "title": "Thank You HN: Six Years of Mathematics",
+            "body": "Thank You HN: Six Years of Mathematics",
+            "url": "https://news.ycombinator.com/item?id=50798828",
+            "author": "susam",
+            "container": "Hacker News",
+            "published_at": "2026-12-07",
+            "date_confidence": "high",
+            "engagement": {
+              "points": 1279,
+              "comments": 170
+            },
+            "relevance_hint": 0.5,
+            "why_relevant": "HN story about Thank You HN: Six Years of Mathematics",
+            "snippet": "Thank You HN: Six Years of Mathematics",
+            "metadata": {
+              "hn_url": "https://news.ycombinator.com/item?id=50798828",
+              "top_comments": [],
+              "comment_insights": []
+            },
+            "local_relevance": 0.0,
+            "freshness": 82,
+            "engagement_score": 100,
+            "source_quality": 0.8,
+            "local_rank_score": 0.305
+          }
+        ]
+      }
+    },
+    {
+      "id": "n13",
+      "cluster_id": "cluster-13",
+      "heuristic_name": "Holy",
+      "heuristic_junk": false,
+      "sources": [
+        "hackernews"
+      ],
+      "engagement_by_source": {
+        "hackernews": {
+          "comments": 1900,
+          "points": 2057
+        }
+      },
+      "nomination": {
+        "name": "Holy",
+        "seed_score": 989.25,
+        "summary": "Holy shit holy shit holy shit holy shit: The magnitude of what\u2019s now happening",
+        "junk_shape": false,
+        "worthiness": null,
+        "items": [
+          {
+            "item_id": "50646108",
+            "source": "hackernews",
+            "title": "Holy shit holy shit holy shit holy shit: The magnitude of what\u2019s now happening",
+            "body": "Holy shit holy shit holy shit holy shit: The magnitude of what\u2019s now happening",
+            "url": "https://scottaaronson.blog/?p=10379",
+            "author": "Kotlopou",
+            "container": "Hacker News",
+            "published_at": "2026-11-25",
+            "date_confidence": "high",
+            "engagement": {
+              "points": 2057,
+              "comments": 1900
+            },
+            "relevance_hint": 0.5,
+            "why_relevant": "HN story about Holy shit holy shit holy shit holy shit: The magnitude of wh",
+            "snippet": "Holy shit holy shit holy shit holy shit: The magnitude of what\u2019s now happening",
+            "metadata": {
+              "hn_url": "https://news.ycombinator.com/item?id=50646108",
+              "top_comments": [],
+              "comment_insights": []
+            },
+            "local_relevance": 0.38,
+            "freshness": 50,
+            "engagement_score": 100,
+            "source_quality": 0.8,
+            "local_rank_score": 0.472
+          }
+        ]
+      }
+    },
+    {
+      "id": "n14",
+      "cluster_id": "cluster-14",
+      "heuristic_name": "Warren Buffett has died",
+      "heuristic_junk": false,
+      "sources": [
+        "hackernews"
+      ],
+      "engagement_by_source": {
+        "hackernews": {
+          "comments": 884,
+          "points": 2121
+        }
+      },
+      "nomination": {
+        "name": "Warren Buffett has died",
+        "seed_score": 950.2644,
+        "summary": "Warren Buffett has died",
+        "junk_shape": false,
+        "worthiness": null,
+        "items": [
+          {
+            "item_id": "50722317",
+            "source": "hackernews",
+            "title": "Warren Buffett has died",
+            "body": "Warren Buffett has died",
+            "url": "https://www.cnbc.com/2026/12/01/warren-buffett-dies-at-age-96.html",
+            "author": "United857",
+            "container": "Hacker News",
+            "published_at": "2026-12-01",
+            "date_confidence": "high",
+            "engagement": {
+              "points": 2121,
+              "comments": 884
+            },
+            "relevance_hint": 0.5,
+            "why_relevant": "HN story about Warren Buffett has died",
+            "snippet": "Warren Buffett has died",
+            "metadata": {
+              "hn_url": "https://news.ycombinator.com/item?id=50722317",
+              "top_comments": [],
+              "comment_insights": []
+            },
+            "local_relevance": 0.0,
+            "freshness": 66,
+            "engagement_score": 100,
+            "source_quality": 0.8,
+            "local_rank_score": 0.265
+          }
+        ]
+      }
+    },
+    {
+      "id": "n15",
+      "cluster_id": "cluster-15",
+      "heuristic_name": "Danish nonprofit Facebook",
+      "heuristic_junk": false,
+      "sources": [
+        "hackernews"
+      ],
+      "engagement_by_source": {
+        "hackernews": {
+          "comments": 193,
+          "points": 423
+        }
+      },
+      "nomination": {
+        "name": "Danish nonprofit Facebook",
+        "seed_score": 924.0,
+        "summary": "Danish nonprofit Facebook alternative passed its two-year user goal in two days",
+        "junk_shape": false,
+        "worthiness": null,
+        "items": [
+          {
+            "item_id": "50836606",
+            "source": "hackernews",
+            "title": "Danish nonprofit Facebook alternative passed its two-year user goal in two days",
+            "body": "Danish nonprofit Facebook alternative passed its two-year user goal in two days",
+            "url": "https://maccus.fr/en/theta-danish-social-network/",
+            "author": "qznc",
+            "container": "Hacker News",
+            "published_at": "2026-12-10",
+            "date_confidence": "high",
+            "engagement": {
+              "points": 423,
+              "comments": 193
+            },
+            "relevance_hint": 0.5,
+            "why_relevant": "HN story about Danish nonprofit Facebook alternative passed its two-year us",
+            "snippet": "Danish nonprofit Facebook alternative passed its two-year user goal in two days",
+            "metadata": {
+              "hn_url": "https://news.ycombinator.com/item?id=50836606",
+              "top_comments": [],
+              "comment_insights": []
+            },
+            "local_relevance": 0.0,
+            "freshness": 90,
+            "engagement_score": 92,
+            "source_quality": 0.8,
+            "local_rank_score": 0.317
+          }
+        ]
+      }
+    }
+  ]
+}

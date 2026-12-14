@@ -1,4 +1,6 @@
 (() => {
+  const hubLink = document.getElementById('hubLink');
+  if (hubLink && location.pathname.startsWith('/trends')) hubLink.hidden = false;
   const storeStats = document.getElementById('storeStats');
   const sourceList = document.getElementById('sourceList');
   const refreshBtn = document.getElementById('refreshBtn');
@@ -22,7 +24,7 @@
   async function refresh() {
     refreshBtn.disabled = true;
     try {
-      const [statusRes, sourcesRes] = await Promise.all([fetch('/api/status'), fetch('/api/sources')]);
+      const [statusRes, sourcesRes] = await Promise.all([fetch('api/status'), fetch('api/sources')]);
       const status = await statusRes.json();
       const sourcesData = sourcesRes.ok ? await sourcesRes.json() : { sources: [] };
 

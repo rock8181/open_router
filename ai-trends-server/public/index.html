@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>AI 트렌드 허브</title>
-  <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#4338ca">
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="topbar">
@@ -17,7 +17,8 @@
       <h1>최신 AI 기술</h1>
     </div>
     <div class="topbar-actions">
-      <a id="statusLink" class="btn btn-ghost" href="/status.html">상태</a>
+      <a id="hubLink" class="btn btn-ghost" href="../hub.html" hidden>허브</a>
+      <a id="statusLink" class="btn btn-ghost" href="status.html">상태</a>
       <button id="collectBtn" class="btn btn-primary" type="button">새로 수집</button>
       <button id="themeBtn" class="btn btn-ghost" type="button" aria-pressed="false">테마</button>
     </div>
@@ -42,6 +43,6 @@
 
   <div id="toast" class="toast" role="status" hidden></div>
 
-  <script src="/app.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

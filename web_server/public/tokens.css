@@ -1,0 +1,211 @@
+/*
+ * tokens.css - OpenRouter 학습 저장소 디자인 토큰
+ * "조용한 독서실": 따뜻한 종이 바탕, 잉크 텍스트, 흙빛(clay) 강조.
+ * 외부 의존성 없음. 사용 규칙은 DESIGN.md 참고.
+ *
+ * 다크 모드 적용 순서:
+ *   1) [data-theme="dark"] / [data-tone="dark"]  - 명시적 전환
+ *   2) [data-theme="light"] / [data-tone="light"] - 시스템 설정보다 우선
+ *   3) prefers-color-scheme: dark                  - 시스템 설정
+ */
+
+/* ============ 라이트 (기본) ============ */
+:root {
+  color-scheme: light;
+
+  /* 바탕과 표면 */
+  --bg: #faf8f4;
+  --surface: #ffffff;
+  --surface-alt: #f2eee7;
+  --surface-raised: #ffffff;
+
+  /* 글자 */
+  --ink: #211d18;
+  --ink-soft: #4a4239;
+  --muted: #756b5e;
+  --faint: #a39a8c;
+
+  /* 경계 */
+  --border: #e2dbd0;
+  --border-strong: #c9bfb0;
+
+  /* 강조 - clay / terracotta */
+  --accent: #b4552f;
+  --accent-strong: #8a3a1f;
+  --accent-soft: #f6e7de;
+  --on-accent: #fffaf6;
+
+  /* 상태 */
+  --success: #2f6b4f;
+  --warning: #9a6b1f;
+  --danger: #a13328;
+
+  /* 포커스 */
+  --focus: #b4552f;
+  --focus-ring: 0 0 0 3px rgba(180, 85, 47, 0.38);
+
+  /* 선택 영역 */
+  --selection-bg: #f0d9c9;
+  --selection-ink: #211d18;
+
+  /* 타이포그래피 - 글꼴 */
+  --font-ui: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif;
+  --font-read: "Noto Serif KR", "Nanum Myeongjo", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* 타이포그래피 - 크기 (11~40px) */
+  --text-2xs: 11px;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-md: 17px;
+  --text-lg: 20px;
+  --text-xl: 24px;
+  --text-2xl: 28px;
+  --text-3xl: 34px;
+  --text-4xl: 40px;
+
+  /* 타이포그래피 - 굵기·행간·자간 */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --leading-tight: 1.25;
+  --leading-snug: 1.45;
+  --leading-normal: 1.65;
+  --leading-relaxed: 1.85;
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.04em;
+
+  /* 간격 - 4px 기반 */
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* 모서리 */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  /* 그림자 - 따뜻한 잉크빛 */
+  --shadow-1: 0 1px 2px rgba(46, 38, 28, 0.06), 0 1px 3px rgba(46, 38, 28, 0.05);
+  --shadow-2: 0 4px 10px -2px rgba(46, 38, 28, 0.10), 0 2px 4px -2px rgba(46, 38, 28, 0.06);
+  --shadow-3: 0 14px 32px -8px rgba(46, 38, 28, 0.16), 0 6px 12px -6px rgba(46, 38, 28, 0.08);
+
+  /* 모션 */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-base: 180ms;
+  --dur-slow: 220ms;
+  --transition-base: background-color var(--dur-base) var(--ease-standard),
+    border-color var(--dur-base) var(--ease-standard),
+    color var(--dur-base) var(--ease-standard);
+
+  /* 레이아웃 */
+  --container: 1280px;
+  --measure: 68ch;
+  --page-gutter: clamp(20px, 4vw, 64px);
+  --section-gap: clamp(40px, 6vw, 96px);
+  --tap-target: 44px;
+}
+
+/* ============ 다크 - 시스템 설정 ============ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-tone="light"]) {
+    color-scheme: dark;
+
+    --bg: #16130f;
+    --surface: #1e1a15;
+    --surface-alt: #262119;
+    --surface-raised: #262119;
+
+    --ink: #f0eae1;
+    --ink-soft: #cdc4b6;
+    --muted: #a89d8d;
+    --faint: #7a7164;
+
+    --border: #332d24;
+    --border-strong: #4a4236;
+
+    --accent: #e08a63;
+    --accent-strong: #f0a884;
+    --accent-soft: #3a2a20;
+    --on-accent: #1a120c;
+
+    --success: #7fbf9a;
+    --warning: #d9a85c;
+    --danger: #e6867a;
+
+    --focus: #e08a63;
+    --focus-ring: 0 0 0 3px rgba(224, 138, 99, 0.45);
+
+    --selection-bg: #4a3325;
+    --selection-ink: #f0eae1;
+
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.40);
+    --shadow-2: 0 4px 10px -2px rgba(0, 0, 0, 0.50);
+    --shadow-3: 0 14px 32px -8px rgba(0, 0, 0, 0.60);
+  }
+}
+
+/* ============ 다크 - 명시적 전환 ============ */
+[data-theme="dark"],
+[data-tone="dark"] {
+  color-scheme: dark;
+
+  --bg: #16130f;
+  --surface: #1e1a15;
+  --surface-alt: #262119;
+  --surface-raised: #262119;
+
+  --ink: #f0eae1;
+  --ink-soft: #cdc4b6;
+  --muted: #a89d8d;
+  --faint: #7a7164;
+
+  --border: #332d24;
+  --border-strong: #4a4236;
+
+  --accent: #e08a63;
+  --accent-strong: #f0a884;
+  --accent-soft: #3a2a20;
+  --on-accent: #1a120c;
+
+  --success: #7fbf9a;
+  --warning: #d9a85c;
+  --danger: #e6867a;
+
+  --focus: #e08a63;
+  --focus-ring: 0 0 0 3px rgba(224, 138, 99, 0.45);
+
+  --selection-bg: #4a3325;
+  --selection-ink: #f0eae1;
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.40);
+  --shadow-2: 0 4px 10px -2px rgba(0, 0, 0, 0.50);
+  --shadow-3: 0 14px 32px -8px rgba(0, 0, 0, 0.60);
+}
+
+/* ============ 모션 최소화 ============ */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+  }
+}

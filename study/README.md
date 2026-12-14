@@ -30,6 +30,7 @@ Claude 스터디, MCP(Model Context Protocol) 및 관련 유틸리티 분석 자
 | 12 | [12_전체_아키텍처_요약](./12_전체_아키텍처_요약.md): Supabase+Vercel 전체 아키텍처, 데이터 흐름, 보안 설계, 검증 결과 | 2026-12-05 | 문서 분석 + 직접 구현·배포 | 완료 | [바로가기](./12_전체_아키텍처_요약.md) |
 | 13 | [13_실제_화면_검증_원칙과_디버깅_사례](./13_실제_화면_검증_원칙과_디버깅_사례.md): API 200 OK와 화면 렌더링의 차이, 연쇄 4중 버그(JS 구문 오류·인코딩 손상·레이스 컨디션) 추적기록 | 2026-12-05 | 브라우저 실제 화면 검증 + 디버깅 | 완료 | [바로가기](./13_실제_화면_검증_원칙과_디버깅_사례.md) |
 | 13 | [app-build-deploy/](./app-build-deploy/index.md): 웹앱 전면개편·Vercel 배포·Tauri 2(Rust) 안드로이드 APK 빌드·CI 디버깅 7회·ego-browser 자동화 (6편) | 2026-12-05 | 실전 리팩터링 + CI 디버깅 | 완료 (APK 빌드 성공) | [바로가기](./app-build-deploy/index.md) |
+| 14 | [craft-anything/](./craft-anything/index.md): Craft Anything 4단계 클로닝 방법론 (분석→제작→자기검증→수정 루프)과 DCInside 클론 실습 매핑 | 2026-12-09 | 영상 분석 + 직접 구현 | 완료 (유사도 100/100) | [바로가기](./craft-anything/index.md) |
 | - | [01_분석image.png](./01_분석image.png): 관련 UI 화면 캡처 | - | - | - | [바로가기](./01_분석image.png) |
 
 > 분석 문서에 딸린 실행 코드(예: 21st MCP Next.js 프로젝트)는 `practice/` 폴더로 이관 완료했으며, 이 폴더에는 분석 문서만 남깁니다. 실습 코드는 [`practice/index.md`](../practice/index.md)를 참조하세요.

@@ -8,14 +8,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/tokens.css" />
+  <link rel="stylesheet" href="/site-nav.css" />
   <link rel="stylesheet" href="/ndvia.css" />
+  <style>
+    .app { grid-template-rows: auto auto 1fr auto; }
+  </style>
 </head>
 <body>
-<nav class="practice-home-nav" aria-label="사이트 내비게이션" style="position:fixed;top:8px;left:8px;z-index:2147483000;display:flex;gap:6px;font:12px/1.4 system-ui,sans-serif">
-<a href="/" style="padding:6px 10px;border-radius:999px;background:rgba(15,23,42,.72);color:#fff;text-decoration:none;backdrop-filter:blur(6px)">홈</a>
-<a href="/index.html?root=study" style="padding:6px 10px;border-radius:999px;background:rgba(15,23,42,.72);color:#fff;text-decoration:none;backdrop-filter:blur(6px)">문서 뷰어</a>
-</nav>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
   <div class="app">
+    <header class="site-nav">
+      <a class="site-nav-brand" href="/hub.html" aria-label="학습 허브 홈">조용한 독서실</a>
+      <nav class="site-nav-links" aria-label="주요 메뉴">
+        <a class="site-nav-link" href="/hub.html">홈</a>
+        <a class="site-nav-link" href="/index.html">문서</a>
+        <a class="site-nav-link" href="/practice/">실습</a>
+        <a class="site-nav-link" href="/bonuschip/">보너스칩</a>
+      </nav>
+    </header>
     <!-- ===================== Top bar ===================== -->
     <header class="topbar">
       <div class="brand">
@@ -112,7 +123,7 @@
       </aside>
 
       <!-- ===================== Main ===================== -->
-      <main class="main">
+      <main class="main" id="main">
         <div class="list-view" id="list">
           <div class="list-header">
             <h1>수집된 보고서</h1>
@@ -213,5 +224,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script src="/ndvia.js"></script>
+  <script src="/study-buddies.js" defer></script>
 </body>
 </html>

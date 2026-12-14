@@ -57,7 +57,8 @@ module.exports = async (req, res) => {
       modifiedAt: d.updated_at,
       root: d.root,
       title: d.title || '',
-      tags: Array.isArray(d.tags) ? d.tags : []
+      tags: Array.isArray(d.tags) ? d.tags : [],
+      favorite: false
     }));
   } catch (e) {
     res.statusCode = 500;

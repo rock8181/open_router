@@ -1,0 +1,35 @@
+{
+  "fetchedAt": "2026-12-09T12:00:00Z",
+  "source": "fixture",
+  "count": 3,
+  "roots": ["doc", "study", "open_router"],
+  "documents": [
+    {
+      "root": "doc",
+      "path": "doc/guide/getting-started.md",
+      "title": "시작하기 가이드",
+      "tags": ["guide", "intro"],
+      "updatedAt": "2026-12-08T10:00:00Z",
+      "size": 1234,
+      "excerpt": "저장소 사용법을 정리한 문서."
+    },
+    {
+      "root": "study",
+      "path": "study/01_supabase/supabase-basics.md",
+      "title": "Supabase 기초 정리",
+      "tags": [],
+      "updatedAt": "2026-12-09T09:30:00Z",
+      "size": 2048,
+      "excerpt": "Supabase REST 사용법 메모."
+    },
+    {
+      "root": "open_router",
+      "path": "open_router/api-keys.md",
+      "title": "OpenRouter 키 발급 <가이드> & 팁",
+      "tags": ["openrouter"],
+      "updatedAt": "2026-12-05T18:00:00Z",
+      "size": 512,
+      "excerpt": "API 키 발급 절차 정리."
+    }
+  ]
+}

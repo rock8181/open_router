@@ -1,0 +1,324 @@
+{
+  "kind": "discovery-pending",
+  "schema_version": "1.0",
+  "bundle_id": "0fc1856011aa8652",
+  "generated_at": "2026-12-10T15:18:32.057785+00:00",
+  "run_ref": "discover:trending:2026-12-10T15:18:32.057785+00:00",
+  "mock": false,
+  "report": {
+    "domain": "",
+    "range_from": "2026-11-10",
+    "range_to": "2026-12-10",
+    "generated_at": "2026-12-10T15:18:32.057785+00:00",
+    "plan": {
+      "domain": "",
+      "subreddits": [],
+      "sources": [
+        "hackernews"
+      ]
+    },
+    "topics": [
+      {
+        "rank": 1,
+        "name": "Jensen Huang Nvidia resignation",
+        "why_spiking": "23 evidence items on github, hackernews and youtube generated 11,112,971 native interactions. Jensen Huang resigns",
+        "momentum": "building",
+        "velocity_score": 3357419.19,
+        "sources": [
+          "github",
+          "hackernews",
+          "youtube"
+        ],
+        "engagement_by_source": {
+          "github": {
+            "comments": 0,
+            "reactions": 0
+          },
+          "hackernews": {
+            "comments": 318,
+            "points": 671
+          },
+          "youtube": {
+            "comments": 13991,
+            "likes": 94084,
+            "views": 11003907
+          }
+        },
+        "command": "/last30days \"Jensen Huang Nvidia resignation\"",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/04/odds-jensen-huang-departs-nvidia-again-rise-after-testimony.html",
+          "https://www.nytimes.com/2026/12/03/opinion/jensen-huang-hearing-nvidia-big-tech.html",
+          "https://www.nytimes.com/2026/11/13/technology/jensen-huang-silicon-valley-start-ups.html",
+          "https://www.thenation.com/article/politics/jensen-huang-nvidia-congress-corruption/",
+          "https://www.cnbc.com/2026/11/24/jensen-huang-nvidia-employee-meeting.html"
+        ],
+        "top_comment": "\"5:50 My ears were not prepared for that hurricane of a sneeze\" - @shanaslam9910 (1,600 votes)",
+        "corroboration_count": 3,
+        "previously_surfaced_count": 0,
+        "covered": false
+      },
+      {
+        "rank": 2,
+        "name": "Nvidia Jensen Huang CEO reinstatement",
+        "why_spiking": "24 evidence items on github, hackernews and youtube generated 2,374,400 native interactions. Nvidia Reinstates Jensen Huang as CEO",
+        "momentum": "building",
+        "velocity_score": 729815.85,
+        "sources": [
+          "github",
+          "hackernews",
+          "youtube"
+        ],
+        "engagement_by_source": {
+          "github": {
+            "comments": 2,
+            "reactions": 0
+          },
+          "hackernews": {
+            "comments": 3881,
+            "points": 2982
+          },
+          "youtube": {
+            "comments": 8475,
+            "likes": 12383,
+            "views": 2346677
+          }
+        },
+        "command": "/last30days \"Nvidia Jensen Huang CEO reinstatement\"",
+        "evidence_urls": [
+          "https://github.com/jlcampbell1991/warcraft-defense/pull/47",
+          "https://github.com/epnews/epnews-website/issues/1250",
+          "https://github.com/epnews/epnews-website/issues/1252",
+          "https://github.com/BREXAtlas/WorldLeaderChat/issues/2134",
+          "https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-ceo.html"
+        ],
+        "top_comment": "\"Some takes (and from talking to nvidia people):\n- Delaware precedent in Caremark has a very high bar for culpability of boards in matters like this. So I suspect the combination of DoJ saying they...\" - icyfox",
+        "corroboration_count": 3,
+        "previously_surfaced_count": 0,
+        "covered": false
+      },
+      {
+        "rank": 3,
+        "name": "NSA internet encryption standards",
+        "why_spiking": "13 evidence items on hackernews and youtube generated 747,043 native interactions. The internet needs new locks. Don't let NSA pick them",
+        "momentum": "building",
+        "velocity_score": 435691.3,
+        "sources": [
+          "hackernews",
+          "youtube"
+        ],
+        "engagement_by_source": {
+          "hackernews": {
+            "comments": 1003,
+            "points": 1714
+          },
+          "youtube": {
+            "comments": 514,
+            "likes": 6691,
+            "views": 737121
+          }
+        },
+        "command": "/last30days \"NSA internet encryption standards\"",
+        "evidence_urls": [
+          "https://soghoian.net/blog/internet-needs-new-locks/",
+          "https://news.ycombinator.com/item?id=50745053",
+          "https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/",
+          "https://twitter.com/clavicular/status/2130534978127642777",
+          "https://www.wired.com/story/all-hands-on-deck-how-to-understand-the-nsas-and-big-techs-encryption-warnings/"
+        ],
+        "top_comment": "\"> NSA has sabotaged an encryption standard before\nYeah, but then there's the case of DES where the \"sabotage\" was right in the open with the 56-bit key.\nMeanwhile, the mysterious S-boxes handed...\" - dualvariable",
+        "corroboration_count": 2,
+        "previously_surfaced_count": 0,
+        "covered": false
+      },
+      {
+        "rank": 4,
+        "name": "GitHub Sponsors donation fees",
+        "why_spiking": "16 evidence items on github and hackernews generated 2,398 native interactions. GitHub Sponsors took a $1k fee on a $1k donation",
+        "momentum": "building",
+        "velocity_score": 3140.61,
+        "sources": [
+          "github",
+          "hackernews"
+        ],
+        "engagement_by_source": {
+          "github": {
+            "comments": 1,
+            "reactions": 0
+          },
+          "hackernews": {
+            "comments": 512,
+            "points": 1885
+          }
+        },
+        "command": "/last30days \"GitHub Sponsors donation fees\"",
+        "evidence_urls": [
+          "https://hyperknot.com/blog/github-sponsors-fee-bug/",
+          "https://www.githubstatus.com/incidents/53t083fsgv4t",
+          "https://www.githubstatus.com/incidents/4vb3myg6142y",
+          "https://nate.mecca1.net/posts/2026-11-20_help/",
+          "https://hugovk.dev/blog/2026/lock-github-actions/"
+        ],
+        "top_comment": "\"This would get you a really unpleasant visit by https://en.wikipedia.org/wiki/Federal_Financial_Supervisory_... in Germany, with the potential of them shutting down your whole company.\nDoes...\" - elevader",
+        "corroboration_count": 2,
+        "previously_surfaced_count": 0,
+        "covered": false
+      },
+      {
+        "rank": 5,
+        "name": "Nano Banana 3",
+        "why_spiking": "23 evidence items on github, hackernews and youtube generated 2,779 native interactions. Nano Banana 3",
+        "momentum": "building",
+        "velocity_score": 2971.85,
+        "sources": [
+          "github",
+          "hackernews",
+          "youtube"
+        ],
+        "engagement_by_source": {
+          "github": {
+            "comments": 22,
+            "reactions": 16
+          },
+          "hackernews": {
+            "comments": 705,
+            "points": 1740
+          },
+          "youtube": {
+            "comments": 5,
+            "likes": 10,
+            "views": 281
+          }
+        },
+        "command": "/last30days \"Nano Banana 3\"",
+        "evidence_urls": [
+          "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+          "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/",
+          "https://viktorkrapivin.com/blog/nano5g-priv-prvd",
+          "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+          "https://github.com/Shimku/OSoniPodNano"
+        ],
+        "top_comment": "\"I asked it to generate a diagram of cars doing a zipper merge (on gemini.google.com, using Hydrogen, and as I clicked through something about Nano Banana 3, I assume it handed off the image...\" - scottlamb",
+        "corroboration_count": 3,
+        "previously_surfaced_count": 0,
+        "covered": false
+      },
+      {
+        "rank": 6,
+        "name": "Cloudflare 1.1.1.1 Belgium withdrawal",
+        "why_spiking": "16 evidence items on github, hackernews and youtube generated 1,930 native interactions. Cloudflare's forced withdrawal of 1.1.1.1 from Belgium",
+        "momentum": "building",
+        "velocity_score": 2552.96,
+        "sources": [
+          "github",
+          "hackernews",
+          "youtube"
+        ],
+        "engagement_by_source": {
+          "github": {
+            "comments": 0,
+            "reactions": 0
+          },
+          "hackernews": {
+            "comments": 560,
+            "points": 1160
+          },
+          "youtube": {
+            "comments": 1,
+            "likes": 2,
+            "views": 207
+          }
+        },
+        "command": "/last30days \"Cloudflare 1.1.1.1 Belgium withdrawal\"",
+        "evidence_urls": [
+          "https://github.com/SecOpsNews/news/issues/79402",
+          "https://blog.cloudflare.com/1111-withdrawal-from-belgium/",
+          "https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/",
+          "https://twitter.com/clavicular/status/2130534978127642777",
+          "https://decrypt.co/384853/cloudflare-ceo-bitcoin-quantum-warning-backlash"
+        ],
+        "top_comment": "\"As an otherwise relatively proud European this is a sad read... Continuing this kind of \"shooting ourself in the foot\" behaviour will only hurt our progress and relevancy in the future. I hope we...\" - arnemunthekaas",
+        "corroboration_count": 3,
+        "previously_surfaced_count": 0,
+        "covered": false
+      }
+    ],
+    "source_status": {
+      "digg": {
+        "source": "digg",
+        "state": "skipped-unconfigured",
+        "items_returned": 0,
+        "attempted": false,
+        "detail": "Source is not configured for discovery.",
+        "at": "2026-12-10T15:12:03.252493Z",
+        "fix_hint": "doctor"
+      },
+      "x": {
+        "source": "x",
+        "state": "skipped-unconfigured",
+        "items_returned": 0,
+        "attempted": false,
+        "detail": "Source is not configured for discovery.",
+        "at": "2026-12-10T15:12:03.252504Z",
+        "fix_hint": "doctor"
+      },
+      "hackernews": {
+        "source": "hackernews",
+        "state": "ok",
+        "items_returned": 68,
+        "attempted": true,
+        "at": "2026-12-10T15:12:03.252199Z"
+      },
+      "reddit": {
+        "source": "reddit",
+        "state": "schema-drift",
+        "items_returned": 0,
+        "attempted": true,
+        "detail": "r/all rising: Unrecognized response (Reddit r/all listing schema drift: HTTP 2xx with no post cards): https://www.reddit.com/r/all/rising/; r/all top: Unrecognized response (Reddit r/all listing schema drift: HTTP 2xx with no post cards): https://www.reddit.com/r/all/top/?t=week",
+        "at": "2026-12-10T15:12:03.252397Z",
+        "fix_hint": "doctor"
+      }
+    },
+    "warnings": [
+      "Some discovery sources degraded: reddit."
+    ],
+    "outcome": "ok"
+  },
+  "angle_inputs": {
+    "n7": {
+      "name": "Jensen Huang Nvidia resignation",
+      "titles": "The Rise and Reckoning of Jensen Huang | The Circuit with Emily Chang; Jensen Huang will end up resigning from Nvidia twice: CNN panel reacts to hearing; The Jensen Huang Nvidia Hearing Was Crazy",
+      "top_comment": "\"5:50 My ears were not prepared for that hurricane of a sneeze\" - @shanaslam9910 (1,600 votes)",
+      "engagement": "11,112,971 native interactions across github, hackernews and youtube"
+    },
+    "n2": {
+      "name": "Nvidia Jensen Huang CEO reinstatement",
+      "titles": "Jensen Huang reinstated as Nvidia CEO: What to know; BREAKING: Nvidia reinstates Jensen Huang as CEO; Jensen Huang reinstated as NVIDIA CEO",
+      "top_comment": "\"Some takes (and from talking to nvidia people):\n- Delaware precedent in Caremark has a very high bar for culpability of boards in matters like this. So I suspect the combination of DoJ saying they...\" - icyfox",
+      "engagement": "2,374,400 native interactions across github, hackernews and youtube"
+    },
+    "n3": {
+      "name": "NSA internet encryption standards",
+      "titles": "AI CRACKS ENCRYPTION? BITCOIN CRASHES | NSA, OpenAI, Microsoft Warn: UPI, WhatsApp At Risk? | Kinjal; NSA Push to Nationalize AI Encryption Research Is Dangerous Threat to Speech & Security; Tech companies issue warning on AI threats to encryption and cybersecurity",
+      "top_comment": "\"> NSA has sabotaged an encryption standard before\nYeah, but then there's the case of DES where the \"sabotage\" was right in the open with the 56-bit key.\nMeanwhile, the mysterious S-boxes handed...\" - dualvariable",
+      "engagement": "747,043 native interactions across hackernews and youtube"
+    },
+    "n1": {
+      "name": "GitHub Sponsors donation fees",
+      "titles": "GitHub Sponsors took a $1k fee on a $1k donation; Lock Your GitHub Actions; Disruption with GitHub Actions",
+      "top_comment": "\"This would get you a really unpleasant visit by https://en.wikipedia.org/wiki/Federal_Financial_Supervisory_... in Germany, with the potential of them shutting down your whole company.\nDoes...\" - elevader",
+      "engagement": "2,398 native interactions across github and hackernews"
+    },
+    "n4": {
+      "name": "Nano Banana 3",
+      "titles": "Nano Banana 3; iOS on iPod Nano; Nano Banana 3 Just Broke Adobe",
+      "top_comment": "\"I asked it to generate a diagram of cars doing a zipper merge (on gemini.google.com, using Hydrogen, and as I clicked through something about Nano Banana 3, I assume it handed off the image...\" - scottlamb",
+      "engagement": "2,779 native interactions across github, hackernews and youtube"
+    },
+    "n6": {
+      "name": "Cloudflare 1.1.1.1 Belgium withdrawal",
+      "titles": "Cloudflare's forced withdrawal of 1.1.1.1 from Belgium; Cloudflare CLI (cf) 1.0 is now generally available; Cloudflare hides shortcomings of the underlying infrastructure",
+      "top_comment": "\"As an otherwise relatively proud European this is a sad read... Continuing this kind of \"shooting ourself in the foot\" behaviour will only hurt our progress and relevancy in the future. I hope we...\" - arnemunthekaas",
+      "engagement": "1,930 native interactions across github, hackernews and youtube"
+    }
+  }
+}

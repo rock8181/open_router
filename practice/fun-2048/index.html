@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>2048 합치기 — 트렌드 게임 실습</title>
+<style>
+  :root {
+    --bg: #0e1216;
+    --panel: #161c22;
+    --line: #2a343d;
+    --text: #e8eef3;
+    --muted: #93a3b0;
+    --accent: #f0b35b;
+    --mint: #7bd88f;
+    --cell: rgba(255, 255, 255, .06);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(1200px 600px at 50% -10%, #1b2530 0%, var(--bg) 55%);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+  .page-head { text-align: center; padding: 32px 16px 8px; }
+  .page-head h1 { margin: 0; font-size: clamp(24px, 4vw, 34px); letter-spacing: -0.02em; }
+  .page-head .sub { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+  main { max-width: 640px; margin: 0 auto; padding: 16px 16px 48px; display: grid; gap: 16px; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .scores { display: flex; gap: 10px; }
+  .score-box {
+    min-width: 88px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    text-align: center;
+  }
+  .score-box span { display: block; font-size: 11px; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+  .score-box strong { font-size: 20px; font-variant-numeric: tabular-nums; }
+  .actions { display: flex; gap: 8px; }
+  .btn {
+    appearance: none;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 10px 18px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    background: var(--panel);
+    color: var(--text);
+  }
+  .btn.primary { background: linear-gradient(180deg, #f7c877, var(--accent)); color: #201505; border: 0; }
+  .btn:hover { filter: brightness(1.1); }
+  .btn:focus-visible { outline: 3px solid var(--mint); outline-offset: 2px; }
+  .btn:disabled { opacity: .4; cursor: default; filter: none; }
+  .board {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: #1d242c;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 10px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    gap: 10px;
+    touch-action: none;
+    user-select: none;
+  }
+  .cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: var(--cell);
+    font-size: clamp(18px, 5vw, 30px);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: transparent;
+  }
+  .cell.tile { color: #2c2418; }
+  .cell.new { animation: pop 160ms ease-out; }
+  .cell.merged { animation: merge-pulse 220ms ease-out; }
+  @keyframes pop {
+    from { transform: scale(.35); opacity: .2; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  @keyframes merge-pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.18); }
+    100% { transform: scale(1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cell.new, .cell.merged { animation: none; }
+  }
+  .cell[data-value="2"]    { background: #eee4da; }
+  .cell[data-value="4"]    { background: #ede0c8; }
+  .cell[data-value="8"]    { background: #f2b179; color: #fff; }
+  .cell[data-value="16"]   { background: #f59563; color: #fff; }
+  .cell[data-value="32"]   { background: #f67c5f; color: #fff; }
+  .cell[data-value="64"]   { background: #f65e3b; color: #fff; }
+  .cell[data-value="128"]  { background: #edcf72; color: #fff; }
+  .cell[data-value="256"]  { background: #edcc61; color: #fff; }
+  .cell[data-value="512"]  { background: #edc850; color: #fff; }
+  .cell[data-value="1024"] { background: #edc53f; color: #fff; }
+  .cell[data-value="2048"] { background: #edc22e; color: #fff; box-shadow: 0 0 24px rgba(237, 194, 46, .6); }
+  .cell[data-value="4096"], .cell[data-value="8192"] { background: #3c3a32; color: #fff; }
+  .end-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-align: center;
+    padding: 24px;
+    border-radius: 16px;
+    background: rgba(14, 18, 22, .86);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+  .end-overlay h2 { margin: 0; font-size: clamp(24px, 5vw, 36px); }
+  .end-overlay p { margin: 0; color: var(--muted); }
+  .end-overlay .big { font-size: 20px; color: var(--text); font-weight: 700; }
+  .help { margin: 4px 2px 0; color: var(--muted); font-size: 13px; text-align: center; }
+  .sr-only {
+    position: absolute;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+    pointer-events: none;
+  }
+  @media (max-width: 640px) {
+    .practice-home-nav {
+      position: static !important;
+      z-index: auto !important;
+      padding: 10px 12px 0;
+      flex-wrap: wrap;
+    }
+    .practice-home-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+    .page-head { padding: 16px 12px 0; }
+    main { padding: 12px 12px 32px; gap: 12px; }
+    .topbar { gap: 8px; }
+    .score-box { flex: 1; min-width: 0; padding: 6px 10px; }
+    .scores { flex: 1; }
+    .btn { min-height: 44px; }
+    .board { padding: 8px; gap: 8px; }
+    .end-overlay { z-index: 2; }
+  }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<nav class="practice-home-nav" aria-label="사이트 내비게이션" style="position:fixed;top:8px;left:8px;z-index:2147483000;display:flex;gap:6px;font:12px/1.4 system-ui,sans-serif">
+<a href="/practice/" style="padding:6px 10px;border-radius:999px;background:rgba(15,23,42,.72);color:#fff;text-decoration:none;backdrop-filter:blur(6px)">← 실습 목록</a>
+<a href="/hub.html" style="padding:6px 10px;border-radius:999px;background:rgba(15,23,42,.72);color:#fff;text-decoration:none;backdrop-filter:blur(6px)">허브</a>
+</nav>
+<header class="page-head">
+  <h1>2048 합치기</h1>
+  <p class="sub">같은 숫자를 밀어 합치는 퍼즐 게임</p>
+</header>
+<main>
+  <section aria-label="2048 퍼즐 게임">
+    <div class="topbar">
+      <div class="scores">
+        <div class="score-box"><span>점수</span><strong id="score">0</strong></div>
+        <div class="score-box"><span>최고</span><strong id="best">0</strong></div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="btn-undo" type="button" disabled>되돌리기</button>
+        <button class="btn primary" id="btn-new" type="button">새 게임</button>
+      </div>
+    </div>
+    <div class="board" id="board" role="grid" aria-label="2048 보드, 방향키 또는 스와이프로 타일을 움직입니다" aria-describedby="game-help">
+      <div class="cell" id="c0"></div>
+      <div class="cell" id="c1"></div>
+      <div class="cell" id="c2"></div>
+      <div class="cell" id="c3"></div>
+      <div class="cell" id="c4"></div>
+      <div class="cell" id="c5"></div>
+      <div class="cell" id="c6"></div>
+      <div class="cell" id="c7"></div>
+      <div class="cell" id="c8"></div>
+      <div class="cell" id="c9"></div>
+      <div class="cell" id="c10"></div>
+      <div class="cell" id="c11"></div>
+      <div class="cell" id="c12"></div>
+      <div class="cell" id="c13"></div>
+      <div class="cell" id="c14"></div>
+      <div class="cell" id="c15"></div>
+      <div class="end-overlay" id="overlay-win" hidden>
+        <h2>2048 달성!</h2>
+        <p class="big" id="win-score">점수 0</p>
+        <p>계속해서 더 높은 숫자에 도전할 수 있습니다.</p>
+        <div class="actions">
+          <button class="btn primary" id="btn-continue" type="button">계속하기</button>
+          <button class="btn" id="btn-new-win" type="button">새 게임</button>
+        </div>
+      </div>
+      <div class="end-overlay" id="overlay-lose" hidden>
+        <h2>더 이상 움직일 수 없습니다</h2>
+        <p class="big" id="lose-score">점수 0</p>
+        <div class="actions">
+          <button class="btn primary" id="btn-new-lose" type="button">새 게임</button>
+        </div>
+      </div>
+    </div>
+    <p class="help" id="game-help">이동: 방향키 / WASD / 스와이프 · 같은 숫자 두 개가 만나면 합쳐집니다</p>
+    <div class="sr-only" aria-live="polite" id="live"></div>
+  </section>
+</main>
+<script>
+(() => {
+  'use strict';
+
+  const byId = (id) => document.getElementById(id);
+  const board = byId('board');
+  const cells = [];
+  for (let i = 0; i < 16; i++) cells.push(byId('c' + i));
+  const el = {
+    score: byId('score'),
+    best: byId('best'),
+    undo: byId('btn-undo'),
+    live: byId('live'),
+    overlayWin: byId('overlay-win'),
+    overlayLose: byId('overlay-lose'),
+    winScore: byId('win-score'),
+    loseScore: byId('lose-score')
+  };
+
+  const BEST_KEY = '2048-best';
+  const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let grid = new Array(16).fill(0);
+  let score = 0;
+  let best = 0;
+  let snapshot = null;
+  let won = false;
+  let winPending = false;
+  let gameOver = false;
+  const swipe = { active: false, x: 0, y: 0 };
+
+  function readBest() {
+    try { return Number(localStorage.getItem(BEST_KEY) || 0) || 0; } catch { return 0; }
+  }
+
+  function saveBest(v) {
+    try { localStorage.setItem(BEST_KEY, String(v)); } catch { return; }
+  }
+
+  function announce(message) {
+    el.live.textContent = message;
+  }
+
+  function emptyIndexes() {
+    const out = [];
+    for (let i = 0; i < 16; i++) if (!grid[i]) out.push(i);
+    return out;
+  }
+
+  function spawn() {
+    const empty = emptyIndexes();
+    if (!empty.length) return -1;
+    const idx = empty[Math.floor(Math.random() * empty.length)];
+    grid[idx] = Math.random() < 0.9 ? 2 : 4;
+    return idx;
+  }
+
+  function render(events) {
+    const ev = events || {};
+    for (let i = 0; i < 16; i++) {
+      const cell = cells[i];
+      const v = grid[i];
+      if (!v) {
+        cell.className = 'cell';
+        cell.textContent = '';
+        cell.removeAttribute('data-value');
+        continue;
+      }
+      const isNew = ev.spawn === i;
+      const isMerged = ev.merged && ev.merged.includes(i);
+      cell.className = 'cell tile' + (isNew && !REDUCED ? ' new' : '') + (isMerged && !REDUCED ? ' merged' : '');
+      cell.dataset.value = String(v);
+      cell.textContent = String(v);
+    }
+    el.score.textContent = String(score);
+    el.best.textContent = String(best);
+    el.undo.disabled = !snapshot;
+  }
+
+  function linesFor(dir) {
+    const out = [];
+    if (dir === 'left' || dir === 'right') {
+      for (let r = 0; r < 4; r++) {
+        const idxs = [0, 1, 2, 3].map((c) => r * 4 + c);
+        out.push(dir === 'left' ? idxs : idxs.reverse());
+      }
+    } else {
+      for (let c = 0; c < 4; c++) {
+        const idxs = [0, 1, 2, 3].map((r) => r * 4 + c);
+        out.push(dir === 'up' ? idxs : idxs.reverse());
+      }
+    }
+    return out;
+  }
+
+  function canMove() {
+    if (emptyIndexes().length) return true;
+    for (let r = 0; r < 4; r++) {
+      for (let c = 0; c < 4; c++) {
+        const v = grid[r * 4 + c];
+        if (c < 3 && v === grid[r * 4 + c + 1]) return true;
+        if (r < 3 && v === grid[(r + 1) * 4 + c]) return true;
+      }
+    }
+    return false;
+  }
+
+  function move(dir) {
+    if (gameOver || winPending) return;
+    const before = grid.slice();
+    const beforeScore = score;
+    const mergedIdx = [];
+    let moved = false;
+
+    for (const idxs of linesFor(dir)) {
+      const nums = idxs.map((i) => grid[i]).filter((v) => v);
+      const out = [];
+      const mergedPositions = [];
+      for (let i = 0; i < nums.length; i++) {
+        if (i + 1 < nums.length && nums[i] === nums[i + 1]) {
+          const mergedValue = nums[i] * 2;
+          out.push(mergedValue);
+          mergedPositions.push(out.length - 1);
+          score += mergedValue;
+          i++;
+        } else {
+          out.push(nums[i]);
+        }
+      }
+      while (out.length < 4) out.push(0);
+      idxs.forEach((idx, k) => {
+        if (grid[idx] !== out[k]) moved = true;
+        grid[idx] = out[k];
+      });
+      for (const pos of mergedPositions) mergedIdx.push(idxs[pos]);
+    }
+
+    if (!moved) return;
+
+    snapshot = { grid: before, score: beforeScore };
+    const spawnIdx = spawn();
+    if (score > best) {
+      best = score;
+      saveBest(best);
+    }
+    render({ spawn: spawnIdx, merged: mergedIdx });
+
+    if (!won && grid.includes(2048)) {
+      won = true;
+      winPending = true;
+      el.winScore.textContent = '점수 ' + score;
+      el.overlayWin.hidden = false;
+      announce('2048 달성! 계속하거나 새 게임을 시작하세요.');
+      return;
+    }
+    if (!canMove()) {
+      gameOver = true;
+      el.loseScore.textContent = '점수 ' + score;
+      el.overlayLose.hidden = false;
+      announce('더 이상 움직일 수 없습니다. 점수 ' + score);
+    }
+  }
+
+  function newGame() {
+    grid = new Array(16).fill(0);
+    score = 0;
+    snapshot = null;
+    won = false;
+    winPending = false;
+    gameOver = false;
+    el.overlayWin.hidden = true;
+    el.overlayLose.hidden = true;
+    best = readBest();
+    spawn();
+    spawn();
+    render();
+    announce('새 게임 시작');
+  }
+
+  function undo() {
+    if (!snapshot) return;
+    grid = snapshot.grid.slice();
+    score = snapshot.score;
+    snapshot = null;
+    gameOver = false;
+    winPending = false;
+    el.overlayWin.hidden = true;
+    el.overlayLose.hidden = true;
+    render();
+    announce('한 수 되돌렸습니다');
+  }
+
+  const keyDirs = {
+    arrowleft: 'left', a: 'left',
+    arrowright: 'right', d: 'right',
+    arrowup: 'up', w: 'up',
+    arrowdown: 'down', s: 'down'
+  };
+
+  window.addEventListener('keydown', (e) => {
+    const dir = keyDirs[e.key.toLowerCase()];
+    if (!dir) return;
+    e.preventDefault();
+    move(dir);
+  });
+
+  board.addEventListener('pointerdown', (e) => {
+    swipe.active = true;
+    swipe.x = e.clientX;
+    swipe.y = e.clientY;
+  });
+  board.addEventListener('pointerup', (e) => {
+    if (!swipe.active) return;
+    swipe.active = false;
+    const dx = e.clientX - swipe.x;
+    const dy = e.clientY - swipe.y;
+    if (Math.hypot(dx, dy) < 24) return;
+    if (Math.abs(dx) > Math.abs(dy)) move(dx > 0 ? 'right' : 'left');
+    else move(dy > 0 ? 'down' : 'up');
+  });
+
+  byId('btn-new').addEventListener('click', newGame);
+  byId('btn-new-win').addEventListener('click', newGame);
+  byId('btn-new-lose').addEventListener('click', newGame);
+  byId('btn-undo').addEventListener('click', undo);
+  byId('btn-continue').addEventListener('click', () => {
+    winPending = false;
+    el.overlayWin.hidden = true;
+    announce('계속 플레이');
+  });
+
+  window.addEventListener('resize', () => { render(); });
+
+  newGame();
+})();
+</script>
+</body>
+</html>

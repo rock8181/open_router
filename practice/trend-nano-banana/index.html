@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>나노 바나나 3풍 절차적 이미지 토이</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  :root {
+    --paper: #faf8f4;
+    --ink: #222;
+    --accent: #b4552f;
+    --line: #ddd;
+    --soft: #f1ede6;
+  }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.55;
+  }
+
+  a { color: var(--accent); }
+
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 4px 12px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 10px;
+    border-radius: 10px;
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .nav a:hover { background: var(--soft); }
+
+  main {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  h1 {
+    margin: 8px 0 4px;
+    font-size: clamp(1.25rem, 4.5vw, 1.8rem);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+
+  .lead {
+    margin: 0 0 16px;
+    color: #555;
+    font-size: 0.95rem;
+  }
+
+  .workbench {
+    display: grid;
+    gap: 16px;
+  }
+
+  .card {
+    min-width: 0;
+    padding: 16px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+  }
+
+  .field {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    color: inherit;
+    font: inherit;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+
+  input[type="text"]:focus-visible,
+  button:focus-visible,
+  input[type="range"]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .styles {
+    display: flex;
+    gap: 8px;
+    margin: 14px 0 6px;
+  }
+
+  .styles button {
+    flex: 1 1 0;
+    min-height: 44px;
+    padding: 0 8px;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+  }
+
+  .styles button[aria-pressed="true"] {
+    color: #fff;
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .slider { margin: 10px 0; }
+
+  .row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .row output {
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  input[type="range"] {
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    background: transparent;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  .primary {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 6px;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    background: var(--accent);
+    border: 0;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: filter 120ms ease, transform 120ms ease;
+  }
+
+  .primary:hover { filter: brightness(1.06); }
+  .primary:active { transform: translateY(1px); }
+
+  .swatches {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .palette-name {
+    flex-basis: 100%;
+    margin: 0;
+    color: #666;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .swatch {
+    width: 30px;
+    height: 30px;
+    border: 1px solid rgba(0, 0, 0, 0.14);
+    border-radius: 8px;
+  }
+
+  .stage {
+    min-width: 0;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+  }
+
+  .info { margin-top: 16px; }
+
+  .info h2 {
+    margin: 0 0 6px;
+    font-size: 1.05rem;
+  }
+
+  .tag {
+    display: inline-block;
+    margin: 0 0 10px;
+    padding: 2px 10px;
+    color: #555;
+    font-size: 0.75rem;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+  }
+
+  .info ul {
+    margin: 0;
+    padding-left: 1.15em;
+  }
+
+  .info li {
+    margin: 6px 0;
+    font-size: 0.92rem;
+  }
+
+  .info strong { color: var(--accent); }
+
+  @media (min-width: 760px) {
+    main { padding: 24px; }
+    .workbench {
+      grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: 0.001ms !important;
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+<header class="nav">
+  <a href="/practice/">← 실습 목록</a>
+  <a href="/hub.html">허브</a>
+</header>
+<main>
+  <h1>나노 바나나 3풍 절차적 이미지 토이</h1>
+  <p class="lead">프롬프트를 해시해 팔레트와 도형을 고르는 시드 기반 생성 데모. 진짜 AI가 아니라 절차 생성입니다.</p>
+
+  <div class="workbench">
+    <section class="card" aria-label="생성 제어">
+      <label class="field" for="prompt">프롬프트</label>
+      <input id="prompt" type="text" value="지퍼 머지 하는 자동차" autocomplete="off" spellcheck="false" maxlength="80">
+
+      <div class="styles" role="group" aria-label="스타일">
+        <button type="button" data-style="banana" aria-pressed="false">바나나</button>
+        <button type="button" data-style="car" aria-pressed="false">자동차</button>
+        <button type="button" data-style="mix" aria-pressed="true">혼합</button>
+      </div>
+
+      <div class="slider">
+        <div class="row"><label for="seed">시드</label><output id="seed-out" for="seed">42</output></div>
+        <input type="range" id="seed" min="0" max="999" step="1" value="42">
+      </div>
+
+      <div class="slider">
+        <div class="row"><label for="density">밀도</label><output id="density-out" for="density">8</output></div>
+        <input type="range" id="density" min="1" max="20" step="1" value="8">
+      </div>
+
+      <div class="slider">
+        <div class="row"><label for="size">크기</label><output id="size-out" for="size">100%</output></div>
+        <input type="range" id="size" min="50" max="150" step="5" value="100">
+      </div>
+
+      <div class="slider">
+        <div class="row"><label for="rotate">회전</label><output id="rotate-out" for="rotate">24°</output></div>
+        <input type="range" id="rotate" min="0" max="360" step="1" value="24">
+      </div>
+
+      <button type="button" id="reroll" class="primary">다시 생성</button>
+
+      <div class="swatches" id="swatches" aria-label="파생 팔레트"></div>
+    </section>
+
+    <section class="stage" aria-label="생성 결과">
+      <canvas id="canvas" width="800" height="600" role="img" aria-label="시드 기반으로 생성된 바나나와 자동차 그림"></canvas>
+    </section>
+  </div>
+
+  <aside class="card info" aria-label="설명">
+    <h2>이 그림은 어떻게 만들어질까?</h2>
+    <p class="tag">2026-12-10 리서치 기준</p>
+    <ul>
+      <li><strong>진짜 AI가 아니라 시드 기반 절차 생성</strong>입니다. 같은 프롬프트 + 같은 시드면 언제나 같은 결과가 나옵니다.</li>
+      <li>Gemini의 이미지 생성이 Nano Banana 3로 바뀌었고, HN 댓글에는 "지퍼 머지 하는 자동차" 다이어그램을 요청했더니 작업 도중 Gemini가 이미지 생성을 넘겨받는(handoff) 장면을 봤다는 이야기가 올라왔습니다.</li>
+      <li>같은 리서치에서 커뮤니티 반응은 "Adobe를 깨뜨렸다"는 분위기였고, HN 글은 댓글 705개·포인트 1,740을 기록했습니다.</li>
+      <li>왜 결정성이 중요할까요? 같은 입력에 같은 출력이 나와야 비교·디버깅·캐싱이 가능합니다. 이 토이는 해시와 시드로 그 원리를 흉내 냅니다.</li>
+    </ul>
+  </aside>
+</main>
+<script>
+(function () {
+  'use strict';
+
+  var PALETTES = [
+    { name: '선라이즈', colors: ['#f2c14e', '#e8963c', '#b4552f', '#3b2f2a', '#fdf3d8'] },
+    { name: '민트 소다', colors: ['#4bbfa8', '#a7e3d4', '#b4552f', '#1f3a38', '#e9f8f3'] },
+    { name: '체리 팝', colors: ['#e4572e', '#f4a261', '#b4552f', '#2b2d42', '#fde8e0'] },
+    { name: '라벤더', colors: ['#8a7bd8', '#c3b8f0', '#b4552f', '#2a2440', '#f1eefb'] },
+    { name: '올리브', colors: ['#8aa63f', '#c9da8c', '#b4552f', '#28301f', '#f3f7e4'] },
+    { name: '코발트', colors: ['#2f6db4', '#8fc0e8', '#b4552f', '#17263d', '#e6f0fa'] }
+  ];
+
+  var canvas = document.getElementById('canvas');
+  var ctx = canvas.getContext('2d');
+  var promptInput = document.getElementById('prompt');
+  var seedInput = document.getElementById('seed');
+  var densityInput = document.getElementById('density');
+  var sizeInput = document.getElementById('size');
+  var rotateInput = document.getElementById('rotate');
+  var seedOut = document.getElementById('seed-out');
+  var densityOut = document.getElementById('density-out');
+  var sizeOut = document.getElementById('size-out');
+  var rotateOut = document.getElementById('rotate-out');
+  var swatches = document.getElementById('swatches');
+  var reroll = document.getElementById('reroll');
+  var styleButtons = Array.prototype.slice.call(document.querySelectorAll('[data-style]'));
+
+  var style = 'mix';
+  var cssW = 0;
+  var cssH = 0;
+
+  function hashString(text) {
+    var h = 2166136261;
+    for (var i = 0; i < text.length; i += 1) {
+      h ^= text.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function mulberry32(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6d2b79f5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function paletteFor(prompt) {
+    var key = prompt.trim().toLowerCase() || '나노 바나나';
+    return PALETTES[hashString(key) % PALETTES.length];
+  }
+
+  function renderSwatches(palette) {
+    swatches.textContent = '';
+    var name = document.createElement('p');
+    name.className = 'palette-name';
+    name.textContent = '파생 팔레트 · ' + palette.name;
+    swatches.appendChild(name);
+    palette.colors.forEach(function (color) {
+      var chip = document.createElement('span');
+      chip.className = 'swatch';
+      chip.style.backgroundColor = color;
+      chip.title = color;
+      chip.setAttribute('aria-label', color);
+      swatches.appendChild(chip);
+    });
+  }
+
+  function fitCanvas() {
+    var rect = canvas.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cssW = Math.max(1, Math.round(rect.width));
+    cssH = Math.max(1, Math.round(rect.height));
+    canvas.width = Math.round(cssW * dpr);
+    canvas.height = Math.round(cssH * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function roundRect(x, y, w, h, r) {
+    var radius = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + radius, y);
+    ctx.arcTo(x + w, y, x + w, y + h, radius);
+    ctx.arcTo(x + w, y + h, x, y + h, radius);
+    ctx.arcTo(x, y + h, x, y, radius);
+    ctx.arcTo(x, y, x + w, y, radius);
+    ctx.closePath();
+  }
+
+  function drawBanana(x, y, s, angle, color, tipColor) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+    ctx.scale(s, s);
+
+    ctx.beginPath();
+    ctx.moveTo(-1, -0.15);
+    ctx.quadraticCurveTo(0, -1.35, 1, -0.15);
+    ctx.quadraticCurveTo(0, -0.45, -1, -0.15);
+    ctx.closePath();
+    ctx.fillStyle = color;
+    ctx.fill();
+    ctx.lineWidth = 0.06;
+    ctx.strokeStyle = 'rgba(0, 0, 0, 0.14)';
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(-0.68, -0.32);
+    ctx.quadraticCurveTo(0, -1.02, 0.68, -0.32);
+    ctx.lineCap = 'round';
+    ctx.lineWidth = 0.08;
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
+    ctx.stroke();
+
+    ctx.fillStyle = tipColor;
+    ctx.beginPath();
+    ctx.arc(-1, -0.15, 0.11, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(1, -0.15, 0.11, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function drawCar(x, y, s, angle, body, wheel, glass) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+    ctx.scale(s, s);
+
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.10)';
+    ctx.beginPath();
+    ctx.ellipse(0, 0.6, 1.05, 0.16, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = wheel;
+    ctx.beginPath();
+    ctx.arc(-0.55, 0.4, 0.23, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(0.55, 0.4, 0.23, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = body;
+    roundRect(-0.95, -0.28, 1.9, 0.62, 0.2);
+    ctx.fill();
+
+    roundRect(-0.5, -0.62, 1.0, 0.42, 0.16);
+    ctx.fill();
+
+    ctx.fillStyle = glass;
+    roundRect(-0.37, -0.53, 0.34, 0.24, 0.06);
+    ctx.fill();
+    roundRect(0.03, -0.53, 0.34, 0.24, 0.06);
+    ctx.fill();
+
+    ctx.fillStyle = '#fff4c2';
+    ctx.beginPath();
+    ctx.arc(0.86, 0.02, 0.08, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(-0.86, 0.02, 0.08, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function dashedLine(x1, y1, x2, y2, dash, gap, color, width) {
+    var dx = x2 - x1;
+    var dy = y2 - y1;
+    var len = Math.sqrt(dx * dx + dy * dy);
+    if (len === 0) return;
+    var ux = dx / len;
+    var uy = dy / len;
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.lineCap = 'butt';
+    for (var pos = 0; pos < len; pos += dash + gap) {
+      var end = Math.min(pos + dash, len);
+      ctx.beginPath();
+      ctx.moveTo(x1 + ux * pos, y1 + uy * pos);
+      ctx.lineTo(x1 + ux * end, y1 + uy * end);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawChevron(x, y, dir, color) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 3;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(x - 8 * dir, y + 8);
+    ctx.lineTo(x, y);
+    ctx.lineTo(x - 8 * dir, y - 8);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawRoad(rand, palette, top) {
+    var bottom = cssH;
+    var dark = palette.colors[3];
+    var light = 'rgba(250, 248, 244, 0.85)';
+
+    ctx.save();
+
+    ctx.fillStyle = dark;
+    ctx.beginPath();
+    ctx.moveTo(0, bottom);
+    ctx.lineTo(cssW * 0.38, top);
+    ctx.lineTo(cssW * 0.62, top);
+    ctx.lineTo(cssW, bottom);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.strokeStyle = light;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(0, bottom);
+    ctx.lineTo(cssW * 0.38, top);
+    ctx.moveTo(cssW, bottom);
+    ctx.lineTo(cssW * 0.62, top);
+    ctx.stroke();
+
+    dashedLine(cssW * 0.5, bottom, cssW * 0.5, top, 14, 12, light, 3);
+
+    drawChevron(cssW * 0.33, top + (bottom - top) * 0.45, 1, light);
+    drawChevron(cssW * 0.67, top + (bottom - top) * 0.45, -1, light);
+
+    var carCount = 2 + Math.floor(rand() * 3);
+    for (var i = 0; i < carCount; i += 1) {
+      var side = rand() < 0.5 ? -1 : 1;
+      var t = 0.2 + rand() * 0.7;
+      var y = top + (bottom - top) * t;
+      var half = cssW * (0.5 - 0.38 * t);
+      var x = cssW * 0.5 + side * half * (0.3 + rand() * 0.35);
+      var scale = Math.max(4, (bottom - top) * 0.09);
+      drawCar(x, y, scale, side * 0.08, palette.colors[Math.floor(rand() * 2)], dark, palette.colors[4]);
+    }
+
+    ctx.restore();
+  }
+
+  function drawSpecks(rand) {
+    ctx.save();
+    ctx.fillStyle = 'rgba(34, 34, 34, 0.05)';
+    for (var y = 10; y < cssH; y += 24) {
+      for (var x = 10; x < cssW; x += 24) {
+        if (rand() > 0.3) continue;
+        ctx.beginPath();
+        ctx.arc(x + (rand() - 0.5) * 6, y + (rand() - 0.5) * 6, 1.1, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
+  function draw() {
+    if (!cssW || !cssH) return;
+
+    var prompt = promptInput.value;
+    var seed = parseInt(seedInput.value, 10) || 0;
+    var density = parseInt(densityInput.value, 10) || 1;
+    var sizeFactor = (parseInt(sizeInput.value, 10) || 100) / 100;
+    var rotateDeg = parseInt(rotateInput.value, 10) || 0;
+
+    var text = prompt.toLowerCase();
+    var palette = paletteFor(prompt);
+    var hasRoad = style === 'car' || /자동차|지퍼|merge|머지/.test(text);
+
+    var mixed = (hashString(text) ^ Math.imul(seed + 1, 2654435761) ^ hashString(style)) >>> 0;
+    var rand = mulberry32(mixed);
+
+    ctx.save();
+    ctx.fillStyle = '#faf8f4';
+    ctx.fillRect(0, 0, cssW, cssH);
+
+    drawSpecks(rand);
+
+    var roadTop = cssH * 0.68;
+    if (hasRoad) {
+      drawRoad(rand, palette, roadTop);
+    }
+
+    var bananaBias = 0.5;
+    if (/바나나|banana/.test(text)) bananaBias = 0.8;
+    if (/자동차|지퍼|merge|머지|car|차/.test(text)) bananaBias = 0.2;
+
+    var count = Math.round(3 + density * 1.2);
+    var maxY = hasRoad ? roadTop * 0.92 : cssH;
+    var base = Math.min(cssW, cssH) * 0.055 * sizeFactor;
+
+    for (var i = 0; i < count; i += 1) {
+      var s = base * (0.65 + rand() * 0.9);
+      var angle = (rand() * 2 - 1) * (rotateDeg * Math.PI / 180);
+      var x = s + rand() * Math.max(1, cssW - 2 * s);
+      var y = s + rand() * Math.max(1, maxY - 2 * s);
+      var isBanana;
+      if (style === 'banana') {
+        isBanana = true;
+      } else if (style === 'car') {
+        isBanana = false;
+      } else {
+        isBanana = rand() < bananaBias;
+      }
+      if (isBanana) {
+        drawBanana(x, y, s, angle, palette.colors[rand() < 0.7 ? 0 : 1], palette.colors[3]);
+      } else {
+        drawCar(x, y, s, angle * 0.35, palette.colors[Math.floor(rand() * 3)], palette.colors[3], palette.colors[4]);
+      }
+    }
+
+    ctx.restore();
+  }
+
+  function syncControls() {
+    seedOut.textContent = seedInput.value;
+    densityOut.textContent = densityInput.value;
+    sizeOut.textContent = sizeInput.value + '%';
+    rotateOut.textContent = rotateInput.value + '°';
+    renderSwatches(paletteFor(promptInput.value));
+    draw();
+  }
+
+  styleButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      style = button.getAttribute('data-style');
+      styleButtons.forEach(function (other) {
+        other.setAttribute('aria-pressed', String(other === button));
+      });
+      draw();
+    });
+  });
+
+  [promptInput, seedInput, densityInput, sizeInput, rotateInput].forEach(function (input) {
+    input.addEventListener('input', syncControls);
+  });
+
+  reroll.addEventListener('click', function () {
+    seedInput.value = String(Math.floor(Math.random() * 1000));
+    syncControls();
+  });
+
+  window.addEventListener('resize', function () {
+    fitCanvas();
+    draw();
+  });
+
+  fitCanvas();
+  syncControls();
+})();
+</script>
+</body>
+</html>

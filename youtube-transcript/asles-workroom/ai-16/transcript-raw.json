@@ -1,0 +1,1797 @@
+[
+  {
+    "text": "A capybara is riding a scooter through",
+    "start": 0.189,
+    "duration": 4.54
+  },
+  {
+    "text": "the city, delivering food.",
+    "start": 2.541,
+    "duration": 3.85
+  },
+  {
+    "text": "The developer who created this game was",
+    "start": 4.729,
+    "duration": 3.841
+  },
+  {
+    "text": "making a game for the very first time.",
+    "start": 6.391,
+    "duration": 4.697
+  },
+  {
+    "text": "But they built it with AI in just one",
+    "start": 8.57,
+    "duration": 5.036
+  },
+  {
+    "text": "week, winning first place at Vive Jam",
+    "start": 11.088,
+    "duration": 5.11
+  },
+  {
+    "text": "2026 and a $ 25,000 prize.",
+    "start": 13.606,
+    "duration": 4.519
+  },
+  {
+    "text": "\"I want to try making a game, but can I",
+    "start": 16.198,
+    "duration": 4.045
+  },
+  {
+    "text": "really do it?\" Many of you have probably",
+    "start": 18.125,
+    "duration": 3.505
+  },
+  {
+    "text": "wondered that, right?",
+    "start": 20.243,
+    "duration": 3.973
+  },
+  {
+    "text": "So today, I've gathered 16 actual AI",
+    "start": 21.63,
+    "duration": 5.452
+  },
+  {
+    "text": "games, ranging from single HTML files to",
+    "start": 24.216,
+    "duration": 6.314
+  },
+  {
+    "text": "those that earned prizes and revenue.",
+    "start": 27.082,
+    "duration": 5.392
+  },
+  {
+    "text": "These are hit titles that have combined",
+    "start": 30.53,
+    "duration": 3.839
+  },
+  {
+    "text": "for over 44 million views on X. I’ve",
+    "start": 32.474,
+    "duration": 3.791
+  },
+  {
+    "text": "organized which tools each creator used",
+    "start": 34.369,
+    "duration": 3.84
+  },
+  {
+    "text": ", how they made them, and the tips they",
+    "start": 36.265,
+    "duration": 3.888
+  },
+  {
+    "text": "shared, so make sure to take away these",
+    "start": 38.209,
+    "duration": 4.141
+  },
+  {
+    "text": "golden nuggets of advice.",
+    "start": 40.153,
+    "duration": 4.205
+  },
+  {
+    "text": "To help those interested in game",
+    "start": 42.35,
+    "duration": 4.382
+  },
+  {
+    "text": "development, I researched 230 AI games",
+    "start": 44.358,
+    "duration": 4.444
+  },
+  {
+    "text": "and compiled the models and tools",
+    "start": 46.732,
+    "duration": 4.667
+  },
+  {
+    "text": "creators actually used the most.",
+    "start": 48.802,
+    "duration": 4.763
+  },
+  {
+    "text": "We’ll look into the honest struggles and",
+    "start": 51.399,
+    "duration": 4.08
+  },
+  {
+    "text": "limitations of the creators, and even",
+    "start": 53.565,
+    "duration": 3.93
+  },
+  {
+    "text": "the single secret that runs through all",
+    "start": 55.479,
+    "duration": 3.051
+  },
+  {
+    "text": "16 titles.",
+    "start": 57.495,
+    "duration": 2.486
+  },
+  {
+    "text": "I've also prepared production notes",
+    "start": 58.53,
+    "duration": 3.064
+  },
+  {
+    "text": "containing tools, methods, and tips for",
+    "start": 59.981,
+    "duration": 3.226
+  },
+  {
+    "text": "each project, so watch until the end to",
+    "start": 61.594,
+    "duration": 3.244
+  },
+  {
+    "text": "get them.",
+    "start": 63.207,
+    "duration": 4.676
+  },
+  {
+    "text": "Part one: One file, half a day. Let's",
+    "start": 64.838,
+    "duration": 4.459
+  },
+  {
+    "text": "start with three games that run after",
+    "start": 67.883,
+    "duration": 2.79
+  },
+  {
+    "text": "just half a day of work, without any",
+    "start": 69.297,
+    "duration": 3.533
+  },
+  {
+    "text": "elaborate development environment.",
+    "start": 70.673,
+    "duration": 4.532
+  },
+  {
+    "text": "A Fiat Uno with a ladder on its roof is",
+    "start": 72.83,
+    "duration": 4.889
+  },
+  {
+    "text": "driving along a forest path.",
+    "start": 75.205,
+    "duration": 4.647
+  },
+  {
+    "text": "But this browser game has no game engine",
+    "start": 77.719,
+    "duration": 5.02
+  },
+  {
+    "text": ", no 3D library, and no texture files.",
+    "start": 79.852,
+    "duration": 5.411
+  },
+  {
+    "text": "Using Claude and Fable 5.2, they packed",
+    "start": 82.739,
+    "duration": 5.111
+  },
+  {
+    "text": "everything into a single 603KB HTML file",
+    "start": 85.263,
+    "duration": 4.117
+  },
+  {
+    "text": "in just 7 hours.",
+    "start": 87.85,
+    "duration": 3.233
+  },
+  {
+    "text": "The car, forest, sky, and even the",
+    "start": 89.38,
+    "duration": 3.65
+  },
+  {
+    "text": "engine sounds were all written entirely",
+    "start": 91.083,
+    "duration": 3.246
+  },
+  {
+    "text": "in code.",
+    "start": 93.03,
+    "duration": 3.358
+  },
+  {
+    "text": "The creator said they didn't just ask to",
+    "start": 94.329,
+    "duration": 4.018
+  },
+  {
+    "text": "\"make a game like this,\" but set clear",
+    "start": 96.388,
+    "duration": 3.918
+  },
+  {
+    "text": "passing criteria from the start on how",
+    "start": 98.347,
+    "duration": 3.516
+  },
+  {
+    "text": "to test and clear the visuals,",
+    "start": 100.306,
+    "duration": 4.094
+  },
+  {
+    "text": "performance, and controls.",
+    "start": 101.863,
+    "duration": 4.269
+  },
+  {
+    "text": "This is a pixel-art fighter jet flying",
+    "start": 104.4,
+    "duration": 3.926
+  },
+  {
+    "text": "over islands on the sea. It was also",
+    "start": 106.132,
+    "duration": 4.675
+  },
+  {
+    "text": "made with just 32KB of code, without any",
+    "start": 108.326,
+    "duration": 4.44
+  },
+  {
+    "text": "3D engines or polygons.",
+    "start": 110.807,
+    "duration": 3.687
+  },
+  {
+    "text": "It was made with Fable 5.2, and while",
+    "start": 112.766,
+    "duration": 3.547
+  },
+  {
+    "text": "the draft was generated almost at once,",
+    "start": 114.494,
+    "duration": 3.638
+  },
+  {
+    "text": "most of the work went into refining the",
+    "start": 116.313,
+    "duration": 3.184
+  },
+  {
+    "text": "feel and adjusting the camera",
+    "start": 118.132,
+    "duration": 3.676
+  },
+  {
+    "text": "transitions multiple times. It's okay if",
+    "start": 119.497,
+    "duration": 4.615
+  },
+  {
+    "text": "your first attempt looks a bit rough.",
+    "start": 121.808,
+    "duration": 4.019
+  },
+  {
+    "text": "The real work is in testing it yourself",
+    "start": 124.112,
+    "duration": 3.344
+  },
+  {
+    "text": "and polishing the clunky controls and",
+    "start": 125.827,
+    "duration": 3.895
+  },
+  {
+    "text": "screen transitions over and over.",
+    "start": 127.456,
+    "duration": 4.555
+  },
+  {
+    "text": "Under a swirling starry night sky, Van",
+    "start": 129.722,
+    "duration": 4.55
+  },
+  {
+    "text": "Gogh rides his bicycle.",
+    "start": 132.011,
+    "duration": 4.129
+  },
+  {
+    "text": "They say it was made in 6 to 8 hours",
+    "start": 134.272,
+    "duration": 3.787
+  },
+  {
+    "text": "using Fable 5.2, while juggling other",
+    "start": 136.14,
+    "duration": 3.112
+  },
+  {
+    "text": "work.",
+    "start": 138.059,
+    "duration": 3.054
+  },
+  {
+    "text": "It received mixed reviews—some called it",
+    "start": 139.252,
+    "duration": 3.376
+  },
+  {
+    "text": "relaxing, others criticized it for",
+    "start": 141.113,
+    "duration": 3.333
+  },
+  {
+    "text": "defacing a masterpiece—and after release",
+    "start": 142.628,
+    "duration": 3.506
+  },
+  {
+    "text": ", they immediately added walking mode,",
+    "start": 144.446,
+    "duration": 3.29
+  },
+  {
+    "text": "viewing mode, and controller support",
+    "start": 146.134,
+    "duration": 3.815
+  },
+  {
+    "text": "based on user requests. It’s a case",
+    "start": 147.736,
+    "duration": 4.55
+  },
+  {
+    "text": "where they didn't pack every feature in",
+    "start": 149.949,
+    "duration": 4.498
+  },
+  {
+    "text": "from the start, but released it, and",
+    "start": 152.286,
+    "duration": 4.557
+  },
+  {
+    "text": "grew it by adding requested features one",
+    "start": 154.447,
+    "duration": 4.135
+  },
+  {
+    "text": "by one.",
+    "start": 156.843,
+    "duration": 4.845
+  },
+  {
+    "text": "Part two: 3D Action. Now, let's scale",
+    "start": 158.582,
+    "duration": 5.098
+  },
+  {
+    "text": "things up and take a look at three games",
+    "start": 161.688,
+    "duration": 3.644
+  },
+  {
+    "text": "featuring 3D spaces, physics, and",
+    "start": 163.68,
+    "duration": 3.212
+  },
+  {
+    "text": "puzzles.",
+    "start": 165.332,
+    "duration": 3.689
+  },
+  {
+    "text": "This graphic demo of a dystopian 3D city",
+    "start": 166.892,
+    "duration": 5.11
+  },
+  {
+    "text": "was created in a 45-minute one-shot.",
+    "start": 169.021,
+    "duration": 5.056
+  },
+  {
+    "text": "It didn't use Claude, but rather GPT-6",
+    "start": 172.002,
+    "duration": 4.204
+  },
+  {
+    "text": "Astra and Codex, connecting the 3D tool",
+    "start": 174.077,
+    "duration": 4.905
+  },
+  {
+    "text": "Blender with image generation features.",
+    "start": 176.206,
+    "duration": 4.79
+  },
+  {
+    "text": "I first created a target concept image",
+    "start": 178.982,
+    "duration": 3.821
+  },
+  {
+    "text": "with Codex, then captured the game",
+    "start": 180.996,
+    "duration": 3.873
+  },
+  {
+    "text": "screen and had it self-correct until it",
+    "start": 182.803,
+    "duration": 3.974
+  },
+  {
+    "text": "resembled the image. However, the",
+    "start": 184.869,
+    "duration": 3.439
+  },
+  {
+    "text": "creator admitted this after expanding it",
+    "start": 186.777,
+    "duration": 3.295
+  },
+  {
+    "text": "throughout the night.",
+    "start": 188.308,
+    "duration": 3.307
+  },
+  {
+    "text": "Things like flickering or whether it",
+    "start": 190.072,
+    "duration": 3.169
+  },
+  {
+    "text": "gets boring after a few minutes, which",
+    "start": 191.615,
+    "duration": 3.253
+  },
+  {
+    "text": "AI can't catch from screenshots alone,",
+    "start": 193.241,
+    "duration": 3.212
+  },
+  {
+    "text": "must ultimately be checked by a human",
+    "start": 194.868,
+    "duration": 3.434
+  },
+  {
+    "text": "playing it.",
+    "start": 196.453,
+    "duration": 3.789
+  },
+  {
+    "text": "This is Salt Line, a first-person",
+    "start": 198.302,
+    "duration": 4.41
+  },
+  {
+    "text": "shooter set in a dark, rainy port.",
+    "start": 200.242,
+    "duration": 4.376
+  },
+  {
+    "text": "It is a demo uploaded by an Anthropic",
+    "start": 202.712,
+    "duration": 4.06
+  },
+  {
+    "text": "employee using Fable 5.2.",
+    "start": 204.618,
+    "duration": 4.056
+  },
+  {
+    "text": "It ran for 8 hours without human",
+    "start": 206.772,
+    "duration": 4.208
+  },
+  {
+    "text": "feedback to generate 3D models, textures",
+    "start": 208.674,
+    "duration": 4.554
+  },
+  {
+    "text": ", and even sound from scratch, costing",
+    "start": 210.98,
+    "duration": 4.422
+  },
+  {
+    "text": "about $ 550 in API fees.",
+    "start": 213.228,
+    "duration": 3.765
+  },
+  {
+    "text": "The revealed prompt consists of just",
+    "start": 215.402,
+    "duration": 3.557
+  },
+  {
+    "text": "three sentences. Create a first-person",
+    "start": 216.993,
+    "duration": 3.575
+  },
+  {
+    "text": "shooter. Make it detailed like a",
+    "start": 218.959,
+    "duration": 3.576
+  },
+  {
+    "text": "masterpiece. But keep the size to just",
+    "start": 220.568,
+    "duration": 3.394
+  },
+  {
+    "text": "one small map.",
+    "start": 222.535,
+    "duration": 3.148
+  },
+  {
+    "text": "This is Sumiro, an adventure game where",
+    "start": 223.962,
+    "duration": 3.271
+  },
+  {
+    "text": "a character runs through a 3D world",
+    "start": 225.683,
+    "duration": 4.07
+  },
+  {
+    "text": "solving puzzles. It was made in 24 hours",
+    "start": 227.233,
+    "duration": 4.675
+  },
+  {
+    "text": "using Opus 5.5 and Claude Code as the",
+    "start": 229.753,
+    "duration": 3.069
+  },
+  {
+    "text": "core.",
+    "start": 231.908,
+    "duration": 2.486
+  },
+  {
+    "text": "The screen you are seeing now is a",
+    "start": 232.822,
+    "duration": 3.235
+  },
+  {
+    "text": "recording of a Claude bot playing it",
+    "start": 234.394,
+    "duration": 2.649
+  },
+  {
+    "text": "directly.",
+    "start": 236.057,
+    "duration": 3.101
+  },
+  {
+    "text": "I first created a reference video with",
+    "start": 237.043,
+    "duration": 4.338
+  },
+  {
+    "text": "Flux and turned the character drawn with",
+    "start": 239.158,
+    "duration": 4.736
+  },
+  {
+    "text": "GPT image into a 3D model using Tripo.",
+    "start": 241.381,
+    "duration": 4.704
+  },
+  {
+    "text": "Then, I had multiple Claude Code agents",
+    "start": 243.894,
+    "duration": 4.9
+  },
+  {
+    "text": "build and test it simultaneously.",
+    "start": 246.085,
+    "duration": 4.694
+  },
+  {
+    "text": "The workflow released by the creator",
+    "start": 248.794,
+    "duration": 3.97
+  },
+  {
+    "text": "includes a specific step to play and",
+    "start": 250.779,
+    "duration": 4.132
+  },
+  {
+    "text": "verify the prototype before adding more",
+    "start": 252.764,
+    "duration": 4.311
+  },
+  {
+    "text": "features.",
+    "start": 254.911,
+    "duration": 4.551
+  },
+  {
+    "text": "The third part features viral works. We",
+    "start": 257.075,
+    "duration": 4.211
+  },
+  {
+    "text": "will take a quick look at six highly",
+    "start": 259.462,
+    "duration": 3.602
+  },
+  {
+    "text": "discussed projects, ranging from 48-",
+    "start": 261.286,
+    "duration": 3.653
+  },
+  {
+    "text": "hour autonomous runs to fan games, 3D",
+    "start": 263.064,
+    "duration": 3.9
+  },
+  {
+    "text": "stories, and MMO demos.",
+    "start": 264.939,
+    "duration": 3.529
+  },
+  {
+    "text": "This is a 3D shooter demo that AI",
+    "start": 266.964,
+    "duration": 3.142
+  },
+  {
+    "text": "reportedly created on its own for 48",
+    "start": 268.468,
+    "duration": 3.788
+  },
+  {
+    "text": "hours without stopping. They said they",
+    "start": 270.106,
+    "duration": 4.129
+  },
+  {
+    "text": "ran it by attaching a Gauntlet Loop and",
+    "start": 272.256,
+    "duration": 4.35
+  },
+  {
+    "text": "Grok bot to Grok 4.6. The Gauntlet Loop",
+    "start": 274.235,
+    "duration": 4.244
+  },
+  {
+    "text": "is a prompt technique that splits tasks",
+    "start": 276.606,
+    "duration": 3.746
+  },
+  {
+    "text": "between a creating AI and an evaluating",
+    "start": 278.479,
+    "duration": 3.605
+  },
+  {
+    "text": "AI until the result is satisfactory;",
+    "start": 280.352,
+    "duration": 3.746
+  },
+  {
+    "text": "I’ve included it in the production notes",
+    "start": 282.084,
+    "duration": 4.67
+  },
+  {
+    "text": "at the end of the video for you to use.",
+    "start": 284.098,
+    "duration": 4.164
+  },
+  {
+    "text": "This is a first-person fan game demo",
+    "start": 286.754,
+    "duration": 3.138
+  },
+  {
+    "text": "made with the goal of porting a classic",
+    "start": 288.262,
+    "duration": 3.946
+  },
+  {
+    "text": "zombie map to a web browser. It used",
+    "start": 289.892,
+    "duration": 6.252
+  },
+  {
+    "text": "both Opus 5.5 and GPT-6 Astra Codex.",
+    "start": 292.208,
+    "duration": 5.669
+  },
+  {
+    "text": "The game rules referenced the original",
+    "start": 296.144,
+    "duration": 3.422
+  },
+  {
+    "text": "script, and the engine was rebuilt by",
+    "start": 297.877,
+    "duration": 4.037
+  },
+  {
+    "text": "analyzing the original program.",
+    "start": 299.566,
+    "duration": 4.632
+  },
+  {
+    "text": "This is also a fan game. It is Fallout",
+    "start": 301.914,
+    "duration": 4.096
+  },
+  {
+    "text": "New York, a browser game that moves the",
+    "start": 304.198,
+    "duration": 3.912
+  },
+  {
+    "text": "Fallout universe to New York. It was",
+    "start": 306.01,
+    "duration": 4.068
+  },
+  {
+    "text": "coded entirely with Opus 5.5 without any",
+    "start": 308.11,
+    "duration": 4.114
+  },
+  {
+    "text": "external texture or sound files.",
+    "start": 310.078,
+    "duration": 3.952
+  },
+  {
+    "text": "They used the Gauntlet Loop prompt for",
+    "start": 312.224,
+    "duration": 3.427
+  },
+  {
+    "text": "the first instruction to build the",
+    "start": 314.03,
+    "duration": 3.381
+  },
+  {
+    "text": "framework and planned to collect user",
+    "start": 315.651,
+    "duration": 3.566
+  },
+  {
+    "text": "bug reports to send to Claude for fixes",
+    "start": 317.411,
+    "duration": 2.443
+  },
+  {
+    "text": ".",
+    "start": 319.217,
+    "duration": 2.186
+  },
+  {
+    "text": "However, they eventually announced that",
+    "start": 319.854,
+    "duration": 3.021
+  },
+  {
+    "text": "they had to take the game down due to",
+    "start": 321.403,
+    "duration": 2.931
+  },
+  {
+    "text": "copyright issues.",
+    "start": 322.875,
+    "duration": 3.198
+  },
+  {
+    "text": "It is a 3D story game featuring the",
+    "start": 324.334,
+    "duration": 3.671
+  },
+  {
+    "text": "planets from the novel The Little Prince",
+    "start": 326.073,
+    "duration": 4.953
+  },
+  {
+    "text": ". It was built in 16 days using Opus 5.5",
+    "start": 328.005,
+    "duration": 5.722
+  },
+  {
+    "text": ", Tripo, and Blender. Even after release",
+    "start": 331.026,
+    "duration": 4.239
+  },
+  {
+    "text": ", the creator personally gathered",
+    "start": 333.727,
+    "duration": 3.301
+  },
+  {
+    "text": "feedback and polished it by fixing bugs",
+    "start": 335.265,
+    "duration": 2.669
+  },
+  {
+    "text": ".",
+    "start": 337.028,
+    "duration": 2.622
+  },
+  {
+    "text": "Age of Dragons is an open-world",
+    "start": 337.934,
+    "duration": 3.754
+  },
+  {
+    "text": "adventure where you fly across a vast",
+    "start": 339.65,
+    "duration": 4.335
+  },
+  {
+    "text": "world on a dragon. It is the work of a",
+    "start": 341.688,
+    "duration": 4.077
+  },
+  {
+    "text": "solo developer who quit their job to",
+    "start": 343.985,
+    "duration": 3.715
+  },
+  {
+    "text": "start making games with AI. After",
+    "start": 345.765,
+    "duration": 3.497
+  },
+  {
+    "text": "building the framework alone in a few",
+    "start": 347.7,
+    "duration": 3.206
+  },
+  {
+    "text": "days, they are reportedly expanding and",
+    "start": 349.262,
+    "duration": 3.262
+  },
+  {
+    "text": "refining the world daily.",
+    "start": 350.906,
+    "duration": 4.158
+  },
+  {
+    "text": "They clearly divided roles, using Fable",
+    "start": 352.524,
+    "duration": 5.08
+  },
+  {
+    "text": "5.2 and Opus 5.5 for code, Tripo for 3D",
+    "start": 355.064,
+    "duration": 5.71
+  },
+  {
+    "text": "models, and Blender for animation.",
+    "start": 357.604,
+    "duration": 5.134
+  },
+  {
+    "text": "World of Worldcraft features villages",
+    "start": 360.774,
+    "duration": 4.033
+  },
+  {
+    "text": "and combat demonstrations that resemble",
+    "start": 362.738,
+    "duration": 4.647
+  },
+  {
+    "text": "WoW. It was reportedly made in 36 hours",
+    "start": 364.807,
+    "duration": 4.551
+  },
+  {
+    "text": "by combining Opus 5.5 with Unity,",
+    "start": 367.385,
+    "duration": 4.31
+  },
+  {
+    "text": "Blender, and PixField. They said they",
+    "start": 369.358,
+    "duration": 4.113
+  },
+  {
+    "text": "used up a full week's worth of cloud",
+    "start": 371.695,
+    "duration": 3.744
+  },
+  {
+    "text": "subscription limits and spent an extra $",
+    "start": 373.471,
+    "duration": 4.104
+  },
+  {
+    "text": "230 on image and 3D music generation.",
+    "start": 375.439,
+    "duration": 4.211
+  },
+  {
+    "text": "They reportedly assigned asset work,",
+    "start": 377.575,
+    "duration": 4.262
+  },
+  {
+    "text": "character rigging, and code reviews to",
+    "start": 379.65,
+    "duration": 4.705
+  },
+  {
+    "text": "161 auxiliary agents.",
+    "start": 381.837,
+    "duration": 4.305
+  },
+  {
+    "text": "Having watched all 12 entries so far,",
+    "start": 384.355,
+    "duration": 3.96
+  },
+  {
+    "text": "you probably have one main question.",
+    "start": 386.142,
+    "duration": 4.661
+  },
+  {
+    "text": "Which AI models and tools were actually",
+    "start": 388.315,
+    "duration": 4.32
+  },
+  {
+    "text": "used the most?",
+    "start": 390.803,
+    "duration": 3.54
+  },
+  {
+    "text": "While preparing this video, I tallied",
+    "start": 392.635,
+    "duration": 3.461
+  },
+  {
+    "text": "the tools mentioned by creators across",
+    "start": 394.343,
+    "duration": 3.982
+  },
+  {
+    "text": "the 230 candidates reviewed.",
+    "start": 396.096,
+    "duration": 4.531
+  },
+  {
+    "text": "Of the 171 entries where the model was",
+    "start": 398.325,
+    "duration": 4.723
+  },
+  {
+    "text": "confirmed, Opus 5.5 was the overwhelming",
+    "start": 400.627,
+    "duration": 4.665
+  },
+  {
+    "text": "leader with 99, followed by Fable 5.2",
+    "start": 403.048,
+    "duration": 4.464
+  },
+  {
+    "text": "with 35. Coding tools were split almost",
+    "start": 405.292,
+    "duration": 4.303
+  },
+  {
+    "text": "evenly between Claude Code and Codex.",
+    "start": 407.512,
+    "duration": 4.262
+  },
+  {
+    "text": "Tripo was used most for 3D models, and",
+    "start": 409.595,
+    "duration": 4.32
+  },
+  {
+    "text": "ElevenLabs for sound effects.",
+    "start": 411.774,
+    "duration": 4.232
+  },
+  {
+    "text": "In the end, there is no special secret",
+    "start": 413.915,
+    "duration": 3.44
+  },
+  {
+    "text": "tool.",
+    "start": 416.006,
+    "duration": 2.831
+  },
+  {
+    "text": "The standard approach seems to be",
+    "start": 417.355,
+    "duration": 3.227
+  },
+  {
+    "text": "building the framework with Claude Code",
+    "start": 418.837,
+    "duration": 3.446
+  },
+  {
+    "text": "and Codex, and filling in 3D and sound",
+    "start": 420.582,
+    "duration": 5.053
+  },
+  {
+    "text": "gaps with Tripo and ElevenLabs.",
+    "start": 422.283,
+    "duration": 3.352
+  },
+  {
+    "text": "So, will these games end up as mere",
+    "start": 425.655,
+    "duration": 4.229
+  },
+  {
+    "text": "spectacles for social media? In the",
+    "start": 427.612,
+    "duration": 3.717
+  },
+  {
+    "text": "fourth part, we will look at three",
+    "start": 429.884,
+    "duration": 3.097
+  },
+  {
+    "text": "titles that actually led to prize money",
+    "start": 431.329,
+    "duration": 2.786
+  },
+  {
+    "text": "and sales.",
+    "start": 432.981,
+    "duration": 2.483
+  },
+  {
+    "text": "It is Capybara Delivery, which you saw",
+    "start": 434.115,
+    "duration": 3.11
+  },
+  {
+    "text": "at the very beginning of the video. It",
+    "start": 435.464,
+    "duration": 3.544
+  },
+  {
+    "text": "was made in two weeks by someone who had",
+    "start": 437.225,
+    "duration": 3.174
+  },
+  {
+    "text": "9 years of experience as an iOS",
+    "start": 439.008,
+    "duration": 3.707
+  },
+  {
+    "text": "developer but was new to game creation.",
+    "start": 440.399,
+    "duration": 4.759
+  },
+  {
+    "text": "By combining Opus 4.7 and Claude Code",
+    "start": 442.715,
+    "duration": 4.951
+  },
+  {
+    "text": "with Tripo, Suno, and ElevenLabs, they",
+    "start": 445.158,
+    "duration": 5.081
+  },
+  {
+    "text": "took 1st place in Vibe Jam 2026 and a $",
+    "start": 447.666,
+    "duration": 4.579
+  },
+  {
+    "text": "25,000 prize.",
+    "start": 450.239,
+    "duration": 3.951
+  },
+  {
+    "text": "Instead of struggling with prompts like",
+    "start": 452.245,
+    "duration": 3.843
+  },
+  {
+    "text": "\"move this road to the left,\" they had",
+    "start": 454.19,
+    "duration": 3.746
+  },
+  {
+    "text": "the AI build a custom editor to place",
+    "start": 456.088,
+    "duration": 4.317
+  },
+  {
+    "text": "terrain and buildings directly.",
+    "start": 457.936,
+    "duration": 3.643
+  },
+  {
+    "text": "The developer then personally",
+    "start": 460.405,
+    "duration": 2.662
+  },
+  {
+    "text": "hand-crafted the map design, which is",
+    "start": 461.579,
+    "duration": 3.336
+  },
+  {
+    "text": "the key to the game's fun.",
+    "start": 463.067,
+    "duration": 3.674
+  },
+  {
+    "text": "Om-Dialed is a short game where you",
+    "start": 464.915,
+    "duration": 3.804
+  },
+  {
+    "text": "remember and match colors, sounds, and",
+    "start": 466.741,
+    "duration": 4.039
+  },
+  {
+    "text": "timing. It started with a product",
+    "start": 468.719,
+    "duration": 4.264
+  },
+  {
+    "text": "designer father and his son creating the",
+    "start": 470.78,
+    "duration": 4.351
+  },
+  {
+    "text": "first game draft in 6 hours using Claude",
+    "start": 472.983,
+    "duration": 3.742
+  },
+  {
+    "text": ", Cursor, and Figma.",
+    "start": 475.131,
+    "duration": 3.426
+  },
+  {
+    "text": "As users flocked in, they rebuilt the",
+    "start": 476.725,
+    "duration": 3.761
+  },
+  {
+    "text": "foundation with external engineers, now",
+    "start": 478.557,
+    "duration": 3.666
+  },
+  {
+    "text": "reaching over 26 million cumulative",
+    "start": 480.486,
+    "duration": 3.617
+  },
+  {
+    "text": "plays and tens of thousands of dollars",
+    "start": 482.223,
+    "duration": 3.743
+  },
+  {
+    "text": "in monthly ad revenue.",
+    "start": 484.103,
+    "duration": 3.695
+  },
+  {
+    "text": "The start of the word-of-mouth success",
+    "start": 485.966,
+    "duration": 3.804
+  },
+  {
+    "text": "was a simple, intuitive rule—like color",
+    "start": 487.798,
+    "duration": 3.71
+  },
+  {
+    "text": "matching in a few seconds—that let",
+    "start": 489.77,
+    "duration": 3.57
+  },
+  {
+    "text": "people play instantly via a link, with",
+    "start": 491.508,
+    "duration": 4.359
+  },
+  {
+    "text": "no sign-ups or installations required.",
+    "start": 493.34,
+    "duration": 4.295
+  },
+  {
+    "text": "This is \"Slot Bound,\" a roguelike",
+    "start": 495.867,
+    "duration": 3.744
+  },
+  {
+    "text": "defense game by Korean solo developer",
+    "start": 497.635,
+    "duration": 4.069
+  },
+  {
+    "text": "Kim Min. As his first game after",
+    "start": 499.611,
+    "duration": 4.139
+  },
+  {
+    "text": "dropping out of computer engineering, he",
+    "start": 501.704,
+    "duration": 3.743
+  },
+  {
+    "text": "spent just over a year making it,",
+    "start": 503.75,
+    "duration": 3.643
+  },
+  {
+    "text": "selling 200,000 copies on Steam in the",
+    "start": 505.447,
+    "duration": 3.843
+  },
+  {
+    "text": "first week and generating over $ 1.33",
+    "start": 507.393,
+    "duration": 4.154
+  },
+  {
+    "text": "million, or about 1.8 billion won.",
+    "start": 509.29,
+    "duration": 4.205
+  },
+  {
+    "text": "He appropriately mixed Codex and Claude",
+    "start": 511.547,
+    "duration": 3.655
+  },
+  {
+    "text": "with image and sound effect tools,",
+    "start": 513.495,
+    "duration": 3.413
+  },
+  {
+    "text": "purchased assets, and music from a",
+    "start": 515.202,
+    "duration": 4.129
+  },
+  {
+    "text": "composer. This developer, who had given",
+    "start": 516.908,
+    "duration": 4.316
+  },
+  {
+    "text": "up after installing Unity and Unreal",
+    "start": 519.331,
+    "duration": 3.94
+  },
+  {
+    "text": "multiple times, says the first thing he",
+    "start": 521.224,
+    "duration": 3.991
+  },
+  {
+    "text": "asked the AI to do was to \"make a box",
+    "start": 523.271,
+    "duration": 4.289
+  },
+  {
+    "text": "that moves with WASD keys.\" Once the box",
+    "start": 525.215,
+    "duration": 4.376
+  },
+  {
+    "text": "moved as instructed, he felt this was it",
+    "start": 527.56,
+    "duration": 4.157
+  },
+  {
+    "text": "and began developing the game. Even",
+    "start": 529.591,
+    "duration": 3.8
+  },
+  {
+    "text": "after that, he boldly scrapped boring",
+    "start": 531.717,
+    "duration": 3.349
+  },
+  {
+    "text": "core rules and continued making fixes",
+    "start": 533.391,
+    "duration": 3.306
+  },
+  {
+    "text": "until the day before launch based on",
+    "start": 535.066,
+    "duration": 3.437
+  },
+  {
+    "text": "feedback from players who spent over 100",
+    "start": 536.697,
+    "duration": 4.07
+  },
+  {
+    "text": "hours on the demo.",
+    "start": 538.503,
+    "duration": 4.017
+  },
+  {
+    "text": "Looking at this, it might seem like just",
+    "start": 540.767,
+    "duration": 3.164
+  },
+  {
+    "text": "turning on AI is enough, but the",
+    "start": 542.52,
+    "duration": 2.736
+  },
+  {
+    "text": "creators face clear, realistic",
+    "start": 543.931,
+    "duration": 2.756
+  },
+  {
+    "text": "challenges.",
+    "start": 545.256,
+    "duration": 3.282
+  },
+  {
+    "text": "Critics argued that while works like \"",
+    "start": 546.687,
+    "duration": 3.848
+  },
+  {
+    "text": "Sumiro\" make for great demos, they can't",
+    "start": 548.538,
+    "duration": 3.779
+  },
+  {
+    "text": "become complete games.",
+    "start": 550.535,
+    "duration": 3.397
+  },
+  {
+    "text": "Creators also admit that tasks like",
+    "start": 552.317,
+    "duration": 3.096
+  },
+  {
+    "text": "managing multiplayer servers and",
+    "start": 553.932,
+    "duration": 3.23
+  },
+  {
+    "text": "anti-cheat systems still require human",
+    "start": 555.413,
+    "duration": 2.672
+  },
+  {
+    "text": "effort.",
+    "start": 557.162,
+    "duration": 2.809
+  },
+  {
+    "text": "\"Pixel Darts,\" which took 1,000 hours to",
+    "start": 558.085,
+    "duration": 3.726
+  },
+  {
+    "text": "develop and was released on Steam, only",
+    "start": 559.971,
+    "duration": 3.45
+  },
+  {
+    "text": "sold 202 copies in about 10 weeks,",
+    "start": 561.811,
+    "duration": 3.796
+  },
+  {
+    "text": "totaling $ 1,165 in revenue.",
+    "start": 563.421,
+    "duration": 4.732
+  },
+  {
+    "text": "Another Claude-coded game had 664 plays",
+    "start": 565.607,
+    "duration": 5.027
+  },
+  {
+    "text": ", but the next-day retention rate was",
+    "start": 568.153,
+    "duration": 4.174
+  },
+  {
+    "text": "only 0.7%.",
+    "start": 570.634,
+    "duration": 3.679
+  },
+  {
+    "text": "Under the 45-minute graphical demo post",
+    "start": 572.327,
+    "duration": 3.973
+  },
+  {
+    "text": "we saw earlier, a user complained their",
+    "start": 574.313,
+    "duration": 3.875
+  },
+  {
+    "text": "five-hour quota ran out in just seven",
+    "start": 576.3,
+    "duration": 3.676
+  },
+  {
+    "text": "minutes, and a Fallout fan game was",
+    "start": 578.188,
+    "duration": 3.719
+  },
+  {
+    "text": "taken down due to copyright.",
+    "start": 579.976,
+    "duration": 4.093
+  },
+  {
+    "text": "One developer even said that the final",
+    "start": 581.907,
+    "duration": 4.27
+  },
+  {
+    "text": "10%required for launch consumes 90%of",
+    "start": 584.069,
+    "duration": 3.318
+  },
+  {
+    "text": "the effort.",
+    "start": 586.177,
+    "duration": 2.87
+  },
+  {
+    "text": "Then, how were those who finally",
+    "start": 587.387,
+    "duration": 4.33
+  },
+  {
+    "text": "overcame this wall different?",
+    "start": 589.047,
+    "duration": 5.37
+  },
+  {
+    "text": "Now, for the final, 16th work.",
+    "start": 591.717,
+    "duration": 4.188
+  },
+  {
+    "text": "I believe the answer that runs through",
+    "start": 594.417,
+    "duration": 2.938
+  },
+  {
+    "text": "all 16 projects today is contained in",
+    "start": 595.905,
+    "duration": 3.522
+  },
+  {
+    "text": "this creator’s working method.",
+    "start": 597.355,
+    "duration": 3.705
+  },
+  {
+    "text": "This is \"Zombie Super Minute,\" a game",
+    "start": 599.427,
+    "duration": 3.18
+  },
+  {
+    "text": "about stopping zombies and building",
+    "start": 601.06,
+    "duration": 3.188
+  },
+  {
+    "text": "automated factories.",
+    "start": 602.607,
+    "duration": 3.673
+  },
+  {
+    "text": "The creator, Nicolas, previously tried",
+    "start": 604.248,
+    "duration": 4.117
+  },
+  {
+    "text": "his hand at Steam after making a flight",
+    "start": 606.28,
+    "duration": 4.066
+  },
+  {
+    "text": "game in 20 hours with 500 prompts; as",
+    "start": 608.365,
+    "duration": 4.118
+  },
+  {
+    "text": "seen in his demo, he works with the game",
+    "start": 610.346,
+    "duration": 4.342
+  },
+  {
+    "text": "running directly inside Codex.",
+    "start": 612.483,
+    "duration": 3.594
+  },
+  {
+    "text": "When he points to a UI element on the",
+    "start": 614.688,
+    "duration": 2.779
+  },
+  {
+    "text": "screen and takes a screenshot to give",
+    "start": 616.077,
+    "duration": 2.889
+  },
+  {
+    "text": "instructions, the game changes instantly",
+    "start": 617.467,
+    "duration": 3.531
+  },
+  {
+    "text": "without even a refresh. He also built",
+    "start": 618.966,
+    "duration": 3.78
+  },
+  {
+    "text": "his own building editor to reduce",
+    "start": 620.998,
+    "duration": 4.054
+  },
+  {
+    "text": "iteration time. Over three months, he",
+    "start": 622.746,
+    "duration": 4.26
+  },
+  {
+    "text": "reportedly used over 10,000 prompts and",
+    "start": 625.052,
+    "duration": 4.536
+  },
+  {
+    "text": "built up more than 2,000 commits.",
+    "start": 627.006,
+    "duration": 4.458
+  },
+  {
+    "text": "Before building any features, I had the",
+    "start": 629.588,
+    "duration": 3.752
+  },
+  {
+    "text": "AI ask me questions first, resulting in",
+    "start": 631.464,
+    "duration": 3.518
+  },
+  {
+    "text": "70 project proposals, and I pushed",
+    "start": 633.34,
+    "duration": 3.378
+  },
+  {
+    "text": "through to the end by using everyday",
+    "start": 634.982,
+    "duration": 3.471
+  },
+  {
+    "text": "language like \"make the smoke spread",
+    "start": 636.718,
+    "duration": 4.5
+  },
+  {
+    "text": "like a stone thrown into dust.\"",
+    "start": 638.453,
+    "duration": 4.898
+  },
+  {
+    "text": "Looking at all 16 projects today, this",
+    "start": 641.218,
+    "duration": 4.322
+  },
+  {
+    "text": "is what creating games with AI seems to",
+    "start": 643.351,
+    "duration": 4.563
+  },
+  {
+    "text": "be like. There were graphic demos and",
+    "start": 645.54,
+    "duration": 4.332
+  },
+  {
+    "text": "experiments that started with a single",
+    "start": 647.914,
+    "duration": 3.966
+  },
+  {
+    "text": "prompt, but hardly any of the polished,",
+    "start": 649.872,
+    "duration": 4.786
+  },
+  {
+    "text": "playable games were done in one shot.",
+    "start": 651.88,
+    "duration": 4.72
+  },
+  {
+    "text": "I tweaked the controls of the 32KB",
+    "start": 654.658,
+    "duration": 4.05
+  },
+  {
+    "text": "fighter over and over, overhauled the",
+    "start": 656.6,
+    "duration": 4.217
+  },
+  {
+    "text": "core of Slot Bound several times, and",
+    "start": 658.708,
+    "duration": 4.653
+  },
+  {
+    "text": "made Nicholas try 10,000 times.",
+    "start": 660.817,
+    "duration": 4.347
+  },
+  {
+    "text": "They didn't achieve this because they",
+    "start": 663.361,
+    "duration": 3.606
+  },
+  {
+    "text": "were geniuses, but because they stuck",
+    "start": 665.164,
+    "duration": 3.559
+  },
+  {
+    "text": "with it and kept refining until they",
+    "start": 666.967,
+    "duration": 4.101
+  },
+  {
+    "text": "were satisfied.",
+    "start": 668.723,
+    "duration": 4.281
+  },
+  {
+    "text": "From the HTML one-armed racing game to",
+    "start": 671.068,
+    "duration": 3.922
+  },
+  {
+    "text": "titles that generated prizes and revenue",
+    "start": 673.004,
+    "duration": 5.084
+  },
+  {
+    "text": ", how did you find these 16 AI games?",
+    "start": 674.99,
+    "duration": 4.734
+  },
+  {
+    "text": "If you've ever had the thought that you",
+    "start": 678.088,
+    "duration": 3.192
+  },
+  {
+    "text": "wanted to make a game, I hope today's",
+    "start": 679.724,
+    "duration": 3.233
+  },
+  {
+    "text": "video gives you the courage to take that",
+    "start": 681.28,
+    "duration": 3.458
+  },
+  {
+    "text": "first step.",
+    "start": 682.957,
+    "duration": 4.16
+  },
+  {
+    "text": "I’ve organized the tools, methods, and",
+    "start": 684.738,
+    "duration": 4.585
+  },
+  {
+    "text": "ready-to-use prompts for the projects",
+    "start": 687.117,
+    "duration": 4.412
+  },
+  {
+    "text": "you just saw into a single page of AI",
+    "start": 689.323,
+    "duration": 4.758
+  },
+  {
+    "text": "developer notes. Leave a comment about a",
+    "start": 691.529,
+    "duration": 4.391
+  },
+  {
+    "text": "game you'd like to create or a small",
+    "start": 694.081,
+    "duration": 3.878
+  },
+  {
+    "text": "goal you have, and I will reply with the",
+    "start": 695.92,
+    "duration": 3.883
+  },
+  {
+    "text": "link. The original links for each",
+    "start": 697.959,
+    "duration": 3.506
+  },
+  {
+    "text": "project are organized in the description",
+    "start": 699.803,
+    "duration": 2.775
+  },
+  {
+    "text": "box.",
+    "start": 701.465,
+    "duration": 2.876
+  },
+  {
+    "text": "If this was helpful, please like and",
+    "start": 702.578,
+    "duration": 3.998
+  },
+  {
+    "text": "subscribe. I'll see you in the next",
+    "start": 704.341,
+    "duration": 5.817
+  },
+  {
+    "text": "video. Have a wonderful day.",
+    "start": 706.576,
+    "duration": 3.582
+  }
+]

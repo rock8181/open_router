@@ -3,25 +3,108 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#faf8f4">
 <title>Practice 데모 목록 — 유튜브 실습</title>
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/site-nav.css">
 <style>
-  body { font-family: 'Pretendard', ui-sans-serif, system-ui, sans-serif; background: #0f1522; color: #dbe4f0; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; margin: 0; }
-  h1 { font-size: 22px; margin-bottom: 24px; }
-  ul { list-style: none; padding: 0; display: grid; gap: 14px; max-width: 700px; }
-  li { display: flex; align-items: center; gap: 10px; }
-  li a { display: flex; align-items: center; gap: 10px; padding: 16px 22px; border-radius: 10px; background: #1a2337; color: #9fc2ff; text-decoration: none; border: 1px solid #2b3a5c; }
-  li a:hover { background: #22304e; }
-  .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; }
-  .badge-ecc { background: #e2f3ee; color: #08705e; border: 1px solid #b8dfd3; }
-  .badge-karpathy { background: #fdece7; color: #b34128; border: 1px solid #f0c6bb; }
-  .badge-ponytail { background: #e8efff; color: #2f6bff; border: 1px solid #c3d9ff; }
-  small { color: #5f7192; display: block; margin-top: 16px; }
-  small a { color: #9fc2ff; text-decoration: none; }
+  * { box-sizing: border-box; }
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: var(--text-base);
+    line-height: var(--leading-normal);
+  }
+  .practice-main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: var(--space-12) var(--space-5);
+  }
+  h1 {
+    margin: 0 0 var(--space-6);
+    font-family: var(--font-read);
+    font-size: var(--text-2xl);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-tight);
+    text-align: center;
+  }
+  ul { display: grid; gap: var(--space-3); width: 100%; max-width: 700px; margin: 0; padding: 0; list-style: none; }
+  li { display: flex; }
+  li a {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    width: 100%;
+    min-height: var(--tap-target);
+    padding: var(--space-4) var(--space-5);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    color: var(--ink);
+    text-decoration: none;
+    transition: var(--transition-base);
+  }
+  li a:hover { background: var(--surface-alt); border-color: var(--border-strong); color: var(--accent-strong); }
+  li a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: 2px var(--space-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+    font-size: var(--text-2xs);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-wide);
+  }
+  .badge-ecc { background: var(--accent-soft); color: var(--accent-strong); }
+  .badge-karpathy { background: var(--surface-alt); color: var(--ink-soft); }
+  .badge-ponytail { background: var(--surface-alt); color: var(--muted); }
+  small { margin-top: var(--space-6); color: var(--muted); font-size: var(--text-xs); }
+  small a { color: var(--accent-strong); text-decoration: underline; text-underline-offset: 2px; }
+  .skip-link {
+    position: fixed;
+    top: var(--space-2);
+    left: var(--space-3);
+    z-index: 100;
+    padding: var(--space-2) var(--space-4);
+    transform: translateY(-160%);
+    border-radius: var(--radius-sm);
+    background: var(--ink);
+    color: var(--bg);
+    text-decoration: none;
+  }
+  .skip-link:focus { transform: translateY(0); }
+  @media (prefers-reduced-motion: reduce) {
+    li a { transition: none; }
+  }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#demos">본문으로 건너뛰기</a>
+<header class="site-nav">
+  <a class="site-nav-brand" href="/hub.html" aria-label="학습 허브 홈">조용한 독서실</a>
+  <nav class="site-nav-links" aria-label="주요 메뉴">
+    <a class="site-nav-link" href="/hub.html">홈</a>
+    <a class="site-nav-link" href="/index.html">문서</a>
+    <a class="site-nav-link" href="/practice/" aria-current="page">실습</a>
+    <a class="site-nav-link" href="/bonuschip/">보너스칩</a>
+  </nav>
+</header>
+<main class="practice-main">
 <h1>🎬 유튜브 실습 데모</h1>
-<ul>
+<ul id="demos">
   <li><a href="/practice/claude-animation/moon-fishing-cat.html"><span class="badge badge-ecc">ECC</span><span class="badge badge-karpathy">K</span><span class="badge badge-ponytail">P</span>1. 달을 낚는 고양이 — 코드만으로 만든 애니메이션 (영상 1)</a></li>
   <li><a href="/practice/claude-apps/pdf-merge.html"><span class="badge badge-ecc">ECC</span><span class="badge badge-karpathy">K</span><span class="badge badge-ponytail">P</span>2-1. 광고 없는 PDF 합치기·나누기 (영상 2)</a></li>
   <li><a href="/practice/claude-apps/todo-memo.html"><span class="badge badge-ecc">ECC</span><span class="badge badge-karpathy">K</span><span class="badge badge-ponytail">P</span>2-2. 항상 위에 떠 있는 할 일 메모 (영상 2)</a></li>
@@ -42,7 +125,18 @@
   <li><a href="/practice/threejs-cinematic/01-autumn-forest.html">17. 가을 숲 · LAST AUTUMN — Three.js 시네마틱 (영상 9)</a></li>
   <li><a href="/practice/threejs-cinematic/02-storm-lighthouse.html">18. 폭풍의 등대 · THE LAST LIGHT — Three.js 시네마틱 (영상 9)</a></li>
   <li><a href="/practice/threejs-cinematic/03-space-station.html">19. 우주 정거장 · ORBITAL DRIFT — Three.js 시네마틱 (영상 9)</a></li>
+  <li><a href="/practice/fun-match3/index.html">20. 3매치 정원 — 매치3 퍼즐 (광고 게임 장르)</a></li>
+  <li><a href="/practice/fun-pinpull/index.html">21. 핀 뽑기 퍼즐 — 용암으로 몬스터 처치 (광고 게임 장르)</a></li>
+  <li><a href="/practice/fun-mobcontrol/index.html">22. 몹 컨트롤 — 대포로 병사 늘리기 (광고 게임 장르)</a></li>
+  <li><a href="/practice/fun-campfire/index.html">23. 설원 모닥불 — 난로 생존 시뮬레이션 (광고 게임 장르)</a></li>
+  <li><a href="/practice/trend-nvidia-ceo/index.html">24. 헤드라인 플립 — 엔비디아 CEO 뉴스 타임라인 (트렌드 리서치)</a></li>
+  <li><a href="/practice/trend-cipher-lock/index.html">25. 자물쇠 해제 — 암호 퍼즐과 DES S-box (트렌드 리서치)</a></li>
+  <li><a href="/practice/trend-sponsor-fees/index.html">26. 후원 수수료 계산기 — 플랫폼 수수료의 구조 (트렌드 리서치)</a></li>
+  <li><a href="/practice/trend-nano-banana/index.html">27. 나노 바나나 3풍 이미지 토이 — 시드 기반 절차 생성 (트렌드 리서치)</a></li>
+  <li><a href="/practice/trend-dns-chase/index.html">28. DNS 추적 — 1.1.1.1과 해석 과정 (트렌드 리서치)</a></li>
 </ul>
-<small>실습 데모 모음 · <a href="/" style="color:#9fc2ff">홈으로</a></small>
+<small>실습 데모 모음 · <a href="/hub.html">허브로</a></small>
+</main>
+  <script src="/study-buddies.js" defer></script>
 </body>
 </html>

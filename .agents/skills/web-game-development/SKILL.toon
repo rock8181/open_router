@@ -1,0 +1,17 @@
+N:web-game-development
+D:Route Three.js and browser game-development requests into the narrowest matching sub-skill of the 19-skill MengTo/Skills game-development family — level authoring, map editing, cameras, enemy systems and AI, monster rigs
+G:web-game-development game web game-development three.js webgl browser-games skill-routing skill-pack mengto-skills
+U[5]:
+  The task is building, extending, or auditing a Three.js/browser action game
+  You need to pick between two or more upstream game-development sub-skills
+  The upstream sub-skill needed for the task is not yet installed locally
+  You are sequencing a multi-stage slice (e.g. new enemy type touching content
+  You need an honest route-out to a Unity, generic-perf, CI/CD, build-log
+S[5]{n,action}:
+  1,Web Game Development
+  2,Explicit boundary against unity-gamedev-skill-pack
+  3,When to use this skill
+  4,When not to use this skill
+  5,Instructions
+R[1]:
+  Follow repository conventions and verify changes

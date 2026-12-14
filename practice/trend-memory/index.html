@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="빛과 소리의 순서를 기억해 따라 누르는 기억력·리듬 미니 게임">
+<title>컬러 다이얼 · 기억력 리듬 게임</title>
+<style>
+  :root {
+    --bg: #080d1c;
+    --panel: #121a33;
+    --text: #eef2ff;
+    --muted: #9aa6c8;
+    --line: rgba(255, 255, 255, 0.09);
+    --red: #ff5d6c;
+    --yellow: #f7c948;
+    --green: #35d0a0;
+    --blue: #5b8dff;
+    --shadow: 0 28px 70px rgba(0, 0, 0, 0.5);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+
+  [hidden] { display: none !important; }
+
+  html, body { margin: 0; }
+
+  body {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    padding: 24px 16px;
+    color: var(--text);
+    font-family: "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+    background:
+      radial-gradient(1000px 640px at 8% -12%, rgba(91, 141, 255, 0.2), transparent 62%),
+      radial-gradient(760px 560px at 108% 6%, rgba(255, 93, 108, 0.16), transparent 62%),
+      radial-gradient(820px 640px at 50% 118%, rgba(53, 208, 160, 0.14), transparent 62%),
+      var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app {
+    margin: auto;
+    width: min(100%, 460px);
+  }
+
+  .card {
+    position: relative;
+    overflow: hidden;
+    padding: 28px 24px 24px;
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    background: linear-gradient(180deg, rgba(27, 36, 68, 0.94), rgba(14, 20, 38, 0.97));
+    box-shadow: var(--shadow);
+  }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  }
+
+  .screen { animation: screen-in 0.3s ease both; }
+
+  @keyframes screen-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: clamp(28px, 7vw, 34px);
+    letter-spacing: -0.03em;
+  }
+
+  .dial {
+    position: relative;
+    flex: none;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: conic-gradient(var(--red), var(--yellow), var(--green), var(--blue), var(--red));
+    box-shadow: 0 0 26px rgba(91, 141, 255, 0.4);
+  }
+
+  .dial::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: 3px;
+    left: 50%;
+    width: 4px;
+    height: 13px;
+    margin-left: -2px;
+    border-radius: 999px;
+    background: #fff;
+  }
+
+  .dial::after {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border-radius: 50%;
+    background: var(--panel);
+  }
+
+  .tagline {
+    margin: 12px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+    text-align: center;
+  }
+
+  .rules {
+    margin: 22px 0 0;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.03);
+    color: #cdd6f4;
+    font-size: 14px;
+    line-height: 1.55;
+    text-align: center;
+  }
+
+  .rules strong { color: #fff; }
+
+  .control-hint {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .dot { opacity: 0.6; }
+
+  kbd {
+    display: inline-block;
+    min-width: 20px;
+    margin-left: 4px;
+    padding: 1px 5px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-bottom-width: 2px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text);
+    font: inherit;
+    font-size: 12px;
+    text-align: center;
+  }
+
+  .btn {
+    appearance: none;
+    border: 0;
+    border-radius: 14px;
+    padding: 14px 20px;
+    font: inherit;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  }
+
+  .btn:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+  }
+
+  .btn-primary {
+    width: 100%;
+    margin-top: 20px;
+    color: #071022;
+    background: linear-gradient(180deg, #b9d4ff, #7aa6ff 55%, #5b8dff);
+    box-shadow: 0 14px 34px -12px rgba(91, 141, 255, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  }
+
+  .btn-primary:active { transform: translateY(1px) scale(0.995); }
+
+  .best-line {
+    margin: 16px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+  }
+
+  .best-line strong { color: var(--text); font-size: 15px; }
+
+  .hud {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .stat {
+    padding: 8px 4px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    text-align: center;
+  }
+
+  .stat-label {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+  }
+
+  .stat strong {
+    display: block;
+    margin-top: 2px;
+    font-size: 17px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+
+  #hud-combo.pop { animation: combo-pop 0.25s ease; }
+
+  @keyframes combo-pop {
+    50% { transform: scale(1.25); color: var(--yellow); }
+  }
+
+  .pads {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+
+  .pad {
+    --pad-color: var(--blue);
+    --pad-deep: #3462d9;
+    position: relative;
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 20px;
+    background:
+      radial-gradient(120% 120% at 28% 18%, rgba(255, 255, 255, 0.45), transparent 46%),
+      linear-gradient(160deg, var(--pad-color), var(--pad-deep));
+    box-shadow:
+      inset 0 -8px 16px rgba(0, 0, 0, 0.22),
+      0 12px 26px -14px var(--pad-color);
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    transition: transform 0.12s ease, box-shadow 0.16s ease, filter 0.16s ease;
+  }
+
+  .pad-red { --pad-color: #ff5d6c; --pad-deep: #d92e47; }
+  .pad-yellow { --pad-color: #f7c948; --pad-deep: #d99a13; }
+  .pad-green { --pad-color: #35d0a0; --pad-deep: #149b74; }
+  .pad-blue { --pad-color: #5b8dff; --pad-deep: #3462d9; }
+
+  .pad-num {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 12px;
+    background: rgba(8, 13, 28, 0.42);
+    font-size: 19px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+
+  .pad-name {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(8, 13, 28, 0.35);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .pad:active:not(:disabled) { transform: scale(0.97); }
+
+  .pad:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+  }
+
+  .pad.lit {
+    filter: brightness(1.3) saturate(1.15);
+    transform: translateY(-2px) scale(1.02);
+    box-shadow:
+      0 0 0 3px rgba(255, 255, 255, 0.85),
+      0 0 46px 6px var(--pad-color),
+      inset 0 0 26px rgba(255, 255, 255, 0.45);
+  }
+
+  .pad:disabled { cursor: default; }
+
+  .timer-track {
+    height: 9px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.4);
+  }
+
+  .timer-fill {
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    transform: scaleX(0);
+    transform-origin: left center;
+    background: linear-gradient(90deg, var(--green), var(--yellow));
+  }
+
+  .timer-fill.danger {
+    background: linear-gradient(90deg, var(--yellow), var(--red));
+  }
+
+  .timer-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.02em;
+  }
+
+  .status {
+    min-height: 20px;
+    margin: 14px 0 0;
+    color: #cdd6f4;
+    font-size: 13px;
+    text-align: center;
+  }
+
+  .kicker {
+    margin: 2px 0 4px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-align: center;
+  }
+
+  .over-title {
+    margin: 0;
+    font-size: clamp(26px, 6vw, 32px);
+    letter-spacing: -0.02em;
+    text-align: center;
+  }
+
+  .over-reason {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+  }
+
+  .results {
+    display: grid;
+    gap: 8px;
+    margin: 20px 0 0;
+  }
+
+  .result {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .result dt { color: var(--muted); font-size: 12px; }
+
+  .result dd {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .result:first-child dd { color: var(--yellow); }
+
+  .overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: rgba(4, 7, 16, 0.72);
+    backdrop-filter: blur(6px);
+  }
+
+  .overlay-card {
+    width: min(100%, 360px);
+    padding: 26px 22px;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: linear-gradient(180deg, #1b2444, #101830);
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+
+  .overlay-card h2 { margin: 0 0 8px; font-size: 22px; }
+
+  .overlay-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+    pointer-events: none;
+  }
+
+  @media (hover: hover) {
+    .btn-primary:hover { filter: brightness(1.06); }
+    .pad:hover:not(:disabled) { filter: brightness(1.08); }
+  }
+
+  @media (max-width: 640px) {
+    body {
+      padding: 10px 12px max(12px, env(safe-area-inset-bottom));
+    }
+    .practice-home-nav {
+      position: static !important;
+      z-index: auto !important;
+      align-self: start;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 8px 4px 0;
+    }
+    .practice-home-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 10px 14px !important;
+    }
+    .card { padding: 20px 16px 18px; border-radius: 22px; }
+    .pads { gap: 10px; margin: 12px 0; }
+    .pad { min-height: 96px; }
+    .btn { min-height: 44px; touch-action: manipulation; }
+    .overlay { padding: 16px; }
+  }
+
+  @media (max-width: 380px) {
+    .card { padding: 22px 16px 18px; border-radius: 22px; }
+    .pad { border-radius: 16px; }
+    .pad-num { width: 32px; height: 32px; font-size: 16px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    .pad.lit { transform: none; }
+    #hud-combo.pop { animation: none; }
+  }
+</style>
+</head>
+<body>
+<nav class="practice-home-nav" aria-label="사이트 내비게이션" style="position:fixed;top:8px;left:8px;z-index:2147483000;display:flex;gap:6px;font:12px/1.4 system-ui,sans-serif">
+<a href="/practice/" style="padding:6px 10px;border-radius:999px;background:rgba(15,23,42,.72);color:#fff;text-decoration:none;backdrop-filter:blur(6px)">← 실습 목록</a>
+<a href="/hub.html" style="padding:6px 10px;border-radius:999px;background:rgba(15,23,42,.72);color:#fff;text-decoration:none;backdrop-filter:blur(6px)">허브</a>
+</nav>
+<main class="app">
+  <div class="card">
+    <section id="screen-title" class="screen" aria-labelledby="game-title">
+      <div class="brand">
+        <span class="dial" aria-hidden="true"></span>
+        <h1 id="game-title">컬러 다이얼</h1>
+      </div>
+      <p class="tagline">빛과 소리의 순서를 기억하세요.</p>
+      <p class="rules">패드가 깜빡이는 <strong>순서</strong>를 그대로 따라 누르세요. 한 번만 틀려도 끝!</p>
+      <p class="control-hint">
+        <span>마우스 · 터치</span>
+        <span class="dot" aria-hidden="true">·</span>
+        <span>키보드 <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd></span>
+      </p>
+      <button id="start-btn" class="btn btn-primary" type="button">시작하기</button>
+      <p class="best-line">최고 점수 <strong id="title-best">0</strong></p>
+    </section>
+
+    <section id="screen-game" class="screen" aria-label="게임 화면" hidden>
+      <div class="hud">
+        <div class="stat"><span class="stat-label">라운드</span><strong id="hud-round">0</strong></div>
+        <div class="stat"><span class="stat-label">점수</span><strong id="hud-score">0</strong></div>
+        <div class="stat"><span class="stat-label">콤보</span><strong id="hud-combo">×0</strong></div>
+        <div class="stat"><span class="stat-label">최고</span><strong id="hud-best">0</strong></div>
+      </div>
+      <div class="pads" role="group" aria-label="컬러 패드">
+        <button type="button" class="pad pad-red" data-index="0" aria-label="빨강 패드, 키 1">
+          <span class="pad-num">1</span><span class="pad-name">빨강</span>
+        </button>
+        <button type="button" class="pad pad-yellow" data-index="1" aria-label="노랑 패드, 키 2">
+          <span class="pad-num">2</span><span class="pad-name">노랑</span>
+        </button>
+        <button type="button" class="pad pad-green" data-index="2" aria-label="초록 패드, 키 3">
+          <span class="pad-num">3</span><span class="pad-name">초록</span>
+        </button>
+        <button type="button" class="pad pad-blue" data-index="3" aria-label="파랑 패드, 키 4">
+          <span class="pad-num">4</span><span class="pad-name">파랑</span>
+        </button>
+      </div>
+      <div class="timer" aria-hidden="true">
+        <div class="timer-track"><div id="timer-fill" class="timer-fill"></div></div>
+        <div class="timer-meta"><span>반응 시간</span><span>빠를수록 고득점</span></div>
+      </div>
+      <p id="status" class="status">준비 중…</p>
+    </section>
+
+    <section id="screen-over" class="screen" aria-labelledby="over-title" hidden>
+      <p class="kicker">결과</p>
+      <h2 id="over-title" class="over-title">게임 오버</h2>
+      <p id="over-reason" class="over-reason"></p>
+      <dl class="results">
+        <div class="result"><dt>도달 라운드</dt><dd id="final-round">1</dd></div>
+        <div class="result"><dt>점수</dt><dd id="final-score">0</dd></div>
+        <div class="result"><dt>최고 점수</dt><dd id="final-best">0</dd></div>
+      </dl>
+      <button id="retry-btn" class="btn btn-primary" type="button">다시 시도</button>
+    </section>
+  </div>
+</main>
+
+<div id="pause-overlay" class="overlay" hidden>
+  <div class="overlay-card" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+    <h2 id="pause-title">일시정지</h2>
+    <p>화면이 숨겨져 게임을 멈췄어요. 계속하면 현재 라운드의 순서를 다시 들려드려요.</p>
+    <button id="resume-btn" class="btn btn-primary" type="button">계속하기</button>
+  </div>
+</div>
+
+<p id="live" class="sr-only" aria-live="polite"></p>
+
+<script>
+(() => {
+  'use strict';
+
+  const STORAGE_KEY = 'colorDialBest';
+  const PADS = [
+    { key: '1', freq: 261.63 },
+    { key: '2', freq: 329.63 },
+    { key: '3', freq: 392.0 },
+    { key: '4', freq: 523.25 },
+  ];
+
+  const byId = (id) => document.getElementById(id);
+
+  const els = {
+    screens: {
+      title: byId('screen-title'),
+      game: byId('screen-game'),
+      over: byId('screen-over'),
+    },
+    start: byId('start-btn'),
+    retry: byId('retry-btn'),
+    resume: byId('resume-btn'),
+    pauseOverlay: byId('pause-overlay'),
+    pads: Array.from(document.querySelectorAll('.pad')),
+    round: byId('hud-round'),
+    score: byId('hud-score'),
+    combo: byId('hud-combo'),
+    best: byId('hud-best'),
+    titleBest: byId('title-best'),
+    timerFill: byId('timer-fill'),
+    status: byId('status'),
+    live: byId('live'),
+    overTitle: byId('over-title'),
+    overReason: byId('over-reason'),
+    finalRound: byId('final-round'),
+    finalScore: byId('final-score'),
+    finalBest: byId('final-best'),
+  };
+
+  const state = {
+    phase: 'title',
+    sequence: [],
+    round: 0,
+    score: 0,
+    combo: 0,
+    best: 0,
+    inputIndex: 0,
+    tapWindow: 0,
+    tapDeadline: 0,
+    raf: 0,
+    token: 0,
+  };
+
+  let audioCtx = null;
+  let comboPopTimer = 0;
+  const litTimers = new Map();
+
+  function readBest() {
+    try {
+      const value = Number(localStorage.getItem(STORAGE_KEY));
+      return Number.isFinite(value) && value > 0 ? value : 0;
+    } catch {
+      return 0;
+    }
+  }
+
+  function saveBest(value) {
+    try {
+      localStorage.setItem(STORAGE_KEY, String(value));
+    } catch {
+      // 저장소를 쓸 수 없는 환경에서는 최고 점수만 유지한다.
+    }
+  }
+
+  function announce(message) {
+    els.live.textContent = message;
+  }
+
+  function setStatus(message) {
+    els.status.textContent = message;
+  }
+
+  function showScreen(name) {
+    Object.entries(els.screens).forEach(([key, node]) => {
+      node.hidden = key !== name;
+    });
+  }
+
+  function updateHud() {
+    els.round.textContent = String(state.round);
+    els.score.textContent = state.score.toLocaleString('ko-KR');
+    els.combo.textContent = '×' + state.combo;
+    els.best.textContent = state.best.toLocaleString('ko-KR');
+  }
+
+  function updateBestDisplays() {
+    const text = state.best.toLocaleString('ko-KR');
+    els.best.textContent = text;
+    els.titleBest.textContent = text;
+    els.finalBest.textContent = text;
+  }
+
+  function popCombo() {
+    els.combo.classList.remove('pop');
+    void els.combo.offsetWidth;
+    els.combo.classList.add('pop');
+    clearTimeout(comboPopTimer);
+    comboPopTimer = setTimeout(() => els.combo.classList.remove('pop'), 280);
+  }
+
+  function ensureAudio() {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === 'suspended') Promise.resolve(audioCtx.resume()).catch(() => {});
+    } catch {
+      audioCtx = null;
+    }
+  }
+
+  function tone(freq, { duration = 0.22, when = 0, type = 'sine', volume = 0.14 } = {}) {
+    if (!audioCtx) return;
+    const start = audioCtx.currentTime + when;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, start);
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.exponentialRampToValueAtTime(volume, start + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(start);
+    osc.stop(start + duration + 0.04);
+  }
+
+  function clearTone() {
+    [523.25, 659.25, 783.99].forEach((freq, i) => {
+      tone(freq, { duration: 0.16, when: i * 0.09, volume: 0.1 });
+    });
+  }
+
+  function errorTone() {
+    tone(196, { duration: 0.18, type: 'sawtooth', volume: 0.08 });
+    tone(146.83, { duration: 0.3, when: 0.12, type: 'sawtooth', volume: 0.08 });
+  }
+
+  function flashPad(index, ms) {
+    const pad = els.pads[index];
+    pad.classList.add('lit');
+    clearTimeout(litTimers.get(index));
+    litTimers.set(index, setTimeout(() => pad.classList.remove('lit'), ms));
+  }
+
+  function setPadsEnabled(enabled) {
+    els.pads.forEach((pad) => {
+      pad.disabled = !enabled;
+    });
+  }
+
+  const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+  async function playSequence() {
+    const token = ++state.token;
+    state.phase = 'playback';
+    setPadsEnabled(false);
+    els.timerFill.style.transform = 'scaleX(0)';
+    els.timerFill.classList.remove('danger');
+    setStatus('순서를 잘 보세요…');
+    announce('라운드 ' + state.round + '. 순서를 재생합니다.');
+
+    const stepMs = Math.max(240, 640 - state.round * 24);
+    await wait(420);
+    for (const padIndex of state.sequence) {
+      if (token !== state.token) return;
+      flashPad(padIndex, Math.min(stepMs * 0.6, 240));
+      tone(PADS[padIndex].freq, { duration: 0.24 });
+      await wait(stepMs);
+    }
+    if (token !== state.token) return;
+    await wait(160);
+    if (token !== state.token) return;
+    beginInput();
+  }
+
+  function beginInput() {
+    state.phase = 'input';
+    state.inputIndex = 0;
+    setPadsEnabled(true);
+    setStatus('따라 눌러 보세요!');
+    announce('이제 순서를 따라 누르세요. 입력마다 제한 시간이 있습니다.');
+    startTapTimer();
+  }
+
+  function startTapTimer() {
+    cancelAnimationFrame(state.raf);
+    const windowMs = Math.max(900, 2400 - state.round * 90);
+    state.tapWindow = windowMs;
+    state.tapDeadline = performance.now() + windowMs;
+    els.timerFill.style.transform = 'scaleX(1)';
+
+    const tick = (now) => {
+      if (state.phase !== 'input') return;
+      const ratio = Math.max(0, (state.tapDeadline - now) / windowMs);
+      els.timerFill.style.transform = 'scaleX(' + ratio + ')';
+      els.timerFill.classList.toggle('danger', ratio < 0.35);
+      if (ratio <= 0) {
+        gameOver('반응 시간이 끝났어요');
+        return;
+      }
+      state.raf = requestAnimationFrame(tick);
+    };
+
+    state.raf = requestAnimationFrame(tick);
+  }
+
+  function handlePad(index) {
+    if (state.phase !== 'input') return;
+    ensureAudio();
+
+    flashPad(index, 160);
+    tone(PADS[index].freq, { duration: 0.2 });
+
+    if (index !== state.sequence[state.inputIndex]) {
+      gameOver('순서가 틀렸어요');
+      return;
+    }
+
+    const remaining = Math.max(0, (state.tapDeadline - performance.now()) / state.tapWindow);
+    cancelAnimationFrame(state.raf);
+
+    state.combo += 1;
+    state.score += 10 + state.round * 2 + Math.round(50 * remaining) + Math.min(state.combo, 10) * 5;
+    state.inputIndex += 1;
+    updateHud();
+    popCombo();
+
+    if (state.inputIndex >= state.sequence.length) {
+      roundCleared();
+    } else {
+      startTapTimer();
+    }
+  }
+
+  async function roundCleared() {
+    state.phase = 'clear';
+    const token = state.token;
+    cancelAnimationFrame(state.raf);
+    setPadsEnabled(false);
+    els.timerFill.style.transform = 'scaleX(0)';
+    setStatus('라운드 ' + state.round + ' 클리어!');
+    announce('라운드 ' + state.round + ' 클리어.');
+    clearTone();
+    await wait(800);
+    if (token !== state.token) return;
+    startRound();
+  }
+
+  function startRound() {
+    state.round += 1;
+    state.sequence.push(Math.floor(Math.random() * PADS.length));
+    updateHud();
+    playSequence();
+  }
+
+  function startGame() {
+    ensureAudio();
+    state.sequence = [];
+    state.round = 0;
+    state.score = 0;
+    state.combo = 0;
+    state.inputIndex = 0;
+    state.phase = 'playback';
+    showScreen('game');
+    updateHud();
+    startRound();
+  }
+
+  function gameOver(reason) {
+    if (state.phase === 'over') return;
+    state.token += 1;
+    cancelAnimationFrame(state.raf);
+    state.phase = 'over';
+    setPadsEnabled(false);
+    errorTone();
+
+    const isBest = state.score > state.best;
+    if (isBest) {
+      state.best = state.score;
+      saveBest(state.best);
+    }
+
+    els.overTitle.textContent = isBest ? '새 최고 기록!' : '게임 오버';
+    els.overReason.textContent = reason;
+    els.finalRound.textContent = String(state.round);
+    els.finalScore.textContent = state.score.toLocaleString('ko-KR');
+    updateBestDisplays();
+    showScreen('over');
+    announce(
+      '게임 오버. ' + reason + '. 도달 라운드 ' + state.round + ', 점수 ' + state.score + '점.' +
+      (isBest ? ' 최고 기록을 세웠습니다!' : ' 최고 점수는 ' + state.best + '점입니다.')
+    );
+    els.retry.focus();
+  }
+
+  function pauseGame() {
+    if (!['playback', 'input', 'clear'].includes(state.phase)) return;
+    state.token += 1;
+    cancelAnimationFrame(state.raf);
+    state.phase = 'paused';
+    setPadsEnabled(false);
+    els.pauseOverlay.hidden = false;
+    els.resume.focus();
+    announce('일시정지. 계속하려면 계속하기 버튼을 누르세요.');
+  }
+
+  function resumeGame() {
+    if (state.phase !== 'paused') return;
+    els.pauseOverlay.hidden = true;
+    ensureAudio();
+    playSequence();
+  }
+
+  els.pads.forEach((pad, index) => {
+    pad.addEventListener('click', () => handlePad(index));
+  });
+
+  els.start.addEventListener('click', startGame);
+  els.retry.addEventListener('click', startGame);
+  els.resume.addEventListener('click', resumeGame);
+
+  document.addEventListener('keydown', (event) => {
+    if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.key === 'Escape') {
+      if (!els.pauseOverlay.hidden) { event.preventDefault(); resumeGame(); }
+      return;
+    }
+    const index = PADS.findIndex((pad) => pad.key === event.key);
+    if (index === -1) return;
+    event.preventDefault();
+    handlePad(index);
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) return;
+    pauseGame();
+    if (audioCtx && audioCtx.state === 'running') Promise.resolve(audioCtx.suspend()).catch(() => {});
+  });
+
+  state.best = readBest();
+  updateBestDisplays();
+  updateHud();
+  showScreen('title');
+})();
+</script>
+</body>
+</html>

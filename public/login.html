@@ -3,62 +3,84 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#F4F6F8">
+  <meta name="theme-color" content="#FAF8F4">
   <title>로그인 · 조용한 독서실</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" crossorigin="anonymous" referrerpolicy="no-referrer" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/site-nav.css">
+  <link rel="stylesheet" href="style.css?v=20261213a">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="config.js"></script>
   <script defer src="auth.js"></script>
   <script defer src="login.js"></script>
   <style>
-    body { display: flex; align-items: center; justify-content: center; overflow: auto; padding: 24px; }
-    .auth-shell { width: 100%; max-width: 400px; }
-    .auth-card {
-      background: var(--surface-raised);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      box-shadow: var(--shadow);
-      padding: 36px 32px;
+    body { display: flex; flex-direction: column; min-height: 100dvh; height: auto; overflow: auto; padding: 0; }
+    .auth-shell {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: var(--space-6);
     }
-    .auth-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-2);
+      padding: var(--space-8) var(--space-6);
+    }
+    .auth-brand { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-6); }
     .auth-brand .brand-mark {
-      width: 40px; height: 40px; border-radius: 11px;
+      width: var(--space-10); height: var(--space-10); border-radius: var(--radius-md);
       background: var(--accent-soft); color: var(--accent-strong);
-      display: grid; place-items: center; font-weight: 700; letter-spacing: .5px;
+      display: grid; place-items: center; font-weight: var(--weight-bold); letter-spacing: var(--tracking-wide);
     }
     .auth-brand p { margin: 0; }
-    .auth-brand .eyebrow { font-size: 11px; letter-spacing: .12em; color: var(--muted); text-transform: uppercase; }
-    .auth-brand h1 { margin: 2px 0 0; font-size: 18px; }
-    .auth-title { margin: 0 0 4px; font-size: 24px; font-weight: 700; }
-    .auth-sub { margin: 0 0 24px; color: var(--muted); font-size: 14px; }
-    .auth-field { margin-bottom: 14px; }
-    .auth-field label { display: block; font-size: 13px; margin-bottom: 6px; color: var(--ink-soft); font-weight: 600; }
+    .auth-brand .eyebrow { font-size: var(--text-2xs); letter-spacing: var(--tracking-wide); color: var(--muted); text-transform: uppercase; }
+    .auth-brand h1 { margin: 2px 0 0; font-size: var(--text-lg); font-family: var(--font-read); }
+    .auth-title { margin: 0 0 var(--space-1); font-size: var(--text-xl); font-weight: var(--weight-bold); font-family: var(--font-read); }
+    .auth-sub { margin: 0 0 var(--space-6); color: var(--muted); font-size: var(--text-sm); }
+    .auth-field { margin-bottom: var(--space-3); }
+    .auth-field label { display: block; font-size: var(--text-sm); margin-bottom: var(--space-2); color: var(--ink-soft); font-weight: var(--weight-semibold); }
     .auth-field input {
-      width: 100%; height: 46px; padding: 0 14px;
-      border: 1px solid var(--border); border-radius: 10px;
-      background: var(--surface); color: var(--ink); font-size: 15px;
+      width: 100%; min-height: var(--tap-target); padding: 0 var(--space-3);
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      background: var(--surface); color: var(--ink); font-size: var(--text-base);
     }
-    .auth-field input:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; border-color: var(--focus); }
+    .auth-field input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-color: var(--focus); }
     .auth-submit {
-      width: 100%; height: 48px; margin-top: 8px;
-      border: none; border-radius: 10px; cursor: pointer;
-      background: var(--accent); color: #fff; font-size: 15px; font-weight: 600;
-      transition: background-color .2s ease;
+      width: 100%; min-height: var(--tap-target); margin-top: var(--space-2);
+      padding: var(--space-3) var(--space-5);
+      border: none; border-radius: var(--radius-md); cursor: pointer;
+      background: var(--accent); color: var(--on-accent);
+      font-size: var(--text-base); font-weight: var(--weight-semibold);
+      transition: var(--transition-base);
     }
     .auth-submit:hover { background: var(--accent-strong); }
     .auth-submit:disabled { opacity: .6; cursor: not-allowed; }
-    .auth-switch { margin-top: 18px; text-align: center; color: var(--muted); font-size: 14px; }
-    .auth-switch button { background: none; border: none; color: var(--accent); font-weight: 600; cursor: pointer; padding: 0; }
-    .auth-msg { margin-top: 14px; font-size: 13.5px; min-height: 20px; text-align: center; }
+    .auth-switch { margin-top: var(--space-4); text-align: center; color: var(--muted); font-size: var(--text-sm); }
+    .auth-switch button { background: none; border: none; color: var(--accent-strong); font-weight: var(--weight-semibold); cursor: pointer; padding: 0; }
+    .auth-msg { margin-top: var(--space-3); font-size: var(--text-sm); min-height: 20px; text-align: center; }
     .auth-msg.error { color: var(--danger); }
-    .auth-msg.ok { color: var(--teal); }
-    .auth-extra { margin-top: 20px; text-align: center; }
-    .auth-extra a { font-size: 13.5px; }
+    .auth-msg.ok { color: var(--success); }
+    .auth-extra { margin-top: var(--space-5); text-align: center; }
+    .auth-extra a { font-size: var(--text-sm); }
   </style>
 </head>
 <body>
+  <header class="site-nav">
+    <a class="site-nav-brand" href="/hub.html" aria-label="학습 허브 홈">조용한 독서실</a>
+    <nav class="site-nav-links" aria-label="주요 메뉴">
+      <a class="site-nav-link" href="/hub.html">홈</a>
+      <a class="site-nav-link" href="/index.html">문서</a>
+      <a class="site-nav-link" href="/practice/">실습</a>
+      <a class="site-nav-link" href="/bonuschip/">보너스칩</a>
+    </nav>
+  </header>
   <main class="auth-shell">
     <div class="auth-card">
       <div class="auth-brand">
@@ -97,8 +119,9 @@
         </p>
       </form>
 
-      <p class="auth-extra"><a href="index.html">← 로그인 없이 둘러보기</a></p>
+      <p class="auth-extra"><a href="index.html">← 로그인 없이 둘러보기</a> · <a href="hub.html">학습 허브</a></p>
     </div>
   </main>
+  <script src="/study-buddies.js" defer></script>
 </body>
 </html>

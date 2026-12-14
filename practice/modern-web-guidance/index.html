@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>현대 웹 가이던스 실습 — 영상 3</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,12 +38,22 @@
   li { margin: 6px 0; color: var(--ink-soft); }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
+  @media (max-width: 640px) {
+    .page { padding: 20px 16px calc(20px + env(safe-area-inset-bottom)); }
+    a { overflow-wrap: anywhere; }
+    .practice-home-nav { position: static !important; z-index: auto !important; margin-bottom: 16px; }
+    .practice-home-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 14px !important; }
+    h1 { font-size: 26px; }
+    header { margin-bottom: 24px; padding-bottom: 16px; }
+    .card { padding: 16px; }
+    .code-block { font-size: 12px; }
+  }
 </style>
 </head>
 <body>
 <nav class="practice-home-nav" aria-label="사이트 내비게이션" style="position:fixed;top:8px;left:8px;z-index:2147483000;display:flex;gap:6px;font:12px/1.4 system-ui,sans-serif">
 <a href="/practice/" style="padding:6px 10px;border-radius:999px;background:rgba(15,23,42,.72);color:#fff;text-decoration:none;backdrop-filter:blur(6px)">← 실습 목록</a>
-<a href="/" style="padding:6px 10px;border-radius:999px;background:rgba(15,23,42,.72);color:#fff;text-decoration:none;backdrop-filter:blur(6px)">홈</a>
+<a href="/hub.html" style="padding:6px 10px;border-radius:999px;background:rgba(15,23,42,.72);color:#fff;text-decoration:none;backdrop-filter:blur(6px)">허브</a>
 </nav>
   <div class="page">
     <header>
@@ -92,7 +102,7 @@
     <div class="card">
       <h2>적용 포인트</h2>
       <ul>
-        <li><strong>해석 전 실행 금지:</strong> HTML을 먼저 마크업하고, 그다음 스타일과 동작을 추가합니다.</td>
+        <li><strong>해석 전 실행 금지:</strong> HTML을 먼저 마크업하고, 그다음 스타일과 동작을 추가합니다.</li>
         <li><strong>한 번에 한 가지:</strong> 색상, 타이포그래피, 간격을 하나씩 적용하고 확인합니다.</li>
         <li><strong>접근성:</strong> 키보드 포커스, 색상 대비, 폰트 크기 조절을 기본으로 둡니다.</li>
         <li><strong>재사용:</strong> 한 번 만든 카드 컴포넌트는 다른 페이지에서도 그대로 씁니다.</li>

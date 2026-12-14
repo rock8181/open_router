@@ -1,0 +1,18 @@
+{
+  "videoId": "eqEEx57zouU",
+  "title": "그림 한 장이 3D 영화로, Three.js 시네마틱 스킬 | 영상 AI 없이 코드로 만든 64초 예고편 #AI #ClaudeCode",
+  "channel": "찐AI",
+  "channelId": "UC2tJgVsw4F-GySCZBYJTisQ",
+  "description": "이 영화 예고편, 영상 AI는 한 장면도 쓰지 않았습니다. 전부 three.js 코드로 브라우저에서 실시간으로 그린 장면이에요.\n\nMichael Heina가 공개한 Three.js Cinematic Skill for Agents는 그림 한 장을 주면 Claude Code·Codex·Cursor 같은 AI가 그 장면을 영화처럼 보이는 3D(three.js)로 다시 만들게 해 주는 무료 스킬입니다(MIT).\n\n- 예제 예고편 'Last Autumn on Earth': 64초, 12컷, three.js r187 + GLSL 약 4,500줄\n- 구름 사이 빛줄기, 저녁 햇살, 녹슨 금속, 카메라 움직임까지 감독과 여러 번 고치며 맞춘 값이 스킬에 들어 있음\n- 음악 박자에 맞춘 컷 편집, 프레임 단위 4K 렌더\n- AI가 단계마다 화면을 찍어 참고 그림과 비교하며 고쳐 나감\n- 만든 사람: Claude Fable 5.2와 Claude Opus 5.5로 제작\n\n영상 속 장면 출처: Last Autumn on Earth (Michael Heina)\n\n🔗 관련 링크\n- 깃허브: https://github.com/michaelheina/threejs-cinematic-skill-for-agents\n- 라이브 데모: https://www.michaelheina.com/lab/last-autumn-on-earth/\n- 예고편 영상: https://www.michaelheina.com/lab/last-autumn-on-earth/last-autumn-on-earth-1080p.mp4\n\n#AI #ClaudeCode #threejs #3D #AI스킬 #Codex #웹그래픽 #시네마틱",
+  "duration": 38,
+  "publishDate": "",
+  "url": "https://www.youtube.com/watch?v=eqEEx57zouU",
+  "coverImage": "imgs/cover.jpg",
+  "thumbnailUrl": "https://i.ytimg.com/vi/eqEEx57zouU/maxresdefault.jpg",
+  "language": {
+    "code": "ko",
+    "name": "Korean (auto-generated)",
+    "isGenerated": true
+  },
+  "chapters": []
+}

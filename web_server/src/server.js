@@ -237,12 +237,33 @@ function createApp(options = {}) {
   });
 
   app.get('/', (req, res) => {
-    res.redirect('/hero.html');
+    res.redirect('/hub.html');
   });
 
   app.use(express.static(path.join(__dirname, '../public')));
+  // 배포 미러(루트 public)에만 있는 자산(보너스 앱 등)도 로컬에서 동일하게 제공한다.
+  app.use(express.static(path.join(__dirname, '../../public')));
   app.use('/practice', express.static(path.join(__dirname, '../../practice')));
   app.use(express.json({ limit: '1mb' }));
+
+  // ---- 통합 학습 모듈 ----
+  // 문서 뷰어와 함께 AI 트렌드(/trends), 보너스칩 계산기(/bonuschip)를 한 서버에서 제공한다.
+  // Vercel 서버리스에서는 정적 파일과 파일 저장소를 쓸 수 없으므로 로컬 실행에서만 마운트한다.
+  if (!process.env.VERCEL) {
+    try {
+      const { createApp: createTrendsApp } = require('../../ai-trends-server/src/app');
+      const trendsApp = createTrendsApp();
+      app.get('/trends', (req, res, next) => {
+        if (req.path !== '/trends') return next();
+        return res.redirect('/trends/');
+      });
+      app.use('/trends', trendsApp);
+      app.locals.trendsApp = trendsApp;
+    } catch (e) {
+      console.warn('[trends] AI 트렌드 앱을 불러오지 못했습니다:', e.message);
+    }
+    app.use('/bonuschip', express.static(path.join(__dirname, '../../doc/bonuschip/site')));
+  }
 
   const buildError = (code, message, details = null) => ({ error: { code, message, details } });
 
@@ -553,6 +574,11 @@ if (require.main === module) {
   app.listen(port, () => {
     const nvidiaTask = process.env.VERCEL ? null : startScheduler();
     const googleNewsTask = process.env.VERCEL ? null : startGoogleNewsScheduler();
+    let trendsTask = null;
+    if (!process.env.VERCEL && app.locals.trendsApp) {
+      const { startScheduler: startTrendsScheduler } = require('../../ai-trends-server/src/scheduler');
+      trendsTask = startTrendsScheduler(app.locals.trendsApp.locals.collector, process.env.TRENDS_CRON || '0 */6 * * *');
+    }
     console.log(`Web server running at http://localhost:${port}`);
     console.log(`NVIDIA docs dir: ${docManager.DOC_DIR}`);
     console.log(
@@ -564,6 +590,11 @@ if (require.main === module) {
       googleNewsTask
         ? `[cron] Google News 정기 수집 활성화 (GOOGLE_NEWS_CRON=${process.env.GOOGLE_NEWS_CRON || '0 */6 * * *'})`
         : '[cron] Google News 정기 수집 비활성화'
+    );
+    console.log(
+      trendsTask
+        ? `[cron] AI 트렌드 정기 수집 활성화 (TRENDS_CRON=${process.env.TRENDS_CRON || '0 */6 * * *'})`
+        : '[cron] AI 트렌드 정기 수집 비활성화'
     );
   });
 }
