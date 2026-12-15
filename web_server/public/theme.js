@@ -5,6 +5,7 @@
   try { saved = localStorage.getItem(KEY); } catch (e) {}
   if (saved === 'light' || saved === 'dark') {
     document.documentElement.setAttribute('data-theme', saved);
+    document.documentElement.style.colorScheme = saved === 'light' ? 'only light' : 'only dark';
   }
   function current() {
     var t = document.documentElement.getAttribute('data-theme');
@@ -24,6 +25,7 @@
     btn.addEventListener('click', function () {
       var next = current() === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
+      document.documentElement.style.colorScheme = next === 'light' ? 'only light' : 'only dark';
       try { localStorage.setItem(KEY, next); } catch (e) {}
       label();
     });
