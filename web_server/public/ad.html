@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
   <meta name="description" content="조용한 독서실 광고 영상 — 공부 도구를 한 곳에 모은 학습 허브">
@@ -14,8 +15,18 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="/tokens.css">
   <link rel="stylesheet" href="/site-nav.css">
+  <link rel="stylesheet" href="/a11y.css">
   <style>
-    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-ui); }
+    :root { color-scheme: light dark; }
+    body { margin: 0; background: #faf8f4; color: #211d18; font-family: var(--font-ui); }
+    @media (prefers-color-scheme: dark) {
+      body { background: #16130f; color: #f0eae1; }
+      .ad-eyebrow { color: #f0a884; }
+      .ad-lead { color: #cdc4b6; }
+      .ad-video-wrap { border-color: #332d24; }
+      .ad-button { border-color: #332d24; color: #f0eae1; }
+      .ad-button-primary { background: #e08a63; border-color: #e08a63; color: #1a120c; }
+    }
     .ad-main { max-width: 960px; margin: 0 auto; padding: var(--space-6, 2rem) var(--space-4, 1rem) var(--space-8, 3rem); }
     .ad-eyebrow { color: var(--accent-strong); font-size: var(--text-sm); font-weight: var(--weight-semibold); letter-spacing: .08em; }
     .ad-title { font-family: var(--font-read); font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.2; margin: .4rem 0 .6rem; }
