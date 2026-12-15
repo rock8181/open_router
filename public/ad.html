@@ -20,6 +20,7 @@
     :root { color-scheme: light dark; }
     body { margin: 0; background: #faf8f4; color: #211d18; font-family: var(--font-ui); }
     @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) body { background: #16130f; color: #f0eae1; }
       body { background: #16130f; color: #f0eae1; }
       .ad-eyebrow { color: #f0a884; }
       .ad-lead { color: #cdc4b6; }
@@ -27,6 +28,10 @@
       .ad-button { border-color: #332d24; color: #f0eae1; }
       .ad-button-primary { background: #e08a63; border-color: #e08a63; color: #1a120c; }
     }
+    html[data-theme="dark"] body { background: #16130f; color: #f0eae1; }
+    html[data-theme="dark"] .ad-eyebrow { color: #f0a884; }
+    html[data-theme="dark"] .ad-lead { color: #cdc4b6; }
+    html[data-theme="dark"] .ad-button { border-color: #332d24; color: #f0eae1; }
     .ad-main { max-width: 960px; margin: 0 auto; padding: var(--space-6, 2rem) var(--space-4, 1rem) var(--space-8, 3rem); }
     .ad-eyebrow { color: var(--accent-strong); font-size: var(--text-sm); font-weight: var(--weight-semibold); letter-spacing: .08em; }
     .ad-title { font-family: var(--font-read); font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.2; margin: .4rem 0 .6rem; }
@@ -37,6 +42,7 @@
     .ad-button { display: inline-flex; align-items: center; min-height: 40px; padding: 0 1rem; border-radius: var(--radius-full, 999px); border: 1px solid var(--border); color: var(--ink); text-decoration: none; }
     .ad-button-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent, #fff); font-weight: var(--weight-semibold); }
   </style>
+  <script src="/theme.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
