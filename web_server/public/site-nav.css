@@ -102,7 +102,21 @@
   .site-nav {
     padding-inline: var(--space-3);
     gap: var(--space-1);
+    flex-wrap: wrap;
+    row-gap: var(--space-1);
   }
+
+  .site-nav-brand { flex: none; }
+
+  .site-nav-links {
+    order: 4;
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .site-nav-controls { order: 2; }
+
+  .theme-toggle-btn { order: 3; }
 
   .site-nav-brand {
     margin-right: var(--space-1);
