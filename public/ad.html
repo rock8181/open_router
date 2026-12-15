@@ -47,7 +47,7 @@
     <p class="ad-lead">학습 문서 읽기, AI 트렌드 수집, NVIDIA 리포트, 보너스칩 계산기와 실습 데모까지 — 하나의 학습 흐름으로 이어지는 조용한 독서실을 소개합니다.</p>
 
     <div class="ad-video-wrap">
-      <video class="ad-video" id="adVideo" controls autoplay muted loop playsinline preload="metadata" aria-label="조용한 독서실 광고 영상">
+      <video class="ad-video" id="adVideo" controls autoplay muted loop playsinline preload="auto" poster="/ad-poster.jpg" src="/ad.mp4" aria-label="조용한 독서실 광고 영상">
         브라우저가 동영상 재생을 지원하지 않습니다.
       </video>
     </div>
@@ -58,25 +58,5 @@
     </div>
   </main>
 
-  <script>
-    (async () => {
-      const video = document.getElementById('adVideo');
-      async function headOk(url) {
-        try { const r = await fetch(url, { method: 'HEAD' }); return r.ok; } catch { return false; }
-      }
-      async function b64Blob(url, type) {
-        const text = await (await fetch(url)).text();
-        const bin = atob(text.replace(/\s/g, ''));
-        const bytes = new Uint8Array(bin.length);
-        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-        return URL.createObjectURL(new Blob([bytes], { type }));
-      }
-      try {
-        video.poster = (await headOk('/ad-poster.jpg')) ? '/ad-poster.jpg' : await b64Blob('/ad-poster.jpg.b64', 'image/jpeg');
-        video.src = (await headOk('/ad.mp4')) ? '/ad.mp4' : await b64Blob('/ad.mp4.b64', 'video/mp4');
-        await video.play().catch(() => {});
-      } catch (e) { console.error('광고 영상 로드 실패', e); }
-    })();
-  </script>
 </body>
 </html>
