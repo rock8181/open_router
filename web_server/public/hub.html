@@ -55,148 +55,99 @@
 
     <section class="anatomy" aria-labelledby="anatomyTitle">
       <div class="anatomy-head">
-        <h2 id="anatomyTitle">학습 <span class="anatomy-arrow" aria-hidden="true">→</span> 실습 <span class="anatomy-arrow" aria-hidden="true">→</span> 자료 업데이트</h2>
-        <p class="anatomy-hint">움직이는 입체 다이어그램 · 단계를 눌러 보세요</p>
+        <h2 id="anatomyTitle">조용한 독서실의 하루</h2>
+        <p class="anatomy-hint">읽고, 만져 보고, 새 자료가 꽂히는 작업대 · 물건을 눌러 보세요</p>
       </div>
-      <div class="anatomy-card" data-active="learn">
-        <svg class="anatomy-stage" viewBox="0 0 720 430" role="img" aria-label="학습, 실습, 자료 업데이트가 순환하는 입체 기계 다이어그램">
+      <div class="anatomy-card scene-desk" data-active="learn">
+        <svg class="anatomy-stage" viewBox="0 0 720 470" role="img" aria-label="스탠드 아래 책을 읽고 모니터로 실습하며 책장에 새 자료가 꽂히는 독서실 작업대">
           <defs>
-            <linearGradient id="anatomyTrackGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#e07a3f"/>
-              <stop offset="52%" stop-color="#2da096"/>
-              <stop offset="100%" stop-color="#7a5cc4"/>
-            </linearGradient>
-            <path id="anatomyLoop" d="M360,98 C525,98 602,172 587,256 C572,340 472,374 360,374 C248,374 148,340 133,256 C118,172 195,98 360,98 Z"/>
+            <linearGradient id="deskWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9eeda"/><stop offset="1" stop-color="#eed9b4"/></linearGradient>
+            <linearGradient id="deskWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b07a45"/><stop offset="1" stop-color="#8a5a30"/></linearGradient>
+            <radialGradient id="lampHalo"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".95"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
           </defs>
-
-          <!-- 바닥 -->
-          <polygon points="360,58 672,232 360,406 48,232" fill="var(--surface-alt)" opacity="0.55"/>
-          <g class="anatomy-grid">
-            <path d="M204,145 L516,319 M282,102 L594,276 M438,102 L126,276 M516,145 L204,319"/>
+          <rect width="720" height="470" fill="url(#deskWall)"/>
+          <!-- 창문과 달 -->
+          <g><rect x="36" y="34" width="118" height="142" rx="8" fill="#33415e"/><rect x="36" y="34" width="118" height="142" rx="8" fill="none" stroke="#8a5a30" stroke-width="7"/>
+          <path d="M95,34 V176 M36,105 H154" stroke="#8a5a30" stroke-width="5"/>
+          <circle cx="122" cy="66" r="14" fill="#ffeeb8"/><circle cx="116" cy="61" r="12" fill="#33415e"/>
+          <circle cx="58" cy="56" r="2.4" fill="#fff"/><circle cx="76" cy="86" r="1.8" fill="#fff"/><circle cx="128" cy="128" r="2.2" fill="#fff"/><circle cx="60" cy="142" r="1.8" fill="#fff"/><circle cx="140" cy="92" r="1.6" fill="#fff"/></g>
+          <!-- 벽시계 -->
+          <g transform="translate(238,78)"><circle r="30" fill="#fffaf0" stroke="#8a5a30" stroke-width="5"/>
+          <path d="M0,-24 L0,-19" stroke="#8a6a42" stroke-width="2.5" transform="rotate(0)"/><path d="M0,-24 L0,-19" stroke="#8a6a42" stroke-width="2.5" transform="rotate(30)"/><path d="M0,-24 L0,-19" stroke="#8a6a42" stroke-width="2.5" transform="rotate(60)"/><path d="M0,-24 L0,-19" stroke="#8a6a42" stroke-width="2.5" transform="rotate(90)"/><path d="M0,-24 L0,-19" stroke="#8a6a42" stroke-width="2.5" transform="rotate(120)"/><path d="M0,-24 L0,-19" stroke="#8a6a42" stroke-width="2.5" transform="rotate(150)"/><path d="M0,-24 L0,-19" stroke="#8a6a42" stroke-width="2.5" transform="rotate(180)"/><path d="M0,-24 L0,-19" stroke="#8a6a42" stroke-width="2.5" transform="rotate(210)"/><path d="M0,-24 L0,-19" stroke="#8a6a42" stroke-width="2.5" transform="rotate(240)"/><path d="M0,-24 L0,-19" stroke="#8a6a42" stroke-width="2.5" transform="rotate(270)"/><path d="M0,-24 L0,-19" stroke="#8a6a42" stroke-width="2.5" transform="rotate(300)"/><path d="M0,-24 L0,-19" stroke="#8a6a42" stroke-width="2.5" transform="rotate(330)"/>
+          <path d="M0,0 L-11,-7" stroke="#57431c" stroke-width="4" stroke-linecap="round"/>
+          <g class="clock-min"><path d="M0,4 L0,-19" stroke="#b4552f" stroke-width="3" stroke-linecap="round"/></g><circle r="3.5" fill="#57431c"/></g>
+          <!-- 포스트잇 -->
+          <g font-family="sans-serif" font-size="11" fill="#7a5a20">
+            <g transform="rotate(-4 330 70)"><rect x="306" y="46" width="48" height="48" fill="#ffe58a"/><path d="M314,62 h32 M314,74 h24" stroke="#c9a13b" stroke-width="3" stroke-linecap="round"/></g>
+            <g transform="rotate(3 392 84)"><rect x="368" y="60" width="48" height="48" fill="#ffc9d6"/><path d="M376,76 h32 M376,88 h20" stroke="#d17b96" stroke-width="3" stroke-linecap="round"/></g>
           </g>
-
-          <!-- 순환 트랙 -->
-          <use href="#anatomyLoop" class="anatomy-track-base"/>
-          <use href="#anatomyLoop" class="anatomy-track"/>
-
-          <!-- 자료 업데이트 스테이션 (위) -->
-          <g class="anatomy-station" data-step="update" tabindex="0" role="button" aria-label="자료 업데이트 단계 설명 보기">
-            <ellipse class="station-glow" cx="360" cy="222" rx="100" ry="21"/>
-            <polygon class="face-left" points="274,130 360,173 360,219 274,176"/>
-            <polygon class="face-right" points="360,173 446,130 446,176 360,219"/>
-            <polygon class="face-top" points="360,87 446,130 360,173 274,130"/>
-            <polygon class="face-edge" points="360,87 446,130 360,173 274,130"/>
-            <g transform="translate(360,124)">
-              <g class="anatomy-bob">
-                <path class="station-icon" d="M0,26 L0,-6"/>
-                <path class="station-icon" d="M-20,28 L20,28 M-13,28 L0,10 L13,28"/>
-                <circle class="station-icon-fill" cx="0" cy="-12" r="7"/>
-                <g class="anatomy-wave-wrap">
-                  <path class="anatomy-wave" d="M-17,-26 A24,24 0 0 1 17,-26"/>
-                  <path class="anatomy-wave anatomy-wave-2" d="M-27,-36 A38,38 0 0 1 27,-36"/>
-                  <path class="anatomy-wave anatomy-wave-3" d="M-37,-46 A52,52 0 0 1 37,-46"/>
-                </g>
-              </g>
-            </g>
-            <text class="station-label" x="360" y="252">자료 업데이트</text>
-            <text class="station-sub" x="360" y="276">AI 트렌드 · 리포트 수집</text>
-          </g>
-
-          <!-- 학습 스테이션 (왼쪽 아래) -->
+          <!-- 바닥 러그 -->
+          <ellipse cx="360" cy="438" rx="320" ry="26" fill="#d9b98a" opacity=".65"/>
+          <ellipse cx="360" cy="438" rx="240" ry="17" fill="#c9a26b" opacity=".55"/>
+          <!-- 책상 -->
+          <polygon points="70,330 560,330 600,366 40,366" fill="url(#deskWood)"/>
+          <polygon points="40,366 600,366 600,382 40,382" fill="#744a26"/>
+          <rect x="66" y="382" width="16" height="52" fill="#6b4423"/><rect x="548" y="382" width="16" height="52" fill="#6b4423"/>
+          <rect x="452" y="382" width="96" height="34" rx="4" fill="#7d5228"/><circle cx="500" cy="399" r="4" fill="#e8c98a"/>
+          <circle class="dust" cx="150" cy="250" r="3" fill="#ffdf9e" style="animation-delay:0s"/><circle class="dust" cx="190" cy="280" r="2" fill="#ffdf9e" style="animation-delay:1.6s"/><circle class="dust" cx="120" cy="300" r="2.5" fill="#ffdf9e" style="animation-delay:3.1s"/><circle class="dust" cx="230" cy="240" r="2" fill="#ffdf9e" style="animation-delay:4.4s"/><circle class="dust" cx="170" cy="320" r="2" fill="#ffdf9e" style="animation-delay:2.3s"/>
+          <!-- 학습: 스탠드 + 펼쳐진 책 -->
           <g class="anatomy-station" data-step="learn" tabindex="0" role="button" aria-label="학습 단계 설명 보기">
-            <ellipse class="station-glow" cx="175" cy="342" rx="100" ry="21"/>
-            <polygon class="face-left" points="89,250 175,293 175,339 89,296"/>
-            <polygon class="face-right" points="175,293 261,250 261,296 175,339"/>
-            <polygon class="face-top" points="175,207 261,250 175,293 89,250"/>
-            <polygon class="face-edge" points="175,207 261,250 175,293 89,250"/>
-            <g transform="translate(175,244)">
-              <g class="anatomy-bob anatomy-bob-late">
-                <path class="station-icon" d="M-36,-18 C-20,-27 -7,-25 0,-16 C7,-25 20,-27 36,-18 L36,20 C20,11 7,13 0,22 C-7,13 -20,11 -36,20 Z"/>
-                <path class="station-icon" d="M0,-16 L0,22 M-27,-9 C-17,-14 -9,-13 -5,-9 M5,-9 C9,-13 17,-14 27,-9"/>
-              </g>
+            <polygon class="lamp-cone" points="150,168 66,332 268,332" fill="url(#lampHalo)"/>
+            <ellipse cx="118" cy="330" rx="34" ry="8" fill="#5b4632"/><rect x="112" y="300" width="12" height="30" fill="#6b543c"/>
+            <path d="M118,302 L150,214 L196,182" fill="none" stroke="#5b4632" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="150" cy="214" r="8" fill="#e8c98a"/>
+            <polygon points="168,150 228,176 202,208 148,182" fill="#2f6b4f"/><polygon points="168,150 228,176 214,190 158,166" fill="#3d8a66"/>
+            <circle cx="188" cy="190" r="9" fill="#ffe9a8"/>
+            <!-- 책 더미 -->
+            <g><rect x="76" y="312" width="64" height="13" rx="3" fill="#7a5cc4"/><rect x="82" y="299" width="54" height="13" rx="3" fill="#2da096"/><rect x="88" y="286" width="44" height="13" rx="3" fill="#d99a26"/></g>
+            <!-- 펼쳐진 책 -->
+            <g transform="translate(238,318)">
+              <path d="M-78,8 C-48,-6 -18,-4 0,8 C18,-4 48,-6 78,8 L78,26 C48,13 18,15 0,27 C-18,15 -48,13 -78,26 Z" fill="#b4552f"/>
+              <path d="M-70,4 C-44,-8 -16,-6 0,6 L0,22 C-16,11 -44,9 -70,20 Z" fill="#fffaf0"/>
+              <path d="M70,4 C44,-8 16,-6 0,6 L0,22 C16,11 44,9 70,20 Z" fill="#fdf3df"/>
+              <path d="M-58,2 C-40,-4 -22,-3 -10,3 M-58,10 C-40,4 -22,5 -10,11 M10,3 C22,-3 40,-4 58,2 M10,11 C22,5 40,4 58,10" stroke="#c9b18a" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <path class="page-flip" d="M0,6 C16,-5 42,-7 66,3 L66,18 C42,9 16,11 0,22 Z" fill="#fffdf6" opacity=".92"/>
             </g>
-            <text class="station-label" x="175" y="376">학습</text>
-            <text class="station-sub" x="175" y="400">문서 읽기 · 메모</text>
+            <text class="tag-label" x="190" y="412" text-anchor="middle" font-size="17">학습</text>
+            <text class="tag-sub" x="190" y="432" text-anchor="middle" font-size="12.5">문서 읽기 · 메모</text>
           </g>
-
-          <!-- 실습 스테이션 (오른쪽 아래) -->
+          <!-- 실습: 모니터 + 키보드 + 머그 -->
           <g class="anatomy-station" data-step="practice" tabindex="0" role="button" aria-label="실습 단계 설명 보기">
-            <ellipse class="station-glow" cx="545" cy="342" rx="100" ry="21"/>
-            <polygon class="face-left" points="459,250 545,293 545,339 459,296"/>
-            <polygon class="face-right" points="545,293 631,250 631,296 545,339"/>
-            <polygon class="face-top" points="545,207 631,250 545,293 459,250"/>
-            <polygon class="face-edge" points="545,207 631,250 545,293 459,250"/>
-            <g transform="translate(530,238)">
-              <g class="anatomy-gear">
-                <g fill="#fffaf6">
-                  <rect x="-5" y="-34" width="10" height="14" rx="3"/>
-                  <rect x="-5" y="-34" width="10" height="14" rx="3" transform="rotate(45)"/>
-                  <rect x="-5" y="-34" width="10" height="14" rx="3" transform="rotate(90)"/>
-                  <rect x="-5" y="-34" width="10" height="14" rx="3" transform="rotate(135)"/>
-                  <rect x="-5" y="-34" width="10" height="14" rx="3" transform="rotate(180)"/>
-                  <rect x="-5" y="-34" width="10" height="14" rx="3" transform="rotate(225)"/>
-                  <rect x="-5" y="-34" width="10" height="14" rx="3" transform="rotate(270)"/>
-                  <rect x="-5" y="-34" width="10" height="14" rx="3" transform="rotate(315)"/>
-                  <circle r="23"/>
-                </g>
-                <circle r="10" fill="#2a9484"/>
-              </g>
-            </g>
-            <g transform="translate(578,262)">
-              <g class="anatomy-gear anatomy-gear-rev">
-                <g fill="#fffaf6" opacity="0.92">
-                  <rect x="-4" y="-22" width="8" height="10" rx="2"/>
-                  <rect x="-4" y="-22" width="8" height="10" rx="2" transform="rotate(60)"/>
-                  <rect x="-4" y="-22" width="8" height="10" rx="2" transform="rotate(120)"/>
-                  <rect x="-4" y="-22" width="8" height="10" rx="2" transform="rotate(180)"/>
-                  <rect x="-4" y="-22" width="8" height="10" rx="2" transform="rotate(240)"/>
-                  <rect x="-4" y="-22" width="8" height="10" rx="2" transform="rotate(300)"/>
-                  <circle r="15"/>
-                </g>
-                <circle r="6.5" fill="#1d7264"/>
-              </g>
-            </g>
-            <text class="station-label" x="545" y="376">실습</text>
-            <text class="station-sub" x="545" y="400">데모 · 계산기 만지기</text>
+            <rect x="348" y="168" width="178" height="128" rx="10" fill="#2b2b33"/>
+            <rect x="358" y="178" width="158" height="108" rx="6" fill="#171b26"/>
+            <circle cx="372" cy="190" r="4" fill="#ff7a6b"/><circle cx="386" cy="190" r="4" fill="#ffd75e"/><circle cx="400" cy="190" r="4" fill="#4be3a0"/>
+            <rect class="code-line" x="368" y="196" width="92" height="7" rx="3.5" fill="#ffbe5a" style="animation-delay:0.0s"/><rect class="code-line" x="384" y="213" width="64" height="7" rx="3.5" fill="#7dd3fc" style="animation-delay:0.55s"/><rect class="code-line" x="368" y="230" width="110" height="7" rx="3.5" fill="#a7f3c9" style="animation-delay:1.1s"/><rect class="code-line" x="384" y="247" width="48" height="7" rx="3.5" fill="#f0abfc" style="animation-delay:1.6500000000000001s"/><rect class="code-line" x="368" y="264" width="84" height="7" rx="3.5" fill="#fda4af" style="animation-delay:2.2s"/><rect class="code-line" x="384" y="281" width="58" height="7" rx="3.5" fill="#93c5fd" style="animation-delay:2.75s"/>
+            <rect class="code-cursor" x="440" y="298" width="9" height="13" fill="#7dffb0" transform="translate(-72,-14)"/>
+            <rect x="424" y="296" width="26" height="26" fill="#3a3a44"/><polygon points="398,330 476,330 462,320 412,320" fill="#2b2b33"/>
+            <polygon points="392,344 522,344 534,374 380,374" fill="#4a4239"/><rect x="402" y="352" width="11" height="7" rx="2" fill="#e8ddc9"/><rect x="417" y="352" width="11" height="7" rx="2" fill="#e8ddc9"/><rect x="432" y="352" width="11" height="7" rx="2" fill="#e8ddc9"/><rect x="447" y="352" width="11" height="7" rx="2" fill="#e8ddc9"/><rect x="462" y="352" width="11" height="7" rx="2" fill="#e8ddc9"/><rect x="477" y="352" width="11" height="7" rx="2" fill="#e8ddc9"/><rect x="492" y="352" width="11" height="7" rx="2" fill="#e8ddc9"/><rect x="507" y="352" width="11" height="7" rx="2" fill="#e8ddc9"/><rect x="402" y="363" width="11" height="7" rx="2" fill="#e8ddc9"/><rect x="417" y="363" width="11" height="7" rx="2" fill="#e8ddc9"/><rect x="432" y="363" width="11" height="7" rx="2" fill="#e8ddc9"/><rect x="447" y="363" width="11" height="7" rx="2" fill="#e8ddc9"/><rect x="462" y="363" width="11" height="7" rx="2" fill="#e8ddc9"/><rect x="477" y="363" width="11" height="7" rx="2" fill="#e8ddc9"/><rect x="492" y="363" width="11" height="7" rx="2" fill="#e8ddc9"/><rect x="507" y="363" width="11" height="7" rx="2" fill="#e8ddc9"/><rect x="402" y="374" width="11" height="7" rx="2" fill="#e8ddc9"/><rect x="417" y="374" width="11" height="7" rx="2" fill="#e8ddc9"/><rect x="432" y="374" width="11" height="7" rx="2" fill="#e8ddc9"/><rect x="447" y="374" width="11" height="7" rx="2" fill="#e8ddc9"/><rect x="462" y="374" width="11" height="7" rx="2" fill="#e8ddc9"/><rect x="477" y="374" width="11" height="7" rx="2" fill="#e8ddc9"/><rect x="492" y="374" width="11" height="7" rx="2" fill="#e8ddc9"/><rect x="507" y="374" width="11" height="7" rx="2" fill="#e8ddc9"/>
+            <g transform="translate(330,306)"><path class="steam" d="M-4,-24 C-9,-34 1,-40 -3,-50" fill="none" stroke="#d8c39a" stroke-width="3" stroke-linecap="round"/><path class="steam steam-2" d="M7,-24 C2,-34 12,-40 8,-50" fill="none" stroke="#d8c39a" stroke-width="3" stroke-linecap="round"/>
+            <rect x="-16" y="-22" width="34" height="30" rx="5" fill="#b4552f"/><path d="M18,-14 a10,9 0 1,1 0,14" fill="none" stroke="#b4552f" stroke-width="5"/><ellipse cx="1" cy="-22" rx="17" ry="4" fill="#6b3a1e"/></g>
+            <text class="tag-label" x="437" y="412" text-anchor="middle" font-size="17">실습</text>
+            <text class="tag-sub" x="437" y="432" text-anchor="middle" font-size="12.5">데모 · 계산기 만지기</text>
           </g>
-
-          <!-- 트랙을 도는 문서 카드와 빛 입자 -->
-          <g class="anatomy-doc">
-            <rect x="-14" y="-18" width="28" height="36" rx="5" fill="#fffaf6" stroke="#e07a3f" stroke-width="2.5"/>
-            <path d="M-7,-8 L7,-8 M-7,0 L7,0 M-7,8 L2,8" stroke="#c25e33" stroke-width="2.5" stroke-linecap="round"/>
-            <animateMotion dur="11s" repeatCount="indefinite"><mpath href="#anatomyLoop"/></animateMotion>
+          <!-- 자료 업데이트: 책장 -->
+          <g class="anatomy-station" data-step="update" tabindex="0" role="button" aria-label="자료 업데이트 단계 설명 보기">
+            <rect x="552" y="96" width="140" height="292" rx="6" fill="#8a5a30"/>
+            <rect x="562" y="106" width="120" height="272" fill="#6f4722"/>
+            <rect x="562" y="196" width="120" height="9" fill="#8a5a30"/><rect x="562" y="262" width="120" height="9" fill="#8a5a30"/><rect x="562" y="328" width="120" height="9" fill="#8a5a30"/>
+            <rect x="566" y="152" width="13" height="44" rx="2" fill="#2da096"/><rect x="568" y="158" width="9" height="3" fill="rgba(255,250,240,.65)"/><rect x="568" y="187" width="9" height="3" fill="rgba(255,250,240,.45)"/><rect x="581.5" y="150" width="13" height="46" rx="2" fill="#2da096"/><rect x="583.5" y="156" width="9" height="3" fill="rgba(255,250,240,.65)"/><rect x="583.5" y="187" width="9" height="3" fill="rgba(255,250,240,.45)"/><rect x="597.0" y="160" width="13" height="36" rx="2" fill="#7a5cc4"/><rect x="599.0" y="166" width="9" height="3" fill="rgba(255,250,240,.65)"/><rect x="599.0" y="187" width="9" height="3" fill="rgba(255,250,240,.45)"/><rect x="612.5" y="151" width="13" height="45" rx="2" fill="#d99a26"/><rect x="614.5" y="157" width="9" height="3" fill="rgba(255,250,240,.65)"/><rect x="614.5" y="187" width="9" height="3" fill="rgba(255,250,240,.45)"/><rect x="628.0" y="146" width="13" height="50" rx="2" fill="#8a9a5b"/><rect x="630.0" y="152" width="9" height="3" fill="rgba(255,250,240,.65)"/><rect x="630.0" y="187" width="9" height="3" fill="rgba(255,250,240,.45)"/><rect x="643.5" y="161" width="13" height="35" rx="2" fill="#8a9a5b"/><rect x="645.5" y="167" width="9" height="3" fill="rgba(255,250,240,.65)"/><rect x="645.5" y="187" width="9" height="3" fill="rgba(255,250,240,.45)"/><rect x="659.0" y="149" width="13" height="47" rx="2" fill="#6b7fa3"/><rect x="661.0" y="155" width="9" height="3" fill="rgba(255,250,240,.65)"/><rect x="661.0" y="187" width="9" height="3" fill="rgba(255,250,240,.45)"/><rect x="566" y="226" width="13" height="36" rx="2" fill="#2da096"/><rect x="568" y="232" width="9" height="3" fill="rgba(255,250,240,.65)"/><rect x="568" y="253" width="9" height="3" fill="rgba(255,250,240,.45)"/><rect x="581.5" y="226" width="13" height="36" rx="2" fill="#4a6fa5"/><rect x="583.5" y="232" width="9" height="3" fill="rgba(255,250,240,.65)"/><rect x="583.5" y="253" width="9" height="3" fill="rgba(255,250,240,.45)"/><rect x="597.0" y="227" width="13" height="35" rx="2" fill="#7a5cc4"/><rect x="599.0" y="233" width="9" height="3" fill="rgba(255,250,240,.65)"/><rect x="599.0" y="253" width="9" height="3" fill="rgba(255,250,240,.45)"/><rect x="612.5" y="221" width="13" height="41" rx="2" fill="#d99a26"/><rect x="614.5" y="227" width="9" height="3" fill="rgba(255,250,240,.65)"/><rect x="614.5" y="253" width="9" height="3" fill="rgba(255,250,240,.45)"/><rect x="628.0" y="210" width="13" height="52" rx="2" fill="#5b8c7a"/><rect x="630.0" y="216" width="9" height="3" fill="rgba(255,250,240,.65)"/><rect x="630.0" y="253" width="9" height="3" fill="rgba(255,250,240,.45)"/><rect x="643.5" y="227" width="13" height="35" rx="2" fill="#c25e33"/><rect x="645.5" y="233" width="9" height="3" fill="rgba(255,250,240,.65)"/><rect x="645.5" y="253" width="9" height="3" fill="rgba(255,250,240,.45)"/><rect x="566" y="293" width="13" height="35" rx="2" fill="#2da096"/><rect x="568" y="299" width="9" height="3" fill="rgba(255,250,240,.65)"/><rect x="568" y="319" width="9" height="3" fill="rgba(255,250,240,.45)"/><rect x="581.5" y="285" width="13" height="43" rx="2" fill="#4a6fa5"/><rect x="583.5" y="291" width="9" height="3" fill="rgba(255,250,240,.65)"/><rect x="583.5" y="319" width="9" height="3" fill="rgba(255,250,240,.45)"/><rect x="597.0" y="290" width="13" height="38" rx="2" fill="#7a5cc4"/><rect x="599.0" y="296" width="9" height="3" fill="rgba(255,250,240,.65)"/><rect x="599.0" y="319" width="9" height="3" fill="rgba(255,250,240,.45)"/><rect x="612.5" y="276" width="13" height="52" rx="2" fill="#8a9a5b"/><rect x="614.5" y="282" width="9" height="3" fill="rgba(255,250,240,.65)"/><rect x="614.5" y="319" width="9" height="3" fill="rgba(255,250,240,.45)"/><rect x="628.0" y="277" width="13" height="51" rx="2" fill="#8a9a5b"/><rect x="630.0" y="283" width="9" height="3" fill="rgba(255,250,240,.65)"/><rect x="630.0" y="319" width="9" height="3" fill="rgba(255,250,240,.45)"/><rect x="643.5" y="291" width="13" height="37" rx="2" fill="#c25e33"/><rect x="645.5" y="297" width="9" height="3" fill="rgba(255,250,240,.65)"/><rect x="645.5" y="319" width="9" height="3" fill="rgba(255,250,240,.45)"/><rect x="659.0" y="283" width="13" height="45" rx="2" fill="#c25e33"/><rect x="661.0" y="289" width="9" height="3" fill="rgba(255,250,240,.65)"/><rect x="661.0" y="319" width="9" height="3" fill="rgba(255,250,240,.45)"/>
+            <g class="new-book"><rect x="640" y="150" width="15" height="46" rx="2" fill="#e05252"/><rect x="643" y="157" width="9" height="3" fill="#ffe9a8"/><text x="647" y="182" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">NEW</text></g>
+            <g class="plant" transform="translate(592,138)"><path d="M0,0 C-14,-16 -22,-14 -26,-28 C-12,-26 -4,-16 0,-4 C4,-20 14,-26 24,-24 C20,-10 10,-2 0,0Z" fill="#3d8a66"/></g>
+            <polygon points="578,138 606,138 601,158 583,158" fill="#b4552f"/>
+            <text class="tag-label" x="622" y="412" text-anchor="middle" font-size="17">자료 업데이트</text>
+            <text class="tag-sub" x="622" y="432" text-anchor="middle" font-size="12.5">트렌드 · 리포트 수집</text>
           </g>
-          <g class="anatomy-doc">
-            <rect x="-14" y="-18" width="28" height="36" rx="5" fill="#fffaf6" stroke="#2da096" stroke-width="2.5"/>
-            <path d="M-7,-8 L7,-8 M-7,0 L7,0 M-7,8 L2,8" stroke="#1d7264" stroke-width="2.5" stroke-linecap="round"/>
-            <animateMotion dur="11s" begin="-3.67s" repeatCount="indefinite"><mpath href="#anatomyLoop"/></animateMotion>
-          </g>
-          <g class="anatomy-doc">
-            <rect x="-14" y="-18" width="28" height="36" rx="5" fill="#fffaf6" stroke="#7a5cc4" stroke-width="2.5"/>
-            <path d="M-7,-8 L7,-8 M-7,0 L7,0 M-7,8 L2,8" stroke="#5f489c" stroke-width="2.5" stroke-linecap="round"/>
-            <animateMotion dur="11s" begin="-7.33s" repeatCount="indefinite"><mpath href="#anatomyLoop"/></animateMotion>
-          </g>
-          <circle class="anatomy-particle" r="6" fill="#ffbe5a">
-            <animateMotion dur="11s" begin="-1.8s" repeatCount="indefinite"><mpath href="#anatomyLoop"/></animateMotion>
-          </circle>
-          <circle class="anatomy-particle" r="5" fill="#ffd98a">
-            <animateMotion dur="11s" begin="-5.5s" repeatCount="indefinite"><mpath href="#anatomyLoop"/></animateMotion>
-          </circle>
-          <circle class="anatomy-particle" r="6" fill="#ffbe5a">
-            <animateMotion dur="11s" begin="-9.2s" repeatCount="indefinite"><mpath href="#anatomyLoop"/></animateMotion>
-          </circle>
         </svg>
-
-        <div class="anatomy-readout" aria-live="polite">
+        <div class="anatomy-readout desk-readout" aria-live="polite">
           <div class="anatomy-readout-text">
             <p class="anatomy-readout-step" data-anatomy-step>STEP 1 · 학습</p>
-            <p class="anatomy-readout-title" data-anatomy-title>문서를 읽어 개념을 쌓아요</p>
-            <p class="anatomy-readout-desc" data-anatomy-desc>학습 문서를 한 편씩 읽고 메모를 남기면, 지식이 책 탑처럼 차곡차곡 쌓입니다.</p>
+            <p class="anatomy-readout-title" data-anatomy-title>스탠드 불빛 아래, 책을 펼쳐요</p>
+            <p class="anatomy-readout-desc" data-anatomy-desc>학습 문서를 한 편씩 읽고 메모를 남기면 지식이 책 탑처럼 차곡차곡 쌓입니다.</p>
           </div>
           <div class="anatomy-steps" role="group" aria-label="순환 단계 선택">
-            <button type="button" class="anatomy-step-btn" data-step="learn" aria-pressed="true">학습</button>
-            <button type="button" class="anatomy-step-btn" data-step="practice" aria-pressed="false">실습</button>
-            <button type="button" class="anatomy-step-btn" data-step="update" aria-pressed="false">업데이트</button>
+            <button type="button" class="anatomy-step-btn desk-btn" data-step="learn" aria-pressed="true">학습</button>
+            <button type="button" class="anatomy-step-btn desk-btn" data-step="practice" aria-pressed="false">실습</button>
+            <button type="button" class="anatomy-step-btn desk-btn" data-step="update" aria-pressed="false">업데이트</button>
           </div>
         </div>
       </div>

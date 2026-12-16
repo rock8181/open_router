@@ -1,206 +1,132 @@
-/* anatomy.css - 학습 순환을 움직이는 입체 기계로 보여주는 다이어그램.
-   Anatomy 방식: 개념을 실제 작동하는 물건으로 발명해 아이소메트릭 부품으로 쌓는다. */
+/* anatomy.css — 세 장면, 세 가지 디자인.
+   홈=조용한 독서실 작업대(따뜻한 종이·세리프·포스트잇)
+   보너스칩=슬롯머신 금고(검정·금빛 네온·칩 버튼)
+   VOC AI 평가=관제 콘솔(짙은 슬레이트·모노스페이스·터미널) */
 
-.anatomy { padding-top: clamp(var(--space-6), 4vw, var(--space-10)); }
-.anatomy-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-2) var(--space-6);
-  margin-bottom: var(--space-4);
-}
-.anatomy-head h2 {
-  margin: 0;
-  font-family: var(--font-read);
-  font-size: clamp(var(--text-xl), 3vw, var(--text-2xl));
-  font-weight: var(--weight-semibold);
-  letter-spacing: var(--tracking-tight);
-}
-.anatomy-head h2 .anatomy-arrow { color: var(--accent); }
-.anatomy-hint { margin: 0; color: var(--muted); font-size: var(--text-xs); }
-
-.anatomy-card {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-xl);
-  background:
-    radial-gradient(560px 300px at 18% -10%, rgba(224, 122, 63, 0.20), transparent 62%),
-    radial-gradient(560px 320px at 88% 0%, rgba(45, 160, 150, 0.18), transparent 62%),
-    radial-gradient(640px 360px at 50% 115%, rgba(122, 92, 196, 0.16), transparent 65%),
-    linear-gradient(160deg, var(--surface) 0%, var(--accent-soft) 130%);
-  box-shadow: var(--shadow-3);
-}
+.anatomy { margin: 2.2rem auto; max-width: 880px; padding: 0 1rem; }
+.anatomy-head { text-align: center; margin-bottom: 1rem; }
+.anatomy-head h2 { margin: 0 0 .35rem; font-size: clamp(1.25rem, 4vw, 1.7rem); }
+.anatomy-hint { margin: 0; color: var(--muted, #756b5e); font-size: .9rem; }
+.anatomy-arrow { opacity: .55; }
+.anatomy-card { overflow: hidden; }
 .anatomy-stage { display: block; width: 100%; height: auto; }
+.anatomy-station { cursor: pointer; outline: none; transition: filter .35s ease, transform .35s ease; transform-box: fill-box; transform-origin: center; }
+.anatomy-station:focus-visible { filter: drop-shadow(0 0 6px rgba(255,190,90,.95)); }
+.anatomy-readout { display: flex; gap: 1rem; align-items: center; justify-content: space-between; padding: 1rem 1.1rem; flex-wrap: wrap; }
+.anatomy-readout-text { flex: 1 1 300px; min-width: 0; }
+.anatomy-readout-step { margin: 0 0 .2rem; font-size: .78rem; font-weight: 700; letter-spacing: .08em; }
+.anatomy-readout-title { margin: 0 0 .25rem; font-size: 1.08rem; font-weight: 800; }
+.anatomy-readout-desc { margin: 0; font-size: .92rem; line-height: 1.55; }
+.anatomy-steps { display: flex; gap: .5rem; flex-wrap: wrap; }
+.anatomy-step-btn { cursor: pointer; font: inherit; }
 
-/* 바닥 격자·순환 트랙 */
-.anatomy-grid { stroke: var(--border-strong); stroke-width: 1; opacity: 0.35; }
-.anatomy-track-base { fill: none; stroke: var(--border-strong); stroke-width: 14; stroke-linecap: round; opacity: 0.45; }
-.anatomy-track {
-  fill: none;
-  stroke: url(#anatomyTrackGrad);
-  stroke-width: 5;
-  stroke-linecap: round;
-  stroke-dasharray: 2 16;
-  animation: anatomy-flow 1.1s linear infinite;
-}
-@keyframes anatomy-flow { to { stroke-dashoffset: -18; } }
+/* ---------- 1) 홈: 독서실 작업대 ---------- */
+.scene-desk { background: linear-gradient(180deg,#f7ead2,#efdcbc); border: 1px solid #e3cf9f; border-radius: 22px; box-shadow: 0 18px 40px rgba(120,80,30,.18); font-family: var(--font-read, Georgia, serif); }
+.scene-desk .anatomy-station:hover, .scene-desk .anatomy-station.is-active { transform: translateY(-5px); filter: drop-shadow(0 10px 14px rgba(146,96,32,.35)); }
+.scene-desk .tag-label { font-family: var(--font-ui, sans-serif); font-weight: 800; fill: #5b3d1e; }
+.scene-desk .tag-sub { font-family: var(--font-ui, sans-serif); fill: #8a6a42; }
+.desk-readout { background: #fff3b8; color: #57431c; margin: .9rem 1.1rem 1.2rem; border-radius: 4px 4px 14px 4px; transform: rotate(-.7deg); box-shadow: 0 8px 18px rgba(120,80,30,.22); position: relative; }
+.desk-readout::before { content: ""; position: absolute; top: -11px; left: 50%; width: 92px; height: 22px; margin-left: -46px; background: rgba(255,255,255,.55); border-left: 1px dashed rgba(0,0,0,.08); border-right: 1px dashed rgba(0,0,0,.08); transform: rotate(1.5deg); }
+.desk-readout .anatomy-readout-step { color: #b4552f; }
+.desk-readout .anatomy-readout-desc { color: #6d5527; }
+.desk-btn { background: #fffaf0; color: #7a5220; border: 1px solid #d9b978; border-bottom: 4px solid #c49a4a; border-radius: 6px 6px 12px 12px; padding: .5rem .95rem; font-weight: 700; }
+.desk-btn[aria-pressed="true"] { background: #b4552f; color: #fffaf6; border-color: #8a3a1f; }
+@keyframes lampGlow { 0%,100% { opacity: .5; } 50% { opacity: .85; } }
+.lamp-cone { animation: lampGlow 3.6s ease-in-out infinite; }
+@keyframes pageFlip { 0%,55%,100% { transform: rotateY(0deg) skewY(0deg); } 72% { transform: rotateY(-38deg) skewY(-4deg); } 88% { transform: rotateY(-72deg) skewY(-7deg); opacity:.35; } }
+.page-flip { transform-box: fill-box; transform-origin: left center; animation: pageFlip 5.2s ease-in-out infinite; }
+@keyframes steamUp { 0% { opacity: 0; transform: translateY(4px); } 35% { opacity: .8; } 100% { opacity: 0; transform: translateY(-12px); } }
+.steam { animation: steamUp 2.8s ease-in-out infinite; }
+.steam-2 { animation-delay: 1.3s; }
+@keyframes codeType { 0% { transform: scaleX(.15); } 55%,100% { transform: scaleX(1); } }
+.code-line { transform-box: fill-box; transform-origin: left center; animation: codeType 4.4s ease-in-out infinite; }
+@keyframes cursorBlink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+.code-cursor { animation: cursorBlink 1.1s steps(1) infinite; }
+@keyframes newBook { 0%,18% { transform: translateX(46px) rotate(6deg); opacity: 0; } 34%,78% { transform: translateX(0) rotate(0deg); opacity: 1; } 94%,100% { transform: translateX(0); opacity: 1; } }
+.new-book { animation: newBook 6.5s ease-in-out infinite; }
+@keyframes dustFloat { 0% { transform: translateY(0); opacity: 0; } 25% { opacity: .75; } 100% { transform: translateY(-34px); opacity: 0; } }
+.dust { animation: dustFloat 7s linear infinite; }
+@keyframes clockHand { to { transform: rotate(360deg); } }
+.clock-min { transform-box: fill-box; transform-origin: center bottom; animation: clockHand 24s linear infinite; }
+@keyframes plantSway { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(2.5deg); } }
+.plant { transform-box: fill-box; transform-origin: bottom center; animation: plantSway 5s ease-in-out infinite; }
 
-/* 스테이션(입체 상자) */
-.anatomy-station { cursor: pointer; transition: opacity 300ms var(--ease-out); }
-.anatomy-station .face-top { fill: var(--station-top); }
-.anatomy-station .face-left { fill: var(--station-left); }
-.anatomy-station .face-right { fill: var(--station-right); }
-.anatomy-station .face-edge { fill: none; stroke: rgba(255, 250, 246, 0.55); stroke-width: 1.4; }
-.anatomy-station .station-glow { fill: var(--station-glow); opacity: 0; transition: opacity 350ms var(--ease-out); }
-.anatomy-station .station-icon { stroke: #fffaf6; fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
-.anatomy-station .station-icon-fill { fill: #fffaf6; stroke: none; }
-.anatomy-station .station-label {
-  fill: var(--ink);
-  font-family: var(--font-ui);
-  font-size: 21px;
-  font-weight: 700;
-  text-anchor: middle;
-}
-.anatomy-station .station-sub {
-  fill: var(--muted);
-  font-family: var(--font-ui);
-  font-size: 14.5px;
-  font-weight: 600;
-  text-anchor: middle;
-}
-.anatomy-station[data-step="learn"] { --station-top: #f0915c; --station-left: #c25e33; --station-right: #9c4523; --station-glow: rgba(224, 122, 63, 0.55); }
-.anatomy-station[data-step="practice"] { --station-top: #4fc4b5; --station-left: #2a9484; --station-right: #1d7264; --station-glow: rgba(45, 180, 165, 0.55); }
-.anatomy-station[data-step="update"] { --station-top: #a98fe0; --station-left: #7d63bd; --station-right: #5f489c; --station-glow: rgba(140, 110, 210, 0.55); }
-.anatomy-card[data-active="learn"] .anatomy-station:not([data-step="learn"]),
-.anatomy-card[data-active="practice"] .anatomy-station:not([data-step="practice"]),
-.anatomy-card[data-active="update"] .anatomy-station:not([data-step="update"]) { opacity: 0.55; }
-.anatomy-card[data-active="learn"] .anatomy-station[data-step="learn"] .station-glow,
-.anatomy-card[data-active="practice"] .anatomy-station[data-step="practice"] .station-glow,
-.anatomy-card[data-active="update"] .anatomy-station[data-step="update"] .station-glow { opacity: 1; }
-.anatomy-station:focus { outline: none; }
-.anatomy-station:focus-visible .station-glow { opacity: 1; }
+/* ---------- 2) 보너스칩: 슬롯머신 금고 ---------- */
+.scene-slot { background: radial-gradient(120% 130% at 50% 0%, #3b1454 0%, #1c0b2e 55%, #0d0518 100%); border: 2px solid #d99a26; border-radius: 26px; box-shadow: 0 0 0 4px #2a0f42, 0 22px 50px rgba(20,0,40,.5), inset 0 0 60px rgba(255,190,60,.12); color: #ffe9b8; }
+.scene-slot .anatomy-station.is-active { filter: drop-shadow(0 0 12px rgba(255,205,80,.95)); }
+.slot-sign { font-family: var(--font-ui, sans-serif); font-weight: 900; letter-spacing: .14em; fill: #ffd75e; }
+.slot-label { font-family: var(--font-ui, sans-serif); font-weight: 800; fill: #ffe9b8; }
+.slot-sub { font-family: var(--font-ui, sans-serif); fill: #cdb2e8; }
+.slot-led { font-family: var(--font-mono, monospace); font-weight: 700; fill: #7dffb0; }
+.slot-readout { background: linear-gradient(180deg,#241038,#150826); border-top: 2px solid #d99a26; color: #ffe9b8; }
+.slot-readout .anatomy-readout-step { color: #ffd75e; letter-spacing: .18em; }
+.slot-readout .anatomy-readout-desc { color: #d9c6f2; }
+.slot-btn { width: 64px; height: 64px; border-radius: 50%; border: 5px dashed #fff3d6; background: radial-gradient(circle at 35% 30%, #ff7a6b, #c81e3a 70%); color: #fff; font-weight: 900; font-size: .86rem; box-shadow: 0 6px 14px rgba(0,0,0,.45), inset 0 0 0 3px rgba(0,0,0,.18); transition: transform .18s ease; }
+.slot-btn:nth-child(2) { background: radial-gradient(circle at 35% 30%, #5ea8ff, #1d4fd7 70%); }
+.slot-btn:nth-child(3) { background: radial-gradient(circle at 35% 30%, #4be3a0, #0d8a52 70%); }
+.slot-btn:hover { transform: translateY(-3px) rotate(-6deg); }
+.slot-btn[aria-pressed="true"] { transform: scale(1.12); box-shadow: 0 0 0 3px #ffd75e, 0 10px 20px rgba(0,0,0,.5); }
+@keyframes bulbBlink { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+.bulb { animation: bulbBlink 1s steps(1) infinite; }
+.bulb-alt { animation-delay: .5s; }
+@keyframes reelScroll { from { transform: translateY(0); } to { transform: translateY(-176px); } }
+.reel-strip { animation: reelScroll 3.2s linear infinite; }
+.reel-strip-2 { animation-duration: 4.1s; }
+.reel-strip-3 { animation-duration: 2.7s; }
+.scene-slot.is-spinning .reel-strip, .scene-slot.is-burst .reel-strip { animation-duration: .45s; }
+@keyframes leverPull { 0%,100% { transform: rotate(0deg); } 35% { transform: rotate(38deg); } 60% { transform: rotate(-6deg); } }
+.lever { transform-box: fill-box; transform-origin: bottom left; }
+.scene-slot.is-spinning .lever, .scene-slot.is-burst .lever { animation: leverPull .9s ease-in-out; }
+@keyframes chipRain { 0% { transform: translateY(-30px) rotate(0deg); opacity: 0; } 12% { opacity: 1; } 100% { transform: translateY(150px) rotate(320deg); opacity: 0; } }
+.rain-chip { opacity: 0; }
+.scene-slot.is-burst .rain-chip { animation: chipRain 1.5s ease-in infinite; }
+@keyframes chipDropIn { 0% { transform: translateY(-46px); opacity: 0; } 25% { opacity: 1; } 70%,100% { transform: translateY(0); opacity: 1; } }
+.drop-chip { animation: chipDropIn 3.4s ease-in infinite; }
+@keyframes starTwinkle { 0%,100% { opacity: .25; } 50% { opacity: 1; } }
+.twinkle { animation: starTwinkle 2.2s ease-in-out infinite; }
 
-/* 움직이는 부품 */
-.anatomy-gear { transform-origin: center; transform-box: fill-box; animation: anatomy-spin 7s linear infinite; }
-.anatomy-gear-rev { animation-direction: reverse; animation-duration: 5s; }
-@keyframes anatomy-spin { to { transform: rotate(360deg); } }
-.anatomy-bob { animation: anatomy-bob 3.2s ease-in-out infinite; }
-.anatomy-bob-late { animation-delay: -1.6s; }
-@keyframes anatomy-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
-.anatomy-wave { fill: none; stroke: #fffaf6; stroke-width: 4.5; stroke-linecap: round; opacity: 0; animation: anatomy-wave 2.4s ease-out infinite; }
-.anatomy-wave-2 { animation-delay: 0.8s; }
-.anatomy-wave-3 { animation-delay: 1.6s; }
-@keyframes anatomy-wave {
-  0% { opacity: 0; transform: scale(0.55); }
-  35% { opacity: 0.95; }
-  100% { opacity: 0; transform: scale(1.15); }
-}
-.anatomy-wave-wrap { transform-origin: center; transform-box: fill-box; }
-.anatomy-particle { filter: drop-shadow(0 0 7px rgba(255, 190, 90, 0.95)); }
-.anatomy-doc { filter: drop-shadow(0 3px 6px rgba(46, 38, 28, 0.35)); }
-
-/* 라이브 리드아웃 + 단계 버튼 */
-.anatomy-readout {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3) var(--space-5);
-  padding: var(--space-4) var(--space-5) var(--space-5);
-  border-top: 1px solid var(--border);
-  background: var(--surface);
-}
-.anatomy-readout-text { flex: 1 1 260px; min-width: 0; }
-.anatomy-readout-step {
-  margin: 0;
-  color: var(--accent-strong);
-  font-size: var(--text-2xs);
-  font-weight: var(--weight-bold);
-  letter-spacing: var(--tracking-wide);
-}
-.anatomy-readout-title { margin: 2px 0 0; font-family: var(--font-read); font-size: var(--text-md); font-weight: var(--weight-semibold); }
-.anatomy-readout-desc { margin: 2px 0 0; color: var(--muted); font-size: var(--text-sm); line-height: var(--leading-snug); }
-.anatomy-steps { display: flex; flex: none; gap: var(--space-2); }
-.anatomy-step-btn {
-  min-height: var(--tap-target);
-  padding: 0 var(--space-4);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-full);
-  background: var(--surface-alt);
-  color: var(--ink-soft);
-  font-family: var(--font-ui);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-semibold);
-  cursor: pointer;
-  transition: var(--transition-base), transform var(--dur-fast) var(--ease-out);
-}
-.anatomy-step-btn:hover { transform: translateY(-1px); }
-.anatomy-step-btn[aria-pressed="true"] { color: #fffaf6; }
-.anatomy-step-btn[data-step="learn"][aria-pressed="true"] { border-color: #c25e33; background: linear-gradient(135deg, #f0915c, #c25e33); }
-.anatomy-step-btn[data-step="practice"][aria-pressed="true"] { border-color: #2a9484; background: linear-gradient(135deg, #4fc4b5, #1d7264); }
-.anatomy-step-btn[data-step="update"][aria-pressed="true"] { border-color: #7d63bd; background: linear-gradient(135deg, #a98fe0, #5f489c); }
+/* ---------- 3) VOC AI 평가: 관제 콘솔 ---------- */
+.scene-console { background: linear-gradient(180deg,#16222e,#0c141d); border: 1px solid #2c4256; border-radius: 14px; box-shadow: inset 0 0 0 1px rgba(125,211,252,.08), 0 20px 44px rgba(4,12,20,.45); color: #cfe6f5; font-family: var(--font-mono, monospace); }
+.scene-console .anatomy-station.is-active { filter: drop-shadow(0 0 10px rgba(56,224,196,.9)); }
+.console-label { font-family: var(--font-mono, monospace); font-weight: 700; fill: #a8d8f0; letter-spacing: .06em; }
+.console-sub { font-family: var(--font-mono, monospace); fill: #6f93a8; }
+.console-score { font-family: var(--font-mono, monospace); font-weight: 700; fill: #5ff2c8; }
+.console-readout { background: #060d13; border-top: 1px solid #2c4256; color: #b8f5d8; }
+.console-readout .anatomy-readout-step { color: #5ff2c8; }
+.console-readout .anatomy-readout-step::before { content: "> "; }
+.console-readout .anatomy-readout-title { font-family: var(--font-mono, monospace); font-size: 1rem; }
+.console-readout .anatomy-readout-desc { color: #8fb8a8; font-family: var(--font-ui, sans-serif); }
+.console-btn { background: #1b2c3c; color: #a8d8f0; border: 1px solid #35526b; border-bottom: 4px solid #0a141e; border-radius: 6px; padding: .55rem .8rem; font-family: var(--font-mono, monospace); font-size: .85rem; font-weight: 700; }
+.console-btn::before { content: "○ "; color: #54788f; }
+.console-btn[aria-pressed="true"] { background: #0e3a34; color: #5ff2c8; border-color: #1f7a68; }
+.console-btn[aria-pressed="true"]::before { content: "● "; color: #5ff2c8; }
+@keyframes beltMove { to { stroke-dashoffset: -56; } }
+.belt-stripes { animation: beltMove 1.1s linear infinite; }
+@keyframes rollerSpin { to { transform: rotate(360deg); } }
+.roller { transform-box: fill-box; transform-origin: center; animation: rollerSpin 1.6s linear infinite; }
+@keyframes ticketRide { 0% { transform: translateX(0); opacity: 0; } 6% { opacity: 1; } 88% { opacity: 1; } 100% { transform: translateX(430px); opacity: 0; } }
+.ride-ticket { animation: ticketRide 9s linear infinite; }
+@keyframes laserScan { 0%,100% { transform: translateY(-58px); } 50% { transform: translateY(58px); } }
+.laser { animation: laserScan 2.6s ease-in-out infinite; }
+@keyframes needleSwing { 0%,100% { transform: rotate(-38deg); } 30% { transform: rotate(24deg); } 55% { transform: rotate(44deg); } 78% { transform: rotate(8deg); } }
+.gauge-needle { transform-box: fill-box; transform-origin: center bottom; animation: needleSwing 5.5s ease-in-out infinite; }
+@keyframes waveDraw { to { stroke-dashoffset: -240; } }
+.wave-line { stroke-dasharray: 240; animation: waveDraw 3.2s linear infinite; }
+@keyframes lampSeq { 0%,100% { opacity: .25; } 12% { opacity: 1; } 30% { opacity: .25; } }
+.seq-lamp { animation: lampSeq 2.4s linear infinite; }
+@keyframes corePulse { 0%,100% { opacity: .55; transform: scale(1); } 50% { opacity: 1; transform: scale(1.14); } }
+.ai-core { transform-box: fill-box; transform-origin: center; animation: corePulse 2.8s ease-in-out infinite; }
+@keyframes rejectLoop { to { stroke-dashoffset: -44; } }
+.reject-path { animation: rejectLoop 1.4s linear infinite; }
 
 @media (max-width: 640px) {
-  .anatomy-readout { padding: var(--space-4); }
-  .anatomy-steps { width: 100%; }
-  .anatomy-step-btn { flex: 1 1 0; padding: 0 var(--space-2); }
-  .anatomy-station .station-label { font-size: 24px; }
-  .anatomy-station .station-sub { font-size: 17px; }
+  .anatomy { padding: 0 .6rem; }
+  .anatomy-readout { flex-direction: column; align-items: stretch; }
+  .anatomy-steps { justify-content: center; }
+  .slot-btn { width: 56px; height: 56px; }
+  .desk-readout { margin: .8rem .7rem 1rem; }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  .anatomy-track, .anatomy-gear, .anatomy-bob, .anatomy-wave { animation: none; }
-  .anatomy-wave { opacity: 0.7; }
-  .anatomy-station, .anatomy-station .station-glow, .anatomy-step-btn { transition: none; }
-}
-
-/* --- 확장: 보너스칩·Stock AI 평가 다이어그램 --- */
-.anatomy-card[data-active] .anatomy-station { opacity: 0.55; }
-.anatomy-card[data-active] .anatomy-station.is-active { opacity: 1; }
-.anatomy-card[data-active] .anatomy-station.is-active .station-glow { opacity: 1; }
-.anatomy-station[data-step="input"] { --station-top:#f6c453; --station-left:#d99a26; --station-right:#b57a14; --station-glow:rgba(246,196,83,.6); }
-.anatomy-station[data-step="calc"] { --station-top:#5b8cff; --station-left:#3563d8; --station-right:#254aa8; --station-glow:rgba(91,140,255,.6); }
-.anatomy-station[data-step="result"] { --station-top:#3ddc97; --station-left:#1fae72; --station-right:#148557; --station-glow:rgba(61,220,151,.6); }
-.anatomy-station[data-step="question"] { --station-top:#f0915c; --station-left:#c25e33; --station-right:#9c4523; --station-glow:rgba(224,122,63,.55); }
-.anatomy-station[data-step="answer"] { --station-top:#4fc4b5; --station-left:#2a9484; --station-right:#1d7264; --station-glow:rgba(45,180,165,.55); }
-.anatomy-station[data-step="eval"] { --station-top:#f6c453; --station-left:#d99a26; --station-right:#b57a14; --station-glow:rgba(246,196,83,.6); }
-.anatomy-station[data-step="improve"] { --station-top:#a98fe0; --station-left:#7d63bd; --station-right:#5f489c; --station-glow:rgba(140,110,210,.55); }
-.anatomy-step-btn { --btn-a:#8a7a63; --btn-b:#5f5342; }
-.anatomy-step-btn[data-step="input"], .anatomy-step-btn[data-step="eval"] { --btn-a:#f6c453; --btn-b:#b57a14; }
-.anatomy-step-btn[data-step="calc"] { --btn-a:#5b8cff; --btn-b:#254aa8; }
-.anatomy-step-btn[data-step="result"] { --btn-a:#3ddc97; --btn-b:#148557; }
-.anatomy-step-btn[data-step="question"] { --btn-a:#f0915c; --btn-b:#c25e33; }
-.anatomy-step-btn[data-step="answer"] { --btn-a:#4fc4b5; --btn-b:#1d7264; }
-.anatomy-step-btn[data-step="improve"] { --btn-a:#a98fe0; --btn-b:#5f489c; }
-.anatomy-step-btn[aria-pressed="true"] { border-color: var(--btn-b); background: linear-gradient(135deg, var(--btn-a), var(--btn-b)); }
-.anatomy-steps { flex-wrap: wrap; }
-.anatomy-chip { filter: drop-shadow(0 0 8px rgba(255,205,80,.9)); }
-.anatomy-drop { animation: anatomy-drop 2.2s ease-in infinite; }
-@keyframes anatomy-drop { 0%{transform:translateY(-34px);opacity:0} 25%{opacity:1} 70%{transform:translateY(2px);opacity:1} 100%{transform:translateY(6px);opacity:0} }
-.anatomy-needle { transform-origin: 0 0; animation: anatomy-needle 3.4s ease-in-out infinite; }
-@keyframes anatomy-needle { 0%,100%{transform:rotate(-38deg)} 50%{transform:rotate(42deg)} }
-.anatomy-burst-coins { opacity: 0; }
-.anatomy-card.is-burst .anatomy-burst-coins { animation: anatomy-burst 1.5s ease-out; }
-@keyframes anatomy-burst { 0%{opacity:0;transform:translateY(14px) scale(.7)} 25%{opacity:1} 100%{opacity:0;transform:translateY(-46px) scale(1.15)} }
-.anatomy-card.is-burst .anatomy-station[data-step="result"] .station-glow { opacity: 1; }
-
-/* 보너스칩 전용: 어두운 무대 위 금빛 기계 */
-.anatomy--bonus { max-width: 1000px; margin: 0 auto; width: 100%; padding: 0 var(--space-xl, 32px); }
-.anatomy-card--bonus {
-  --ink: #f8fafc; --muted: #cbd5e1; --border-strong: rgba(148,163,184,.45);
-  background:
-    radial-gradient(560px 300px at 15% -10%, rgba(246,196,83,.28), transparent 62%),
-    radial-gradient(560px 320px at 88% 0%, rgba(61,220,151,.22), transparent 62%),
-    radial-gradient(640px 360px at 50% 115%, rgba(91,140,255,.30), transparent 65%),
-    linear-gradient(160deg, #111c38 0%, #0b1226 70%);
-}
-.anatomy-card--bonus .anatomy-readout { background: rgba(8,13,30,.92); color: #f8fafc; border-top-color: rgba(148,163,184,.35); }
-.anatomy-card--bonus .anatomy-readout-step { color: #f6c453; }
-.anatomy-card--bonus .anatomy-readout-desc { color: #cbd5e1; }
-.anatomy-card--bonus .anatomy-step-btn { background: rgba(30,41,59,.9); color: #e2e8f0; border-color: rgba(148,163,184,.5); }
-.anatomy-card--bonus .anatomy-step-btn[aria-pressed="true"] { color: #0b1226; }
-@media (max-width: 640px) { .anatomy--bonus { padding: 0 16px; } .anatomy-steps .anatomy-step-btn { flex: 1 1 40%; } }
-@media (prefers-reduced-motion: reduce) {
-  .anatomy-drop, .anatomy-needle, .anatomy-card.is-burst .anatomy-burst-coins { animation: none; }
+  .anatomy-card *, .anatomy-card *::before, .anatomy-card *::after { animation: none !important; transition: none !important; }
+  .rain-chip { opacity: 0 !important; }
 }
