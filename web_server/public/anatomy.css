@@ -154,3 +154,53 @@
   .anatomy-wave { opacity: 0.7; }
   .anatomy-station, .anatomy-station .station-glow, .anatomy-step-btn { transition: none; }
 }
+
+/* --- 확장: 보너스칩·Stock AI 평가 다이어그램 --- */
+.anatomy-card[data-active] .anatomy-station { opacity: 0.55; }
+.anatomy-card[data-active] .anatomy-station.is-active { opacity: 1; }
+.anatomy-card[data-active] .anatomy-station.is-active .station-glow { opacity: 1; }
+.anatomy-station[data-step="input"] { --station-top:#f6c453; --station-left:#d99a26; --station-right:#b57a14; --station-glow:rgba(246,196,83,.6); }
+.anatomy-station[data-step="calc"] { --station-top:#5b8cff; --station-left:#3563d8; --station-right:#254aa8; --station-glow:rgba(91,140,255,.6); }
+.anatomy-station[data-step="result"] { --station-top:#3ddc97; --station-left:#1fae72; --station-right:#148557; --station-glow:rgba(61,220,151,.6); }
+.anatomy-station[data-step="question"] { --station-top:#f0915c; --station-left:#c25e33; --station-right:#9c4523; --station-glow:rgba(224,122,63,.55); }
+.anatomy-station[data-step="answer"] { --station-top:#4fc4b5; --station-left:#2a9484; --station-right:#1d7264; --station-glow:rgba(45,180,165,.55); }
+.anatomy-station[data-step="eval"] { --station-top:#f6c453; --station-left:#d99a26; --station-right:#b57a14; --station-glow:rgba(246,196,83,.6); }
+.anatomy-station[data-step="improve"] { --station-top:#a98fe0; --station-left:#7d63bd; --station-right:#5f489c; --station-glow:rgba(140,110,210,.55); }
+.anatomy-step-btn { --btn-a:#8a7a63; --btn-b:#5f5342; }
+.anatomy-step-btn[data-step="input"], .anatomy-step-btn[data-step="eval"] { --btn-a:#f6c453; --btn-b:#b57a14; }
+.anatomy-step-btn[data-step="calc"] { --btn-a:#5b8cff; --btn-b:#254aa8; }
+.anatomy-step-btn[data-step="result"] { --btn-a:#3ddc97; --btn-b:#148557; }
+.anatomy-step-btn[data-step="question"] { --btn-a:#f0915c; --btn-b:#c25e33; }
+.anatomy-step-btn[data-step="answer"] { --btn-a:#4fc4b5; --btn-b:#1d7264; }
+.anatomy-step-btn[data-step="improve"] { --btn-a:#a98fe0; --btn-b:#5f489c; }
+.anatomy-step-btn[aria-pressed="true"] { border-color: var(--btn-b); background: linear-gradient(135deg, var(--btn-a), var(--btn-b)); }
+.anatomy-steps { flex-wrap: wrap; }
+.anatomy-chip { filter: drop-shadow(0 0 8px rgba(255,205,80,.9)); }
+.anatomy-drop { animation: anatomy-drop 2.2s ease-in infinite; }
+@keyframes anatomy-drop { 0%{transform:translateY(-34px);opacity:0} 25%{opacity:1} 70%{transform:translateY(2px);opacity:1} 100%{transform:translateY(6px);opacity:0} }
+.anatomy-needle { transform-origin: 0 0; animation: anatomy-needle 3.4s ease-in-out infinite; }
+@keyframes anatomy-needle { 0%,100%{transform:rotate(-38deg)} 50%{transform:rotate(42deg)} }
+.anatomy-burst-coins { opacity: 0; }
+.anatomy-card.is-burst .anatomy-burst-coins { animation: anatomy-burst 1.5s ease-out; }
+@keyframes anatomy-burst { 0%{opacity:0;transform:translateY(14px) scale(.7)} 25%{opacity:1} 100%{opacity:0;transform:translateY(-46px) scale(1.15)} }
+.anatomy-card.is-burst .anatomy-station[data-step="result"] .station-glow { opacity: 1; }
+
+/* 보너스칩 전용: 어두운 무대 위 금빛 기계 */
+.anatomy--bonus { max-width: 1000px; margin: 0 auto; width: 100%; padding: 0 var(--space-xl, 32px); }
+.anatomy-card--bonus {
+  --ink: #f8fafc; --muted: #cbd5e1; --border-strong: rgba(148,163,184,.45);
+  background:
+    radial-gradient(560px 300px at 15% -10%, rgba(246,196,83,.28), transparent 62%),
+    radial-gradient(560px 320px at 88% 0%, rgba(61,220,151,.22), transparent 62%),
+    radial-gradient(640px 360px at 50% 115%, rgba(91,140,255,.30), transparent 65%),
+    linear-gradient(160deg, #111c38 0%, #0b1226 70%);
+}
+.anatomy-card--bonus .anatomy-readout { background: rgba(8,13,30,.92); color: #f8fafc; border-top-color: rgba(148,163,184,.35); }
+.anatomy-card--bonus .anatomy-readout-step { color: #f6c453; }
+.anatomy-card--bonus .anatomy-readout-desc { color: #cbd5e1; }
+.anatomy-card--bonus .anatomy-step-btn { background: rgba(30,41,59,.9); color: #e2e8f0; border-color: rgba(148,163,184,.5); }
+.anatomy-card--bonus .anatomy-step-btn[aria-pressed="true"] { color: #0b1226; }
+@media (max-width: 640px) { .anatomy--bonus { padding: 0 16px; } .anatomy-steps .anatomy-step-btn { flex: 1 1 40%; } }
+@media (prefers-reduced-motion: reduce) {
+  .anatomy-drop, .anatomy-needle, .anatomy-card.is-burst .anatomy-burst-coins { animation: none; }
+}

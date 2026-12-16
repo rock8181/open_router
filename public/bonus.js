@@ -248,6 +248,13 @@
 
     var result = compute(company, salary, bonus, 5, includeLoan);
     renderResult(result, company);
+    window.dispatchEvent(new CustomEvent("bonus:calculated", {
+      detail: {
+        totalText: formatMoney(result.total5),
+        yearlyText: formatMoney(result.yearly),
+        loanText: result.loan != null ? formatMoney(result.loan) : null,
+      },
+    }));
   }
 
   function resetAll() {
@@ -258,6 +265,7 @@
     clearErrors();
     applyCompanyAccent("samsung-ds");
     resultSection.hidden = true;
+    window.dispatchEvent(new CustomEvent("bonus:reset"));
     resultSection.removeAttribute("data-open");
     try {
       localStorage.removeItem(STORAGE_KEY);
