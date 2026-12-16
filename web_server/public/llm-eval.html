@@ -6,8 +6,8 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
-  <meta name="description" content="개발 중인 Stock AI 답변시스템에 LLM 평가를 융합하는 방법: 공식 표준, RAG 평가 도구, VOC 확장 기준, Golden Data 개선 순환">
-  <title>Stock AI × LLM 평가 · 조용한 독서실</title>
+  <meta name="description" content="사내 통합 IT VOC 시스템 AI 답변 서비스 고도화에 LLM 평가를 융합하는 방법: 공식 표준, RAG 평가 도구, VOC 확장 기준, Golden Data 개선 순환">
+  <title>VOC AI × LLM 평가 · 조용한 독서실</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,15 +29,15 @@
       <a class="site-nav-link" href="/index.html">문서</a>
       <a class="site-nav-link" href="/practice/">실습</a>
       <a class="site-nav-link" href="/bonuschip/">보너스칩</a>
-      <a class="site-nav-link" href="/llm-eval.html" aria-current="page">Stock AI 평가</a>
+      <a class="site-nav-link" href="/llm-eval.html" aria-current="page">VOC AI 평가</a>
       <a class="site-nav-link" href="/ad.html">광고 보기</a>
     </nav>
   </header>
   <main id="main">
     <section class="eval-intro">
-      <p class="eyebrow">Stock AI 답변시스템 · 개발 중</p>
+      <p class="eyebrow">사내 통합 IT VOC 시스템 · AI 답변 서비스 고도화 중</p>
       <h1>답변을 재는 게이지를<br>시스템 안에 넣기</h1>
-      <p class="lead">LLM 평가는 이제 "답이 맞나" 채점하는 수준을 넘어, 신뢰성·추론 능력·업무 수행 능력·안전성까지 정량적으로 재는 방향으로 발전하고 있습니다. Stock AI 답변시스템에 이 평가를 붙이면, 답변이 나올 때마다 품질이 측정되고 그 결과가 다음 답변을 키우는 순환 기계가 됩니다.</p>
+      <p class="lead">LLM 평가는 이제 "답이 맞나" 채점하는 수준을 넘어, 신뢰성·추론 능력·업무 수행 능력·안전성까지 정량적으로 재는 방향으로 발전하고 있습니다. 사내 통합 IT VOC 시스템의 AI 답변 서비스에 이 평가를 붙이면, 답변이 나올 때마다 품질이 측정되고 그 결과가 다음 답변을 키우는 순환 기계가 됩니다.</p>
     </section>
 
     <section class="anatomy" aria-labelledby="evalDiagramTitle">
@@ -47,7 +47,7 @@
       </div>
 
       <div class="anatomy-card" data-active="question">
-        <svg class="anatomy-stage" viewBox="0 0 720 560" role="img" aria-label="질문과 검색, 답변 생성, 평가 게이지, 개선이 순환하는 Stock AI 평가 기계 다이어그램">
+        <svg class="anatomy-stage" viewBox="0 0 720 560" role="img" aria-label="질문과 검색, 답변 생성, 평가 게이지, 개선이 순환하는 VOC AI 평가 기계 다이어그램">
           <defs>
             <linearGradient id="evalTrackGrad" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="#e07a3f"/><stop offset="38%" stop-color="#2da096"/><stop offset="68%" stop-color="#d99a26"/><stop offset="100%" stop-color="#7a5cc4"/>
@@ -67,7 +67,7 @@
             <g transform="translate(360,106)"><g class="anatomy-bob"><circle cx="-8" cy="-10" r="20" fill="none" stroke="#fffaf6" stroke-width="6"/>
             <path class="station-icon" d="M6,4 L26,24"/><text x="-8" y="-2" text-anchor="middle" font-size="22" font-weight="800" fill="#fffaf6">?</text></g></g>
             <text class="station-label" x="360" y="196">질문 · 검색</text>
-            <text class="station-sub" x="360" y="220">재고 질문 + 근거 찾기</text>
+            <text class="station-sub" x="360" y="220">VOC 질문 + 근거 찾기</text>
           </g>
           <g class="anatomy-station" data-step="answer" tabindex="0" role="button" aria-label="답변 생성 단계 설명 보기">
             <ellipse class="station-glow" cx="562" cy="338" rx="94" ry="20"/>
@@ -78,7 +78,7 @@
             <g transform="translate(562,246)"><g class="anatomy-bob anatomy-bob-late"><path d="M-34,-26 h68 v40 h-44 l-16,16 v-16 h-8 Z" fill="#fffaf6"/>
             <path d="M-22,-14 h44 M-22,-2 h30" stroke="#1d7264" stroke-width="5" stroke-linecap="round"/></g></g>
             <text class="station-label" x="562" y="356">답변 생성</text>
-            <text class="station-sub" x="562" y="380">근거 붙인 Stock AI 답변</text>
+            <text class="station-sub" x="562" y="380">근거 붙인 AI 답변</text>
           </g>
           <g class="anatomy-station" data-step="eval" tabindex="0" role="button" aria-label="평가 게이지 단계 설명 보기">
             <ellipse class="station-glow" cx="360" cy="472" rx="94" ry="20"/>
@@ -122,12 +122,12 @@
         <div class="anatomy-readout" aria-live="polite">
           <div class="anatomy-readout-text">
             <p class="anatomy-readout-step" data-anatomy-step>STEP 1 · 질문 · 검색</p>
-            <p class="anatomy-readout-title" data-anatomy-title>재고 질문이 들어오면 근거부터 찾아요</p>
-            <p class="anatomy-readout-desc" data-anatomy-desc>질문 의도를 파악하고 재고 데이터·업무 문서·과거 VOC에서 관련 근거를 검색합니다. 검색 품질이 답변 품질의 출발점입니다.</p>
+            <p class="anatomy-readout-title" data-anatomy-title>VOC 질문이 들어오면 근거부터 찾아요</p>
+            <p class="anatomy-readout-desc" data-anatomy-desc>질문 의도를 파악하고 업무 문서·과거 VOC에서 관련 근거를 검색합니다. 검색 품질이 답변 품질의 출발점입니다.</p>
           </div>
           <div class="anatomy-steps" role="group" aria-label="평가 순환 단계 선택">
-            <button type="button" class="anatomy-step-btn" data-step="question" aria-pressed="true" data-readout-step="STEP 1 · 질문 · 검색" data-readout-title="재고 질문이 들어오면 근거부터 찾아요" data-readout-desc="질문 의도를 파악하고 재고 데이터·업무 문서·과거 VOC에서 관련 근거를 검색합니다. 검색 품질이 답변 품질의 출발점입니다.">질문·검색</button>
-            <button type="button" class="anatomy-step-btn" data-step="answer" aria-pressed="false" data-readout-step="STEP 2 · 답변 생성" data-readout-title="근거를 붙여 답해요" data-readout-desc="Stock AI가 검색 근거에 충실하게, 사용자가 바로 조치할 수 있는 형태로 답변을 만듭니다.">답변</button>
+            <button type="button" class="anatomy-step-btn" data-step="question" aria-pressed="true" data-readout-step="STEP 1 · 질문 · 검색" data-readout-title="VOC 질문이 들어오면 근거부터 찾아요" data-readout-desc="질문 의도를 파악하고 업무 문서·과거 VOC에서 관련 근거를 검색합니다. 검색 품질이 답변 품질의 출발점입니다.">질문·검색</button>
+            <button type="button" class="anatomy-step-btn" data-step="answer" aria-pressed="false" data-readout-step="STEP 2 · 답변 생성" data-readout-title="근거를 붙여 답해요" data-readout-desc="AI가 검색 근거에 충실하게, 사용자가 바로 조치할 수 있는 형태로 답변을 만듭니다.">답변</button>
             <button type="button" class="anatomy-step-btn" data-step="eval" aria-pressed="false" data-readout-step="STEP 3 · 평가" data-readout-title="게이지가 답변을 재요" data-readout-desc="정확성, 근거 충실도, 실행 가능성, 해결 가능성을 점수화합니다. 실제 담당자 답변도 같은 기준으로 잽니다.">평가</button>
             <button type="button" class="anatomy-step-btn" data-step="improve" aria-pressed="false" data-readout-step="STEP 4 · 개선" data-readout-title="평가가 다음 답변을 키워요" data-readout-desc="잘된 답변과 실패 원인을 Golden Data로 쌓아 RAG·프롬프트·업무 지식을 고치면, 순환이 한 바퀴 돌 때마다 답변이 좋아집니다.">개선</button>
           </div>
@@ -140,7 +140,7 @@
       <div class="eval-cards">
         <article class="eval-card"><h3>공식 표준 · 평가 체계</h3><p>국제적으로 통용되는 평가 기준. 방법론의 토대입니다.</p></article>
         <article class="eval-card"><h3>LLM 성능 벤치마크</h3><p>모델 자체의 능력을 비교하는 시험. 어떤 모델을 쓸지 고를 때 씁니다.</p></article>
-        <article class="eval-card"><h3>실제 서비스 평가</h3><p>RAG 검색부터 답변 품질, 문제 해결까지. Stock AI에 직접 붙는 층입니다.</p></article>
+        <article class="eval-card"><h3>실제 서비스 평가</h3><p>RAG 검색부터 답변 품질, 문제 해결까지. VOC AI 답변 서비스에 직접 붙는 층입니다.</p></article>
       </div>
     </section>
 
@@ -171,11 +171,11 @@
           <tr><td>Chatbot Arena</td><td>사람의 선호도 기반 비교</td></tr>
         </tbody>
       </table></div>
-      <p class="eval-note">모델의 전반적인 능력을 비교하는 데는 유용하지만, 실제 기업 업무의 성공률을 그대로 나타내지는 않습니다. Stock AI의 답변 품질은 아래 서비스 평가로 따로 재야 합니다.</p>
+      <p class="eval-note">모델의 전반적인 능력을 비교하는 데는 유용하지만, 실제 기업 업무의 성공률을 그대로 나타내지는 않습니다. VOC AI 답변 서비스의 품질은 아래 서비스 평가로 따로 재야 합니다.</p>
     </section>
 
     <section class="eval-section">
-      <h2>3. RAG 평가 도구 — Stock AI에 바로 붙이기</h2>
+      <h2>3. RAG 평가 도구 — VOC AI에 바로 붙이기</h2>
       <div class="eval-cards">
         <article class="eval-card">
           <h3>RAGAS</h3>
@@ -194,12 +194,12 @@
 
     <section class="eval-section">
       <h2>4. VOC 기준으로 확장하기 — "해결됐나"까지 재기</h2>
-      <p>RAGAS나 DeepEval만으로는 실제 업무 성공 여부를 재기 어렵습니다. 예를 들어 "시스템에서 담당자 추가가 안 됩니다"라는 질문에 근거에 충실하게 답해도, 담당자 추가가 실제로 완료되는 것은 아닙니다. Stock AI도 마찬가지입니다. 재고 수치를 정확히 말하는 것과, 사용자가 다음 조치를 할 수 있는 것은 다릅니다.</p>
+      <p>RAGAS나 DeepEval만으로는 실제 업무 성공 여부를 재기 어렵습니다. 예를 들어 "시스템에서 담당자 추가가 안 됩니다"라는 질문에 근거에 충실하게 답해도, 담당자 추가가 실제로 완료되는 것은 아닙니다. VOC AI도 마찬가지입니다. 절차를 정확히 안내하는 것과, 사용자가 다음 조치를 할 수 있는 것은 다릅니다.</p>
       <div class="eval-table-wrap"><table class="eval-table">
         <thead><tr><th>평가 영역</th><th>평가 항목</th><th>평가 질문</th></tr></thead>
         <tbody>
           <tr><td>질문 이해</td><td>Intent Accuracy</td><td>사용자의 의도를 정확히 파악했는가?</td></tr>
-          <tr><td>검색 품질</td><td>Retrieval Quality</td><td>적절한 재고 데이터·과거 VOC를 찾았는가?</td></tr>
+          <tr><td>검색 품질</td><td>Retrieval Quality</td><td>적절한 업무 문서·과거 VOC를 찾았는가?</td></tr>
           <tr><td>답변 품질</td><td>Correctness</td><td>답변이 사실에 부합하는가?</td></tr>
           <tr><td>근거 신뢰성</td><td>Faithfulness</td><td>근거 없는 내용을 생성하지 않았는가?</td></tr>
           <tr><td>실행 가능성</td><td>Actionability</td><td>사용자가 실제로 조치할 수 있는가?</td></tr>
@@ -233,7 +233,7 @@
         <li><strong>DeepEval</strong> — 평가 자동화와 회귀 테스트</li>
         <li><strong>자체 VOC Golden Dataset</strong> — 실제 업무 품질 검증</li>
       </ol>
-      <p>Stock AI에는 3번과 5번이 가장 먼저 닿습니다. 답변 품질을 수치화하는 체계(③)와 실제로 문제가 해결됐는지 재는 업무 성과 평가(④)를 연결하면, 단순한 답변 평가를 넘어 AI 서비스 성과를 측정하는 체계로 발전시킬 수 있습니다.</p>
+      <p>VOC AI 답변 서비스에는 3번과 5번이 가장 먼저 닿습니다. 답변 품질을 수치화하는 체계(③)와 실제로 문제가 해결됐는지 재는 업무 성과 평가(④)를 연결하면, 단순한 답변 평가를 넘어 AI 서비스 성과를 측정하는 체계로 발전시킬 수 있습니다.</p>
     </section>
 
     <section class="eval-section eval-refs">
