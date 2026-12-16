@@ -1,0 +1,156 @@
+/* anatomy.css - 학습 순환을 움직이는 입체 기계로 보여주는 다이어그램.
+   Anatomy 방식: 개념을 실제 작동하는 물건으로 발명해 아이소메트릭 부품으로 쌓는다. */
+
+.anatomy { padding-top: clamp(var(--space-6), 4vw, var(--space-10)); }
+.anatomy-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+  margin-bottom: var(--space-4);
+}
+.anatomy-head h2 {
+  margin: 0;
+  font-family: var(--font-read);
+  font-size: clamp(var(--text-xl), 3vw, var(--text-2xl));
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+}
+.anatomy-head h2 .anatomy-arrow { color: var(--accent); }
+.anatomy-hint { margin: 0; color: var(--muted); font-size: var(--text-xs); }
+
+.anatomy-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(560px 300px at 18% -10%, rgba(224, 122, 63, 0.20), transparent 62%),
+    radial-gradient(560px 320px at 88% 0%, rgba(45, 160, 150, 0.18), transparent 62%),
+    radial-gradient(640px 360px at 50% 115%, rgba(122, 92, 196, 0.16), transparent 65%),
+    linear-gradient(160deg, var(--surface) 0%, var(--accent-soft) 130%);
+  box-shadow: var(--shadow-3);
+}
+.anatomy-stage { display: block; width: 100%; height: auto; }
+
+/* 바닥 격자·순환 트랙 */
+.anatomy-grid { stroke: var(--border-strong); stroke-width: 1; opacity: 0.35; }
+.anatomy-track-base { fill: none; stroke: var(--border-strong); stroke-width: 14; stroke-linecap: round; opacity: 0.45; }
+.anatomy-track {
+  fill: none;
+  stroke: url(#anatomyTrackGrad);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 2 16;
+  animation: anatomy-flow 1.1s linear infinite;
+}
+@keyframes anatomy-flow { to { stroke-dashoffset: -18; } }
+
+/* 스테이션(입체 상자) */
+.anatomy-station { cursor: pointer; transition: opacity 300ms var(--ease-out); }
+.anatomy-station .face-top { fill: var(--station-top); }
+.anatomy-station .face-left { fill: var(--station-left); }
+.anatomy-station .face-right { fill: var(--station-right); }
+.anatomy-station .face-edge { fill: none; stroke: rgba(255, 250, 246, 0.55); stroke-width: 1.4; }
+.anatomy-station .station-glow { fill: var(--station-glow); opacity: 0; transition: opacity 350ms var(--ease-out); }
+.anatomy-station .station-icon { stroke: #fffaf6; fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.anatomy-station .station-icon-fill { fill: #fffaf6; stroke: none; }
+.anatomy-station .station-label {
+  fill: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 21px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+.anatomy-station .station-sub {
+  fill: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 14.5px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+.anatomy-station[data-step="learn"] { --station-top: #f0915c; --station-left: #c25e33; --station-right: #9c4523; --station-glow: rgba(224, 122, 63, 0.55); }
+.anatomy-station[data-step="practice"] { --station-top: #4fc4b5; --station-left: #2a9484; --station-right: #1d7264; --station-glow: rgba(45, 180, 165, 0.55); }
+.anatomy-station[data-step="update"] { --station-top: #a98fe0; --station-left: #7d63bd; --station-right: #5f489c; --station-glow: rgba(140, 110, 210, 0.55); }
+.anatomy-card[data-active="learn"] .anatomy-station:not([data-step="learn"]),
+.anatomy-card[data-active="practice"] .anatomy-station:not([data-step="practice"]),
+.anatomy-card[data-active="update"] .anatomy-station:not([data-step="update"]) { opacity: 0.55; }
+.anatomy-card[data-active="learn"] .anatomy-station[data-step="learn"] .station-glow,
+.anatomy-card[data-active="practice"] .anatomy-station[data-step="practice"] .station-glow,
+.anatomy-card[data-active="update"] .anatomy-station[data-step="update"] .station-glow { opacity: 1; }
+.anatomy-station:focus { outline: none; }
+.anatomy-station:focus-visible .station-glow { opacity: 1; }
+
+/* 움직이는 부품 */
+.anatomy-gear { transform-origin: center; transform-box: fill-box; animation: anatomy-spin 7s linear infinite; }
+.anatomy-gear-rev { animation-direction: reverse; animation-duration: 5s; }
+@keyframes anatomy-spin { to { transform: rotate(360deg); } }
+.anatomy-bob { animation: anatomy-bob 3.2s ease-in-out infinite; }
+.anatomy-bob-late { animation-delay: -1.6s; }
+@keyframes anatomy-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+.anatomy-wave { fill: none; stroke: #fffaf6; stroke-width: 4.5; stroke-linecap: round; opacity: 0; animation: anatomy-wave 2.4s ease-out infinite; }
+.anatomy-wave-2 { animation-delay: 0.8s; }
+.anatomy-wave-3 { animation-delay: 1.6s; }
+@keyframes anatomy-wave {
+  0% { opacity: 0; transform: scale(0.55); }
+  35% { opacity: 0.95; }
+  100% { opacity: 0; transform: scale(1.15); }
+}
+.anatomy-wave-wrap { transform-origin: center; transform-box: fill-box; }
+.anatomy-particle { filter: drop-shadow(0 0 7px rgba(255, 190, 90, 0.95)); }
+.anatomy-doc { filter: drop-shadow(0 3px 6px rgba(46, 38, 28, 0.35)); }
+
+/* 라이브 리드아웃 + 단계 버튼 */
+.anatomy-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  padding: var(--space-4) var(--space-5) var(--space-5);
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+.anatomy-readout-text { flex: 1 1 260px; min-width: 0; }
+.anatomy-readout-step {
+  margin: 0;
+  color: var(--accent-strong);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-wide);
+}
+.anatomy-readout-title { margin: 2px 0 0; font-family: var(--font-read); font-size: var(--text-md); font-weight: var(--weight-semibold); }
+.anatomy-readout-desc { margin: 2px 0 0; color: var(--muted); font-size: var(--text-sm); line-height: var(--leading-snug); }
+.anatomy-steps { display: flex; flex: none; gap: var(--space-2); }
+.anatomy-step-btn {
+  min-height: var(--tap-target);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-full);
+  background: var(--surface-alt);
+  color: var(--ink-soft);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+  transition: var(--transition-base), transform var(--dur-fast) var(--ease-out);
+}
+.anatomy-step-btn:hover { transform: translateY(-1px); }
+.anatomy-step-btn[aria-pressed="true"] { color: #fffaf6; }
+.anatomy-step-btn[data-step="learn"][aria-pressed="true"] { border-color: #c25e33; background: linear-gradient(135deg, #f0915c, #c25e33); }
+.anatomy-step-btn[data-step="practice"][aria-pressed="true"] { border-color: #2a9484; background: linear-gradient(135deg, #4fc4b5, #1d7264); }
+.anatomy-step-btn[data-step="update"][aria-pressed="true"] { border-color: #7d63bd; background: linear-gradient(135deg, #a98fe0, #5f489c); }
+
+@media (max-width: 640px) {
+  .anatomy-readout { padding: var(--space-4); }
+  .anatomy-steps { width: 100%; }
+  .anatomy-step-btn { flex: 1 1 0; padding: 0 var(--space-2); }
+  .anatomy-station .station-label { font-size: 24px; }
+  .anatomy-station .station-sub { font-size: 17px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anatomy-track, .anatomy-gear, .anatomy-bob, .anatomy-wave { animation: none; }
+  .anatomy-wave { opacity: 0.7; }
+  .anatomy-station, .anatomy-station .station-glow, .anatomy-step-btn { transition: none; }
+}

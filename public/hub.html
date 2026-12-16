@@ -16,7 +16,9 @@
   <link rel="stylesheet" href="/tokens.css">
   <link rel="stylesheet" href="/site-nav.css">
   <link rel="stylesheet" href="hub.css">
+  <link rel="stylesheet" href="anatomy.css">
   <script defer src="hub.js"></script>
+  <script defer src="anatomy.js"></script>
   <script src="/theme.js"></script>
 </head>
 <body>
@@ -47,6 +49,155 @@
         <span class="status-chip" data-status="docs"><span class="status-dot" aria-hidden="true"></span><span class="status-text">문서 확인 중</span></span>
         <span class="status-chip" data-status="trends"><span class="status-dot" aria-hidden="true"></span><span class="status-text">트렌드 확인 중</span></span>
         <span class="status-chip" data-status="bonuschip"><span class="status-dot" aria-hidden="true"></span><span class="status-text">계산기 확인 중</span></span>
+      </div>
+    </section>
+
+    <section class="anatomy" aria-labelledby="anatomyTitle">
+      <div class="anatomy-head">
+        <h2 id="anatomyTitle">학습 <span class="anatomy-arrow" aria-hidden="true">→</span> 실습 <span class="anatomy-arrow" aria-hidden="true">→</span> 자료 업데이트</h2>
+        <p class="anatomy-hint">움직이는 입체 다이어그램 · 단계를 눌러 보세요</p>
+      </div>
+      <div class="anatomy-card" data-active="learn">
+        <svg class="anatomy-stage" viewBox="0 0 720 430" role="img" aria-label="학습, 실습, 자료 업데이트가 순환하는 입체 기계 다이어그램">
+          <defs>
+            <linearGradient id="anatomyTrackGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#e07a3f"/>
+              <stop offset="52%" stop-color="#2da096"/>
+              <stop offset="100%" stop-color="#7a5cc4"/>
+            </linearGradient>
+            <path id="anatomyLoop" d="M360,98 C525,98 602,172 587,256 C572,340 472,374 360,374 C248,374 148,340 133,256 C118,172 195,98 360,98 Z"/>
+          </defs>
+
+          <!-- 바닥 -->
+          <polygon points="360,58 672,232 360,406 48,232" fill="var(--surface-alt)" opacity="0.55"/>
+          <g class="anatomy-grid">
+            <path d="M204,145 L516,319 M282,102 L594,276 M438,102 L126,276 M516,145 L204,319"/>
+          </g>
+
+          <!-- 순환 트랙 -->
+          <use href="#anatomyLoop" class="anatomy-track-base"/>
+          <use href="#anatomyLoop" class="anatomy-track"/>
+
+          <!-- 자료 업데이트 스테이션 (위) -->
+          <g class="anatomy-station" data-step="update" tabindex="0" role="button" aria-label="자료 업데이트 단계 설명 보기">
+            <ellipse class="station-glow" cx="360" cy="222" rx="100" ry="21"/>
+            <polygon class="face-left" points="274,130 360,173 360,219 274,176"/>
+            <polygon class="face-right" points="360,173 446,130 446,176 360,219"/>
+            <polygon class="face-top" points="360,87 446,130 360,173 274,130"/>
+            <polygon class="face-edge" points="360,87 446,130 360,173 274,130"/>
+            <g transform="translate(360,124)">
+              <g class="anatomy-bob">
+                <path class="station-icon" d="M0,26 L0,-6"/>
+                <path class="station-icon" d="M-20,28 L20,28 M-13,28 L0,10 L13,28"/>
+                <circle class="station-icon-fill" cx="0" cy="-12" r="7"/>
+                <g class="anatomy-wave-wrap">
+                  <path class="anatomy-wave" d="M-17,-26 A24,24 0 0 1 17,-26"/>
+                  <path class="anatomy-wave anatomy-wave-2" d="M-27,-36 A38,38 0 0 1 27,-36"/>
+                  <path class="anatomy-wave anatomy-wave-3" d="M-37,-46 A52,52 0 0 1 37,-46"/>
+                </g>
+              </g>
+            </g>
+            <text class="station-label" x="360" y="252">자료 업데이트</text>
+            <text class="station-sub" x="360" y="276">AI 트렌드 · 리포트 수집</text>
+          </g>
+
+          <!-- 학습 스테이션 (왼쪽 아래) -->
+          <g class="anatomy-station" data-step="learn" tabindex="0" role="button" aria-label="학습 단계 설명 보기">
+            <ellipse class="station-glow" cx="175" cy="342" rx="100" ry="21"/>
+            <polygon class="face-left" points="89,250 175,293 175,339 89,296"/>
+            <polygon class="face-right" points="175,293 261,250 261,296 175,339"/>
+            <polygon class="face-top" points="175,207 261,250 175,293 89,250"/>
+            <polygon class="face-edge" points="175,207 261,250 175,293 89,250"/>
+            <g transform="translate(175,244)">
+              <g class="anatomy-bob anatomy-bob-late">
+                <path class="station-icon" d="M-36,-18 C-20,-27 -7,-25 0,-16 C7,-25 20,-27 36,-18 L36,20 C20,11 7,13 0,22 C-7,13 -20,11 -36,20 Z"/>
+                <path class="station-icon" d="M0,-16 L0,22 M-27,-9 C-17,-14 -9,-13 -5,-9 M5,-9 C9,-13 17,-14 27,-9"/>
+              </g>
+            </g>
+            <text class="station-label" x="175" y="376">학습</text>
+            <text class="station-sub" x="175" y="400">문서 읽기 · 메모</text>
+          </g>
+
+          <!-- 실습 스테이션 (오른쪽 아래) -->
+          <g class="anatomy-station" data-step="practice" tabindex="0" role="button" aria-label="실습 단계 설명 보기">
+            <ellipse class="station-glow" cx="545" cy="342" rx="100" ry="21"/>
+            <polygon class="face-left" points="459,250 545,293 545,339 459,296"/>
+            <polygon class="face-right" points="545,293 631,250 631,296 545,339"/>
+            <polygon class="face-top" points="545,207 631,250 545,293 459,250"/>
+            <polygon class="face-edge" points="545,207 631,250 545,293 459,250"/>
+            <g transform="translate(530,238)">
+              <g class="anatomy-gear">
+                <g fill="#fffaf6">
+                  <rect x="-5" y="-34" width="10" height="14" rx="3"/>
+                  <rect x="-5" y="-34" width="10" height="14" rx="3" transform="rotate(45)"/>
+                  <rect x="-5" y="-34" width="10" height="14" rx="3" transform="rotate(90)"/>
+                  <rect x="-5" y="-34" width="10" height="14" rx="3" transform="rotate(135)"/>
+                  <rect x="-5" y="-34" width="10" height="14" rx="3" transform="rotate(180)"/>
+                  <rect x="-5" y="-34" width="10" height="14" rx="3" transform="rotate(225)"/>
+                  <rect x="-5" y="-34" width="10" height="14" rx="3" transform="rotate(270)"/>
+                  <rect x="-5" y="-34" width="10" height="14" rx="3" transform="rotate(315)"/>
+                  <circle r="23"/>
+                </g>
+                <circle r="10" fill="#2a9484"/>
+              </g>
+            </g>
+            <g transform="translate(578,262)">
+              <g class="anatomy-gear anatomy-gear-rev">
+                <g fill="#fffaf6" opacity="0.92">
+                  <rect x="-4" y="-22" width="8" height="10" rx="2"/>
+                  <rect x="-4" y="-22" width="8" height="10" rx="2" transform="rotate(60)"/>
+                  <rect x="-4" y="-22" width="8" height="10" rx="2" transform="rotate(120)"/>
+                  <rect x="-4" y="-22" width="8" height="10" rx="2" transform="rotate(180)"/>
+                  <rect x="-4" y="-22" width="8" height="10" rx="2" transform="rotate(240)"/>
+                  <rect x="-4" y="-22" width="8" height="10" rx="2" transform="rotate(300)"/>
+                  <circle r="15"/>
+                </g>
+                <circle r="6.5" fill="#1d7264"/>
+              </g>
+            </g>
+            <text class="station-label" x="545" y="376">실습</text>
+            <text class="station-sub" x="545" y="400">데모 · 계산기 만지기</text>
+          </g>
+
+          <!-- 트랙을 도는 문서 카드와 빛 입자 -->
+          <g class="anatomy-doc">
+            <rect x="-14" y="-18" width="28" height="36" rx="5" fill="#fffaf6" stroke="#e07a3f" stroke-width="2.5"/>
+            <path d="M-7,-8 L7,-8 M-7,0 L7,0 M-7,8 L2,8" stroke="#c25e33" stroke-width="2.5" stroke-linecap="round"/>
+            <animateMotion dur="11s" repeatCount="indefinite"><mpath href="#anatomyLoop"/></animateMotion>
+          </g>
+          <g class="anatomy-doc">
+            <rect x="-14" y="-18" width="28" height="36" rx="5" fill="#fffaf6" stroke="#2da096" stroke-width="2.5"/>
+            <path d="M-7,-8 L7,-8 M-7,0 L7,0 M-7,8 L2,8" stroke="#1d7264" stroke-width="2.5" stroke-linecap="round"/>
+            <animateMotion dur="11s" begin="-3.67s" repeatCount="indefinite"><mpath href="#anatomyLoop"/></animateMotion>
+          </g>
+          <g class="anatomy-doc">
+            <rect x="-14" y="-18" width="28" height="36" rx="5" fill="#fffaf6" stroke="#7a5cc4" stroke-width="2.5"/>
+            <path d="M-7,-8 L7,-8 M-7,0 L7,0 M-7,8 L2,8" stroke="#5f489c" stroke-width="2.5" stroke-linecap="round"/>
+            <animateMotion dur="11s" begin="-7.33s" repeatCount="indefinite"><mpath href="#anatomyLoop"/></animateMotion>
+          </g>
+          <circle class="anatomy-particle" r="6" fill="#ffbe5a">
+            <animateMotion dur="11s" begin="-1.8s" repeatCount="indefinite"><mpath href="#anatomyLoop"/></animateMotion>
+          </circle>
+          <circle class="anatomy-particle" r="5" fill="#ffd98a">
+            <animateMotion dur="11s" begin="-5.5s" repeatCount="indefinite"><mpath href="#anatomyLoop"/></animateMotion>
+          </circle>
+          <circle class="anatomy-particle" r="6" fill="#ffbe5a">
+            <animateMotion dur="11s" begin="-9.2s" repeatCount="indefinite"><mpath href="#anatomyLoop"/></animateMotion>
+          </circle>
+        </svg>
+
+        <div class="anatomy-readout" aria-live="polite">
+          <div class="anatomy-readout-text">
+            <p class="anatomy-readout-step" data-anatomy-step>STEP 1 · 학습</p>
+            <p class="anatomy-readout-title" data-anatomy-title>문서를 읽어 개념을 쌓아요</p>
+            <p class="anatomy-readout-desc" data-anatomy-desc>학습 문서를 한 편씩 읽고 메모를 남기면, 지식이 책 탑처럼 차곡차곡 쌓입니다.</p>
+          </div>
+          <div class="anatomy-steps" role="group" aria-label="순환 단계 선택">
+            <button type="button" class="anatomy-step-btn" data-step="learn" aria-pressed="true">학습</button>
+            <button type="button" class="anatomy-step-btn" data-step="practice" aria-pressed="false">실습</button>
+            <button type="button" class="anatomy-step-btn" data-step="update" aria-pressed="false">업데이트</button>
+          </div>
+        </div>
       </div>
     </section>
 
