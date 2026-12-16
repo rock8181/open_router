@@ -1,17 +1,21 @@
 (function () {
   var STORAGE_KEY = "bonuschip:inputs";
-  var VERSION = 1;
+  var VERSION = 2; /* v2부터 금액을 만원 단위로 저장 */
   var MAX_AGE_MS = 2592000000;
+  var MANWON = 10000;
 
-  var companyEl = document.getElementById("company");
   var salaryEl = document.getElementById("salary");
   var bonusEl = document.getElementById("bonus");
   var loanToggleEl = document.getElementById("loan");
-  var calcBtn = document.getElementById("calcBtn");
-  var resetBtn = document.getElementById("resetBtn");
   var formReset = document.getElementById("formReset");
   var calcForm = document.getElementById("calcForm");
   var resultSection = document.getElementById("result");
+  var diagram = document.querySelector(".diagram");
+
+  var summaryYearly = document.getElementById("summaryYearly");
+  var summaryTotal = document.getElementById("summaryTotal");
+  var summaryLoanRow = document.getElementById("summaryLoanRow");
+  var summaryLoan = document.getElementById("summaryLoan");
 
   var totalValueEl = document.getElementById("totalValue");
   var totalNoteEl = document.getElementById("totalNote");
@@ -19,22 +23,36 @@
   var loanNoteEl = document.getElementById("loanNote");
   var scheduleBody = document.getElementById("scheduleBody");
 
-  var toneToggle = document.getElementById("toneToggle");
-  var htmlEl = document.documentElement;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  var companyAccentMap = {
-    "samsung-ds": "var(--color-company-samsung)",
-    "sk-hynix": "var(--color-company-sk)",
-  };
-
-  function parseMoney(value) {
-    if (value === null || value === undefined) return 0;
-    var num = parseFloat(String(value).replace(/[^0-9.-]/g, ""));
-    return Number.isFinite(num) ? num : 0;
+  function company() {
+    var checked = document.querySelector('input[name="company"]:checked');
+    return checked ? checked.value : "samsung-ds";
+  }
+  function setCompany(value) {
+    document.querySelectorAll('input[name="company"]').forEach(function (radio) {
+      radio.checked = radio.value === value;
+    });
   }
 
-  function formatMoney(value) {
-    return Math.round(value).toLocaleString("ko-KR") + "원";
+  /* 입력값은 만원 단위 숫자 */
+  function parseManwon(value) {
+    var num = parseFloat(String(value == null ? "" : value).replace(/[^0-9.]/g, ""));
+    return Number.isFinite(num) ? num : 0;
+  }
+  function formatManwonInput(manwon) {
+    return manwon > 0 ? Math.round(manwon).toLocaleString("ko-KR") : "";
+  }
+  function formatMoney(won) {
+    return Math.round(won).toLocaleString("ko-KR") + "원";
+  }
+  /* 1억 이상은 억 단위로 짧게 */
+  function formatMoneyShort(won) {
+    if (won >= 100000000) {
+      var eok = won / 100000000;
+      return (Math.round(eok * 100) / 100).toLocaleString("ko-KR") + "억원";
+    }
+    return formatMoney(won);
   }
 
   function loadSaved() {
@@ -42,106 +60,110 @@
       var raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return null;
       var data = JSON.parse(raw);
-      if (
-        data &&
-        data.version === VERSION &&
-        typeof data.savedAt === "number" &&
-        Date.now() - data.savedAt <= MAX_AGE_MS
-      ) {
-        return data;
+      if (!data || typeof data.savedAt !== "number" || Date.now() - data.savedAt > MAX_AGE_MS) return null;
+      if (data.version === VERSION) return data;
+      if (data.version === 1) {
+        /* v1은 원 단위 저장 → 만원으로 변환 */
+        return {
+          company: data.company,
+          salary: data.salary ? data.salary / MANWON : 0,
+          bonus: data.bonus ? data.bonus / MANWON : 0,
+          loan: data.loan,
+        };
       }
-    } catch {}
+    } catch (e) {}
     return null;
   }
-
   function saveData(data) {
     try {
       data.version = VERSION;
       data.savedAt = Date.now();
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-    } catch {}
+    } catch (e) {}
   }
 
-  function restore(inputs) {
-    if (!inputs) return;
-    companyEl.value = inputs.company || "samsung-ds";
-    salaryEl.value = inputs.salary != null ? String(inputs.salary) : "";
-    bonusEl.value = inputs.bonus != null ? String(inputs.bonus) : "";
-    loanToggleEl.checked = !!inputs.loan;
-    applyCompanyAccent(companyEl.value);
-  }
-
-  function applyCompanyAccent(company) {
-    var root = document.documentElement;
-    var accent = companyAccentMap[company] || "var(--color-accent)";
-    root.style.setProperty("--company-accent", accent);
-  }
-
-  function clearErrors() {
-    [salaryEl, bonusEl].forEach(function (el) {
-      el.setAttribute("aria-invalid", "false");
-    });
-  }
-
-  function showError(el, message) {
-    el.setAttribute("aria-invalid", "true");
-    el.focus();
-    throw new Error(message);
-  }
-
-  function compute(company, salary, bonus, years, includeLoan) {
-    var yearly = salary + bonus;
+  function compute(salaryWon, bonusWon, years, includeLoan) {
+    var yearly = salaryWon + bonusWon;
     var rows = [];
     var cumulative = 0;
     for (var i = 1; i <= years; i++) {
       cumulative += yearly;
-      rows.push({
-        year: i,
-        salary: salary,
-        bonus: bonus,
-        total: yearly,
-        cumulative: cumulative,
-      });
+      rows.push({ year: i, salary: salaryWon, bonus: bonusWon, total: yearly, cumulative: cumulative });
     }
-    var total5 = cumulative;
-    var loan = includeLoan ? Math.round(total5 * 0.5) : null;
-    return { total5: total5, rows: rows, loan: loan, yearly: yearly };
+    return { total5: cumulative, rows: rows, loan: includeLoan ? Math.round(cumulative * 0.5) : null, yearly: yearly };
   }
 
-  function renderChart(years, yearlyTotals, cumulativeTotals, company) {
-    var canvas = document.getElementById("bonusChart");
-    if (!canvas) return;
-    var ctx = canvas.getContext("2d");
-    if (window.bonusChartInstance) {
-      window.bonusChartInstance.destroy();
+  function currentInputs() {
+    return {
+      company: company(),
+      salaryManwon: parseManwon(salaryEl.value),
+      bonusManwon: parseManwon(bonusEl.value),
+      loan: loanToggleEl.checked,
+    };
+  }
+
+  /* 다이어그램 블록 비율을 입력값에 맞춘다 (전면 너비 180) */
+  function updateDiagram(salaryManwon, bonusManwon) {
+    var total = salaryManwon + bonusManwon;
+    var share = total > 0 ? salaryManwon / total : 0.7;
+    var salaryWidth = Math.round(180 * share);
+    document.querySelectorAll(".slab-salary").forEach(function (rect) {
+      rect.setAttribute("width", salaryWidth);
+    });
+    document.querySelectorAll(".slab-bonus").forEach(function (rect) {
+      rect.setAttribute("x", 190 + salaryWidth);
+      rect.setAttribute("width", 180 - salaryWidth);
+    });
+  }
+
+  /* 입력 즉시 요약 갱신 */
+  function updateSummary() {
+    var input = currentInputs();
+    updateDiagram(input.salaryManwon, input.bonusManwon);
+    if (input.salaryManwon <= 0) {
+      summaryYearly.textContent = "연봉을 입력하세요";
+      summaryTotal.textContent = "—";
+      summaryLoanRow.hidden = true;
+      return null;
     }
-    var accent = getComputedStyle(document.documentElement)
-      .getPropertyValue("--company-accent")
-      .trim();
-    window.bonusChartInstance = new Chart(ctx, {
+    var result = compute(input.salaryManwon * MANWON, input.bonusManwon * MANWON, 5, input.loan);
+    summaryYearly.textContent = formatMoneyShort(result.yearly);
+    summaryTotal.textContent = formatMoneyShort(result.total5);
+    summaryLoanRow.hidden = !input.loan;
+    if (input.loan) summaryLoan.textContent = formatMoneyShort(result.loan);
+    return result;
+  }
+
+  function token(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+
+  function renderChart(result) {
+    var canvas = document.getElementById("bonusChart");
+    if (!canvas || typeof Chart === "undefined") return;
+    if (window.bonusChartInstance) window.bonusChartInstance.destroy();
+    window.bonusChartInstance = new Chart(canvas.getContext("2d"), {
       type: "bar",
       data: {
-        labels: years.map(function (y) { return y + "년"; }),
+        labels: result.rows.map(function (r) { return r.year + "년"; }),
         datasets: [
           {
             label: "연도 합계",
-            data: yearlyTotals,
-            backgroundColor: accent,
+            data: result.rows.map(function (r) { return r.total; }),
+            backgroundColor: token("--accent"),
             borderRadius: 6,
             barPercentage: 0.6,
           },
           {
             label: "누적 합계",
-            data: cumulativeTotals,
+            data: result.rows.map(function (r) { return r.cumulative; }),
             type: "line",
-            borderColor: "rgb(var(--color-foreground))",
-            backgroundColor: "rgb(var(--color-foreground))",
+            borderColor: token("--success"),
+            backgroundColor: token("--success"),
             borderWidth: 2,
             pointRadius: 4,
-            pointBackgroundColor: accent,
             fill: false,
             tension: 0.3,
-            yAxisID: "y",
           },
         ],
       },
@@ -150,159 +172,125 @@
         maintainAspectRatio: false,
         interaction: { mode: "index", intersect: false },
         plugins: {
-          legend: {
-            position: "bottom",
-            labels: {
-              color: "rgb(var(--color-muted-foreground))",
-              font: { family: "var(--font-sans)" },
-            },
-          },
+          legend: { position: "bottom", labels: { color: token("--muted") } },
           tooltip: {
-            mode: "index",
-            intersect: false,
             callbacks: {
               label: function (context) {
-                return context.dataset.label + ": " + context.parsed.y.toLocaleString("ko-KR") + "원";
+                return context.dataset.label + ": " + formatMoney(context.parsed.y);
               },
             },
           },
         },
         scales: {
-          x: {
-            ticks: { color: "rgb(var(--color-muted-foreground))", font: { family: "var(--font-sans)" } },
-            grid: { color: "rgb(var(--color-border))" },
-          },
+          x: { ticks: { color: token("--muted") }, grid: { color: token("--border") } },
           y: {
             beginAtZero: true,
             ticks: {
-              color: "rgb(var(--color-muted-foreground))",
-              font: { family: "var(--font-sans)" },
-              callback: function (value) {
-                return value.toLocaleString("ko-KR") + "원";
-              },
+              color: token("--muted"),
+              callback: function (value) { return formatMoneyShort(value); },
             },
-            grid: { color: "rgb(var(--color-border))" },
+            grid: { color: token("--border") },
           },
         },
-        animation: { duration: 600 },
+        animation: { duration: reduced ? 0 : 600 },
       },
     });
   }
 
-  function renderResult(result, company) {
-    var companyName = company === "samsung-ds" ? "삼성전자 DS" : "SK하이닉스";
+  function renderResult(result, companyValue) {
+    var companyName = companyValue === "samsung-ds" ? "삼성전자 DS" : "SK하이닉스";
     totalValueEl.textContent = formatMoney(result.total5);
     totalNoteEl.textContent =
       companyName + " 기준 연간 " + formatMoney(result.yearly) + "씩 5년 누적 예상치입니다.";
-
-    var loanIncluded = loanToggleEl.checked;
-    if (loanIncluded && result.loan != null) {
+    if (result.loan != null) {
       loanValueEl.textContent = formatMoney(result.loan);
       loanNoteEl.textContent = "5년 총보상의 약 50% 수준으로 추정한 성과급 반영 대출 한도입니다.";
     } else {
       loanValueEl.textContent = "-원";
       loanNoteEl.textContent = "대출 계산 항목을 켜면 표시됩니다.";
     }
-
     scheduleBody.innerHTML = "";
     result.rows.forEach(function (row) {
       var tr = document.createElement("tr");
-      var isLast = row.year === result.rows.length;
       tr.innerHTML =
-        '<td>' + row.year + "년</td>" +
-        '<td>' + formatMoney(row.salary) + "</td>" +
-        '<td>' + formatMoney(row.bonus) + "</td>" +
-        '<td>' + formatMoney(row.total) + "</td>" +
-        '<td class="' + (isLast ? "" : "") + '">' + formatMoney(row.cumulative) + "</td>";
-      if (isLast) {
-        tr.classList.add("final");
-      }
+        "<td>" + row.year + "년</td>" +
+        "<td>" + formatMoney(row.salary) + "</td>" +
+        "<td>" + formatMoney(row.bonus) + "</td>" +
+        "<td>" + formatMoney(row.total) + "</td>" +
+        "<td>" + formatMoney(row.cumulative) + "</td>";
       scheduleBody.appendChild(tr);
     });
-
-    var yearlyTotals = result.rows.map(function (r) { return r.total; });
-    var cumulativeTotals = result.rows.map(function (r) { return r.cumulative; });
-    var years = result.rows.map(function (r) { return r.year; });
-    renderChart(years, yearlyTotals, cumulativeTotals, company);
-
+    renderChart(result);
     resultSection.hidden = false;
-    resultSection.setAttribute("data-open", "true");
-    resultSection.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  function runCalculation(submitEvent) {
-    if (submitEvent) submitEvent.preventDefault();
-    clearErrors();
-
-    var company = companyEl.value;
-    var salary = parseMoney(salaryEl.value);
-    var bonus = parseMoney(bonusEl.value);
-    var includeLoan = loanToggleEl.checked;
-
-    if (salary <= 0) {
-      return showError(salaryEl, "기본 연봉을 0보다 큰 값으로 입력해 주세요.");
+  function runCalculation(event) {
+    if (event) event.preventDefault();
+    var input = currentInputs();
+    if (input.salaryManwon <= 0) {
+      salaryEl.setAttribute("aria-invalid", "true");
+      salaryEl.focus();
+      return;
     }
-
-    saveData({ company: company, salary: salary, bonus: bonus, loan: includeLoan });
-    applyCompanyAccent(company);
-
-    var result = compute(company, salary, bonus, 5, includeLoan);
-    renderResult(result, company);
-    window.dispatchEvent(new CustomEvent("bonus:calculated", {
-      detail: {
-        totalText: formatMoney(result.total5),
-        yearlyText: formatMoney(result.yearly),
-        loanText: result.loan != null ? formatMoney(result.loan) : null,
-      },
-    }));
+    salaryEl.removeAttribute("aria-invalid");
+    saveData({ company: input.company, salary: input.salaryManwon, bonus: input.bonusManwon, loan: input.loan });
+    var result = compute(input.salaryManwon * MANWON, input.bonusManwon * MANWON, 5, input.loan);
+    renderResult(result, input.company);
+    if (diagram) {
+      diagram.classList.remove("is-calculated");
+      void diagram.offsetWidth;
+      diagram.classList.add("is-calculated");
+    }
+    resultSection.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
   }
 
   function resetAll() {
-    companyEl.value = "samsung-ds";
+    setCompany("samsung-ds");
     salaryEl.value = "";
     bonusEl.value = "";
     loanToggleEl.checked = false;
-    clearErrors();
-    applyCompanyAccent("samsung-ds");
+    salaryEl.removeAttribute("aria-invalid");
     resultSection.hidden = true;
-    window.dispatchEvent(new CustomEvent("bonus:reset"));
-    resultSection.removeAttribute("data-open");
-    try {
-      localStorage.removeItem(STORAGE_KEY);
-    } catch {}
+    if (diagram) diagram.classList.remove("is-calculated");
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    updateSummary();
+    salaryEl.focus();
   }
 
-  toneToggle.addEventListener("click", function () {
-    var next = htmlEl.getAttribute("data-tone") === "dark" ? "light" : "dark";
-    htmlEl.setAttribute("data-tone", next);
-    toneToggle.setAttribute("aria-pressed", next === "light");
+  [salaryEl, bonusEl].forEach(function (el) {
+    el.addEventListener("input", function () {
+      el.removeAttribute("aria-invalid");
+      updateSummary();
+    });
+    el.addEventListener("blur", function () {
+      el.value = formatManwonInput(parseManwon(el.value));
+    });
   });
-
-  calcBtn.addEventListener("click", function (e) {
-    e.preventDefault();
-    runCalculation();
+  document.querySelectorAll('input[name="company"]').forEach(function (radio) {
+    radio.addEventListener("change", updateSummary);
   });
+  loanToggleEl.addEventListener("change", updateSummary);
 
-  resetBtn.addEventListener("click", function (e) {
-    e.preventDefault();
-    resetAll();
-  });
-
-  formReset.addEventListener("click", function (e) {
-    e.preventDefault();
-    resetAll();
+  /* 빠른 선택 칩 */
+  document.querySelectorAll(".chip").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      var target = document.getElementById(chip.getAttribute("data-target"));
+      if (!target) return;
+      target.value = formatManwonInput(parseFloat(chip.getAttribute("data-value")));
+      target.removeAttribute("aria-invalid");
+      updateSummary();
+    });
   });
 
   calcForm.addEventListener("submit", runCalculation);
+  formReset.addEventListener("click", resetAll);
 
   var saved = loadSaved();
   if (saved) {
-    restore(saved);
-  } else {
-    applyCompanyAccent(companyEl.value);
+    setCompany(saved.company || "samsung-ds");
+    salaryEl.value = formatManwonInput(saved.salary || 0);
+    bonusEl.value = formatManwonInput(saved.bonus || 0);
+    loanToggleEl.checked = !!saved.loan;
   }
-
-  if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("/sw.js").catch(function () {});
-  }
+  updateSummary();
 })();

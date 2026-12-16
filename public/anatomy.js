@@ -1,7 +1,6 @@
 /* anatomy.js — 세 장면 단계 전환.
-   홈(작업대)·보너스칩(슬롯머신)·VOC AI 평가(관제 콘솔)는 디자인이 다르지만
-   단계 고정/자동 순환 규칙은 공유한다. 보너스칩은 레버·LED 카운트업,
-   콘솔은 점수 티커가 따로 붙는다. */
+   홈(작업대)·VOC AI 평가(관제 콘솔)는 디자인이 다르지만
+   단계 고정/자동 순환 규칙은 공유한다. 콘솔은 점수 티커가 따로 붙는다. */
 (function () {
   var fallback = {
     learn: { step: 'STEP 1 · 학습', title: '스탠드 불빛 아래, 책을 펼쳐요', desc: '학습 문서를 한 편씩 읽고 메모를 남기면 지식이 책 탑처럼 차곡차곡 쌓입니다.' },
@@ -54,54 +53,6 @@
       });
     });
     card.addEventListener('mouseleave', function () { pinned = false; start(); });
-
-    if (card.getAttribute('data-anatomy') === 'bonus') {
-      var led = card.querySelector('[data-slot-led]');
-      function spin() {
-        card.classList.remove('is-spinning');
-        void card.offsetWidth;
-        card.classList.add('is-spinning');
-        window.setTimeout(function () { card.classList.remove('is-spinning'); }, 1400);
-      }
-      var lever = card.querySelector('.lever-zone');
-      if (lever) lever.addEventListener('click', spin);
-      ['salary', 'bonus'].forEach(function (id) {
-        var input = document.getElementById(id);
-        if (input) input.addEventListener('input', function () { if (!pinned) show('input'); });
-      });
-      window.addEventListener('bonus:calculated', function (event) {
-        var d = event.detail || {};
-        pinned = true; stop(); spin();
-        show('result', {
-          step: 'JACKPOT · 계산 완료',
-          title: '5년 총보상 ' + (d.totalText || ''),
-          desc: (d.yearlyText ? '연간 ' + d.yearlyText + '씩 5년 누적 예상치예요. ' : '') + (d.loanText ? '추정 대출 한도는 ' + d.loanText + '입니다.' : '대출 한도는 입력 폼에서 켜면 함께 계산돼요.')
-        });
-        var target = parseInt(String(d.totalText || '').replace(/[^0-9]/g, ''), 10);
-        if (led && target > 0) {
-          if (reduced) { led.textContent = target.toLocaleString('ko-KR') + '원'; }
-          else {
-            var t0 = null;
-            var tick = function (ts) {
-              if (!t0) t0 = ts;
-              var p = Math.min(1, (ts - t0) / 1500);
-              var eased = 1 - Math.pow(1 - p, 3);
-              led.textContent = Math.round(target * eased).toLocaleString('ko-KR') + '원';
-              if (p < 1) window.requestAnimationFrame(tick);
-            };
-            window.requestAnimationFrame(tick);
-          }
-        }
-        card.classList.remove('is-burst');
-        void card.offsetWidth;
-        card.classList.add('is-burst');
-        window.setTimeout(function () { card.classList.remove('is-burst'); }, 3200);
-      });
-      window.addEventListener('bonus:reset', function () {
-        pinned = false; show('input'); start();
-        if (led) led.textContent = '5년 총보상 ?';
-      });
-    }
 
     if (card.getAttribute('data-anatomy') === 'console') {
       var scoreEl = card.querySelector('[data-console-score]');

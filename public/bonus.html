@@ -1,27 +1,14 @@
 <!DOCTYPE html>
-<html lang="ko" data-tone="dark">
+<html lang="ko">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
   <meta name="description" content="삼성전자 DS와 SK하이닉스 성과급을 연봉으로 환산해 5년 총보상과 지급 시점, 성과급 기반 대출 한도를 보여 주는 계산기입니다.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Sans:wght@400;500;600;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link rel="stylesheet" href="/tokens.css">
   <link rel="stylesheet" href="/site-nav.css">
   <link rel="stylesheet" href="bonus.css">
-  <link rel="stylesheet" href="/anatomy.css">
-  <style>
-    .site-nav-controls .tone-toggle { min-width: var(--tap-target); min-height: var(--tap-target); }
-    .bonus-bar { font-family: var(--font-ui); }
-    @media (max-width: 640px) {
-      .site-nav-brand { min-height: var(--tap-target); }
-    }
-  </style>
   <title>보너스칩 | 삼성전자·SK하이닉스 성과급·총보상 계산기</title>
   <script src="/theme.js"></script>
 </head>
@@ -38,169 +25,175 @@
       <a class="site-nav-link" href="/llm-eval.html">VOC AI 평가</a>
       <a class="site-nav-link" href="/ad.html">광고 보기</a>
     </nav>
-    <div class="site-nav-controls">
-      <button class="tone-toggle" id="toneToggle" aria-label="테마 전환" aria-pressed="false">테마</button>
-    </div>
   </header>
 
   <main class="bonus" id="start">
-    <header class="bonus-bar">
-      <div class="brand" aria-label="보너스칩 브랜드">
-        <svg class="mark" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect width="18" height="18" x="3" y="3" rx="3" stroke="currentColor" stroke-width="2"/>
-          <path d="M12 6v12M6 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-        <span class="name">보너스칩</span>
-        <span class="name-sub">BonusCHIP</span>
-      </div>
-      <nav class="bonus-nav">
-        <a href="/hub.html" style="padding:6px 10px;border-radius:999px;background:rgba(15,23,42,.72);color:#fff;text-decoration:none;font:12px/1.4 system-ui,sans-serif">허브</a>
-      </nav>
-    </header>
-
     <section class="bonus-wrap">
       <div class="bonus-grid">
-        <div class="bonus-copy" data-reveal>
-          <h1 class="bonus-title" data-reveal>반도체 호황 5년,<br>우리 통장엔?</h1>
-          <p class="bonus-lead" data-reveal>성과급을 연봉으로 환산해 삼성전자 DS, SK하이닉스 5년 총보상과 지급 시점을 계산하고, 성과급 기반 대출 한도도 함께 확인하세요.</p>
-          <div class="bonus-actions" data-reveal>
-            <button class="btn btn-primary" id="calcBtn">계산하기</button>
-            <button class="btn btn-outline" id="resetBtn">초기화</button>
-          </div>
+        <div class="bonus-copy">
+          <p class="eyebrow">보너스칩 · BonusCHIP</p>
+          <h1 class="bonus-title">반도체 호황 5년,<br>우리 통장엔?</h1>
+          <p class="bonus-lead">성과급을 연봉으로 환산해 삼성전자 DS, SK하이닉스 5년 총보상과 지급 시점을 계산하고, 성과급 기반 대출 한도도 함께 확인하세요.</p>
         </div>
 
-        <div class="bonus-form" data-reveal>
+        <div class="bonus-form">
           <div class="card">
             <div class="card-head">
               <h2 class="card-title">입력 항목</h2>
-              <p class="card-sub">회사와 연봉, 성과급을 입력하세요.</p>
+              <p class="card-sub">금액은 만원 단위로 입력하세요. 입력하면 바로 계산됩니다.</p>
             </div>
             <form id="calcForm" novalidate>
-              <div class="field">
-                <label class="field-label" for="company">회사 <span class="req" aria-hidden="true">*</span></label>
-                <select class="field-select" id="company" required>
-                  <option value="samsung-ds">삼성전자 DS</option>
-                  <option value="sk-hynix">SK하이닉스</option>
-                </select>
-                <p class="field-note">선택한 회사의 성과급 지급 구조를 반영합니다.</p>
-              </div>
-
-              <div class="field">
-                <label class="field-label" for="salary">기본 연봉 (원) <span class="req" aria-hidden="true">*</span></label>
-                <div class="field-input-wrap">
-                  <input class="field-input numeric" id="salary" type="text" inputmode="decimal" placeholder="예: 80000000" required min="0">
-                  <span class="field-unit">원</span>
+              <fieldset class="field">
+                <legend class="field-label">회사</legend>
+                <div class="segmented" role="radiogroup" aria-label="회사 선택">
+                  <label class="segment">
+                    <input type="radio" name="company" value="samsung-ds" checked>
+                    <span>삼성전자 DS</span>
+                  </label>
+                  <label class="segment">
+                    <input type="radio" name="company" value="sk-hynix">
+                    <span>SK하이닉스</span>
+                  </label>
                 </div>
-                <p class="field-note">세전 기본 연봉을 입력하세요.</p>
+                <p class="field-note">선택한 회사의 성과급 지급 구조를 반영합니다.</p>
+              </fieldset>
+
+              <div class="field">
+                <label class="field-label" for="salary">기본 연봉 <span class="req" aria-hidden="true">*</span></label>
+                <div class="field-input-wrap">
+                  <input class="field-input numeric" id="salary" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 8,000" required>
+                  <span class="field-unit">만원</span>
+                </div>
+                <div class="chips" aria-label="연봉 빠른 선택">
+                  <button type="button" class="chip" data-target="salary" data-value="6000">6,000</button>
+                  <button type="button" class="chip" data-target="salary" data-value="8000">8,000</button>
+                  <button type="button" class="chip" data-target="salary" data-value="10000">1억</button>
+                  <button type="button" class="chip" data-target="salary" data-value="12000">1억 2,000</button>
+                </div>
+                <p class="field-note">세전 기본 연봉입니다. 8,000만원이면 8000으로 입력하세요.</p>
               </div>
 
               <div class="field">
-                <label class="field-label" for="bonus">연간 성과급 (원)</label>
+                <label class="field-label" for="bonus">연간 성과급</label>
                 <div class="field-input-wrap">
-                  <input class="field-input numeric" id="bonus" type="text" inputmode="decimal" placeholder="예: 15000000" min="0">
-                  <span class="field-unit">원</span>
+                  <input class="field-input numeric" id="bonus" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 1,500">
+                  <span class="field-unit">만원</span>
+                </div>
+                <div class="chips" aria-label="성과급 빠른 선택">
+                  <button type="button" class="chip" data-target="bonus" data-value="0">없음</button>
+                  <button type="button" class="chip" data-target="bonus" data-value="1000">1,000</button>
+                  <button type="button" class="chip" data-target="bonus" data-value="3000">3,000</button>
+                  <button type="button" class="chip" data-target="bonus" data-value="5000">5,000</button>
                 </div>
                 <p class="field-note">연간 성과급 예상액입니다. 비워 두면 0으로 계산합니다.</p>
               </div>
 
-              <div class="field field-toggle">
-                <label class="field-label" for="loan">대출 한도 계산</label>
+              <label class="field field-toggle" for="loan">
+                <span class="toggle-text">
+                  <span class="field-label">대출 한도 계산</span>
+                  <span class="field-note">성과급 반영 대출 가능 한도를 추정합니다.</span>
+                </span>
                 <input class="toggle-checkbox" id="loan" type="checkbox">
                 <span class="toggle-track" aria-hidden="true"></span>
-                <p class="field-note">성과급 반영 대출 가능 한도를 추정합니다.</p>
+              </label>
+
+              <div class="summary" aria-live="polite">
+                <div class="summary-row">
+                  <span>연간 총보상</span>
+                  <strong id="summaryYearly">연봉을 입력하세요</strong>
+                </div>
+                <div class="summary-row summary-main">
+                  <span>5년 총보상</span>
+                  <strong id="summaryTotal">—</strong>
+                </div>
+                <div class="summary-row" id="summaryLoanRow" hidden>
+                  <span>추정 대출 한도</span>
+                  <strong id="summaryLoan">—</strong>
+                </div>
               </div>
 
-              <div class="field field-actions">
-                <button class="btn btn-primary" type="submit">계산하기</button>
+              <div class="field-actions">
+                <button class="btn btn-primary" type="submit">연도별 내역 보기</button>
                 <button class="btn btn-outline" type="button" id="formReset">초기화</button>
               </div>
             </form>
           </div>
         </div>
-      </div>
-    </section>
 
-    
-    <section class="anatomy anatomy--bonus" aria-labelledby="bonusAnatomyTitle">
-      <div class="anatomy-head">
-        <h2 id="bonusAnatomyTitle" style="color:rgb(var(--color-foreground))">보너스칩 슬롯머신</h2>
-        <p class="anatomy-hint" style="color:rgb(var(--color-muted-foreground))">레버를 당기거나 계산하면 릴이 돌고 칩이 쏟아져요</p>
-      </div>
-      <div class="anatomy-card scene-slot" data-active="input" data-anatomy="bonus">
-        <svg class="anatomy-stage" viewBox="0 0 720 500" role="img" aria-label="칩을 넣고 레버를 당기면 릴이 돌아 5년 총보상 칩이 쏟아지는 슬롯머신">
-          <defs>
-            <linearGradient id="slotBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d28a8"/><stop offset=".55" stop-color="#45156e"/><stop offset="1" stop-color="#2a0f42"/></linearGradient>
-            <linearGradient id="goldTrim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b57a14"/><stop offset=".5" stop-color="#ffd75e"/><stop offset="1" stop-color="#b57a14"/></linearGradient>
-          </defs>
-          <path class="twinkle" d="M110,120 l3,7 7,1 -5,5 1,7 -6,-3 -6,3 1,-7 -5,-5 7,-1Z" fill="#ffe9a8" style="animation-delay:0s"/><path class="twinkle" d="M610,110 l3,7 7,1 -5,5 1,7 -6,-3 -6,3 1,-7 -5,-5 7,-1Z" fill="#ffe9a8" style="animation-delay:0.7s"/><path class="twinkle" d="M150,420 l3,7 7,1 -5,5 1,7 -6,-3 -6,3 1,-7 -5,-5 7,-1Z" fill="#ffe9a8" style="animation-delay:1.2s"/><path class="twinkle" d="M580,430 l3,7 7,1 -5,5 1,7 -6,-3 -6,3 1,-7 -5,-5 7,-1Z" fill="#ffe9a8" style="animation-delay:0.4s"/><path class="twinkle" d="M90,300 l3,7 7,1 -5,5 1,7 -6,-3 -6,3 1,-7 -5,-5 7,-1Z" fill="#ffe9a8" style="animation-delay:1.6s"/><path class="twinkle" d="M632,300 l3,7 7,1 -5,5 1,7 -6,-3 -6,3 1,-7 -5,-5 7,-1Z" fill="#ffe9a8" style="animation-delay:0.9s"/><circle class="bulb" cx="86" cy="52" r="7" fill="#ffd75e"/><circle class="bulb bulb-alt" cx="120" cy="52" r="7" fill="#ffd75e"/><circle class="bulb" cx="154" cy="52" r="7" fill="#ffd75e"/><circle class="bulb bulb-alt" cx="189" cy="52" r="7" fill="#ffd75e"/><circle class="bulb" cx="223" cy="52" r="7" fill="#ffd75e"/><circle class="bulb bulb-alt" cx="257" cy="52" r="7" fill="#ffd75e"/><circle class="bulb" cx="292" cy="52" r="7" fill="#ffd75e"/><circle class="bulb bulb-alt" cx="326" cy="52" r="7" fill="#ffd75e"/><circle class="bulb" cx="360" cy="52" r="7" fill="#ffd75e"/><circle class="bulb bulb-alt" cx="394" cy="52" r="7" fill="#ffd75e"/><circle class="bulb" cx="428" cy="52" r="7" fill="#ffd75e"/><circle class="bulb bulb-alt" cx="463" cy="52" r="7" fill="#ffd75e"/><circle class="bulb" cx="497" cy="52" r="7" fill="#ffd75e"/><circle class="bulb bulb-alt" cx="531" cy="52" r="7" fill="#ffd75e"/><circle class="bulb" cx="566" cy="52" r="7" fill="#ffd75e"/><circle class="bulb bulb-alt" cx="600" cy="52" r="7" fill="#ffd75e"/><circle class="bulb" cx="634" cy="52" r="7" fill="#ffd75e"/><circle class="bulb" cx="66" cy="96" r="6.5" fill="#ff9de2"/><circle class="bulb bulb-alt" cx="654" cy="96" r="6.5" fill="#7dd3fc"/><circle class="bulb bulb-alt" cx="66" cy="136" r="6.5" fill="#ff9de2"/><circle class="bulb" cx="654" cy="136" r="6.5" fill="#7dd3fc"/><circle class="bulb" cx="66" cy="176" r="6.5" fill="#ff9de2"/><circle class="bulb bulb-alt" cx="654" cy="176" r="6.5" fill="#7dd3fc"/><circle class="bulb bulb-alt" cx="66" cy="216" r="6.5" fill="#ff9de2"/><circle class="bulb" cx="654" cy="216" r="6.5" fill="#7dd3fc"/><circle class="bulb" cx="66" cy="256" r="6.5" fill="#ff9de2"/><circle class="bulb bulb-alt" cx="654" cy="256" r="6.5" fill="#7dd3fc"/><circle class="bulb bulb-alt" cx="66" cy="296" r="6.5" fill="#ff9de2"/><circle class="bulb" cx="654" cy="296" r="6.5" fill="#7dd3fc"/><circle class="bulb" cx="66" cy="336" r="6.5" fill="#ff9de2"/><circle class="bulb bulb-alt" cx="654" cy="336" r="6.5" fill="#7dd3fc"/><circle class="bulb bulb-alt" cx="66" cy="376" r="6.5" fill="#ff9de2"/><circle class="bulb" cx="654" cy="376" r="6.5" fill="#7dd3fc"/>
-          <text class="slot-sign" x="360" y="98" text-anchor="middle" font-size="34">BONUS CHIP</text>
-          <text x="360" y="122" text-anchor="middle" font-size="13" fill="#ff9de2" letter-spacing="4">5 YEARS · JACKPOT</text>
-          <!-- 기계 몸체 -->
-          <rect x="150" y="132" width="420" height="238" rx="26" fill="url(#slotBody)" stroke="url(#goldTrim)" stroke-width="5"/>
-          <rect x="166" y="146" width="388" height="210" rx="18" fill="none" stroke="rgba(255,215,94,.35)" stroke-width="2"/>
-          <!-- 투입: 동전 슬롯 + 칩 스택 -->
-          <g class="anatomy-station" data-step="input" tabindex="0" role="button" aria-label="칩 투입 단계 설명 보기">
-            <rect x="96" y="196" width="44" height="86" rx="10" fill="#2a0f42" stroke="#d99a26" stroke-width="3"/>
-            <rect x="113" y="216" width="10" height="44" rx="5" fill="#0d0518"/>
-            <g class="drop-chip"><circle cx="118" cy="196" r="17" fill="#f6c453" stroke="#fff3d6" stroke-width="4" stroke-dasharray="5 4"/><text x="118" y="202" text-anchor="middle" font-size="15" font-weight="900" fill="#7a4d00">₩</text></g>
-            <ellipse cx="118" cy="428" rx="34" ry="11" fill="#c81e3a" stroke="#fff3d6" stroke-width="3" stroke-dasharray="6 5"/><ellipse cx="118" cy="413" rx="34" ry="11" fill="#1d4fd7" stroke="#fff3d6" stroke-width="3" stroke-dasharray="6 5"/><ellipse cx="118" cy="398" rx="34" ry="11" fill="#0d8a52" stroke="#fff3d6" stroke-width="3" stroke-dasharray="6 5"/><ellipse cx="118" cy="383" rx="34" ry="11" fill="#d99a26" stroke="#fff3d6" stroke-width="3" stroke-dasharray="6 5"/>
-            <text class="slot-label" x="118" y="478" text-anchor="middle" font-size="16">칩 투입</text>
-          </g>
-          <!-- 계산: 릴 -->
-          <g class="anatomy-station" data-step="calc" tabindex="0" role="button" aria-label="계산 단계 설명 보기">
-            <rect x="196" y="150" width="88" height="132" rx="12" fill="#fff8e6"/><clipPath id="clip196"><rect x="196" y="150" width="88" height="132" rx="12"/></clipPath><g clip-path="url(#clip196)"><g class="reel-strip "><text x="240" y="196" text-anchor="middle" font-size="30" font-weight="900" fill="#c81e3a">₩</text><text x="240" y="240" text-anchor="middle" font-size="30" font-weight="900" fill="#d99a26">★</text><text x="240" y="284" text-anchor="middle" font-size="30" font-weight="900" fill="#1d4fd7">칩</text><text x="240" y="328" text-anchor="middle" font-size="30" font-weight="900" fill="#0d8a52">5년</text><text x="240" y="372" text-anchor="middle" font-size="30" font-weight="900" fill="#c81e3a">₩</text><text x="240" y="416" text-anchor="middle" font-size="30" font-weight="900" fill="#d99a26">★</text><text x="240" y="460" text-anchor="middle" font-size="30" font-weight="900" fill="#1d4fd7">칩</text><text x="240" y="504" text-anchor="middle" font-size="30" font-weight="900" fill="#0d8a52">5년</text></g></g><rect x="196" y="150" width="88" height="132" rx="12" fill="none" stroke="#d99a26" stroke-width="4"/><path d="M196,216 h88" stroke="#e05252" stroke-width="3" stroke-dasharray="7 6"/><rect x="316" y="150" width="88" height="132" rx="12" fill="#fff8e6"/><clipPath id="clip316"><rect x="316" y="150" width="88" height="132" rx="12"/></clipPath><g clip-path="url(#clip316)"><g class="reel-strip reel-strip-2"><text x="360" y="196" text-anchor="middle" font-size="30" font-weight="900" fill="#0d8a52">5년</text><text x="360" y="240" text-anchor="middle" font-size="30" font-weight="900" fill="#c81e3a">₩</text><text x="360" y="284" text-anchor="middle" font-size="30" font-weight="900" fill="#d99a26">★</text><text x="360" y="328" text-anchor="middle" font-size="30" font-weight="900" fill="#1d4fd7">칩</text><text x="360" y="372" text-anchor="middle" font-size="30" font-weight="900" fill="#0d8a52">5년</text><text x="360" y="416" text-anchor="middle" font-size="30" font-weight="900" fill="#c81e3a">₩</text><text x="360" y="460" text-anchor="middle" font-size="30" font-weight="900" fill="#d99a26">★</text><text x="360" y="504" text-anchor="middle" font-size="30" font-weight="900" fill="#1d4fd7">칩</text></g></g><rect x="316" y="150" width="88" height="132" rx="12" fill="none" stroke="#d99a26" stroke-width="4"/><path d="M316,216 h88" stroke="#e05252" stroke-width="3" stroke-dasharray="7 6"/><rect x="436" y="150" width="88" height="132" rx="12" fill="#fff8e6"/><clipPath id="clip436"><rect x="436" y="150" width="88" height="132" rx="12"/></clipPath><g clip-path="url(#clip436)"><g class="reel-strip reel-strip-3"><text x="480" y="196" text-anchor="middle" font-size="30" font-weight="900" fill="#1d4fd7">칩</text><text x="480" y="240" text-anchor="middle" font-size="30" font-weight="900" fill="#0d8a52">5년</text><text x="480" y="284" text-anchor="middle" font-size="30" font-weight="900" fill="#c81e3a">₩</text><text x="480" y="328" text-anchor="middle" font-size="30" font-weight="900" fill="#d99a26">★</text><text x="480" y="372" text-anchor="middle" font-size="30" font-weight="900" fill="#1d4fd7">칩</text><text x="480" y="416" text-anchor="middle" font-size="30" font-weight="900" fill="#0d8a52">5년</text><text x="480" y="460" text-anchor="middle" font-size="30" font-weight="900" fill="#c81e3a">₩</text><text x="480" y="504" text-anchor="middle" font-size="30" font-weight="900" fill="#d99a26">★</text></g></g><rect x="436" y="150" width="88" height="132" rx="12" fill="none" stroke="#d99a26" stroke-width="4"/><path d="M436,216 h88" stroke="#e05252" stroke-width="3" stroke-dasharray="7 6"/>
-            <rect x="196" y="300" width="328" height="46" rx="10" fill="#0a1a12" stroke="#1f7a52" stroke-width="3"/>
-            <text class="slot-led" data-slot-led x="360" y="331" text-anchor="middle" font-size="24">5년 총보상 ?</text>
-            <text class="slot-sub" x="360" y="392" text-anchor="middle" font-size="13">연봉 + 성과급 × 5년</text>
-          </g>
-          <!-- 레버 -->
-          <g class="lever-zone" style="cursor:pointer">
-            <circle cx="592" cy="330" r="17" fill="url(#goldTrim)"/>
-            <g class="lever"><rect x="587" y="196" width="10" height="138" rx="5" fill="#c0c8d4"/><circle cx="592" cy="184" r="23" fill="#e05252"/><circle cx="584" cy="176" r="7" fill="#ffb3ab"/></g>
-            <text class="slot-label" x="592" y="382" text-anchor="middle" font-size="14">레버</text>
-          </g>
-          <ellipse cx="606" cy="428" rx="34" ry="11" fill="#d99a26" stroke="#fff3d6" stroke-width="3" stroke-dasharray="6 5"/><ellipse cx="606" cy="413" rx="34" ry="11" fill="#c81e3a" stroke="#fff3d6" stroke-width="3" stroke-dasharray="6 5"/><ellipse cx="606" cy="398" rx="34" ry="11" fill="#0d8a52" stroke="#fff3d6" stroke-width="3" stroke-dasharray="6 5"/>
-          <g class="rain-chip" style="animation-delay:0s"><circle cx="210" cy="300" r="14" fill="#f6c453" stroke="#fff3d6" stroke-width="4" stroke-dasharray="5 4"/><text x="210" y="306" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">₩</text></g><g class="rain-chip" style="animation-delay:0.25s"><circle cx="270" cy="300" r="14" fill="#ff7a6b" stroke="#fff3d6" stroke-width="4" stroke-dasharray="5 4"/><text x="270" y="306" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">₩</text></g><g class="rain-chip" style="animation-delay:0.5s"><circle cx="330" cy="300" r="14" fill="#5ea8ff" stroke="#fff3d6" stroke-width="4" stroke-dasharray="5 4"/><text x="330" y="306" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">₩</text></g><g class="rain-chip" style="animation-delay:0.15s"><circle cx="390" cy="300" r="14" fill="#4be3a0" stroke="#fff3d6" stroke-width="4" stroke-dasharray="5 4"/><text x="390" y="306" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">₩</text></g><g class="rain-chip" style="animation-delay:0.4s"><circle cx="450" cy="300" r="14" fill="#f6c453" stroke="#fff3d6" stroke-width="4" stroke-dasharray="5 4"/><text x="450" y="306" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">₩</text></g><g class="rain-chip" style="animation-delay:0.65s"><circle cx="510" cy="300" r="14" fill="#ff9de2" stroke="#fff3d6" stroke-width="4" stroke-dasharray="5 4"/><text x="510" y="306" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">₩</text></g><g class="rain-chip" style="animation-delay:0.8s"><circle cx="240" cy="300" r="14" fill="#4be3a0" stroke="#fff3d6" stroke-width="4" stroke-dasharray="5 4"/><text x="240" y="306" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">₩</text></g><g class="rain-chip" style="animation-delay:0.95s"><circle cx="480" cy="300" r="14" fill="#ffd75e" stroke="#fff3d6" stroke-width="4" stroke-dasharray="5 4"/><text x="480" y="306" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">₩</text></g>
-          <!-- 결과: 트레이 -->
-          <g class="anatomy-station" data-step="result" tabindex="0" role="button" aria-label="결과 단계 설명 보기">
-            <polygon points="196,402 524,402 556,452 164,452" fill="#1c0b2e" stroke="url(#goldTrim)" stroke-width="4"/>
-            <ellipse cx="270" cy="424" rx="42" ry="13" fill="#f6c453" stroke="#fff3d6" stroke-width="3" stroke-dasharray="6 5"/>
-            <ellipse cx="360" cy="432" rx="48" ry="14" fill="#ffd75e" stroke="#fff3d6" stroke-width="3" stroke-dasharray="6 5"/>
-            <ellipse cx="452" cy="424" rx="42" ry="13" fill="#4be3a0" stroke="#fff3d6" stroke-width="3" stroke-dasharray="6 5"/>
-            <text x="360" y="438" text-anchor="middle" font-size="17" font-weight="900" fill="#7a4d00">₩ ₩ ₩</text>
-            <text class="slot-label" x="360" y="482" text-anchor="middle" font-size="16">결과 쏟아짐 · 총보상 + 대출 한도</text>
-          </g>
-        </svg>
-        <div class="anatomy-readout slot-readout" aria-live="polite">
-          <div class="anatomy-readout-text">
-            <p class="anatomy-readout-step" data-anatomy-step>STEP 1 · 투입</p>
-            <p class="anatomy-readout-title" data-anatomy-title>연봉과 성과급 칩을 넣어요</p>
-            <p class="anatomy-readout-desc" data-anatomy-desc>회사, 기본 연봉, 연간 성과급을 입력하면 칩이 슬롯 안으로 떨어집니다.</p>
-          </div>
-          <div class="anatomy-steps" role="group" aria-label="계산 단계 선택">
-            <button type="button" class="anatomy-step-btn slot-btn" data-step="input" aria-pressed="true" data-readout-step="STEP 1 · 투입" data-readout-title="연봉과 성과급 칩을 넣어요" data-readout-desc="회사, 기본 연봉, 연간 성과급을 입력하면 칩이 슬롯 안으로 떨어집니다.">투입</button>
-            <button type="button" class="anatomy-step-btn slot-btn" data-step="calc" aria-pressed="false" data-readout-step="STEP 2 · 계산" data-readout-title="릴이 5년을 돌려요" data-readout-desc="연간 총보상(연봉+성과급)을 5년 누적하고, 켜 두면 성과급 기반 대출 한도까지 추정합니다.">계산</button>
-            <button type="button" class="anatomy-step-btn slot-btn" data-step="result" aria-pressed="false" data-readout-step="STEP 3 · 결과" data-readout-title="결과 칩이 쏟아져요" data-readout-desc="계산하기를 누르면 LED에 5년 총보상이 카운트업되고, 아래 그래프와 연도별 지급 내역이 함께 나옵니다.">결과</button>
-          </div>
-        </div>
+        <figure class="diagram card" aria-labelledby="diagramTitle">
+          <figcaption class="diagram-head">
+            <h2 class="card-title" id="diagramTitle">이렇게 쌓입니다</h2>
+            <p class="card-sub">한 해 보상(연봉+성과급)이 5년 동안 쌓이는 모습이에요. 입력값에 따라 비율이 바뀝니다.</p>
+          </figcaption>
+          <svg class="diagram-stage" viewBox="0 0 560 330" role="img" aria-label="연봉과 성과급 블록이 다섯 층으로 쌓여 5년 총보상이 되는 입체 다이어그램">
+            <ellipse class="diagram-shadow" cx="280" cy="292" rx="190" ry="26"/>
+            <polygon class="diagram-platform" points="80,262 280,318 480,262 280,206"/>
+            <g class="slab" data-slab="4">
+              <polygon class="slab-top slab-top-salary" points="190,86 218,70 398,70 370,86"/>
+              <polygon class="slab-side" points="370,86 398,70 398,96 370,112"/>
+              <rect class="slab-salary" x="190" y="86" width="126" height="26"/>
+              <rect class="slab-bonus" x="316" y="86" width="54" height="26"/>
+            </g>
+            <g class="slab" data-slab="3">
+              <polygon class="slab-top slab-top-salary" points="190,118 218,102 398,102 370,118"/>
+              <polygon class="slab-side" points="370,118 398,102 398,128 370,144"/>
+              <rect class="slab-salary" x="190" y="118" width="126" height="26"/>
+              <rect class="slab-bonus" x="316" y="118" width="54" height="26"/>
+            </g>
+            <g class="slab" data-slab="2">
+              <polygon class="slab-top slab-top-salary" points="190,150 218,134 398,134 370,150"/>
+              <polygon class="slab-side" points="370,150 398,134 398,160 370,176"/>
+              <rect class="slab-salary" x="190" y="150" width="126" height="26"/>
+              <rect class="slab-bonus" x="316" y="150" width="54" height="26"/>
+            </g>
+            <g class="slab" data-slab="1">
+              <polygon class="slab-top slab-top-salary" points="190,182 218,166 398,166 370,182"/>
+              <polygon class="slab-side" points="370,182 398,166 398,192 370,208"/>
+              <rect class="slab-salary" x="190" y="182" width="126" height="26"/>
+              <rect class="slab-bonus" x="316" y="182" width="54" height="26"/>
+            </g>
+            <g class="slab" data-slab="0">
+              <polygon class="slab-top slab-top-salary" points="190,214 218,198 398,198 370,214"/>
+              <polygon class="slab-side" points="370,214 398,198 398,224 370,240"/>
+              <rect class="slab-salary" x="190" y="214" width="126" height="26"/>
+              <rect class="slab-bonus" x="316" y="214" width="54" height="26"/>
+            </g>
+            <g class="diagram-coin coin-a">
+              <ellipse cx="128" cy="150" rx="30" ry="12"/>
+              <text x="128" y="155" text-anchor="middle">₩</text>
+            </g>
+            <g class="diagram-coin coin-b">
+              <ellipse cx="448" cy="196" rx="24" ry="10"/>
+              <text x="448" y="201" text-anchor="middle">₩</text>
+            </g>
+            <text class="diagram-label" x="190" y="272">연봉</text>
+            <text class="diagram-label diagram-label-bonus" x="370" y="272" text-anchor="end">성과급</text>
+            <text class="diagram-years" x="428" y="150">× 5년</text>
+          </svg>
+          <ol class="diagram-steps">
+            <li><strong>입력</strong><span>회사·연봉·성과급</span></li>
+            <li><strong>누적</strong><span>연간 총보상 × 5년</span></li>
+            <li><strong>확인</strong><span>총보상·대출 한도·연도별 내역</span></li>
+          </ol>
+        </figure>
       </div>
     </section>
 
     <section class="bonus-result" id="result" hidden>
       <div class="result-grid">
-        <div class="result-card total" data-reveal>
+        <div class="result-card total">
           <div class="result-label">5년 총보상 (예상)</div>
           <div class="result-value" id="totalValue">0원</div>
           <div class="result-note" id="totalNote"></div>
         </div>
-        <div class="result-card loan" data-reveal>
+        <div class="result-card loan">
           <div class="result-label">추정 대출 한도</div>
           <div class="result-value" id="loanValue">-원</div>
           <div class="result-note" id="loanNote">대출 계산 항목을 켜면 표시됩니다.</div>
         </div>
       </div>
 
-      <div class="chart-card" data-reveal>
+      <div class="chart-card">
         <div class="chart-head">
           <h2 class="chart-title">연도별 누적 총보상</h2>
           <p class="chart-sub">입력한 연봉과 성과급을 반영한 5년 누적 추이입니다.</p>
@@ -210,14 +203,16 @@
         </div>
       </div>
 
-      <div class="schedule-card" data-reveal>
+      <div class="schedule-card">
         <h2 class="schedule-title">지급 내역 (연도별)</h2>
-        <table class="schedule-table">
-          <thead>
-            <tr><th>연도</th><th>기본 연봉</th><th>성과급</th><th>연도 합계</th><th>누적 합계</th></tr>
-          </thead>
-          <tbody id="scheduleBody"></tbody>
-        </table>
+        <div class="table-wrap">
+          <table class="schedule-table">
+            <thead>
+              <tr><th>연도</th><th>기본 연봉</th><th>성과급</th><th>연도 합계</th><th>누적 합계</th></tr>
+            </thead>
+            <tbody id="scheduleBody"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -227,7 +222,6 @@
   </main>
 
   <script src="bonus.js"></script>
-  <script defer src="/anatomy.js"></script>
   <script src="/study-buddies.js" defer></script>
 </body>
 </html>

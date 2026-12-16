@@ -1,6 +1,5 @@
 /* anatomy.css — 세 장면, 세 가지 디자인.
    홈=조용한 독서실 작업대(따뜻한 종이·세리프·포스트잇)
-   보너스칩=슬롯머신 금고(검정·금빛 네온·칩 버튼)
    VOC AI 평가=관제 콘솔(짙은 슬레이트·모노스페이스·터미널) */
 
 .anatomy { margin: 2.2rem auto; max-width: 880px; padding: 0 1rem; }
@@ -51,41 +50,7 @@
 @keyframes plantSway { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(2.5deg); } }
 .plant { transform-box: fill-box; transform-origin: bottom center; animation: plantSway 5s ease-in-out infinite; }
 
-/* ---------- 2) 보너스칩: 슬롯머신 금고 ---------- */
-.scene-slot { background: radial-gradient(120% 130% at 50% 0%, #3b1454 0%, #1c0b2e 55%, #0d0518 100%); border: 2px solid #d99a26; border-radius: 26px; box-shadow: 0 0 0 4px #2a0f42, 0 22px 50px rgba(20,0,40,.5), inset 0 0 60px rgba(255,190,60,.12); color: #ffe9b8; }
-.scene-slot .anatomy-station.is-active { filter: drop-shadow(0 0 12px rgba(255,205,80,.95)); }
-.slot-sign { font-family: var(--font-ui, sans-serif); font-weight: 900; letter-spacing: .14em; fill: #ffd75e; }
-.slot-label { font-family: var(--font-ui, sans-serif); font-weight: 800; fill: #ffe9b8; }
-.slot-sub { font-family: var(--font-ui, sans-serif); fill: #cdb2e8; }
-.slot-led { font-family: var(--font-mono, monospace); font-weight: 700; fill: #7dffb0; }
-.slot-readout { background: linear-gradient(180deg,#241038,#150826); border-top: 2px solid #d99a26; color: #ffe9b8; }
-.slot-readout .anatomy-readout-step { color: #ffd75e; letter-spacing: .18em; }
-.slot-readout .anatomy-readout-desc { color: #d9c6f2; }
-.slot-btn { width: 64px; height: 64px; border-radius: 50%; border: 5px dashed #fff3d6; background: radial-gradient(circle at 35% 30%, #ff7a6b, #c81e3a 70%); color: #fff; font-weight: 900; font-size: .86rem; box-shadow: 0 6px 14px rgba(0,0,0,.45), inset 0 0 0 3px rgba(0,0,0,.18); transition: transform .18s ease; }
-.slot-btn:nth-child(2) { background: radial-gradient(circle at 35% 30%, #5ea8ff, #1d4fd7 70%); }
-.slot-btn:nth-child(3) { background: radial-gradient(circle at 35% 30%, #4be3a0, #0d8a52 70%); }
-.slot-btn:hover { transform: translateY(-3px) rotate(-6deg); }
-.slot-btn[aria-pressed="true"] { transform: scale(1.12); box-shadow: 0 0 0 3px #ffd75e, 0 10px 20px rgba(0,0,0,.5); }
-@keyframes bulbBlink { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
-.bulb { animation: bulbBlink 1s steps(1) infinite; }
-.bulb-alt { animation-delay: .5s; }
-@keyframes reelScroll { from { transform: translateY(0); } to { transform: translateY(-176px); } }
-.reel-strip { animation: reelScroll 3.2s linear infinite; }
-.reel-strip-2 { animation-duration: 4.1s; }
-.reel-strip-3 { animation-duration: 2.7s; }
-.scene-slot.is-spinning .reel-strip, .scene-slot.is-burst .reel-strip { animation-duration: .45s; }
-@keyframes leverPull { 0%,100% { transform: rotate(0deg); } 35% { transform: rotate(38deg); } 60% { transform: rotate(-6deg); } }
-.lever { transform-box: fill-box; transform-origin: bottom left; }
-.scene-slot.is-spinning .lever, .scene-slot.is-burst .lever { animation: leverPull .9s ease-in-out; }
-@keyframes chipRain { 0% { transform: translateY(-30px) rotate(0deg); opacity: 0; } 12% { opacity: 1; } 100% { transform: translateY(150px) rotate(320deg); opacity: 0; } }
-.rain-chip { opacity: 0; }
-.scene-slot.is-burst .rain-chip { animation: chipRain 1.5s ease-in infinite; }
-@keyframes chipDropIn { 0% { transform: translateY(-46px); opacity: 0; } 25% { opacity: 1; } 70%,100% { transform: translateY(0); opacity: 1; } }
-.drop-chip { animation: chipDropIn 3.4s ease-in infinite; }
-@keyframes starTwinkle { 0%,100% { opacity: .25; } 50% { opacity: 1; } }
-.twinkle { animation: starTwinkle 2.2s ease-in-out infinite; }
-
-/* ---------- 3) VOC AI 평가: 관제 콘솔 ---------- */
+/* ---------- 2) VOC AI 평가: 관제 콘솔 ---------- */
 .scene-console { background: linear-gradient(180deg,#16222e,#0c141d); border: 1px solid #2c4256; border-radius: 14px; box-shadow: inset 0 0 0 1px rgba(125,211,252,.08), 0 20px 44px rgba(4,12,20,.45); color: #cfe6f5; font-family: var(--font-mono, monospace); }
 .scene-console .anatomy-station.is-active { filter: drop-shadow(0 0 10px rgba(56,224,196,.9)); }
 .console-label { font-family: var(--font-mono, monospace); font-weight: 700; fill: #a8d8f0; letter-spacing: .06em; }
@@ -123,10 +88,8 @@
   .anatomy { padding: 0 .6rem; }
   .anatomy-readout { flex-direction: column; align-items: stretch; }
   .anatomy-steps { justify-content: center; }
-  .slot-btn { width: 56px; height: 56px; }
   .desk-readout { margin: .8rem .7rem 1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .anatomy-card *, .anatomy-card *::before, .anatomy-card *::after { animation: none !important; transition: none !important; }
-  .rain-chip { opacity: 0 !important; }
 }
