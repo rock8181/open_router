@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="VOC AI 답변의 근거 검색을 키우는 하이브리드 검색: BM25 키워드 검색과 임베딩 의미 검색을 RRF로 융합하고 리랭킹으로 좁히는 흐름">
+  <title>RAG 하이브리드 검색 · 조용한 독서실</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/site-nav.css">
+  <link rel="stylesheet" href="llm-eval.css">
+  <script src="/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-nav">
+    <a class="site-nav-brand" href="/hub.html" aria-label="학습 허브 홈">조용한 독서실</a>
+    <nav class="site-nav-links" aria-label="주요 메뉴">
+      <a class="site-nav-link" href="/hub.html">홈</a>
+      <a class="site-nav-link" href="/index.html">문서</a>
+      <a class="site-nav-link" href="/practice/">실습</a>
+      <a class="site-nav-link" href="/bonuschip/">보너스칩</a>
+      <a class="site-nav-link" href="/llm-eval.html">VOC AI 평가</a>
+      <a class="site-nav-link" href="/ad.html">광고 보기</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="eval-intro">
+      <p class="eyebrow">오늘의 AI 주제 · 2026-12-18 · 사내 통합 IT VOC 시스템</p>
+      <h1>근거를 놓치지 않는<br>하이브리드 검색</h1>
+      <p class="lead">AI 답변이 틀리는 흔한 이유는 모델이 아니라 근거 검색입니다. 키워드 검색과 의미 검색을 함께 돌려 융합하면, 오류코드 같은 정확한 말과 “담당자를 못 넣어요” 같은 풀어 쓴 질문을 둘 다 잡습니다.</p>
+    </section>
+
+    <section class="eval-section">
+      <h2>한 줄로 보면</h2>
+      <p class="eval-flowline">VOC 질문 <span>→</span> BM25 키워드 검색 + 임베딩 의미 검색 (동시) <span>→</span> RRF로 순위 융합 <span>→</span> 리랭킹으로 상위만 정밀 선별 <span>→</span> 근거 붙인 답변</p>
+      <p>핵심은 <strong>넓게 모으고(재현율), 좁게 고르는(정밀도)</strong> 두 단계입니다. 한 가지 검색만 쓰면 그 검색이 못 보는 질문 유형이 그대로 답변 실패가 됩니다.</p>
+    </section>
+
+    <section class="eval-section">
+      <h2>두 검색은 서로의 사각지대를 메웁니다</h2>
+      <div class="eval-table-wrap"><table class="eval-table">
+        <thead><tr><th>방식</th><th>잘 잡는 것</th><th>놓치는 것</th></tr></thead>
+        <tbody>
+          <tr><td>BM25 키워드</td><td>오류코드, 메뉴명, 시스템명처럼 글자 그대로 맞아야 하는 말</td><td>“사람을 못 넣어요”처럼 문서와 다른 말로 쓴 질문</td></tr>
+          <tr><td>임베딩 의미</td><td>동의어·풀어 쓴 표현, 의도가 같은 과거 VOC</td><td>비슷해 보이지만 코드 한 글자가 다른 문서</td></tr>
+        </tbody>
+      </table></div>
+      <p class="eval-note">예시: “ERR-403 담당자 추가가 안 돼요” — BM25는 ERR-403이 적힌 권한 문서를, 의미 검색은 “담당자 등록 실패” 과거 VOC를 가져옵니다. 둘 다 있어야 답변이 정확해집니다.</p>
+    </section>
+
+    <section class="eval-section">
+      <h2>융합은 점수가 아니라 순위로 — RRF</h2>
+      <p>BM25 점수와 임베딩 유사도는 단위가 달라 그대로 더하면 한쪽이 지배합니다. 그래서 각 목록에서의 <strong>순위</strong>만으로 합치는 RRF(Reciprocal Rank Fusion)를 씁니다.</p>
+      <p class="eval-flowline">RRF 점수 = Σ 1 / (k + 순위) &nbsp;<span>·</span>&nbsp; k는 보통 60</p>
+      <ol class="eval-steps">
+        <li>어떤 문서가 BM25 1위, 의미 검색 3위라면 1/61 + 1/63 ≈ 0.0323점.</li>
+        <li>한쪽에서만 1위인 문서는 1/61 ≈ 0.0164점. 양쪽에서 골고루 높은 문서가 이깁니다.</li>
+        <li>비중을 주고 싶으면 각 항에 가중치를 곱합니다. 실습에서 의미 비중 슬라이더로 직접 바꿔 볼 수 있습니다.</li>
+      </ol>
+    </section>
+
+    <section class="eval-section">
+      <h2>마지막은 리랭킹으로 좁히기</h2>
+      <p>융합 결과 상위 20~50개 후보를 리랭커(cross-encoder)가 질문과 한 쌍씩 다시 읽어 점수를 매기고, 최종 3~5개만 답변 근거로 넘깁니다. 느리지만 후보가 적어 쓸 수 있고, “비슷해 보이지만 실제로는 다른 절차”를 걸러냅니다.</p>
+      <p>Anthropic 실험에서는 임베딩+BM25 결합만으로 검색 실패가 크게 줄고, 리랭킹을 더하면 더 줄었습니다. 우리 VOC에서는 어제 본 <a href="/llm-eval.html">평가 기준</a> 중 근거 충실도가 이 단계에서 결정됩니다.</p>
+      <p class="eval-note eval-note--strong">직접 만져보기: <a href="/practice/rag-hybrid-search/index.html">하이브리드 검색 실습</a>에서 질문·비중·리랭킹을 바꿔 순위가 어떻게 움직이는지 확인하세요.</p>
+    </section>
+
+    <section class="eval-section eval-refs">
+      <h2>출처 (짧게)</h2>
+      <ul class="eval-ref-list">
+        <li><a href="https://www.anthropic.com/research/contextual-retrieval" target="_blank" rel="noopener">Anthropic — Contextual Retrieval</a>: 임베딩+BM25+리랭킹 결합 실험.</li>
+        <li><a href="https://learn.microsoft.com/en-us/azure/search/hybrid-search-ranking" target="_blank" rel="noopener">Microsoft Learn — Hybrid Search Scoring (RRF)</a>: RRF 공식과 하이브리드 순위 설명.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

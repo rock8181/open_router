@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
+<meta name="description" content="BM25 키워드 검색과 의미 검색을 RRF로 융합하고 리랭킹까지 직접 만져보는 실습">
+<title>하이브리드 검색 실습 · 조용한 독서실</title>
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/site-nav.css">
+<script src="/theme.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; min-width:320px; background:var(--bg); color:var(--ink); font-family:var(--font-ui); font-size:var(--text-base); line-height:var(--leading-normal); }
+  :focus-visible { outline:3px solid var(--focus); outline-offset:2px; }
+  .skip-link { position:fixed; top:var(--space-2); left:var(--space-3); z-index:100; padding:var(--space-2) var(--space-4); transform:translateY(-160%); border-radius:var(--radius-sm); background:var(--ink); color:var(--bg); text-decoration:none; }
+  .skip-link:focus { transform:translateY(0); }
+  main { width:min(980px,100%); margin:0 auto; padding:0 var(--page-gutter) var(--space-16); }
+  .intro { padding:clamp(var(--space-8),6vw,var(--space-16)) 0 var(--space-6); }
+  .eyebrow { margin:0 0 var(--space-3); color:var(--accent-strong); font-size:var(--text-xs); font-weight:var(--weight-semibold); letter-spacing:var(--tracking-wide); }
+  h1 { margin:0; font-family:var(--font-read); font-size:clamp(var(--text-3xl),6vw,var(--text-4xl)); line-height:var(--leading-tight); letter-spacing:var(--tracking-tight); }
+  .lead { max-width:62ch; margin:var(--space-4) 0 0; color:var(--muted); line-height:var(--leading-relaxed); }
+  .lead a { color:var(--accent-strong); font-weight:var(--weight-semibold); }
+  .panel { border:1px solid var(--border); border-radius:var(--radius-lg); background:var(--surface); padding:var(--space-5); box-shadow:var(--shadow-1); }
+  .panel label { display:block; font-weight:var(--weight-semibold); margin-bottom:var(--space-2); }
+  #q { width:100%; min-height:52px; padding:var(--space-3) var(--space-4); border:1px solid var(--border-strong); border-radius:var(--radius-md); background:var(--bg); color:var(--ink); font:inherit; font-size:var(--text-md); }
+  .chips { display:flex; flex-wrap:wrap; gap:var(--space-2); margin-top:var(--space-3); }
+  .chip { min-height:40px; padding:0 var(--space-4); border:1px solid var(--border-strong); border-radius:var(--radius-full); background:var(--surface-alt); color:var(--ink); font:inherit; font-size:var(--text-sm); cursor:pointer; }
+  .controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:var(--space-5); margin-top:var(--space-6); }
+  .controls .val { color:var(--accent-strong); font-weight:var(--weight-bold); }
+  input[type="range"] { width:100%; min-height:40px; accent-color:var(--accent); }
+  select { width:100%; min-height:48px; padding:0 var(--space-3); border:1px solid var(--border-strong); border-radius:var(--radius-md); background:var(--bg); color:var(--ink); font:inherit; }
+  .toggle { display:flex; align-items:center; gap:var(--space-3); min-height:48px; cursor:pointer; }
+  .toggle input { width:24px; height:24px; accent-color:var(--accent); }
+  .hint { margin:var(--space-2) 0 0; color:var(--muted); font-size:var(--text-sm); line-height:var(--leading-relaxed); }
+  .cols { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:var(--space-4); margin-top:var(--space-6); align-items:start; }
+  .col h2 { margin:0 0 var(--space-1); font-size:var(--text-lg); font-family:var(--font-read); }
+  .col .sub { margin:0 0 var(--space-3); color:var(--muted); font-size:var(--text-sm); }
+  .col.final { border-color:var(--accent); }
+  ol.results { list-style:none; margin:0; padding:0; display:grid; gap:var(--space-2); }
+  .result { border:1px solid var(--border); border-radius:var(--radius-md); background:var(--bg); padding:var(--space-3) var(--space-4); }
+  .result .top { display:flex; justify-content:space-between; gap:var(--space-2); align-items:baseline; }
+  .result .title { font-weight:var(--weight-semibold); font-size:var(--text-sm); }
+  .result .score { flex:none; color:var(--accent-strong); font-weight:var(--weight-bold); font-size:var(--text-sm); font-variant-numeric:tabular-nums; }
+  .result p { margin:var(--space-1) 0 0; color:var(--muted); font-size:var(--text-sm); line-height:var(--leading-relaxed); }
+  .bar { height:8px; margin-top:var(--space-2); border-radius:var(--radius-full); background:var(--surface-alt); overflow:hidden; }
+  .bar i { display:block; height:100%; border-radius:var(--radius-full); background:var(--accent); transition:width .25s ease; }
+  .rank { display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; margin-right:var(--space-2); border-radius:50%; background:var(--accent); color:var(--on-accent); font-size:var(--text-2xs); font-weight:var(--weight-bold); vertical-align:middle; }
+  .empty { color:var(--muted); font-size:var(--text-sm); padding:var(--space-3) 0; }
+  .note { margin-top:var(--space-6); padding:var(--space-4) var(--space-5); border-left:4px solid var(--accent); border-radius:var(--radius-md); background:var(--accent-soft); color:var(--ink-soft); font-size:var(--text-sm); line-height:var(--leading-relaxed); }
+  @media (prefers-reduced-motion: reduce) { .bar i { transition:none; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-nav">
+  <a class="site-nav-brand" href="/hub.html" aria-label="학습 허브 홈">조용한 독서실</a>
+  <nav class="site-nav-links" aria-label="주요 메뉴">
+    <a class="site-nav-link" href="/hub.html">홈</a>
+    <a class="site-nav-link" href="/index.html">문서</a>
+    <a class="site-nav-link" href="/practice/" aria-current="page">실습</a>
+    <a class="site-nav-link" href="/bonuschip/">보너스칩</a>
+    <a class="site-nav-link" href="/llm-eval.html">VOC AI 평가</a>
+    <a class="site-nav-link" href="/ad.html">광고 보기</a>
+  </nav>
+</header>
+<main id="main">
+  <section class="intro">
+    <p class="eyebrow">오늘의 실습 · 2026-12-18</p>
+    <h1>하이브리드 검색,<br>순위가 움직이는 걸 보세요</h1>
+    <p class="lead">가상의 VOC 문서 8개에 질문을 던집니다. 왼쪽은 BM25 키워드, 가운데는 의미 검색(데모용 주제 벡터), 오른쪽은 RRF 융합 결과입니다. 개념은 <a href="/rag-hybrid.html">학습 문서</a>에서 먼저 읽어도 좋습니다.</p>
+  </section>
+
+  <section class="panel" aria-label="검색 조건">
+    <label for="q">VOC 질문</label>
+    <input id="q" type="text" value="ERR-403 담당자 추가가 안 돼요" autocomplete="off">
+    <div class="chips" role="group" aria-label="예시 질문">
+      <button type="button" class="chip" data-q="ERR-403 담당자 추가가 안 돼요">ERR-403 담당자 추가</button>
+      <button type="button" class="chip" data-q="사람을 못 넣어요 권한 문제인가요">사람을 못 넣어요</button>
+      <button type="button" class="chip" data-q="비밀번호를 잊어버렸어요 로그인 불가">비밀번호 분실</button>
+      <button type="button" class="chip" data-q="결제 승인이 계속 실패해요">결제 승인 실패</button>
+    </div>
+    <div class="controls">
+      <div>
+        <label for="weight">의미 검색 비중 <span class="val" id="weightVal">50%</span></label>
+        <input id="weight" type="range" min="0" max="100" step="5" value="50">
+        <p class="hint">0%면 키워드만, 100%면 의미만으로 융합합니다.</p>
+      </div>
+      <div>
+        <label for="topk">최종 근거 개수 (top-k)</label>
+        <select id="topk">
+          <option value="3" selected>3개</option>
+          <option value="5">5개</option>
+          <option value="8">8개 전부</option>
+        </select>
+        <p class="hint">답변에 넘길 근거 수입니다. 많으면 노이즈도 늘어납니다.</p>
+      </div>
+      <div>
+        <label class="toggle" for="rerank"><input id="rerank" type="checkbox" checked> 리랭킹 켜기</label>
+        <p class="hint">제목·정확한 구 일치에 가점을 주는 간이 리랭커입니다. 실제 서비스는 cross-encoder가 질문과 문서를 함께 읽습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="cols">
+    <section class="panel col" aria-labelledby="bmTitle">
+      <h2 id="bmTitle">① BM25 키워드</h2>
+      <p class="sub">글자가 그대로 맞는 문서</p>
+      <ol class="results" id="bmList"></ol>
+    </section>
+    <section class="panel col" aria-labelledby="semTitle">
+      <h2 id="semTitle">② 의미 검색</h2>
+      <p class="sub">말이 달라도 뜻이 같은 문서</p>
+      <ol class="results" id="semList"></ol>
+    </section>
+    <section class="panel col final" aria-labelledby="finalTitle">
+      <h2 id="finalTitle">③ RRF 융합 → 최종 근거</h2>
+      <p class="sub" id="finalSub">순위만으로 합친 결과</p>
+      <ol class="results" id="finalList"></ol>
+    </section>
+  </div>
+
+  <p class="note" id="insight" aria-live="polite"></p>
+</main>
+<script>
+(function () {
+  // 가상의 VOC 지식 문서. topics는 의미 검색을 흉내 내는 주제 벡터다.
+  var DOCS = [
+    { id:'D1', title:'권한 오류 ERR-403 조치 절차', text:'ERR-403이 뜨면 관리자 권한 그룹에 담당자 추가 권한이 있는지 확인하고, 권한 승인 후 다시 등록한다.', topics:{권한:1, 담당자:0.9, 오류:0.7} },
+    { id:'D2', title:'담당자 등록·변경 가이드', text:'시스템 설정에서 담당자를 추가·변경하는 순서와 승인자 지정 방법을 안내한다.', topics:{담당자:1, 권한:0.4, 설정:0.5} },
+    { id:'D3', title:'과거 VOC: 사람 추가가 안 돼요', text:'담당자 등록 버튼이 비활성화된 사례. 원인은 부서 관리자 권한 미부여였고 권한 부여 후 해결됐다.', topics:{담당자:0.9, 권한:0.9, 오류:0.4} },
+    { id:'D4', title:'비밀번호 초기화와 로그인 복구', text:'비밀번호를 잊었을 때 본인 인증 후 초기화하는 절차와 계정 잠금 해제 방법.', topics:{계정:1, 로그인:0.9, 비밀번호:1} },
+    { id:'D5', title:'계정 잠금 정책', text:'로그인 5회 실패 시 계정이 잠기며, 관리자가 잠금을 해제할 수 있다.', topics:{계정:0.9, 로그인:0.8, 비밀번호:0.5} },
+    { id:'D6', title:'결제 승인 실패 대응', text:'결제 승인이 실패하면 한도·카드 상태·승인 서버 응답 코드를 순서대로 확인한다.', topics:{결제:1, 승인:0.9, 오류:0.5} },
+    { id:'D7', title:'승인 워크플로 설정', text:'결재·승인 단계와 승인자를 설정하는 방법. 담당자 변경 시 승인선도 함께 갱신한다.', topics:{승인:0.8, 설정:0.7, 담당자:0.4} },
+    { id:'D8', title:'네트워크 접속 장애 점검', text:'접속이 느리거나 끊길 때 VPN·프록시·방화벽 설정을 점검하는 순서.', topics:{네트워크:1, 오류:0.4, 설정:0.4} }
+  ];
+  // 질문 표현 → 주제 (동의어 사전 역할)
+  var SYN = [
+    [/담당자|사람|등록|추가|넣/, '담당자'], [/권한|관리자|403/, '권한'],
+    [/비밀번호|비번|잊|분실/, '비밀번호'], [/로그인|접속.*계정/, '로그인'],
+    [/계정|잠금|잠겼/, '계정'], [/결제|카드|돈/, '결제'], [/승인|결재/, '승인'],
+    [/설정|메뉴/, '설정'], [/네트워크|vpn|접속|느려|끊/, '네트워크'],
+    [/오류|에러|실패|안 돼|안돼|불가|err/i, '오류']
+  ];
+
+  var STOP = { '안':1, '돼요':1, '해요':1, '인가요':1, '계속':1 };
+  function tokens(s) {
+    return (s.toLowerCase().match(/[a-z0-9]+(?:-[a-z0-9]+)?|[가-힣]+/g) || [])
+      .map(function (t) { return t.replace(/(에서|으로|에게|가|를|을|은|는|이|에|도|만)$/, function (m) { return t.length - m.length >= 2 ? '' : m; }); })
+      .filter(function (t) { return t && !STOP[t]; });
+  }
+  // BM25 (k1=1.2, b=0.75). 제목은 두 번 넣어 제목 일치를 우대한다.
+  var docTokens = DOCS.map(function (d) { return tokens(d.title + ' ' + d.title + ' ' + d.text); });
+  var avgLen = docTokens.reduce(function (a, t) { return a + t.length; }, 0) / DOCS.length;
+  var df = {};
+  docTokens.forEach(function (ts) {
+    Array.from(new Set(ts)).forEach(function (t) { df[t] = (df[t] || 0) + 1; });
+  });
+  function bm25(query) {
+    var q = Array.from(new Set(tokens(query)));
+    return DOCS.map(function (d, i) {
+      var ts = docTokens[i], score = 0;
+      q.forEach(function (term) {
+        var tf = ts.filter(function (t) { return t === term; }).length;
+        if (!tf) return;
+        var idf = Math.log(1 + (DOCS.length - df[term] + 0.5) / (df[term] + 0.5));
+        score += idf * tf * 2.2 / (tf + 1.2 * (0.25 + 0.75 * ts.length / avgLen));
+      });
+      return { doc: d, score: score };
+    }).filter(function (r) { return r.score > 0; }).sort(function (a, b) { return b.score - a.score; });
+  }
+  function semantic(query) {
+    var qv = {};
+    SYN.forEach(function (pair) { if (pair[0].test(query)) qv[pair[1]] = 1; });
+    var qNorm = Math.sqrt(Object.keys(qv).length) || 1;
+    return DOCS.map(function (d) {
+      var dot = 0, norm = 0;
+      Object.keys(d.topics).forEach(function (t) {
+        norm += d.topics[t] * d.topics[t];
+        if (qv[t]) dot += d.topics[t];
+      });
+      return { doc: d, score: dot / (qNorm * Math.sqrt(norm)) };
+    }).filter(function (r) { return r.score > 0; }).sort(function (a, b) { return b.score - a.score; });
+  }
+
+  var $ = function (id) { return document.getElementById(id); };
+  function render(el, rows, fmt) {
+    if (!rows.length) { el.innerHTML = '<li class="empty">결과 없음 — 다른 표현으로 물어보세요.</li>'; return; }
+    var max = rows[0].score || 1;
+    el.innerHTML = rows.map(function (r, i) {
+      return '<li class="result"><div class="top"><span class="title"><span class="rank">' + (i + 1) + '</span>' +
+        r.doc.title + '</span><span class="score">' + fmt(r.score) + '</span></div><p>' + r.doc.text +
+        '</p><div class="bar"><i style="width:' + Math.max(4, Math.round(r.score / max * 100)) + '%"></i></div></li>';
+    }).join('');
+  }
+
+  function run() {
+    var q = $('q').value.trim();
+    var wSem = Number($('weight').value) / 100, wBm = 1 - wSem;
+    $('weightVal').textContent = $('weight').value + '%';
+    var bm = bm25(q), sem = semantic(q);
+    render($('bmList'), bm, function (s) { return s.toFixed(2); });
+    render($('semList'), sem, function (s) { return s.toFixed(2); });
+
+    // RRF 융합 (k=60, 비중 가중)
+    var fused = {};
+    bm.forEach(function (r, i) { fused[r.doc.id] = (fused[r.doc.id] || 0) + wBm / (60 + i + 1); });
+    sem.forEach(function (r, i) { fused[r.doc.id] = (fused[r.doc.id] || 0) + wSem / (60 + i + 1); });
+    var rows = Object.keys(fused).map(function (id) {
+      return { doc: DOCS.find(function (d) { return d.id === id; }), score: fused[id] };
+    }).sort(function (a, b) { return b.score - a.score; });
+
+    var rerank = $('rerank').checked;
+    if (rerank && rows.length) {
+      var maxF = rows[0].score;
+      rows = rows.map(function (r) {
+        var bonus = 0;
+        if (q.length >= 2 && r.doc.title.indexOf(q) !== -1) bonus += 0.25;
+        tokens(q).forEach(function (t) { if (r.doc.title.toLowerCase().indexOf(t) !== -1) bonus += 0.08; });
+        return { doc: r.doc, score: r.score / maxF + bonus };
+      }).sort(function (a, b) { return b.score - a.score; });
+    }
+    $('finalSub').textContent = rerank ? 'RRF 융합 후 리랭킹까지 적용' : '순위만으로 합친 결과 (리랭킹 꺼짐)';
+    render($('finalList'), rows.slice(0, Number($('topk').value)),
+      function (s) { return rerank ? s.toFixed(2) : s.toFixed(4); });
+
+    var top = rows[0];
+    $('insight').textContent = top
+      ? '지금 최종 1위 근거는 “' + top.doc.title + '”입니다. 비중을 0%와 100%로 바꿔 보거나, 오류코드를 빼고 풀어 쓴 질문으로 바꿔 보면 두 검색의 사각지대가 보입니다.'
+      : '검색 결과가 없습니다. 예시 질문 칩을 눌러 보세요.';
+  }
+
+  ['q', 'weight', 'topk', 'rerank'].forEach(function (id) {
+    $(id).addEventListener('input', run);
+    $(id).addEventListener('change', run);
+  });
+  document.querySelectorAll('.chip').forEach(function (chip) {
+    chip.addEventListener('click', function () { $('q').value = chip.getAttribute('data-q'); run(); });
+  });
+  run();
+})();
+</script>
+</body>
+</html>

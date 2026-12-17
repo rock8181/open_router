@@ -34,6 +34,7 @@
 | 15 | [AI 트렌드 서버 구축 노트](./study/ai-trends-server-2026-12-09/index.md): superpowers 워크플로우, 수집 파이프라인, 저장소 동시성, 보안, PWA, 테스트, ego-browser, 디버깅, 스프린트 현황 (9편) | 2026-12-09 | 직접 구현 + 실브라우저 검증 | 진행 중 (약 20/30 스프린트) | [바로가기](./study/ai-trends-server-2026-12-09/index.md) |
 | 16 | [Craft Anything 방법론](./study/craft-anything/index.md): URL만으로 사이트를 재현하는 4단계 루프(분석→제작→자기검증→수정)와 DCInside 클론 실습 매핑 | 2026-12-09 | 영상 분석 + 직접 구현 | 완료 (유사도 100/100) | [바로가기](./study/craft-anything/index.md) |
 | 17 | [게임 장르 분석](./study/40_게임_장르_분석/index.md): 광고형 미니게임 4장르(3매치·핀 뽑기·몹 컨트롤·생존 시뮬) 분석 + 직접 구현 | 2026-12-13 | 장르 분석 + 미니게임 구현 | 완료 | [바로가기](./study/40_게임_장르_분석/index.md) |
+| 19 | [RAG 하이브리드 검색](./study/42_RAG_하이브리드검색/index.md): BM25+임베딩 RRF 융합·리랭킹으로 VOC 답변 근거 검색 키우기 | 2026-12-18 | 문서 정리 + 실습 구현 | 완료 | [바로가기](./study/42_RAG_하이브리드검색/index.md) |
 | 18 | [트렌드 리서치 2026-12](./study/41_트렌드_리서치_2026-12/index.md): last30days 토픽 6개(엔비디아 CEO·NSA 암호·수수료·나노 바나나·1.1.1.1) 학습 정리 + 실습 데모 5종 | 2026-12-14 | 리서치 분석 + 인터랙티브 구현 | 완료 | [바로가기](./study/41_트렌드_리서치_2026-12/index.md) |
 
 > 학습일은 현재까지의 git 추가일 기준이며, 실제 공부한 날짜로 수정해 주세요.
@@ -67,6 +68,7 @@
 | 18 | [trend-cipher-lock](./practice/trend-cipher-lock/index.md): 자물쇠 해제 — 암호 퍼즐과 DES S-box | 2026-12-14 | 암호 학습 실습 | 완료 | [바로가기](./practice/trend-cipher-lock/index.html) |
 | 19 | [trend-sponsor-fees](./practice/trend-sponsor-fees/index.md): 후원 수수료 계산기 — 플랫폼 수수료의 구조 | 2026-12-14 | 플랫폼 경제 실습 | 완료 | [바로가기](./practice/trend-sponsor-fees/index.html) |
 | 20 | [trend-nano-banana](./practice/trend-nano-banana/index.md): 나노 바나나 3풍 이미지 토이 — 시드 기반 절차 생성 | 2026-12-14 | 생성 모델 개념 실습 | 완료 | [바로가기](./practice/trend-nano-banana/index.html) |
+| 22 | [rag-hybrid-search](./practice/rag-hybrid-search/): BM25+의미 검색 RRF 융합·리랭킹 실습 | 2026-12-18 | 코드 실행/실습 | 완료 | [바로가기](./practice/rag-hybrid-search/index.html) |
 | 21 | [trend-dns-chase](./practice/trend-dns-chase/index.md): DNS 추적 — 1.1.1.1과 해석 과정 | 2026-12-14 | 네트워크 학습 실습 | 완료 | [바로가기](./practice/trend-dns-chase/index.html) |
 
 > `practice/` 폴더에는 실행 코드만 두고, 분석 문서와 빌드 캐시(`.next/`)·의존성(`node_modules/`)은 제외합니다. 자세한 내용은 [`practice/index.md`](./practice/index.md)를 참조하세요.

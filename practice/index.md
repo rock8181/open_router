@@ -23,3 +23,4 @@
 | 12 | [craft-anything-dcinside](./craft-anything-dcinside/index.md): Craft Anything 4단계 실습 — DCInside 갤러리 목록 클론, 목록은 Supabase 문서 200건으로 교체 (분석→제작→자기검증→수정, 유사도 100/100 + ego-lite 검증) | 2026-12-09 | 병렬 에이전트 팀워크 + 정적 클론 | 완료 | [바로가기](./craft-anything-dcinside/index.md) |
 
 > 각 프로젝트의 상세 내용은 해당 폴더의 `index.md`를 참조하세요.
+| 13 | [rag-hybrid-search](./rag-hybrid-search/): BM25+의미 검색 RRF 융합·리랭킹 실습 | 2026-12-18 | 코드 실행/실습 | 완료 | [바로가기](./rag-hybrid-search/index.html) |
