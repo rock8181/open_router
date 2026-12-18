@@ -17,7 +17,7 @@ window.TREND_TOPICS = [
       {"label": "LangChain 공식 변경 기록", "url": "https://docs.langchain.com/oss/python/releases/changelog"},
       {"label": "DiffVibe 보도 (12월 17일)", "url": "https://diffvibe.com/articles/perplexity-for-engineering-launches-as-a-coding-agent-on-mac-and-cli"}
     ],
-    "supabase": {"root": "study", "path": "43_오늘의이슈트렌드/2026-12-18.md"}
+    "supabase": {"root": "study", "path": "43_오늘의이슈트렌드/2026-12-18/index.md"}
   }
 ];
 (function () {
