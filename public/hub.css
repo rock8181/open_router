@@ -209,3 +209,15 @@ a.is-disabled { opacity: 0.55; cursor: not-allowed; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* 오늘의 트렌드 공부 */
+.daily { margin: 0 0 2.5rem; }
+.daily-today { border: 1px solid var(--border); border-radius: 16px; padding: 1.25rem; background: var(--surface); }
+.daily-date { margin: 0 0 .35rem; color: var(--muted); font-size: var(--text-xs); }
+.daily-title { margin: 0 0 .5rem; font-family: var(--font-read); font-size: var(--text-xl, 1.5rem); }
+.daily-summary { margin: 0 0 1rem; color: var(--muted); }
+.daily-actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.daily-archive-title { margin: 1.5rem 0 .5rem; font-size: var(--text-md); }
+.daily-empty, .daily-loading { color: var(--muted); font-size: var(--text-sm); }
+.daily-badge { white-space: nowrap; }
+@media (max-width: 640px) { .daily-actions .button { flex: 1 1 auto; text-align: center; } }

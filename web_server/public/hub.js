@@ -104,4 +104,50 @@
   }
 
   Promise.all([checkServer(), checkDocs(), checkTrends(), checkBonuschip()]);
+
+  /* 오늘의 트렌드 공부: daily-topics.json(매일 한 항목 누적) + Supabase 등록 상태 */
+  async function renderDaily() {
+    const todayBox = document.getElementById('dailyToday');
+    const archive = document.getElementById('dailyArchive');
+    const empty = document.getElementById('dailyArchiveEmpty');
+    if (!todayBox || !archive) return;
+    let topics = [];
+    try { topics = await getJson('/daily-topics.json'); } catch { topics = []; }
+    topics = (Array.isArray(topics) ? topics : []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    if (!topics.length) { todayBox.innerHTML = '<p class="daily-loading">등록된 주제가 없어요.</p>'; if (empty) empty.hidden = false; return; }
+
+    let registered = new Set();
+    try {
+      const data = await getJson('/api/documents?root=study');
+      registered = new Set((data.items || []).map((i) => i.path));
+    } catch { /* Supabase 조회 실패 시 배지만 생략 */ }
+
+    const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const viewer = (t) => t.supabase ? `/index.html?root=${encodeURIComponent(t.supabase.root)}&file=${encodeURIComponent(t.supabase.path)}` : t.doc;
+    const badge = (t) => t.supabase && registered.has(t.supabase.path)
+      ? '<span class="tool-badge daily-badge">Supabase 저장됨</span>' : '';
+    const todayStr = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Seoul' });
+    const [latest, ...past] = topics;
+    const isToday = latest.date === todayStr;
+
+    todayBox.innerHTML = `
+      <p class="daily-date">${esc(latest.date)}${isToday ? ' · 오늘' : ' · 최근 주제'}</p>
+      <h3 class="daily-title">${esc(latest.title)}</h3>
+      <p class="daily-summary">${esc(latest.summary)}</p>
+      <div class="daily-actions">
+        <a class="button button-primary" href="${esc(latest.doc)}">문서 읽기</a>
+        <a class="button" href="${esc(latest.practice)}">실습 하기</a>
+        <a class="button" href="${esc(viewer(latest))}">문서함에서 보기</a>
+        ${badge(latest)}
+      </div>`;
+
+    archive.innerHTML = past.map((t) => `
+      <li><a class="tool-row" href="${esc(t.doc)}">
+        <span class="tool-row-main"><strong>${esc(t.date)} · ${esc(t.title)}</strong><span>${esc(t.summary)}</span></span>
+        ${badge(t)}<span class="tool-arrow" aria-hidden="true">→</span>
+      </a></li>`).join('');
+    if (empty) empty.hidden = past.length > 0;
+  }
+  renderDaily();
+
 })();

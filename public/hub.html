@@ -190,37 +190,25 @@
       </ol>
     </section>
 
+    <section class="daily" aria-labelledby="dailyTitle">
+      <div class="section-head">
+        <h2 id="dailyTitle">오늘의 트렌드 공부</h2>
+        <p>매일 자정 새 주제 · 문서는 Supabase에 저장</p>
+      </div>
+      <div id="dailyToday" class="daily-today" aria-live="polite">
+        <p class="daily-loading">오늘 주제를 불러오는 중…</p>
+      </div>
+      <h3 class="daily-archive-title">이전 공부</h3>
+      <ul id="dailyArchive" class="tool-list daily-archive"></ul>
+      <p id="dailyArchiveEmpty" class="daily-empty" hidden>아직 이전 공부가 없어요. 내일 자정에 오늘 주제가 여기로 내려갑니다.</p>
+    </section>
+
     <section class="tools" aria-labelledby="toolsTitle">
       <div class="section-head">
         <h2 id="toolsTitle">학습 도구</h2>
         <p>필요한 것만 골라 여세요</p>
       </div>
 
-      <div class="tool-group">
-        <h3 class="tool-group-title">매일 AI 주제</h3>
-        <ul class="tool-list">
-          <li>
-            <a class="tool-row" href="rag-hybrid.html">
-              <span class="tool-row-main">
-                <strong>12/18 · RAG 하이브리드 검색</strong>
-                <span>BM25 키워드와 임베딩 의미 검색을 RRF로 융합하고 리랭킹으로 좁혀 VOC 답변 근거를 놓치지 않는 법.</span>
-              </span>
-              <span class="tool-badge is-static">문서</span>
-              <span class="tool-arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li>
-            <a class="tool-row" href="practice/rag-hybrid-search/index.html">
-              <span class="tool-row-main">
-                <strong>12/18 실습 · 순위 움직여 보기</strong>
-                <span>질문·의미 비중·리랭킹을 바꾸면 BM25/의미/융합 순위가 어떻게 달라지는지 바로 확인합니다.</span>
-              </span>
-              <span class="tool-badge is-static">실습</span>
-              <span class="tool-arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-        </ul>
-      </div>
 
       <div class="tool-group">
         <h3 class="tool-group-title">읽고 정리하기</h3>
