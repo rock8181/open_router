@@ -45,16 +45,28 @@ module.exports = async (req, res) => {
       ? meta.tags.replace(/^\[|\]$/g, '').split(',').map((t) => t.trim().replace(/^['"]|['"]$/g, '')).filter(Boolean)
       : ['daily-topic'];
 
-    const upsert = await fetch(`${url}/rest/v1/documents?on_conflict=root,path`, {
-      method: 'POST',
-      headers: {
-        apikey: key,
-        Authorization: `Bearer ${key}`,
-        'Content-Type': 'application/json',
-        Prefer: 'resolution=merge-duplicates,return=representation'
-      },
-      body: JSON.stringify({ root: 'study', path: docPath, title, tags, content })
-    });
+    const headers = {
+      apikey: key,
+      Authorization: `Bearer ${key}`,
+      'Content-Type': 'application/json',
+      Prefer: 'return=representation'
+    };
+    const existingRes = await fetch(
+      `${url}/rest/v1/documents?select=id&root=eq.study&path=eq.${encodeURIComponent(docPath)}&limit=1`,
+      { headers }
+    );
+    const existing = existingRes.ok ? await existingRes.json() : [];
+    const isUpdate = Array.isArray(existing) && existing.length > 0;
+    const upsert = await fetch(
+      isUpdate
+        ? `${url}/rest/v1/documents?root=eq.study&path=eq.${encodeURIComponent(docPath)}`
+        : `${url}/rest/v1/documents`,
+      {
+        method: isUpdate ? 'PATCH' : 'POST',
+        headers,
+        body: JSON.stringify({ root: 'study', path: docPath, title, tags, content })
+      }
+    );
     if (!upsert.ok) {
       const detail = await upsert.text();
       return res.status(502).end(JSON.stringify({ error: { code: 'db_error', message: detail.slice(0, 300) } }));

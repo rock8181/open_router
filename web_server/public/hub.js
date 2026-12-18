@@ -105,14 +105,14 @@
 
   Promise.all([checkServer(), checkDocs(), checkTrends(), checkBonuschip()]);
 
-  /* 오늘의 트렌드 공부: daily-topics.json(매일 한 항목 누적) + Supabase 등록 상태 */
+  /* 오늘의 트렌드 공부: daily-topics.js(매일 한 항목 누적) + Supabase 등록 상태 */
   async function renderDaily() {
     const todayBox = document.getElementById('dailyToday');
     const archive = document.getElementById('dailyArchive');
     const empty = document.getElementById('dailyArchiveEmpty');
     if (!todayBox || !archive) return;
     let topics = [];
-    try { topics = await getJson('/daily-topics.json'); } catch { topics = []; }
+    topics = Array.isArray(window.DAILY_TOPICS) ? window.DAILY_TOPICS : [];
     topics = (Array.isArray(topics) ? topics : []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
     if (!topics.length) { todayBox.innerHTML = '<p class="daily-loading">등록된 주제가 없어요.</p>'; if (empty) empty.hidden = false; return; }
 
