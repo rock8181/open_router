@@ -49,11 +49,11 @@ button:hover{border-color:var(--accent)}button.primary{background:var(--accent);
 .progress{flex:1;min-width:140px;height:10px;background:var(--bar);border-radius:999px;cursor:pointer;position:relative}
 .progress>i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--accent);border-radius:999px}
 .time{color:var(--muted);font-variant-numeric:tabular-nums}
+.vol{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;font-weight:600}
+.vol input[type=range]{width:110px;min-height:32px;accent-color:var(--accent);cursor:pointer;touch-action:pan-y}
+@media(max-width:640px){.vol input[type=range]{width:90px}}
 .chapters{flex:0 0 auto;display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.chapters button{font-size:13px;padding:6px 12px}
-.vol{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
-.vol input[type=range]{width:96px;accent-color:var(--accent);cursor:pointer}
-.vol output{min-width:38px;font-variant-numeric:tabular-nums}.chapters button.on{border-color:var(--accent);color:var(--accent)}
+.chapters button{font-size:13px;padding:6px 12px}.chapters button.on{border-color:var(--accent);color:var(--accent)}
 </style>
 </head>
 <body>
@@ -124,7 +124,7 @@ button:hover{border-color:var(--accent)}button.primary{background:var(--accent);
 <button id="restartBtn" type="button">↺ 처음으로</button>
 <button id="voiceBtn" type="button" aria-pressed="true">🔊 음성 켜짐</button>
 <button id="musicBtn" type="button" aria-pressed="true">🎻 음악 켜짐</button>
-<label class="vol">음악 볼륨 <input id="musicVol" type="range" min="0" max="100" step="1" value="45" aria-label="배경음악 볼륨"><output id="musicVolLabel">45%</output></label>
+<label class="vol" for="musicVol">음악 볼륨 <input id="musicVol" type="range" min="0" max="100" value="50" step="1" aria-label="배경음악 볼륨"><span id="musicVolLabel">50%</span></label>
 <div class="progress" id="progress"><i id="progressBar"></i></div>
 <span class="time" id="timeLabel">0:00 / 1:20</span>
 </div>
@@ -241,10 +241,7 @@ voiceBtn.addEventListener("click",function(){
 });
 
 // 약한 클래식 배경음악: Web Audio 합성 아르페지오 (저작권 음원 없음)
-var musicOn=true,musicCtx=null,musicMaster=null,musicTimer=null,musicStep=0;
-var MUSIC_MAX_GAIN=0.20,musicVolPct=45; // 기본 45% = gain 0.09 (기존 0.06의 1.5배)
-function musicGain(){return MUSIC_MAX_GAIN*musicVolPct/100;}
-function applyMusicVol(){if(musicMaster)musicMaster.gain.setTargetAtTime(musicGain(),musicCtx.currentTime,0.03);}
+var musicOn=true,musicCtx=null,musicMaster=null,musicTimer=null,musicStep=0,musicVolume=0.09;
 var chords=[[48,52,55,60],[43,47,50,55],[45,48,52,57],[40,43,47,52],[41,45,48,53],[48,52,55,60],[41,45,48,53],[43,47,50,55]];
 var arpIdx=[0,1,2,3,2,1,2,3];
 function noteFreq(m){return 440*Math.pow(2,(m-69)/12);}
@@ -270,7 +267,7 @@ function startMusic(){
   try{
     if(!musicCtx){
       var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
-      musicCtx=new AC();musicMaster=musicCtx.createGain();musicMaster.gain.value=musicGain();musicMaster.connect(musicCtx.destination);
+      musicCtx=new AC();musicMaster=musicCtx.createGain();musicMaster.gain.value=musicVolume;musicMaster.connect(musicCtx.destination);
     }
     if(musicCtx.state==="suspended")musicCtx.resume();
     musicTick();musicTimer=setInterval(musicTick,430);
@@ -278,17 +275,17 @@ function startMusic(){
 }
 function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null;}}
 var musicBtn=document.getElementById("musicBtn");
+var musicVol=document.getElementById("musicVol"),musicVolLabel=document.getElementById("musicVolLabel");
+musicVol.addEventListener("input",function(){
+  musicVolume=parseInt(musicVol.value,10)*0.0018;
+  musicVolLabel.textContent=musicVol.value+"%";
+  if(musicMaster)musicMaster.gain.setTargetAtTime(musicVolume,musicCtx.currentTime,0.03);
+});
 musicBtn.addEventListener("click",function(){
   musicOn=!musicOn;
   musicBtn.textContent=musicOn?"🎻 음악 켜짐":"🎻 음악 꺼짐";
   musicBtn.setAttribute("aria-pressed",musicOn?"true":"false");
   if(musicOn&&playing)startMusic();else stopMusic();
-});
-var musicVol=document.getElementById("musicVol"),musicVolLabel=document.getElementById("musicVolLabel");
-musicVol.addEventListener("input",function(){
-  musicVolPct=parseInt(musicVol.value,10)||0;
-  musicVolLabel.textContent=musicVolPct+"%";
-  applyMusicVol();
 });
 render();
 })();
