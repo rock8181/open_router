@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<script src="/theme.js"></script>
+<title>개발 단톡방 데모 — 감독·개발자·검수자 루프</title>
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/site-nav.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-ui, system-ui, sans-serif); line-height: 1.55; }
+  main { max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: clamp(22px, 4vw, 34px); margin: 8px 0 6px; line-height: 1.25; }
+  .lead { color: var(--muted); margin: 0 0 18px; }
+  .members { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+  .member { border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; background: var(--surface); font-weight: 600; font-size: 14px; opacity: .45; transition: all .3s; }
+  .member.speaking { opacity: 1; border-color: var(--accent); color: var(--accent-strong, var(--accent)); }
+  .room { border: 1px solid var(--border); border-radius: 18px; background: var(--surface); padding: 16px; min-height: 320px; display: flex; flex-direction: column; gap: 12px; }
+  .msg { max-width: 88%; border: 1px solid var(--border); border-radius: 16px; padding: 10px 14px; background: var(--surface-alt); animation: pop .35s ease; }
+  .msg .who { font-weight: 800; font-size: 13px; color: var(--accent-strong, var(--accent)); margin-bottom: 3px; }
+  .msg.right { align-self: flex-end; background: var(--accent-soft); }
+  .msg pre { margin: 8px 0 0; padding: 10px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border); overflow-x: auto; font-size: 13px; white-space: pre-wrap; word-break: break-word; }
+  .msg .verdict { display: inline-block; margin-top: 8px; font-weight: 800; padding: 2px 10px; border-radius: 999px; border: 1.5px solid currentColor; font-size: 13px; }
+  .verdict.pass { color: var(--success, #2f6b4f); }
+  .verdict.revise { color: var(--warning, #9a6b1f); }
+  @keyframes pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; align-items: center; }
+  button { border: 1px solid var(--border-strong, var(--border)); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 700; cursor: pointer; min-height: 44px; }
+  button:hover:not(:disabled) { border-color: var(--accent); }
+  button:disabled { opacity: .45; cursor: default; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent, #fff); }
+  .state { border: 1px dashed var(--border-strong, var(--border)); border-radius: 14px; padding: 12px 16px; font-family: var(--font-mono, monospace); font-size: 13.5px; overflow-x: auto; white-space: pre; background: var(--surface); }
+  .note { color: var(--muted); font-size: 14px; margin-top: 14px; }
+  .note a { color: var(--accent-strong, var(--accent)); }
+</style>
+</head>
+<body>
+<main>
+  <h1>💬 개발 단톡방 데모</h1>
+  <p class="lead">사내 LLM API + LangGraph 감독자 패턴의 흐름을 가짜 LLM 스크립트로 재생합니다.
+  과제: <b>VOC 답변 프롬프트에 근거 인용 규칙 추가</b>. 감독 계획 → 개발자 diff → 검수자 테스트 실패 → 수정 → 통과 → 사람 승인까지 눌러 보세요.</p>
+
+  <div class="members" id="members">
+    <span class="member" data-role="human">👤 방장 (사람·승인)</span>
+    <span class="member" data-role="director">🎬 감독</span>
+    <span class="member" data-role="developer">🛠️ 개발자</span>
+    <span class="member" data-role="reviewer">🔎 검수자</span>
+  </div>
+
+  <div class="room" id="room" aria-live="polite"></div>
+
+  <div class="controls">
+    <button class="primary" id="playBtn" type="button">▶ 자동 재생</button>
+    <button id="stepBtn" type="button">다음 단계</button>
+    <button id="resetBtn" type="button">↺ 처음부터</button>
+    <button id="approveBtn" type="button" disabled>✋ 승인하고 커밋</button>
+    <button id="rejectBtn" type="button" disabled>반려</button>
+  </div>
+
+  <div class="state" id="stateBox">State { round: 0, verdict: "", approval: "" }</div>
+
+  <p class="note">실제 실행 코드(Python + LangGraph, 가짜 모델로 오프라인 실행, 환경변수로 사내 API 교체)는
+  같은 폴더의 <code>demo.py</code>에 있습니다. 개념 설명은 공부 문서
+  <a href="/index.html?root=study&amp;file=45_AI%EB%8B%A8%ED%86%A1%EB%B0%A9-%EC%82%AC%EB%82%B4LLMAPI-%EA%B0%9C%EB%B0%9C%EB%A3%A8%ED%94%84%2Findex.md">AI 단톡방을 사내 LLM API로</a>를 보세요.</p>
+</main>
+
+<script>
+(function () {
+  var script = [
+    { role: "human", who: "👤 방장", right: true, text: "VOC 답변 프롬프트에 근거 인용 규칙을 추가해서 답변 신뢰도를 높여 줘.",
+      state: { round: 0, verdict: "", approval: "" } },
+    { role: "director", who: "🎬 감독 · 계획", text: "작업 3개로 나눕니다. ① 근거 인용 규칙 추가 ② 근거 없을 때 폴백 규칙 ③ Golden Data 20건으로 전후 비교.",
+      pre: "완료 기준\n- 모든 답변에 근거 인용이 있거나 '확인 필요' 표시\n- Golden Data 정확도 하락 없음\n- 기존 테스트 전부 통과",
+      state: { round: 0, verdict: "", approval: "" } },
+    { role: "developer", who: "🛠️ 개발자 · 1차 제출", text: "프롬프트에 근거 인용 규칙을 추가했습니다.",
+      pre: "+ 답변할 때는 근거 문서 번호를 [1] 형식으로 인용하라.",
+      state: { round: 0, verdict: "", approval: "" } },
+    { role: "reviewer", who: "🔎 검수자 · 테스트", text: "Golden Data 20건 중 17건 통과. 근거 없는 질문 3건에서 여전히 추측 답변을 합니다. 폴백 규칙이 필요합니다.",
+      verdict: "revise", state: { round: 1, verdict: "revise", approval: "" } },
+    { role: "developer", who: "🛠️ 개발자 · 2차 수정", text: "검수 피드백을 반영해 폴백 규칙을 추가했습니다.",
+      pre: "+ 근거를 찾지 못하면 추측하지 말고 '확인 필요'라고 답하라.",
+      state: { round: 1, verdict: "revise", approval: "" } },
+    { role: "reviewer", who: "🔎 검수자 · 재테스트", text: "Golden Data 20건 전부 통과, 기존 테스트도 통과. 완료 기준 3개를 모두 충족합니다.",
+      verdict: "pass", state: { round: 2, verdict: "pass", approval: "pending" } },
+    { role: "director", who: "🎬 감독 · 판정", text: "검수 통과. 사람 승인 게이트로 넘깁니다. 승인 전에는 커밋하지 않습니다.",
+      state: { round: 2, verdict: "pass", approval: "pending" }, gate: true }
+  ];
+
+  var room = document.getElementById("room");
+  var stateBox = document.getElementById("stateBox");
+  var playBtn = document.getElementById("playBtn");
+  var stepBtn = document.getElementById("stepBtn");
+  var resetBtn = document.getElementById("resetBtn");
+  var approveBtn = document.getElementById("approveBtn");
+  var rejectBtn = document.getElementById("rejectBtn");
+  var idx = 0, timer = null;
+
+  function setState(s) {
+    stateBox.textContent = "State { round: " + s.round + " / 최대 3, verdict: \"" + s.verdict +
+      "\", approval: \"" + s.approval + "\" }";
+  }
+  function highlight(role) {
+    document.querySelectorAll(".member").forEach(function (m) {
+      m.classList.toggle("speaking", m.dataset.role === role);
+    });
+  }
+  function addMsg(item) {
+    var div = document.createElement("div");
+    div.className = "msg" + (item.right ? " right" : "");
+    var html = "<div class=\"who\"></div><div class=\"body\"></div>";
+    div.innerHTML = html;
+    div.querySelector(".who").textContent = item.who;
+    div.querySelector(".body").textContent = item.text;
+    if (item.pre) {
+      var pre = document.createElement("pre");
+      pre.textContent = item.pre;
+      div.appendChild(pre);
+    }
+    if (item.verdict) {
+      var v = document.createElement("span");
+      v.className = "verdict " + item.verdict;
+      v.textContent = item.verdict === "pass" ? "✓ pass" : "↩ revise (수정 요청)";
+      div.appendChild(v);
+    }
+    room.appendChild(div);
+    highlight(item.role);
+    setState(item.state);
+    if (item.gate) { approveBtn.disabled = false; rejectBtn.disabled = false; }
+  }
+  function step() {
+    if (idx >= script.length) { stopPlay(); return false; }
+    addMsg(script[idx]);
+    idx++;
+    if (idx >= script.length) { stepBtn.disabled = true; stopPlay(); }
+    return true;
+  }
+  function stopPlay() {
+    if (timer) { clearInterval(timer); timer = null; }
+    playBtn.textContent = idx >= script.length ? "▶ 다시 재생" : "▶ 자동 재생";
+  }
+  playBtn.addEventListener("click", function () {
+    if (timer) { stopPlay(); return; }
+    if (idx >= script.length) reset();
+    playBtn.textContent = "⏸ 일시정지";
+    step();
+    timer = setInterval(function () { if (!step()) stopPlay(); }, 2200);
+  });
+  stepBtn.addEventListener("click", function () { stopPlay(); step(); });
+  function reset() {
+    stopPlay();
+    idx = 0;
+    room.innerHTML = "";
+    approveBtn.disabled = true;
+    rejectBtn.disabled = true;
+    stepBtn.disabled = false;
+    highlight("");
+    setState({ round: 0, verdict: "", approval: "" });
+  }
+  resetBtn.addEventListener("click", reset);
+  approveBtn.addEventListener("click", function () {
+    approveBtn.disabled = true; rejectBtn.disabled = true;
+    addMsg({ role: "human", who: "👤 방장 · 승인", right: true,
+      text: "승인합니다. 커밋하세요. (데모에서는 실제 커밋이 일어나지 않습니다)",
+      state: { round: 2, verdict: "pass", approval: "approved" } });
+  });
+  rejectBtn.addEventListener("click", function () {
+    approveBtn.disabled = true; rejectBtn.disabled = true;
+    addMsg({ role: "human", who: "👤 방장 · 반려", right: true,
+      text: "반려합니다. 감독이 계획을 다시 세워 주세요. (승인 게이트가 실제로 막는 지점입니다)",
+      state: { round: 2, verdict: "pass", approval: "rejected" } });
+  });
+  setState({ round: 0, verdict: "", approval: "" });
+})();
+</script>
+</body>
+</html>

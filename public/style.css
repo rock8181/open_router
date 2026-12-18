@@ -552,6 +552,19 @@ a.doc-card {
 .reader-content th, .reader-content td { padding: 9px 12px; border: 1px solid var(--border); text-align: left; vertical-align: top; }
 .reader-content th { background: var(--surface-subtle); color: var(--ink); font-weight: var(--weight-semibold); }
 .reader-content img { max-width: 100%; height: auto; }
+.reader-content .hyperframe-embed {
+  display: block;
+  width: 100%;
+  height: min(78dvh, 720px);
+  min-height: 480px;
+  margin: 0 auto 1.2em;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+@media (max-width: 640px) {
+  .reader-content .hyperframe-embed { height: 72dvh; min-height: 520px; }
+}
 .reader-content input[type="checkbox"] { width: 16px; height: 16px; margin-right: 7px; accent-color: var(--accent); vertical-align: -2px; }
 .reader-content li:has(> input[type="checkbox"]), .reader-content li.task-list-item { list-style: none; }
 .reader-assistant { padding: var(--space-6) var(--space-4); border-left: 1px solid var(--border); }

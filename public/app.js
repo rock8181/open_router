@@ -598,6 +598,7 @@ async function openDocument(root, file, pushHistory = true) {
     }
 
     setupCodeCopy();
+    setupHyperframes();
     generateToc();
     setTocCollapsed(window.matchMedia('(max-width: 768px)').matches);
     rewriteContentLinks(root, file);
@@ -859,6 +860,26 @@ async function copyDocument() {
 }
 
 copyDocumentBtn?.addEventListener('click', copyDocument);
+
+// 문서 안 HyperFrames 플레이어 임베드.
+// 마크다운의 <div data-hyperframe="/study-frames/<이름>.html"></div> 자리표시자를
+// 허용 패턴에 맞을 때만 iframe으로 교체한다. 임의 URL은 허용하지 않는다.
+function setupHyperframes() {
+  readerContent.querySelectorAll('[data-hyperframe]').forEach(el => {
+    const src = el.getAttribute('data-hyperframe') || '';
+    if (!/^\/study-frames\/[a-z0-9-]+\.html$/.test(src)) {
+      el.remove();
+      return;
+    }
+    const frame = document.createElement('iframe');
+    frame.className = 'hyperframe-embed';
+    frame.src = src;
+    frame.title = 'HyperFrames 설명 플레이어';
+    frame.loading = 'lazy';
+    frame.setAttribute('allow', 'autoplay');
+    el.replaceWith(frame);
+  });
+}
 
 function setupCodeCopy() {
   readerContent.querySelectorAll('pre').forEach(pre => {

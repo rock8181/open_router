@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>AI 단톡방을 사내 LLM API로 — 개발 단톡방 90초 설명</title>
+<style>
+:root{--bg:#f6f1e7;--ink:#20242b;--muted:#6b7280;--card:#fffdf8;--line:#ddd3c0;--accent:#c2410c;--accent2:#0f766e;--warn:#b91c1c;--bar:#e7dfcf;--bubble:#fff7ea}
+@media (prefers-color-scheme:dark){:root{--bg:#14161c;--ink:#ece7db;--muted:#9aa3b2;--card:#1d2029;--line:#333947;--accent:#fb923c;--accent2:#2dd4bf;--warn:#f87171;--bar:#2a2f3d;--bubble:#262a36}}
+*{box-sizing:border-box}html,body{height:100%;overflow:hidden}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:980px;height:100dvh;margin:0 auto;padding:12px 16px;display:flex;flex-direction:column;overflow:hidden}
+.stage{position:relative;flex:1 1 auto;min-height:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.scene{position:absolute;inset:0;padding:4% 5% 34px;opacity:0;pointer-events:none;transition:opacity .6s ease;transform:translateY(8px);overflow:hidden}
+.scene.on{opacity:1;pointer-events:auto;transform:none}
+.kicker{font-size:clamp(11px,1.6vw,15px);letter-spacing:.12em;color:var(--accent);font-weight:700;margin:0 0 6px}
+h1{font-size:clamp(20px,3.6vw,38px);margin:0 0 10px;line-height:1.25}
+.sub{color:var(--muted);font-size:clamp(13px,2vw,19px);margin:0 0 14px;line-height:1.5}
+.caption{flex:0 0 auto;min-height:76px;margin-top:10px;border-radius:14px;background:rgba(10,10,14,.92);color:#fff;padding:12px 5%;font-size:clamp(14px,2.3vw,22px);line-height:1.45;font-weight:600;display:flex;align-items:center}
+.source{position:absolute;left:5%;bottom:10px;font-size:12px;color:var(--muted)}
+.diagram{display:flex;gap:14px;align-items:stretch;margin-top:8px}
+.box{flex:1;border:1.5px solid var(--line);border-radius:14px;padding:12px;background:var(--bg)}
+.box h3{margin:0 0 8px;font-size:clamp(13px,2vw,19px)}
+.box p{margin:0;color:var(--muted);line-height:1.55;font-size:clamp(12px,1.9vw,17px)}
+.arrow{align-self:center;font-size:clamp(18px,3vw,30px);color:var(--accent);font-weight:800}
+.chat{display:grid;gap:10px;margin-top:6px}
+.msg{max-width:82%;border:1.5px solid var(--line);border-radius:16px;padding:10px 14px;background:var(--bubble);opacity:.15;transform:translateY(6px);transition:all .45s ease;font-size:clamp(13px,2vw,18px);line-height:1.45}
+.msg b{display:block;font-size:.82em;color:var(--accent);margin-bottom:2px}
+.msg.right{justify-self:end;border-color:var(--accent2)}
+.msg.right b{color:var(--accent2)}
+.msg.show{opacity:1;transform:none}
+.net{border:2px dashed var(--accent2);border-radius:16px;padding:14px;margin-top:6px}
+.net .netlabel{font-weight:800;color:var(--accent2);margin-bottom:10px;font-size:clamp(13px,2vw,18px)}
+.outside{margin-top:12px;color:var(--warn);font-weight:700;font-size:clamp(12px,1.9vw,17px)}
+.roles{display:flex;gap:14px;margin-top:8px}
+.role{flex:1;border:1.5px solid var(--line);border-radius:14px;padding:14px;background:var(--bg);opacity:.2;transition:all .45s ease}
+.role.on{opacity:1;border-color:var(--accent)}
+.role .face{font-size:clamp(26px,4.5vw,44px)}
+.role h3{margin:6px 0;font-size:clamp(15px,2.4vw,22px)}
+.role p{margin:0;color:var(--muted);line-height:1.5;font-size:clamp(12px,1.9vw,16px)}
+.role .spec{margin-top:8px;font-weight:700;color:var(--accent2);font-size:clamp(11px,1.7vw,15px)}
+.steps{display:grid;gap:8px;margin-top:6px}
+.step{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;background:var(--bg);opacity:.35;transition:all .4s ease;font-size:clamp(13px,2vw,18px)}
+.step.on{opacity:1;border-color:var(--accent);box-shadow:0 4px 18px rgba(0,0,0,.08)}
+.step .tag{margin-left:auto;font-weight:800;white-space:nowrap}
+.step .tag.yes{color:var(--accent2)}.step .tag.no{color:var(--warn)}
+.gate{display:flex;gap:16px;align-items:center;margin-top:8px}
+.gate .icon{font-size:clamp(40px,8vw,80px)}
+.checks{display:grid;gap:8px;flex:1}
+.check{border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;background:var(--bg);opacity:.3;transition:all .4s ease;font-size:clamp(13px,2vw,18px)}
+.check.on{opacity:1;border-color:var(--accent2)}
+.road{display:flex;gap:10px;margin-top:14px}
+.road .r{flex:1;text-align:center;border:1.5px solid var(--line);border-radius:14px;padding:12px 6px;background:var(--bg);opacity:.3;transition:all .4s ease}
+.road .r.on{opacity:1;border-color:var(--accent)}
+.road .n{font-size:clamp(20px,3.5vw,34px);font-weight:800;color:var(--accent)}
+.road p{margin:4px 0 0;font-size:clamp(11px,1.8vw,16px);line-height:1.4}
+.controls{flex:0 0 auto;display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;font-size:15px;cursor:pointer;font-weight:600}
+button:hover{border-color:var(--accent)}button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.progress{flex:1;min-width:140px;height:10px;background:var(--bar);border-radius:999px;cursor:pointer;position:relative}
+.progress>i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--accent);border-radius:999px}
+.time{color:var(--muted);font-variant-numeric:tabular-nums}
+.vol{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;font-weight:600}
+.vol input[type=range]{width:110px;min-height:32px;accent-color:var(--accent);cursor:pointer;touch-action:pan-y}
+.chapters{flex:0 0 auto;display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chapters button{font-size:13px;padding:6px 12px}.chapters button.on{border-color:var(--accent);color:var(--accent)}
+@media(max-width:640px){.wrap{padding:10px}.caption{min-height:88px;font-size:15px}.scene{padding:14px 14px 30px}h1{font-size:20px}.sub{font-size:13px;margin-bottom:8px}.box{padding:8px}.step{padding:6px 8px;font-size:13px}.msg{font-size:13px;padding:8px 10px}.roles{gap:8px}.role{padding:9px}.diagram{gap:8px}.road{gap:6px}.road .r{padding:8px 3px}button{padding:8px 12px;font-size:14px}.vol input[type=range]{width:90px}.gate{gap:10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="stage" id="stage" data-composition-id="ai-chatroom" data-duration="90">
+
+<section class="scene" data-start="0" data-duration="15">
+<p class="kicker">장면 1 · 개발 단톡방 개념</p>
+<h1>감독·개발자·검수자가 한 방에서 일합니다</h1>
+<div class="chat" id="chat1">
+<div class="msg right"><b>방장 (사람)</b>VOC 답변에 근거 인용 규칙을 넣어 줘</div>
+<div class="msg"><b>감독</b>작업 3개로 나누고 완료 기준부터 정하겠습니다</div>
+<div class="msg"><b>개발자</b>프롬프트 수정 diff 제출합니다</div>
+<div class="msg"><b>검수자</b>Golden Data로 테스트해서 판정하겠습니다</div>
+</div>
+</section>
+
+<section class="scene" data-start="15" data-duration="15">
+<p class="kicker">장면 2 · 사내망 안 구조</p>
+<h1>실행 위치가 전부입니다</h1>
+<div class="net">
+<div class="netlabel">🏢 사내망 안</div>
+<div class="diagram" style="margin-top:0">
+<div class="box"><h3>🖥️ 개발 PC</h3><p>단톡방 서버(오케스트레이터)</p></div>
+<div class="arrow">→</div>
+<div class="box"><h3>🔌 API 어댑터</h3><p>LangChain 표준 인터페이스</p></div>
+<div class="arrow">→</div>
+<div class="box"><h3>🧠 사내 LLM API</h3><p>역할 에이전트들의 엔진</p></div>
+</div>
+</div>
+<p class="outside">✕ 공개 사이트·외부 VM에서는 호출하지 않습니다. 키와 주소는 환경변수에만 둡니다.</p>
+</section>
+
+<section class="scene" data-start="30" data-duration="15">
+<p class="kicker">장면 3 · 역할 3종</p>
+<h1>같은 모델, 다른 역할 프롬프트</h1>
+<div class="roles" id="roles">
+<div class="role"><div class="face">🎬</div><h3>감독</h3><p>계획·작업 분해·완료 기준·최종 판정</p><p class="spec">상위 모델 · 온도 0.1</p></div>
+<div class="role"><div class="face">🛠️</div><h3>개발자</h3><p>코드 작성·수정, diff 제출</p><p class="spec">코딩 모델 · 온도 0.3</p></div>
+<div class="role"><div class="face">🔎</div><h3>검수자</h3><p>테스트 실행·리뷰·근거 있는 판정</p><p class="spec">상위 모델 · 온도 0.1</p></div>
+</div>
+<p class="sub" style="margin-top:14px">LangGraph 감독자 패턴: 상태(State)를 공유하고, 노드마다 역할이 바뀝니다.</p>
+</section>
+
+<section class="scene" data-start="45" data-duration="15">
+<p class="kicker">장면 4 · 개발 루프</p>
+<h1>요구사항부터 승인까지, 최대 3회 왕복</h1>
+<div class="steps" id="loopSteps">
+<div class="step"><span>1</span> 감독: 작업 분해 + 완료 기준<span class="tag yes">계획</span></div>
+<div class="step"><span>2</span> 개발자: 코드/diff 제출<span class="tag yes">구현</span></div>
+<div class="step"><span>3</span> 검수자: 테스트 실패 → 수정 요청<span class="tag no">1차 revise</span></div>
+<div class="step"><span>4</span> 개발자 수정 → 검수 통과<span class="tag yes">2차 pass</span></div>
+<div class="step"><span>5</span> 사람 승인 게이트 → 커밋<span class="tag yes">승인</span></div>
+</div>
+</section>
+
+<section class="scene" data-start="60" data-duration="15">
+<p class="kicker">장면 5 · 승인 게이트와 안전장치</p>
+<h1>못 하는 것부터 정합니다</h1>
+<div class="gate">
+<div class="icon">🛡️</div>
+<div class="checks" id="checks">
+<div class="check">✋ 커밋·배포·외부 전송은 사람 승인 후에만</div>
+<div class="check">📁 파일 읽기/쓰기는 작업 레포 안으로 제한</div>
+<div class="check">🌐 네트워크 기본 차단, 비밀값 접근 금지</div>
+<div class="check">🧾 모든 메시지와 도구 호출을 기록으로 남김</div>
+</div>
+</div>
+</section>
+
+<section class="scene" data-start="75" data-duration="15">
+<p class="kicker">장면 6 · 구현 로드맵</p>
+<h1>화면은 마지막, 루프가 먼저입니다</h1>
+<div class="road" id="road">
+<div class="r"><div class="n">1</div><p>API 어댑터<br>단일 호출 확인</p></div>
+<div class="r"><div class="n">2</div><p>역할 2개<br>텍스트 루프</p></div>
+<div class="r"><div class="n">3</div><p>파일·diff·<br>테스트 도구</p></div>
+<div class="r"><div class="n">4</div><p>검수자+<br>평가 지표</p></div>
+<div class="r"><div class="n">5</div><p>단톡방<br>UI</p></div>
+</div>
+<p class="sub" style="margin-top:16px"><b style="color:var(--ink)">데모로 먼저 확인하세요</b> — 문서 아래 실습 데모에서 이 루프가 실제로 도는 모습을 재생할 수 있습니다.</p>
+</section>
+
+<div class="source">출처 · 영상 Shorts / Moris-kr/ai-chatroom (비교) · 기준 구현은 사내 LLM API + LangGraph</div>
+</div>
+<div class="caption" id="caption"></div>
+
+<div class="controls">
+<button class="primary" id="playBtn" type="button">▶ 재생</button>
+<button id="restartBtn" type="button">↺ 처음으로</button>
+<button id="voiceBtn" type="button" aria-pressed="true">🔊 음성 켜짐</button>
+<button id="musicBtn" type="button" aria-pressed="true">🎻 음악 켜짐</button>
+<label class="vol" for="musicVol">음악 볼륨 <input id="musicVol" type="range" min="0" max="100" value="50" step="1" aria-label="배경음악 볼륨"><span id="musicVolLabel">50%</span></label>
+<div class="progress" id="progress"><i id="progressBar"></i></div>
+<span class="time" id="timeLabel">0:00 / 1:30</span>
+</div>
+<div class="chapters" id="chapters"></div>
+</div>
+
+<script>
+(function(){
+var DURATION=90;
+var scenes=[].slice.call(document.querySelectorAll(".scene"));
+var captions=[
+"AI 단톡방을 개발에 쓰면, 감독과 개발자, 검수자가 한 방에서 주고받으며 코드를 만듭니다. 사람은 방장으로 방향과 승인을 맡습니다.",
+"핵심은 실행 위치입니다. 사내 LLM API는 사내망 안에서만 닿을 수 있으니, 단톡방 서버도 사내 개발 컴퓨터에서 돌려야 합니다.",
+"같은 사내 모델이라도 역할 프롬프트를 다르게 주면 감독, 개발자, 검수자로 나뉩니다. 온도와 모델 등급도 역할마다 따로 정할 수 있습니다.",
+"요구사항을 감독이 나누고, 개발자가 코드를 짜고, 검수자가 테스트합니다. 최대 세 번까지 왕복하고, 통과하면 사람 승인으로 넘어갑니다.",
+"커밋과 배포, 외부 전송 앞에는 반드시 사람 승인 게이트를 둡니다. 파일 범위와 네트워크, 비밀값 접근도 미리 막아 두는 것이 안전합니다.",
+"구현은 다섯 단계입니다. API 연결 확인부터 시작해 역할 루프, 도구 연결, 검수 지표를 거쳐 마지막에 단톡방 화면을 붙입니다."
+];
+var chapterLabels=["개념","사내망 구조","역할 3종","개발 루프","승인 게이트","로드맵"];
+var t=0,playing=false,last=null,raf=null;
+window.__timelines=window.__timelines||{};
+window.__timelines["ai-chatroom"]={duration:DURATION,seek:function(x){t=Math.max(0,Math.min(DURATION,x));render();}};
+var chaptersBox=document.getElementById("chapters");
+scenes.forEach(function(sc,i){
+  var b=document.createElement("button");b.type="button";
+  b.textContent=(i+1)+". "+chapterLabels[i];
+  b.addEventListener("click",function(){t=parseFloat(sc.dataset.start)+0.01;forceAudio=true;if(playing)startMusic();render();});
+  chaptersBox.appendChild(b);
+});
+
+// 내레이션: mp3를 먼저 시도하고, 없으면 같은 이름의 .mp3.b64 텍스트를 디코딩해 재생한다.
+var audios=[1,2,3,4,5,6].map(function(n){
+  var a=new Audio();a.preload="auto";
+  var mp3="ai-chatroom-scene"+n+".mp3";
+  a.src=mp3;
+  a.addEventListener("error",function(){
+    if(a.dataset.fallback)return;a.dataset.fallback="1";
+    fetch(mp3+".b64").then(function(r){return r.ok?r.text():Promise.reject();}).then(function(b64){
+      var bin=atob(b64.replace(/\s/g,"")),bytes=new Uint8Array(bin.length);
+      for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+      a.src=URL.createObjectURL(new Blob([bytes],{type:"audio/mpeg"}));
+    }).catch(function(){});
+  });
+  return a;
+});
+var voiceOn=true,lastIdx=-1,forceAudio=false;
+function stopAudio(){audios.forEach(function(a){a.pause();});}
+function syncAudio(idx){
+  if(!playing||!voiceOn){stopAudio();lastIdx=idx;return;}
+  if(idx!==lastIdx||forceAudio){
+    stopAudio();
+    var start=parseFloat(scenes[idx].dataset.start);
+    var off=Math.max(0,t-start);
+    var a=audios[idx];
+    try{a.currentTime=Math.min(off,Math.max(0,(a.duration||off)-0.1));}catch(e){}
+    var pr=a.play();if(pr&&pr.catch)pr.catch(function(){});
+    forceAudio=false;
+  }
+  lastIdx=idx;
+}
+function fmt(x){var m=Math.floor(x/60),s=Math.floor(x%60);return m+":"+(s<10?"0":"")+s;}
+function stageOn(selector,start,step){
+  [].forEach.call(document.querySelectorAll(selector),function(el,i){
+    el.classList.toggle(el.classList.contains("msg")?"show":"on",t>=start+i*step);
+  });
+}
+function render(){
+  var idx=0;
+  scenes.forEach(function(sc,i){
+    var start=parseFloat(sc.dataset.start),dur=parseFloat(sc.dataset.duration);
+    var on=t>=start&&t<start+dur;
+    sc.classList.toggle("on",on);
+    if(on)idx=i;
+  });
+  if(t>=DURATION){idx=scenes.length-1;scenes[idx].classList.add("on");}
+  document.getElementById("caption").textContent=captions[idx];
+  syncAudio(idx);
+  [].forEach.call(chaptersBox.children,function(b,i){b.classList.toggle("on",i===idx);});
+  document.getElementById("progressBar").style.width=(t/DURATION*100)+"%";
+  document.getElementById("timeLabel").textContent=fmt(t)+" / "+fmt(DURATION);
+  stageOn("#chat1 .msg",0.5,2.8);
+  stageOn("#roles .role",30.5,3);
+  stageOn("#loopSteps .step",45.5,2.6);
+  stageOn("#checks .check",60.5,3);
+  stageOn("#road .r",75.5,2.6);
+}
+function tick(ts){
+  if(!playing)return;
+  if(last===null)last=ts;
+  t+=(ts-last)/1000;last=ts;
+  if(t>=DURATION){t=DURATION;playing=false;stopMusic();document.getElementById("playBtn").textContent="▶ 다시 재생";}
+  render();
+  if(playing)raf=requestAnimationFrame(tick);
+}
+var playBtn=document.getElementById("playBtn");
+playBtn.addEventListener("click",function(){
+  if(t>=DURATION)t=0;
+  playing=!playing;last=null;
+  playBtn.textContent=playing?"⏸ 일시정지":"▶ 재생";
+  if(playing){forceAudio=true;startMusic();render();raf=requestAnimationFrame(tick);}else{if(raf)cancelAnimationFrame(raf);stopAudio();stopMusic();}
+});
+document.getElementById("restartBtn").addEventListener("click",function(){t=0;forceAudio=true;if(playing)startMusic();render();});
+document.getElementById("progress").addEventListener("click",function(e){
+  var r=this.getBoundingClientRect();
+  t=DURATION*Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));forceAudio=true;render();
+});
+var voiceBtn=document.getElementById("voiceBtn");
+voiceBtn.addEventListener("click",function(){
+  voiceOn=!voiceOn;
+  voiceBtn.textContent=voiceOn?"🔊 음성 켜짐":"🔇 음성 꺼짐";
+  voiceBtn.setAttribute("aria-pressed",voiceOn?"true":"false");
+  if(!voiceOn)stopAudio();else{forceAudio=true;render();}
+});
+
+// 조용한 클래식 배경음악: Web Audio 합성 아르페지오 (저작권 음원 없음)
+var musicOn=true,musicCtx=null,musicMaster=null,musicTimer=null,musicStep=0,musicVolume=0.09;
+var chords=[[48,52,55,60],[43,47,50,55],[45,48,52,57],[40,43,47,52],[41,45,48,53],[48,52,55,60],[41,45,48,53],[43,47,50,55]];
+var arpIdx=[0,1,2,3,2,1,2,3];
+function noteFreq(m){return 440*Math.pow(2,(m-69)/12);}
+function playNote(midi,when,vol,dur){
+  var o=musicCtx.createOscillator(),g=musicCtx.createGain(),f=musicCtx.createBiquadFilter();
+  o.type="triangle";o.frequency.value=noteFreq(midi);
+  f.type="lowpass";f.frequency.value=1400;
+  g.gain.setValueAtTime(0,when);
+  g.gain.linearRampToValueAtTime(vol,when+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,when+dur);
+  o.connect(f);f.connect(g);g.connect(musicMaster);
+  o.start(when);o.stop(when+dur+0.05);
+}
+function musicTick(){
+  if(!musicCtx)return;
+  var bar=Math.floor(musicStep/8)%chords.length,pos=musicStep%8,now=musicCtx.currentTime+0.05;
+  if(pos===0)playNote(chords[bar][0]-12,now,0.5,2.8);
+  playNote(chords[bar][arpIdx[pos]],now,0.32,1.6);
+  musicStep++;
+}
+function startMusic(){
+  if(!musicOn||musicTimer)return;
+  try{
+    if(!musicCtx){
+      var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+      musicCtx=new AC();musicMaster=musicCtx.createGain();musicMaster.gain.value=musicVolume;musicMaster.connect(musicCtx.destination);
+    }
+    if(musicCtx.state==="suspended")musicCtx.resume();
+    musicTick();musicTimer=setInterval(musicTick,430);
+  }catch(e){}
+}
+function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null;}}
+var musicBtn=document.getElementById("musicBtn");
+var musicVol=document.getElementById("musicVol"),musicVolLabel=document.getElementById("musicVolLabel");
+musicVol.addEventListener("input",function(){
+  musicVolume=parseInt(musicVol.value,10)*0.0018;
+  musicVolLabel.textContent=musicVol.value+"%";
+  if(musicMaster)musicMaster.gain.setTargetAtTime(musicVolume,musicCtx.currentTime,0.03);
+});
+musicBtn.addEventListener("click",function(){
+  musicOn=!musicOn;
+  musicBtn.textContent=musicOn?"🎻 음악 켜짐":"🎻 음악 꺼짐";
+  musicBtn.setAttribute("aria-pressed",musicOn?"true":"false");
+  if(musicOn&&playing)startMusic();else stopMusic();
+});
+render();
+})();
+</script>
+</body>
+</html>
