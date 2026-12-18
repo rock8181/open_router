@@ -1,0 +1,167 @@
+/* 레이아웃 테마: 색만이 아니라 구조(내비게이션 위치·본문 폭·그리드·밀도)가 바뀐다.
+   html[data-layout] 값: reading(기본) / console / magazine / dashboard
+   화이트·다크(data-theme)와 독립 동작한다. backdrop-filter 사용 금지. */
+
+/* 테마 선택 패널 */
+.layout-picker { position: relative; flex: none; }
+.layout-picker-btn {
+  min-height: 36px; padding: 0 14px; border-radius: 9999px;
+  border: 1px solid var(--border-strong, #c9bfb0); background: var(--surface, #fff);
+  color: var(--ink, #211d18); font: inherit; font-size: 13px; font-weight: 600;
+  cursor: pointer; white-space: nowrap;
+}
+.layout-panel {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 60;
+  width: min(300px, 86vw); padding: 10px; border-radius: 14px;
+  border: 1px solid var(--border, #ddd); background: var(--surface, #fff);
+  color: var(--ink, #211d18); box-shadow: 0 18px 44px rgba(0,0,0,.22);
+}
+.layout-panel[hidden] { display: none; }
+.layout-panel-title { margin: 2px 6px 8px; font-size: 12px; font-weight: 700; letter-spacing: .04em; color: var(--muted, #777); }
+.layout-option {
+  display: flex; width: 100%; gap: 10px; align-items: flex-start; text-align: left;
+  padding: 10px; border: 1px solid transparent; border-radius: 10px;
+  background: transparent; color: inherit; font: inherit; cursor: pointer;
+}
+.layout-option:hover { background: var(--surface-alt, #f3efe8); }
+.layout-option[aria-checked="true"] { border-color: var(--accent, #b4552f); background: var(--accent-soft, #f7e8e0); }
+.layout-option strong { display: block; font-size: 14px; }
+.layout-option span { display: block; font-size: 12px; color: var(--muted, #777); line-height: 1.45; }
+.layout-swatch { flex: none; width: 34px; height: 26px; border-radius: 6px; border: 1px solid var(--border, #ddd); }
+.layout-swatch-reading { background: linear-gradient(180deg,#faf8f4 30%,#e9e0d2 30%); }
+.layout-swatch-console { background: linear-gradient(90deg,#1e293b 34%,#0f172a 34%); }
+.layout-swatch-magazine { background: linear-gradient(90deg,#fff 48%,#111 48% 52%,#fff 52%); }
+.layout-swatch-dashboard { background: repeating-linear-gradient(180deg,#eef2f7 0 5px,#cbd5e1 5px 6px); }
+
+/* ---------- 관제 콘솔: 왼쪽 사이드바 + 카드 그리드 대시보드 ---------- */
+html[data-layout="console"] {
+  --bg: #0f172a; --surface: #16213a; --surface-alt: #1e293b;
+  --ink: #e2e8f0; --ink-soft: #cbd5e1; --muted: #94a3b8; --faint: #64748b;
+  --border: #26354f; --border-strong: #3b4f74;
+  --accent: #38bdf8; --accent-strong: #7dd3fc; --accent-soft: #12314a; --on-accent: #082f49;
+  --font-ui: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-read: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+html[data-layout="console"] body { background: var(--bg); color: var(--ink); font-family: var(--font-ui); }
+html[data-layout="console"] .site-nav {
+  position: fixed; inset: 0 auto 0 0; width: 216px; z-index: 40;
+  flex-direction: column; align-items: stretch; gap: 14px;
+  padding: 22px 16px; border-bottom: 0; border-right: 1px solid var(--border);
+  background: #0b1222; overflow-y: auto;
+}
+html[data-layout="console"] .site-nav-brand { margin: 0 0 6px; font-size: 17px; }
+html[data-layout="console"] .site-nav-links { flex-direction: column; align-items: stretch; overflow: visible; gap: 4px; }
+html[data-layout="console"] .site-nav-link { border-radius: 8px; min-height: 38px; }
+html[data-layout="console"] .theme-toggle-btn,
+html[data-layout="console"] .layout-picker { margin-left: 0 !important; }
+html[data-layout="console"] .layout-picker-btn { width: 100%; border-radius: 8px; }
+html[data-layout="console"] .layout-panel { left: 0; right: auto; }
+html[data-layout="console"] body { padding-left: 216px; }
+html[data-layout="console"] main { width: min(1240px, 100%); }
+html[data-layout="console"] main > section {
+  border: 1px solid var(--border); border-radius: 14px; background: var(--surface);
+  padding: 22px; margin: 18px 0;
+}
+html[data-layout="console"] .intro { padding-top: 30px; }
+html[data-layout="console"] h1, html[data-layout="console"] h2 { letter-spacing: -.01em; }
+html[data-layout="console"] .tool-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+html[data-layout="console"] .tool-row { border: 1px solid var(--border); border-radius: 10px; padding: 12px; background: var(--surface-alt); }
+html[data-layout="console"] .flow-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+html[data-layout="console"] .flow-list li { border: 1px solid var(--border); border-radius: 10px; padding: 14px; background: var(--surface-alt); }
+html[data-layout="console"] .footer { padding-left: 24px; }
+
+/* ---------- 매거진: 큰 세리프·넓은 여백·2단 편집 ---------- */
+html[data-layout="magazine"] {
+  --bg: #fdfcf9; --surface: #ffffff; --surface-alt: #f5f1e8;
+  --ink: #171410; --ink-soft: #3d372e; --muted: #7a7264; --faint: #a89e8d;
+  --border: #e5ddcd; --border-strong: #cbbfa5;
+  --accent: #8c2f1b; --accent-strong: #6e2313; --accent-soft: #f6e7df; --on-accent: #fff;
+  --font-read: "Noto Serif KR", Georgia, serif;
+}
+html[data-layout="magazine"][data-theme="dark"] {
+  --bg: #171410; --surface: #201b15; --surface-alt: #292219;
+  --ink: #f3ecdd; --ink-soft: #ddd2bd; --muted: #a89e8d; --faint: #7a7264;
+  --border: #3a3226; --border-strong: #574b37;
+  --accent: #e08a63; --accent-strong: #eda27e; --accent-soft: #3a2618; --on-accent: #241207;
+}
+html[data-layout="magazine"] body { background: var(--bg); color: var(--ink); }
+html[data-layout="magazine"] .site-nav {
+  justify-content: center; padding: 14px 20px; border-bottom: 3px double var(--border-strong);
+  background: var(--bg); text-transform: uppercase; letter-spacing: .08em; font-size: 12px;
+}
+html[data-layout="magazine"] .site-nav-brand { font-family: var(--font-read); font-size: 22px; text-transform: none; letter-spacing: 0; }
+html[data-layout="magazine"] .site-nav-link { border-radius: 0; }
+html[data-layout="magazine"] main { width: min(1120px, 100%); }
+html[data-layout="magazine"] .intro { text-align: center; padding-top: clamp(56px, 9vw, 110px); }
+html[data-layout="magazine"] .intro h1 {
+  font-family: var(--font-read); font-size: clamp(40px, 6.4vw, 72px);
+  line-height: 1.12; font-weight: 700; letter-spacing: -.02em;
+}
+html[data-layout="magazine"] .intro-lead { max-width: 640px; margin-inline: auto; font-size: 18px; line-height: 1.75; }
+html[data-layout="magazine"] .intro-actions, html[data-layout="magazine"] .status-strip { justify-content: center; }
+html[data-layout="magazine"] .section-head { border-top: 2px solid var(--ink); padding-top: 14px; margin-bottom: 18px; }
+html[data-layout="magazine"] .section-head h2 { font-family: var(--font-read); font-size: clamp(28px, 3.6vw, 40px); }
+html[data-layout="magazine"] .flow-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 44px; }
+html[data-layout="magazine"] .tool-list { columns: 2; column-gap: 44px; }
+html[data-layout="magazine"] .tool-row { break-inside: avoid; }
+html[data-layout="magazine"] p { line-height: 1.8; }
+
+/* ---------- 미니멀 대시보드: 상단 탭·촘촘한 목록 ---------- */
+html[data-layout="dashboard"] {
+  --bg: #f4f6f9; --surface: #ffffff; --surface-alt: #eef2f7;
+  --ink: #17202b; --ink-soft: #334155; --muted: #64748b; --faint: #94a3b8;
+  --border: #dbe3ec; --border-strong: #b6c3d4;
+  --accent: #2563eb; --accent-strong: #1d4ed8; --accent-soft: #e3ecfd; --on-accent: #fff;
+  --page-gutter: 16px;
+}
+html[data-layout="dashboard"][data-theme="dark"] {
+  --bg: #0d131c; --surface: #141d2a; --surface-alt: #1b2839;
+  --ink: #e6edf6; --ink-soft: #c3d0e0; --muted: #8fa3ba; --faint: #64748b;
+  --border: #24344a; --border-strong: #38506e;
+  --accent: #60a5fa; --accent-strong: #93c5fd; --accent-soft: #173158; --on-accent: #0a1c38;
+}
+html[data-layout="dashboard"] body { background: var(--bg); color: var(--ink); font-size: 14px; }
+html[data-layout="dashboard"] .site-nav { padding: 6px 14px; gap: 6px; background: var(--surface); font-size: 13px; }
+html[data-layout="dashboard"] .site-nav-brand { font-size: 15px; font-family: var(--font-ui); }
+html[data-layout="dashboard"] .site-nav-link { min-height: 30px; border-radius: 6px; padding: 0 10px; }
+html[data-layout="dashboard"] .site-nav-link[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--accent); }
+html[data-layout="dashboard"] main { width: min(1180px, 100%); padding-bottom: 40px; }
+html[data-layout="dashboard"] .intro { padding: 26px 0 14px; }
+html[data-layout="dashboard"] .intro h1 { font-size: clamp(24px, 3.4vw, 34px); font-family: var(--font-ui); }
+html[data-layout="dashboard"] main > section {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: 16px 18px; margin: 12px 0;
+}
+html[data-layout="dashboard"] .section-head { margin-bottom: 10px; }
+html[data-layout="dashboard"] .section-head h2 { font-size: 19px; font-family: var(--font-ui); }
+html[data-layout="dashboard"] .flow-list li { padding: 9px 0; }
+html[data-layout="dashboard"] .tool-row { padding: 8px 6px; }
+html[data-layout="dashboard"] .tool-group { margin-top: 14px; }
+html[data-layout="dashboard"] p { line-height: 1.55; }
+
+/* ---------- 모바일: 구조는 유지하되 겹침 없이 ---------- */
+@media (max-width: 760px) {
+  html[data-layout="console"] body { padding-left: 0; }
+  html[data-layout="console"] .site-nav {
+    position: sticky; inset: auto; width: auto; flex-direction: row; flex-wrap: wrap;
+    align-items: center; padding: 10px 12px; border-right: 0; border-bottom: 1px solid var(--border);
+  }
+  html[data-layout="console"] .site-nav-links { flex-direction: row; flex-wrap: wrap; order: 5; flex: 1 1 100%; }
+  html[data-layout="console"] .layout-panel { left: auto; right: 0; }
+  html[data-layout="console"] main > section { padding: 16px; margin: 12px 0; }
+  html[data-layout="magazine"] .flow-list { grid-template-columns: 1fr; }
+  html[data-layout="magazine"] .tool-list { columns: 1; }
+  html[data-layout="magazine"] .site-nav { justify-content: flex-start; flex-wrap: wrap; }
+  .layout-panel { position: fixed; left: 12px; right: 12px; top: 108px; width: auto; }
+}
+
+/* 관제 콘솔 사이드바 안 보조 컨트롤(문서 수·로그인 등) 정리 */
+html[data-layout="console"] .site-nav-controls {
+  display: flex; flex-direction: column; align-items: stretch; gap: 8px; margin-left: 0;
+}
+html[data-layout="console"] .site-nav-controls > * { white-space: nowrap; }
+html[data-layout="console"] .site-nav-controls button { width: 100%; }
+@media (max-width: 760px) {
+  html[data-layout="console"] .site-nav-controls { flex-direction: row; align-items: center; }
+  html[data-layout="console"] .site-nav-controls button { width: auto; }
+}

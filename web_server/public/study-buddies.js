@@ -651,9 +651,10 @@
   }
 
   function resizeParticles() {
-    particleCanvas.width = window.innerWidth;
+    var viewWidth = document.documentElement.clientWidth;
+    particleCanvas.width = viewWidth;
     particleCanvas.height = stripHeight();
-    particleCanvas.style.width = window.innerWidth + 'px';
+    particleCanvas.style.width = viewWidth + 'px';
     particleCanvas.style.height = stripHeight() + 'px';
     particleCtx.imageSmoothingEnabled = false;
   }

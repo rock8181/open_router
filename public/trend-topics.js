@@ -9,10 +9,10 @@ window.TREND_TOPICS = [
     "poster": "/trend/2026-12-18-poster.jpg",
     "chapters": [
       {"time": "0:00", "label": "문제 제기 — 도구 설명이 다 실린다"},
-      {"time": "0:18", "label": "도구 검색 — BM25 vs 임베딩"},
-      {"time": "0:42", "label": "숫자로 보기 — 토큰 65% 감소"},
-      {"time": "1:02", "label": "VOC 적용 워크스루"},
-      {"time": "1:30", "label": "주의점과 결론"}
+      {"time": "0:15", "label": "도구 검색 — BM25 vs 임베딩"},
+      {"time": "0:32", "label": "숫자로 보기 — 토큰 65% 감소"},
+      {"time": "0:48", "label": "VOC 적용 워크스루"},
+      {"time": "1:08", "label": "주의점과 결론"}
     ],
     "sources": [
       {"label": "LangChain 공식 변경 기록", "url": "https://docs.langchain.com/oss/python/releases/changelog"},

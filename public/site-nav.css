@@ -129,6 +129,13 @@
   }
 }
 
+@media (max-width: 400px) {
+  .site-nav-link {
+    padding-inline: 6px;
+    font-size: 13px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .site-nav-link {
     transition: none;
