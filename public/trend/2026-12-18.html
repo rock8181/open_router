@@ -55,9 +55,9 @@ button:hover{border-color:var(--accent)}button.primary{background:var(--accent);
 </head>
 <body>
 <div class="wrap">
-<div class="stage" id="stage" data-composition-id="trend-2026-12-18" data-duration="106">
+<div class="stage" id="stage" data-composition-id="trend-2026-12-18" data-duration="80">
 
-<section class="scene" data-start="0" data-duration="18">
+<section class="scene" data-start="0" data-duration="15">
 <p class="kicker">장면 1 · 문제 제기</p>
 <h1>도구가 많을수록, 프롬프트가 무거워집니다</h1>
 <p class="sub">VOC 질문 하나가 들어와도 에이전트는 도구 수십 개의 설명을 매번 다 읽습니다.</p>
@@ -70,7 +70,7 @@ button:hover{border-color:var(--accent)}button.primary{background:var(--accent);
 <div class="gauge-label"><span>컨텍스트 창</span><span id="tokenLabel">0 토큰</span></div>
 </section>
 
-<section class="scene" data-start="18" data-duration="24">
+<section class="scene" data-start="15" data-duration="17">
 <p class="kicker">장면 2 · LangChain 도구 검색 (베타)</p>
 <h1>필요한 도구만 골라서 넣습니다</h1>
 <div class="compare">
@@ -80,7 +80,7 @@ button:hover{border-color:var(--accent)}button.primary{background:var(--accent);
 <div class="box" style="margin-top:14px"><h3>필터링 결과 — 12개 중 3개만 탑재</h3><div class="chips" id="filterPile"></div></div>
 </section>
 
-<section class="scene" data-start="42" data-duration="20">
+<section class="scene" data-start="32" data-duration="16">
 <p class="kicker">장면 3 · 숫자로 보기</p>
 <h1>Deep Agents 경량화, 입력 토큰이 줄었습니다</h1>
 <div class="bars">
@@ -90,7 +90,7 @@ button:hover{border-color:var(--accent)}button.primary{background:var(--accent);
 <p style="margin:18px 0 0"><span class="big" id="pct">0%</span> <span class="sub">감소 — 같은 질문에 더 싸고, 더 빠르게 답합니다.</span></p>
 </section>
 
-<section class="scene" data-start="62" data-duration="28">
+<section class="scene" data-start="48" data-duration="20">
 <p class="kicker">장면 4 · 우리 VOC에 적용하면</p>
 <h1>“담당자 추가가 안 됩니다” 워크스루</h1>
 <div class="steps" id="vocSteps">
@@ -102,7 +102,7 @@ button:hover{border-color:var(--accent)}button.primary{background:var(--accent);
 </div>
 </section>
 
-<section class="scene" data-start="90" data-duration="16">
+<section class="scene" data-start="68" data-duration="12">
 <p class="kicker">장면 5 · 주의점과 결론</p>
 <h1>숨기는 것과 막는 것은 다릅니다</h1>
 <div class="lock">
@@ -119,15 +119,16 @@ button:hover{border-color:var(--accent)}button.primary{background:var(--accent);
 <div class="controls">
 <button class="primary" id="playBtn" type="button">▶ 재생</button>
 <button id="restartBtn" type="button">↺ 처음으로</button>
+<button id="voiceBtn" type="button" aria-pressed="true">🔊 음성 켜짐</button>
 <div class="progress" id="progress"><i id="progressBar"></i></div>
-<span class="time" id="timeLabel">0:00 / 1:46</span>
+<span class="time" id="timeLabel">0:00 / 1:20</span>
 </div>
 <div class="chapters" id="chapters"></div>
 </div>
 
 <script>
 (function(){
-var DURATION=106;
+var DURATION=80;
 var scenes=[].slice.call(document.querySelectorAll(".scene"));
 var captions=[
 "오늘의 이슈는 도구 검색입니다. 에이전트가 도구를 다 들고 다니면, 질문 하나에도 설명이 한가득 실립니다.",
@@ -150,9 +151,26 @@ var chaptersBox=document.getElementById("chapters");
 scenes.forEach(function(sc,i){
   var b=document.createElement("button");b.type="button";
   b.textContent=(i+1)+". "+chapterLabels[i];
-  b.addEventListener("click",function(){t=parseFloat(sc.dataset.start)+0.01;render();});
+  b.addEventListener("click",function(){t=parseFloat(sc.dataset.start)+0.01;forceAudio=true;render();});
   chaptersBox.appendChild(b);
 });
+
+var audios=[1,2,3,4,5].map(function(n){var a=new Audio("2026-12-18-scene"+n+".mp3");a.preload="auto";return a;});
+var voiceOn=true,lastIdx=-1,forceAudio=false;
+function stopAudio(){audios.forEach(function(a){a.pause();});}
+function syncAudio(idx){
+  if(!playing||!voiceOn){if(!playing||!voiceOn)stopAudio();lastIdx=idx;return;}
+  if(idx!==lastIdx||forceAudio){
+    stopAudio();
+    var start=parseFloat(scenes[idx].dataset.start);
+    var off=Math.max(0,t-start);
+    var a=audios[idx];
+    try{a.currentTime=Math.min(off,Math.max(0,(a.duration||off)-0.1));}catch(e){}
+    var pr=a.play();if(pr&&pr.catch)pr.catch(function(){});
+    forceAudio=false;
+  }
+  lastIdx=idx;
+}
 function fmt(x){var m=Math.floor(x/60),s=Math.floor(x%60);return m+":"+(s<10?"0":"")+s;}
 function render(){
   var idx=0;
@@ -164,29 +182,30 @@ function render(){
   });
   if(t>=DURATION){idx=scenes.length-1;scenes[idx].classList.add("on");}
   document.getElementById("caption").textContent=captions[idx];
+  syncAudio(idx);
   [].forEach.call(chaptersBox.children,function(b,i){b.classList.toggle("on",i===idx);});
   document.getElementById("progressBar").style.width=(t/DURATION*100)+"%";
   document.getElementById("timeLabel").textContent=fmt(t)+" / "+fmt(DURATION);
   // scene1
-  var p1=Math.max(0,Math.min(1,t/14));
+  var p1=Math.max(0,Math.min(1,t/11));
   [].forEach.call(pile.children,function(c,i){c.classList.toggle("show",p1*tools.length>i);});
   document.getElementById("tokenGauge").style.width=(p1*92)+"%";
   document.getElementById("tokenLabel").textContent=Math.round(p1*5395).toLocaleString()+" 토큰";
   // scene2 filter after 30s
-  var p2=Math.max(0,Math.min(1,(t-30)/8));
+  var p2=Math.max(0,Math.min(1,(t-23)/6));
   [].forEach.call(fp.children,function(c,i){
     var keep=keepIdx.indexOf(i)>=0;
     c.className="chip show"+(p2>0?(keep?" keep":" drop"):"");
     c.style.opacity=(!keep&&p2>=1)?"0.25":"";
   });
   // scene3 bars 44-54s
-  var p3=Math.max(0,Math.min(1,(t-44)/8));
+  var p3=Math.max(0,Math.min(1,(t-35)/8));
   document.getElementById("barOld").style.width=(p3*100)+"%";
   document.getElementById("barNew").style.width=(p3*(1895/5395*100))+"%";
   document.getElementById("pct").textContent=Math.round(p3*65)+"%";
   // scene4 steps 64-86s
   var steps=document.querySelectorAll("#vocSteps .step");
-  [].forEach.call(steps,function(s,i){s.classList.toggle("on",t>=64+i*4.4);});
+  [].forEach.call(steps,function(s,i){s.classList.toggle("on",t>=50+i*3.4);});
 }
 function tick(ts){
   if(!playing)return;
@@ -201,12 +220,19 @@ playBtn.addEventListener("click",function(){
   if(t>=DURATION)t=0;
   playing=!playing;last=null;
   playBtn.textContent=playing?"⏸ 일시정지":"▶ 재생";
-  if(playing)raf=requestAnimationFrame(tick);else if(raf)cancelAnimationFrame(raf);
+  if(playing){forceAudio=true;render();raf=requestAnimationFrame(tick);}else{if(raf)cancelAnimationFrame(raf);stopAudio();}
 });
-document.getElementById("restartBtn").addEventListener("click",function(){t=0;render();});
+document.getElementById("restartBtn").addEventListener("click",function(){t=0;forceAudio=true;render();});
 document.getElementById("progress").addEventListener("click",function(e){
   var r=this.getBoundingClientRect();
-  t=DURATION*Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));render();
+  t=DURATION*Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));forceAudio=true;render();
+});
+var voiceBtn=document.getElementById("voiceBtn");
+voiceBtn.addEventListener("click",function(){
+  voiceOn=!voiceOn;
+  voiceBtn.textContent=voiceOn?"🔊 음성 켜짐":"🔇 음성 꺼짐";
+  voiceBtn.setAttribute("aria-pressed",voiceOn?"true":"false");
+  if(!voiceOn)stopAudio();else{forceAudio=true;render();}
 });
 render();
 })();
