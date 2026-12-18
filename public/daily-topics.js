@@ -10,5 +10,16 @@ window.DAILY_TOPICS = [
       "root": "study",
       "path": "42_RAG_하이브리드검색/index.md"
     }
+  },
+  {
+    "date": "2026-12-19",
+    "title": "컨텍스트 예산 설계 — 선별과 압축",
+    "summary": "VOC deepagent가 읽을 후보를 가치 밀도로 골라 토큰 예산 안에 넣고, 오래된 도구 결과는 비우고 긴 이력은 압축하는 법.",
+    "doc": "/context-budget.html",
+    "practice": "/practice/context-budget/index.html",
+    "supabase": {
+      "root": "study",
+      "path": "46_컨텍스트예산-선별압축/index.md"
+    }
   }
 ];

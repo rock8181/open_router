@@ -19,6 +19,24 @@ window.TREND_TOPICS = [
       {"label": "DiffVibe 보도 (12월 17일)", "url": "https://diffvibe.com/articles/perplexity-for-engineering-launches-as-a-coding-agent-on-mac-and-cli"}
     ],
     "supabase": {"root": "study", "path": "43_오늘의이슈트렌드-2026-12-18/index.md"}
+  },
+  {
+    "date": "2026-12-19",
+    "title": "raven-1 — 긴 에이전트 궤적을 싸게 채점하기",
+    "headline": "채점이 싸지면 표본 검사가 아니라 모든 실행을 전수 검사할 수 있습니다.",
+    "html": "/trend/2026-12-19.html",
+    "chapters": [
+      {"time": "0:00", "label": "문제 제기 — 궤적이 평가보다 길다"},
+      {"time": "0:18", "label": "두 단계 — 필터 후 판단"},
+      {"time": "0:36", "label": "숫자로 보기 — 77.3점, 1,000개 $1.14"},
+      {"time": "0:54", "label": "VOC 적용 — 과정 전체 채점"},
+      {"time": "1:12", "label": "주의점과 결론"}
+    ],
+    "sources": [
+      {"label": "LangChain 공식 발표 (12월 16일)", "url": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories"},
+      {"label": "LangChain 기술 글 (12월 16일)", "url": "https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories"}
+    ],
+    "supabase": {"root": "study", "path": "47_오늘의이슈트렌드-2026-12-19/index.md"}
   }
 ];
 (function () {

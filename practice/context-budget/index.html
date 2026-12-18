@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
+<meta name="description" content="VOC deepagent 컨텍스트를 토큰 예산 안에서 선별·압축하는 전략을 직접 바꿔보는 실습">
+<title>컨텍스트 예산 실습 · 조용한 독서실</title>
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/site-nav.css">
+<link rel="stylesheet" href="/layout-themes.css">
+<script src="/theme.js"></script>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-width:320px;background:var(--bg);color:var(--ink);font-family:var(--font-ui);font-size:var(--text-base);line-height:var(--leading-normal)}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+  main{width:min(980px,100%);margin:0 auto;padding:0 var(--page-gutter) var(--space-16)}
+  .intro{padding:clamp(var(--space-8),6vw,var(--space-16)) 0 var(--space-6)}
+  .eyebrow{margin:0 0 var(--space-3);color:var(--accent-strong);font-size:var(--text-xs);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-wide)}
+  h1{margin:0;font-family:var(--font-read);font-size:clamp(var(--text-3xl),6vw,var(--text-4xl));line-height:var(--leading-tight)}
+  .lead{max-width:62ch;margin:var(--space-4) 0 0;color:var(--muted);line-height:var(--leading-relaxed)}
+  .lead a{color:var(--accent-strong);font-weight:var(--weight-semibold)}
+  .panel{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface);padding:var(--space-5);box-shadow:var(--shadow-1);margin-bottom:var(--space-5)}
+  .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-5)}
+  .controls label{display:block;font-weight:var(--weight-semibold);margin-bottom:var(--space-2)}
+  .val{color:var(--accent-strong);font-weight:var(--weight-bold)}
+  input[type=range]{width:100%;min-height:40px;accent-color:var(--accent)}
+  select{width:100%;min-height:48px;padding:0 var(--space-3);border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--bg);color:var(--ink);font:inherit}
+  .toggle{display:flex;align-items:center;gap:var(--space-3);min-height:48px;font-weight:var(--weight-semibold);cursor:pointer}
+  .toggle input{width:22px;height:22px;accent-color:var(--accent)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--space-3);margin:var(--space-5) 0}
+  .stat{border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface-alt);padding:var(--space-3) var(--space-4)}
+  .stat b{display:block;font-size:var(--text-xl)}
+  .stat span{color:var(--muted);font-size:var(--text-sm)}
+  .stack{display:flex;height:34px;border:1px solid var(--border-strong);border-radius:var(--radius-md);overflow:hidden;background:var(--bg)}
+  .stack i{display:block;height:100%;min-width:0;transition:width .35s ease}
+  .legend{color:var(--muted);font-size:var(--text-sm);margin-top:var(--space-2)}
+  table{width:100%;border-collapse:collapse;font-size:var(--text-sm)}
+  th,td{padding:var(--space-3);text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+  th{background:var(--surface-alt);white-space:nowrap}
+  tr.out{opacity:.45}
+  .badge{display:inline-block;padding:2px 10px;border-radius:var(--radius-full);border:1px solid var(--border-strong);font-size:var(--text-xs);font-weight:var(--weight-bold);white-space:nowrap}
+  .badge.in{color:var(--accent-strong);border-color:var(--accent-strong)}
+  .warn{border:1px solid var(--accent-strong);border-radius:var(--radius-md);padding:var(--space-3) var(--space-4);margin-top:var(--space-4);display:none}
+  .warn.show{display:block}
+  .table-wrap{overflow-x:auto}
+  @media(max-width:640px){.panel{padding:var(--space-4)}th,td{padding:var(--space-2)}}
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <a class="site-nav-brand" href="/hub.html" aria-label="학습 허브 홈">조용한 독서실</a>
+  <nav class="site-nav-links" aria-label="주요 메뉴">
+    <a class="site-nav-link" href="/hub.html">홈</a>
+    <a class="site-nav-link" href="/index.html">문서</a>
+    <a class="site-nav-link" href="/practice/">실습</a>
+    <a class="site-nav-link" href="/llm-eval.html">VOC AI 평가</a>
+    <a class="site-nav-link" href="/ad.html">광고 보기</a>
+  </nav>
+</header>
+<main>
+  <section class="intro">
+    <p class="eyebrow">매일 AI 주제 실습 · 2026-12-19</p>
+    <h1>컨텍스트 예산, 무엇을 넣고 무엇을 버릴까</h1>
+    <p class="lead">VOC 질문 “담당자 추가가 안 됩니다”에 붙일 후보 컨텍스트 10개입니다. 예산과 전략을 바꿔 보세요. 같은 예산에서도 <strong>짧고 결정적인 정보</strong>를 먼저 넣는 전략이 가치 커버리지가 높습니다. 개념은 <a href="/context-budget.html">학습 문서</a>에서.</p>
+  </section>
+
+  <section class="panel" aria-label="조절">
+    <div class="controls">
+      <div>
+        <label for="budget">토큰 예산 <span class="val" id="budgetVal">4,000</span> 토큰</label>
+        <input id="budget" type="range" min="1000" max="12000" step="250" value="4000">
+      </div>
+      <div>
+        <label for="strategy">선별 전략</label>
+        <select id="strategy">
+          <option value="density" selected>가치 밀도 (관련도×최신성÷토큰)</option>
+          <option value="relevance">관련도만 높은 순</option>
+          <option value="fresh">최신 우선</option>
+          <option value="order">수집 순서대로 (전부 넣기 시도)</option>
+        </select>
+      </div>
+      <div>
+        <label class="toggle" for="clearing"><input id="clearing" type="checkbox"> 오래된 도구 결과 비우기 (원문→한 줄 요약)</label>
+        <label class="toggle" for="compact"><input id="compact" type="checkbox"> 긴 이력 압축 (요약본으로 교체)</label>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b id="used">–</b><span>사용 토큰 / 예산</span></div>
+      <div class="stat"><b id="coverage">–</b><span>가치 커버리지 (넣은 가치÷전체)</span></div>
+      <div class="stat"><b id="count">–</b><span>넣은 항목 수</span></div>
+      <div class="stat"><b id="saved">–</b><span>비우기·압축으로 아낀 토큰</span></div>
+    </div>
+
+    <div class="stack" id="stack" aria-hidden="true"></div>
+    <p class="legend">막대 = 예산 안에서 항목별 토큰 비중. 회색은 남은 예산입니다.</p>
+    <p class="warn" id="warn" role="status"></p>
+  </section>
+
+  <section class="panel" aria-label="후보 목록">
+    <div class="table-wrap"><table>
+      <thead><tr><th>후보 컨텍스트</th><th>토큰</th><th>관련도</th><th>최신성</th><th>가치</th><th>결과</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <p class="legend">가치 = 관련도 × 최신성 (0~100). 비우기·압축을 켜면 해당 항목의 토큰이 줄고 가치도 조금 깎입니다 — 정보 손실과 예산 절약의 교환입니다.</p>
+  </section>
+</main>
+<script>
+(function(){
+  // name, tokens, relevance(0-10), freshness(0-10), kind: tool=도구결과, history=긴이력, core=핵심
+  var ITEMS=[
+    {name:"사용자 권한 상태 조회 결과 (관리자 아님)",tokens:180,rel:10,fresh:10,kind:"core"},
+    {name:"담당자 추가 절차 문서 (RAG 상위 1건)",tokens:900,rel:9,fresh:7,kind:"core"},
+    {name:"오늘 장애 공지 — 권한 서버 점검 중",tokens:220,rel:9,fresh:10,kind:"core"},
+    {name:"사용자 부서·소속 시스템 정보",tokens:150,rel:7,fresh:9,kind:"core"},
+    {name:"같은 시스템 최근 7일 VOC 12건 원문",tokens:2600,rel:7,fresh:8,kind:"history"},
+    {name:"3개월 전 유사 VOC 해결 이력 전문 5건",tokens:3200,rel:6,fresh:3,kind:"history"},
+    {name:"도구 호출 원본 로그 (JSON 덤프)",tokens:1800,rel:4,fresh:8,kind:"tool"},
+    {name:"시스템 전체 메뉴 구조 문서",tokens:2400,rel:3,fresh:5,kind:"history"},
+    {name:"지난 대화 전체 기록 (40턴)",tokens:2900,rel:5,fresh:6,kind:"history"},
+    {name:"무관한 시스템 릴리스 노트",tokens:1100,rel:1,fresh:9,kind:"tool"}
+  ];
+  var COLORS=["#c2410c","#0f766e","#b45309","#2563eb","#7c3aed","#db2777","#0891b2","#65a30d","#9333ea","#475569"];
+  var budgetEl=document.getElementById("budget"),strategyEl=document.getElementById("strategy"),
+      clearingEl=document.getElementById("clearing"),compactEl=document.getElementById("compact");
+  function fmt(n){return Math.round(n).toLocaleString("ko-KR");}
+  function render(){
+    var budget=+budgetEl.value;
+    document.getElementById("budgetVal").textContent=fmt(budget);
+    var items=ITEMS.map(function(it,i){
+      var tokens=it.tokens,value=it.rel*it.fresh,saved=0,note="";
+      if(clearingEl.checked&&it.kind==="tool"){saved=tokens-Math.round(tokens*0.08);tokens-=saved;value*=0.92;note="비움";}
+      if(compactEl.checked&&it.kind==="history"){var s2=tokens-Math.round(tokens*0.18);saved+=s2;tokens-=s2;value*=0.85;note=note?note+"+압축":"압축";}
+      return {i:i,name:it.name,tokens:tokens,rel:it.rel,fresh:it.fresh,value:value,saved:saved,note:note,order:i};
+    });
+    var totalValue=items.reduce(function(a,b){return a+b.value;},0);
+    var sorted=items.slice();
+    var st=strategyEl.value;
+    if(st==="density")sorted.sort(function(a,b){return b.value/b.tokens-a.value/a.tokens;});
+    else if(st==="relevance")sorted.sort(function(a,b){return b.rel-a.rel||b.fresh-a.fresh;});
+    else if(st==="fresh")sorted.sort(function(a,b){return b.fresh-a.fresh||b.rel-a.rel;});
+    var used=0,picked={};
+    sorted.forEach(function(it){
+      if(used+it.tokens<=budget){picked[it.i]=true;used+=it.tokens;}
+    });
+    var pickedValue=items.filter(function(it){return picked[it.i];}).reduce(function(a,b){return a+b.value;},0);
+    var savedTotal=items.filter(function(it){return picked[it.i];}).reduce(function(a,b){return a+b.saved;},0);
+    document.getElementById("used").textContent=fmt(used)+" / "+fmt(budget);
+    document.getElementById("coverage").textContent=Math.round(pickedValue/totalValue*100)+"%";
+    document.getElementById("count").textContent=Object.keys(picked).length+" / "+items.length+"개";
+    document.getElementById("saved").textContent=fmt(savedTotal)+" 토큰";
+    var stack=document.getElementById("stack");stack.innerHTML="";
+    items.forEach(function(it){
+      if(!picked[it.i])return;
+      var seg=document.createElement("i");
+      seg.style.width=(it.tokens/budget*100)+"%";seg.style.background=COLORS[it.i];
+      seg.title=it.name;stack.appendChild(seg);
+    });
+    if(used<budget){var rest=document.createElement("i");rest.style.width=((budget-used)/budget*100)+"%";rest.style.background="var(--border)";stack.appendChild(rest);}
+    var droppedCore=items.filter(function(it){return !picked[it.i]&&it.rel>=9;});
+    var warn=document.getElementById("warn");
+    if(droppedCore.length){
+      warn.textContent="⚠ 관련도 9 이상 핵심 항목이 빠졌습니다: "+droppedCore.map(function(it){return it.name;}).join(", ")+" — 예산을 늘리거나 전략·압축을 바꿔 보세요.";
+      warn.classList.add("show");
+    }else{warn.classList.remove("show");warn.textContent="";}
+    document.getElementById("rows").innerHTML=items.map(function(it){
+      var inn=!!picked[it.i];
+      return "<tr class=\""+(inn?"":"out")+"\"><td><span style=\"color:"+COLORS[it.i]+"\">■</span> "+it.name+(it.note?" <span class=\"badge\">"+it.note+"</span>":"")+"</td>"+
+        "<td>"+fmt(it.tokens)+"</td><td>"+it.rel+"</td><td>"+it.fresh+"</td><td>"+Math.round(it.value)+"</td>"+
+        "<td><span class=\"badge"+(inn?" in":"")+"\">"+(inn?"넣음":"뺌")+"</span></td></tr>";
+    }).join("");
+  }
+  [budgetEl,strategyEl,clearingEl,compactEl].forEach(function(el){el.addEventListener("input",render);el.addEventListener("change",render);});
+  render();
+})();
+</script>
+</body>
+</html>

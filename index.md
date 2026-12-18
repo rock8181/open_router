@@ -37,6 +37,8 @@
 | 19 | [RAG 하이브리드 검색](./study/42_RAG_하이브리드검색/index.md): BM25+임베딩 RRF 융합·리랭킹으로 VOC 답변 근거 검색 키우기 | 2026-12-18 | 문서 정리 + 실습 구현 | 완료 | [바로가기](./study/42_RAG_하이브리드검색/index.md) |
 | 18 | [트렌드 리서치 2026-12](./study/41_트렌드_리서치_2026-12/index.md): last30days 토픽 6개(엔비디아 CEO·NSA 암호·수수료·나노 바나나·1.1.1.1) 학습 정리 + 실습 데모 5종 | 2026-12-14 | 리서치 분석 + 인터랙티브 구현 | 완료 | [바로가기](./study/41_트렌드_리서치_2026-12/index.md) |
 | 20 | [AI 단톡방을 사내 LLM API로](./study/45_AI단톡방-사내LLMAPI-개발루프/index.md): 감독·개발자·검수자 멀티에이전트 개발 루프, LangGraph 감독자 패턴, 웹/Python 데모 | 2026-12-18 | 문서 정리 + 데모 구현 | 완료 | [바로가기](./study/45_AI단톡방-사내LLMAPI-개발루프/index.md) |
+| 21 | [컨텍스트 예산 설계](./study/46_컨텍스트예산-선별압축/index.md): 가치 밀도 선별·도구 결과 비우기·요약 압축으로 VOC deepagent 컨텍스트 맞추기 | 2026-12-19 | 문서 정리 + 실습 구현 | 완료 | [바로가기](./study/46_컨텍스트예산-선별압축/index.md) |
+| 22 | [오늘의 이슈 트렌드 2026-12-19](./study/47_오늘의이슈트렌드-2026-12-19/index.md): LangChain raven-1, 긴 에이전트 궤적 평가 | 2026-12-19 | 트렌드 정리 | 완료 | [바로가기](./study/47_오늘의이슈트렌드-2026-12-19/index.md) |
 
 > 학습일은 현재까지의 git 추가일 기준이며, 실제 공부한 날짜로 수정해 주세요.
 
@@ -70,6 +72,7 @@
 | 19 | [trend-sponsor-fees](./practice/trend-sponsor-fees/index.md): 후원 수수료 계산기 — 플랫폼 수수료의 구조 | 2026-12-14 | 플랫폼 경제 실습 | 완료 | [바로가기](./practice/trend-sponsor-fees/index.html) |
 | 20 | [trend-nano-banana](./practice/trend-nano-banana/index.md): 나노 바나나 3풍 이미지 토이 — 시드 기반 절차 생성 | 2026-12-14 | 생성 모델 개념 실습 | 완료 | [바로가기](./practice/trend-nano-banana/index.html) |
 | 22 | [rag-hybrid-search](./practice/rag-hybrid-search/): BM25+의미 검색 RRF 융합·리랭킹 실습 | 2026-12-18 | 코드 실행/실습 | 완료 | [바로가기](./practice/rag-hybrid-search/index.html) |
+| 23 | [context-budget](./practice/context-budget/): 컨텍스트 예산 선별·비우기·압축 실습 | 2026-12-19 | 코드 실행/실습 | 완료 | [바로가기](./practice/context-budget/index.html) |
 | 21 | [trend-dns-chase](./practice/trend-dns-chase/index.md): DNS 추적 — 1.1.1.1과 해석 과정 | 2026-12-14 | 네트워크 학습 실습 | 완료 | [바로가기](./practice/trend-dns-chase/index.html) |
 
 > `practice/` 폴더에는 실행 코드만 두고, 분석 문서와 빌드 캐시(`.next/`)·의존성(`node_modules/`)은 제외합니다. 자세한 내용은 [`practice/index.md`](./practice/index.md)를 참조하세요.

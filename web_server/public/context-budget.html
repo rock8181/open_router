@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="VOC deepagent 컨텍스트 예산 설계: 후보를 점수화해 선별하고, 오래된 도구 결과를 비우고, 긴 이력은 압축하는 흐름">
+  <title>컨텍스트 예산 설계 · 조용한 독서실</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/site-nav.css">
+  <link rel="stylesheet" href="/layout-themes.css">
+  <link rel="stylesheet" href="llm-eval.css">
+  <script src="/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-nav">
+    <a class="site-nav-brand" href="/hub.html" aria-label="학습 허브 홈">조용한 독서실</a>
+    <nav class="site-nav-links" aria-label="주요 메뉴">
+      <a class="site-nav-link" href="/hub.html">홈</a>
+      <a class="site-nav-link" href="/index.html">문서</a>
+      <a class="site-nav-link" href="/practice/">실습</a>
+      <a class="site-nav-link" href="/bonuschip/">보너스칩</a>
+      <a class="site-nav-link" href="/llm-eval.html">VOC AI 평가</a>
+      <a class="site-nav-link" href="/ad.html">광고 보기</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="eval-intro">
+      <p class="eyebrow">오늘의 AI 주제 · 2026-12-19 · 사내 통합 IT VOC 시스템</p>
+      <h1>많이 넣는다고<br>정확해지지 않습니다</h1>
+      <p class="lead">deepagent가 RAG·실시간 VOC DB·사용자 정보·시스템 이슈를 다 읽을 수 있게 되면, 다음 문제는 “무엇을 넣을까”입니다. 컨텍스트가 길어질수록 모델의 회상은 흐려집니다(context rot). 목표는 가장 작은, 신호가 강한 토큰 집합입니다.</p>
+    </section>
+
+    <section class="eval-section">
+      <h2>한 줄로 보면</h2>
+      <p class="eval-flowline">후보 수집 <span>→</span> 관련도·최신성·토큰으로 점수화 <span>→</span> 예산 안에서 선별 <span>→</span> 오래된 도구 결과 비우기 <span>→</span> 길면 요약 압축 <span>→</span> 근거 붙인 답변</p>
+      <p>어제의 <a href="/rag-hybrid.html">하이브리드 검색</a>이 “근거를 놓치지 않게 모으는” 단계였다면, 오늘은 모은 것을 <strong>예산 안에 맞게 고르는</strong> 단계입니다.</p>
+    </section>
+
+    <section class="eval-section">
+      <h2>선별 기준 — 가치 밀도</h2>
+      <p class="eval-flowline">가치 밀도 = (관련도 × 최신성) ÷ 토큰 수</p>
+      <div class="eval-table-wrap"><table class="eval-table">
+        <thead><tr><th>후보</th><th>토큰</th><th>판단</th></tr></thead>
+        <tbody>
+          <tr><td>사용자 권한 상태 (관리자 아님)</td><td>180</td><td>짧고 결정적 — 무조건 넣음</td></tr>
+          <tr><td>오늘 장애 공지 (권한 서버 점검)</td><td>220</td><td>최신·결정적 — 무조건 넣음</td></tr>
+          <tr><td>담당자 추가 절차 문서</td><td>900</td><td>답변의 뼈대 — 넣음</td></tr>
+          <tr><td>3개월 전 유사 VOC 전문 5건</td><td>3,200</td><td>제목+결론 한 줄로 압축해 넣음</td></tr>
+          <tr><td>도구 호출 원본 로그 덤프</td><td>1,800</td><td>처리 후 비움 — 필요하면 재조회</td></tr>
+        </tbody>
+      </table></div>
+      <p class="eval-note">예시 질문 “담당자 추가가 안 됩니다”: 권한 상태와 장애 공지만으로 답의 방향이 정해집니다. 긴 과거 이력을 전문으로 넣으면 이 두 신호가 묻힙니다.</p>
+    </section>
+
+    <section class="eval-section">
+      <h2>비우기와 압축은 다릅니다</h2>
+      <ol class="eval-steps">
+        <li><strong>도구 결과 비우기(clearing)</strong> — 이미 처리한 긴 조회 결과는 한 줄 요약만 남기고 원문을 버립니다. 기계적이고 예측 가능하며, 필요하면 다시 조회하면 됩니다. 가장 먼저 쓰는 수단입니다.</li>
+        <li><strong>요약 압축(compaction)</strong> — 대화·이력이 길어지면 결정 사항과 미해결 이슈만 남겨 요약하고 이어갑니다. 원문 세부사항을 잃으므로 마지막 수단입니다.</li>
+        <li><strong>제때 가져오기(just-in-time)</strong> — 처음부터 다 넣지 말고, 필요해지는 순간 도구로 조회합니다. 어제 트렌드의 도구 검색과 같은 방향입니다.</li>
+      </ol>
+      <p>예산은 고정값이 아니라 설계 변수입니다. 질문 유형별로 예산을 나누고(단순 조회는 작게, 장애 분석은 크게), <a href="/llm-eval.html">평가</a>에서 예산별 정확도·비용을 함께 재면 적정선을 찾을 수 있습니다.</p>
+      <p class="eval-note eval-note--strong">직접 만져보기: <a href="/practice/context-budget/index.html">컨텍스트 예산 실습</a>에서 예산·전략·비우기·압축을 바꿔 가치 커버리지가 어떻게 움직이는지 확인하세요.</p>
+    </section>
+
+    <section class="eval-section eval-refs">
+      <h2>출처 (짧게)</h2>
+      <ul class="eval-ref-list">
+        <li><a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Anthropic — Effective context engineering for AI agents</a>: context rot, 고신호 토큰, 압축·도구 결과 비우기.</li>
+        <li><a href="https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories" target="_blank" rel="noopener">LangChain — raven-1 (2026-12-16)</a>: 긴 궤적을 필터링해 평가하는 오늘의 트렌드 주제.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
