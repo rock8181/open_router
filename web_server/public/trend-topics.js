@@ -4,14 +4,15 @@ window.TREND_TOPICS = [
     "date": "2026-12-18",
     "title": "도구 검색과 가벼운 하네스 — 에이전트 설계의 이동",
     "headline": "에이전트의 경쟁력은 모델만이 아니라, 필요한 도구와 맥락만 골라 넣는 설계에서 갈립니다.",
+    "html": "/trend/2026-12-18.html",
     "video": "/trend/2026-12-18.mp4",
     "poster": "/trend/2026-12-18-poster.jpg",
     "chapters": [
-      {"time": "0:00", "label": "오늘의 소식 3가지"},
-      {"time": "0:08", "label": "LangChain 1.6 도구 검색 (베타)"},
-      {"time": "0:40", "label": "Deep Agents 입력 토큰 65% 감소"},
-      {"time": "1:02", "label": "Perplexity 코딩 에이전트 (보도)"},
-      {"time": "1:18", "label": "오늘의 한 문장"}
+      {"time": "0:00", "label": "문제 제기 — 도구 설명이 다 실린다"},
+      {"time": "0:18", "label": "도구 검색 — BM25 vs 임베딩"},
+      {"time": "0:42", "label": "숫자로 보기 — 토큰 65% 감소"},
+      {"time": "1:02", "label": "VOC 적용 워크스루"},
+      {"time": "1:30", "label": "주의점과 결론"}
     ],
     "sources": [
       {"label": "LangChain 공식 변경 기록", "url": "https://docs.langchain.com/oss/python/releases/changelog"},
@@ -37,7 +38,7 @@ window.TREND_TOPICS = [
       '<p class="trend-date">' + esc(item.date) + '</p>' +
       '<h3 class="trend-title">' + esc(item.title) + '</h3>' +
       '<p class="trend-headline">' + esc(item.headline) + '</p>' +
-      '<video class="trend-video" controls preload="metadata" poster="' + esc(item.poster) + '" src="' + esc(item.video) + '"></video>' +
+      '<iframe class="trend-frame" title="오늘의 이슈 트렌드 재생" src="' + esc(item.html) + '" loading="lazy" style="width:100%;aspect-ratio:16/10.4;border:0;border-radius:14px"></iframe>' +
       '<ul class="trend-chapters">' + chapters + '</ul>' +
       '<p class="trend-sources">출처: ' + sources + '</p>';
   }
