@@ -221,3 +221,12 @@ a.is-disabled { opacity: 0.55; cursor: not-allowed; }
 .daily-empty, .daily-loading { color: var(--muted); font-size: var(--text-sm); }
 .daily-badge { white-space: nowrap; }
 @media (max-width: 640px) { .daily-actions .button { flex: 1 1 auto; text-align: center; } }
+
+.trend-video{width:100%;max-width:860px;aspect-ratio:16/9;background:#181c26;border-radius:14px;display:block}
+.trend-date{color:var(--muted,#777);margin:0 0 4px}
+.trend-title{font-size:1.35rem;margin:0 0 6px}
+.trend-headline{margin:0 0 14px}
+.trend-chapters{list-style:none;padding:0;margin:14px 0;display:grid;gap:6px}
+.trend-time{font-variant-numeric:tabular-nums;color:var(--muted,#777);margin-right:6px}
+.trend-sources{font-size:.9rem;color:var(--muted,#777)}
+.trend-archive-btn{background:none;border:0;padding:8px 0;font:inherit;color:inherit;cursor:pointer;text-align:left}
