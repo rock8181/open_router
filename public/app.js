@@ -22,7 +22,9 @@ const ROOTS = ['doc', 'study', 'open_router'];
 const CATEGORIES = [
   { key: 'all', label: '전체 문서', desc: '모든 문서를 최신순으로 모아 봅니다.' },
   { key: 'daily', label: '오늘의 트렌드 공부', desc: '매일 자정에 추가되는 AI 기술 주제 문서입니다.' },
-  { key: 'study', label: 'AI·개발 학습', desc: 'AI 기술과 개발 실전 학습 노트입니다.' },
+  { key: 'voc', label: 'VOC AI·답변 시스템', desc: 'RAG·LLM 평가·에이전트로 사내 VOC 답변을 정확하게 만드는 공부입니다.' },
+  { key: 'aidev', label: 'AI 개발 신기술', desc: 'AI로 소프트웨어를 개발하는 신개념·신기술 노트입니다.' },
+  { key: 'study', label: '학습·실전 노트', desc: '개발 실전 기록과 학습 노트입니다.' },
   { key: 'report', label: '리포트·트렌드', desc: '수집한 AI 뉴스와 리포트입니다.' },
   { key: 'guide', label: '가이드·레퍼런스', desc: '설치·배포·연동 가이드와 참고 문서입니다.' },
   { key: 'records', label: '작업 기록', desc: '날짜별 작업·학습 기록입니다.' }
@@ -30,13 +32,25 @@ const CATEGORIES = [
 const CATEGORY_LABELS = Object.fromEntries(CATEGORIES.map(c => [c.key, c.label]));
 let dailyDocKeys = new Set();
 
-function categoryOf(item) {
+const VOC_PATTERN = /rag|voc|langchain|deepagent|llm\s*평가|임베딩|벡터\s*검색|리랭킹/i;
+const AIDEV_PATTERN = /claude|mcp|에이전트|agent|ai[-_ ]?코딩|코딩\s*스킬|superpowers|프롬프트|바이브\s*코딩/i;
+
+function categoriesOf(item) {
   const tags = Array.isArray(item.tags) ? item.tags : [];
-  if (tags.includes('daily-topic') || dailyDocKeys.has(`${item.root}|${item.path}`)) return 'daily';
-  if (item.root === 'doc' && item.path.startsWith('report/')) return 'report';
-  if (item.root === 'doc' && item.path.startsWith('todo/')) return 'records';
-  if (item.root === 'study') return 'study';
-  return 'guide';
+  const text = `${item.title || ''} ${item.path} ${item.summary || ''} ${tags.join(' ')}`;
+  const cats = [];
+  if (tags.includes('daily-topic') || dailyDocKeys.has(`${item.root}|${item.path}`)) cats.push('daily');
+  if (item.root === 'doc' && item.path.startsWith('report/')) return [...cats, 'report'];
+  if (item.root === 'doc' && item.path.startsWith('todo/')) return [...cats, 'records'];
+  if (VOC_PATTERN.test(text)) cats.push('voc');
+  if (AIDEV_PATTERN.test(text) || /ai-claude|ai-models|\/mcp\/|automation|04_AI/.test(item.path)) cats.push('aidev');
+  if (!cats.length) cats.push(item.root === 'study' ? 'study' : 'guide');
+  else if (item.root === 'study' && !cats.includes('daily')) cats.push('study');
+  return cats;
+}
+
+function categoryOf(item) {
+  return categoriesOf(item)[0];
 }
 
 
@@ -252,7 +266,7 @@ function renderProgressBar() {
 function renderNavTree() {
   navTree.innerHTML = '';
   CATEGORIES.forEach((cat) => {
-    const count = cat.key === 'all' ? items.length : items.filter((i) => categoryOf(i) === cat.key).length;
+    const count = cat.key === 'all' ? items.length : items.filter((i) => categoriesOf(i).includes(cat.key)).length;
     if (cat.key !== 'all' && count === 0) return;
     const isActive = currentCategory === cat.key;
     const item = document.createElement('button');
@@ -372,7 +386,7 @@ function renderDocuments(reset = true) {
 
     filteredSortedItems = items.filter((item) => {
       if (item.type !== 'file' || !item.extension || !item.extension.toLowerCase().includes('.md')) return false;
-      if (currentCategory !== 'all' && categoryOf(item) !== currentCategory) return false;
+      if (currentCategory !== 'all' && !categoriesOf(item).includes(currentCategory)) return false;
       if (tagFilter) {
         const itemTags = Array.isArray(item.tags) ? item.tags : [];
         if (!itemTags.includes(tagFilter)) return false;
