@@ -38,7 +38,7 @@ window.TREND_TOPICS = [
       '<p class="trend-date">' + esc(item.date) + '</p>' +
       '<h3 class="trend-title">' + esc(item.title) + '</h3>' +
       '<p class="trend-headline">' + esc(item.headline) + '</p>' +
-      '<iframe class="trend-frame" title="오늘의 이슈 트렌드 재생" src="' + esc(item.html) + '" loading="lazy" style="width:100%;aspect-ratio:16/10.4;border:0;border-radius:14px"></iframe>' +
+      '<iframe class="trend-frame" title="오늘의 이슈 트렌드 재생" src="' + esc(item.html) + '" loading="lazy" scrolling="no"></iframe>' +
       '<ul class="trend-chapters">' + chapters + '</ul>' +
       '<p class="trend-sources">출처: ' + sources + '</p>';
   }
