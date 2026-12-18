@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="/tokens.css">
   <link rel="stylesheet" href="/site-nav.css">
-  <link rel="stylesheet" href="style.css?v=20261213a">
+  <link rel="stylesheet" href="style.css?v=20261218a">
   <link rel="stylesheet" href="mobile.css?v=20261206h" media="screen">
   <link rel="stylesheet" href="a11y.css?v=20261206h" media="screen">
   <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
@@ -73,12 +73,12 @@
       <aside class="sidebar" id="sidebar" aria-label="학습 탐색 레일">
         <div class="sidebar-primary">
           <section class="sidebar-section navigation-section" aria-labelledby="navigationTitle">
-            <h2 class="sidebar-section-title" id="navigationTitle">탐색</h2>
-            <nav class="nav-tree" id="navTree" aria-label="학습 폴더">
-              <button class="nav-item active" data-root="study" data-dir="" type="button" aria-current="page">
+            <h2 class="sidebar-section-title" id="navigationTitle">카테고리</h2>
+            <nav class="nav-tree" id="navTree" aria-label="문서 카테고리">
+              <button class="nav-item active" data-category="all" type="button" aria-current="page">
                 <span class="nav-icon" aria-hidden="true"></span>
-                <span class="nav-label">Study</span>
-                <span class="nav-progress">0%</span>
+                <span class="nav-label">전체 문서</span>
+                <span class="nav-count">…</span>
               </button>
             </nav>
           </section>
@@ -134,8 +134,8 @@
           <header class="docs-header">
             <div class="docs-heading">
               <p class="section-kicker">읽기 목록</p>
-              <h2 class="docs-title" id="docsTitle">학습 문서</h2>
-              <p class="docs-description">필요한 노트를 빠르게 찾고, 읽은 만큼 차분히 기록하세요.</p>
+              <h2 class="docs-title" id="docsTitle">전체 문서</h2>
+              <p class="docs-description" id="docsDescription">모든 문서를 최신순으로 모아 봅니다.</p>
             </div>
 
             <div class="docs-toolbar" aria-label="문서 탐색 도구">
@@ -145,8 +145,8 @@
                   <circle cx="11" cy="11" r="6.5"></circle>
                   <path d="m16 16 4 4"></path>
                 </svg>
-                <input type="search" id="searchInput" placeholder="제목, 본문, 태그 검색" autocomplete="off" spellcheck="false" aria-describedby="searchHint">
-                <span class="search-hint visually-hidden" id="searchHint">문서 제목과 본문, 태그에서 검색합니다.</span>
+                <input type="search" id="searchInput" placeholder="제목, 요약, 태그 검색" autocomplete="off" spellcheck="false" aria-describedby="searchHint">
+                <span class="search-hint visually-hidden" id="searchHint">문서 제목과 요약, 태그에서 검색합니다.</span>
                 <kbd class="search-shortcut" aria-hidden="true">/</kbd>
                 <button type="button" class="search-clear" id="searchClear" aria-label="검색어 지우기" title="검색어 지우기" hidden>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false">
@@ -168,8 +168,8 @@
                 <div class="sort-mode">
                   <label for="sortSelect" class="visually-hidden">정렬 기준</label>
                   <select id="sortSelect" aria-label="정렬 기준">
+                    <option value="date" selected>최신 순</option>
                     <option value="name">이름 순</option>
-                    <option value="date">최신 순</option>
                   </select>
                 </div>
                 <div class="view-mode" role="group" aria-label="문서 보기 방식">
@@ -341,7 +341,7 @@
     </div>
   </div>
 
-  <script src="app.js?v=20261208c"></script>
+  <script src="app.js?v=20261218a"></script>
   <script src="/study-buddies.js" defer></script>
 </body>
 </html>

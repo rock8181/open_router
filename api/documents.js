@@ -1,4 +1,16 @@
 /* OpenRouter Document Viewer — API: document list (Supabase REST API) */
+function summarize(content = '') {
+  const text = String(content)
+    .replace(/^---[\s\S]*?---/, '')
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/[#>*_`|~-]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return text.length > 280 ? text.slice(0, 280).trim() + '…' : text;
+}
+
 function buildItems(data = []) {
   return data.map(d => ({
     name: (d.path || '').split('/').pop(),
@@ -9,6 +21,7 @@ function buildItems(data = []) {
     modifiedAt: d.updated_at || d.created_at || '',
     extension: '.md',
     title: d.title || '',
+    summary: summarize(d.content || ''),
     tags: Array.isArray(d.tags) ? d.tags : []
   }));
 }

@@ -71,6 +71,18 @@ function extractTags(content) {
   return [...tags];
 }
 
+function summarize(content = '') {
+  const text = String(content)
+    .replace(/^---[\s\S]*?---/, '')
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/[#>*_`|~-]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return text.length > 280 ? text.slice(0, 280).trim() + '…' : text;
+}
+
 async function listDocumentsFromSupabase(root) {
   if (!supabase) return { items: [], total: 0, error: 'supabase_not_configured' };
   const { data, error } = await supabase
@@ -88,6 +100,7 @@ async function listDocumentsFromSupabase(root) {
     modifiedAt: d.updated_at,
     extension: '.md',
     title: d.title,
+    summary: summarize(d.content || ''),
     tags: d.tags || []
   }));
   return { items, total: items.length };
