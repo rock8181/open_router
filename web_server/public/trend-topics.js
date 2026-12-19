@@ -37,6 +37,52 @@ window.TREND_TOPICS = [
       {"label": "LangChain 기술 글 (12월 16일)", "url": "https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories"}
     ],
     "supabase": {"root": "study", "path": "47_오늘의이슈트렌드-2026-12-19/index.md"}
+  },
+  {
+    "date": "2026-12-20",
+    "title": "폐쇄 루프 평가 — 총점 대신 원자 체크리스트",
+    "headline": "스스로 평가하고 실패 원인을 찾아 개선하는 VOC AI로 가는 첫 설계입니다.",
+    "html": "/trend/2026-12-20.html",
+    "chapters": [
+      {
+        "time": "0:00",
+        "label": "문제 제기 — 총점 흔들림·89% 놓침"
+      },
+      {
+        "time": "0:18",
+        "label": "원자 체크리스트 + 규칙 합산"
+      },
+      {
+        "time": "0:36",
+        "label": "숫자로 보기 — κ 0.81 vs 0.63"
+      },
+      {
+        "time": "0:54",
+        "label": "VOC 적용 — 실패율·Golden Data·게이트"
+      },
+      {
+        "time": "1:12",
+        "label": "후보 UAEF·NIST와 결론"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Closed-Loop Agent Evaluation (arXiv:2611.07051, v2 12월 13일)",
+        "url": "https://arxiv.org/abs/2611.07051v1"
+      },
+      {
+        "label": "AWS UAEF (2026년 11월)",
+        "url": "https://aws.amazon.com/blogs/machine-learning/uaef-a-framework-agnostic-system-for-closed-loop-evaluation-of-ai-agents"
+      },
+      {
+        "label": "NIST AI 800-3 (2026-02-17)",
+        "url": "https://www.nist.gov/publications/expanding-ai-evaluation-toolbox-statistical-models"
+      }
+    ],
+    "supabase": {
+      "root": "study",
+      "path": "49_오늘의이슈트렌드-2026-12-20/index.md"
+    }
   }
 ];
 (function () {

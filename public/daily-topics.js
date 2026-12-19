@@ -21,5 +21,16 @@ window.DAILY_TOPICS = [
       "root": "study",
       "path": "46_컨텍스트예산-선별압축/index.md"
     }
+  },
+  {
+    "date": "2026-12-20",
+    "title": "폐쇄 루프 에이전트 평가 — 총점 대신 원자 체크리스트",
+    "summary": "LLM은 원자 항목 yes/no만 수집하고 규칙이 합산한다. κ로 항목 신뢰도를 확인하고 실패만 Golden Data로 올리는 VOC AI 평가 루프.",
+    "doc": "/closed-loop-eval.html",
+    "practice": "/practice/closed-loop-eval/index.html",
+    "supabase": {
+      "root": "study",
+      "path": "48_폐쇄루프-에이전트평가-원자체크리스트/index.md"
+    }
   }
 ];

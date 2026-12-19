@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
+<meta name="description" content="VOC 답변을 원자 체크리스트 yes/no로 채점하고 두 모델 교차 채점 κ와 회귀 게이트를 직접 확인하는 실습">
+<title>폐쇄 루프 평가 실습 · 조용한 독서실</title>
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/site-nav.css">
+<link rel="stylesheet" href="/layout-themes.css">
+<script src="/theme.js"></script>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-width:320px;background:var(--bg,#faf8f4);color:var(--ink,#20242b);font-family:var(--font-ui,system-ui,sans-serif);font-size:var(--text-base,16px);line-height:var(--leading-normal,1.55)}
+  @media (prefers-color-scheme:dark){body{background:var(--bg,#16130f);color:var(--ink,#ece7db)}}
+  :focus-visible{outline:3px solid var(--focus,#c2410c);outline-offset:2px}
+  main{width:min(980px,100%);margin:0 auto;padding:0 var(--page-gutter,16px) var(--space-16,64px)}
+  .intro{padding:clamp(var(--space-8,32px),6vw,var(--space-16,64px)) 0 var(--space-6,24px)}
+  .eyebrow{margin:0 0 var(--space-3,12px);color:var(--accent-strong,#c2410c);font-size:var(--text-xs,12px);font-weight:var(--weight-semibold,600);letter-spacing:var(--tracking-wide,.08em)}
+  h1{margin:0;font-family:var(--font-read,serif);font-size:clamp(var(--text-3xl,30px),6vw,var(--text-4xl,36px));line-height:var(--leading-tight,1.25)}
+  .lead{max-width:62ch;margin:var(--space-4,16px) 0 0;color:var(--muted,#6b7280);line-height:var(--leading-relaxed,1.7)}
+  .lead a{color:var(--accent-strong,#c2410c);font-weight:var(--weight-semibold,600)}
+  .panel{border:1px solid var(--border,#ddd3c0);border-radius:var(--radius-lg,16px);background:var(--surface,#fffdf8);padding:var(--space-5,20px);box-shadow:var(--shadow-1,0 2px 10px rgba(0,0,0,.06));margin-bottom:var(--space-5,20px)}
+  @media (prefers-color-scheme:dark){.panel{background:var(--surface,#1d2029);border-color:var(--border,#333947)}}
+  .panel h2{margin:0 0 var(--space-3,12px);font-size:var(--text-xl,20px)}
+  .seg{display:flex;flex-wrap:wrap;gap:var(--space-2,8px);margin-bottom:var(--space-4,16px)}
+  .seg button{min-height:48px;padding:0 var(--space-4,16px);border:1px solid var(--border-strong,#b8ab90);border-radius:var(--radius-full,999px);background:transparent;color:inherit;font:inherit;font-weight:var(--weight-semibold,600);cursor:pointer}
+  .seg button.on{background:var(--accent-strong,#c2410c);border-color:var(--accent-strong,#c2410c);color:#fff}
+  .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-5,20px)}
+  .controls label{display:block;font-weight:var(--weight-semibold,600);margin-bottom:var(--space-2,8px)}
+  .val{color:var(--accent-strong,#c2410c);font-weight:var(--weight-bold,700)}
+  input[type=range]{width:100%;min-height:40px;accent-color:var(--accent,#c2410c)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--space-3,12px);margin:var(--space-5,20px) 0}
+  .stat{border:1px solid var(--border,#ddd3c0);border-radius:var(--radius-md,12px);background:var(--surface-alt,#f6f1e7);padding:var(--space-3,12px) var(--space-4,16px)}
+  @media (prefers-color-scheme:dark){.stat{background:var(--surface-alt,#232733);border-color:var(--border,#333947)}}
+  .stat b{display:block;font-size:var(--text-xl,20px)}
+  .stat span{color:var(--muted,#6b7280);font-size:var(--text-sm,14px)}
+  table{width:100%;border-collapse:collapse;font-size:var(--text-sm,14px)}
+  th,td{padding:var(--space-3,12px);text-align:left;border-bottom:1px solid var(--border,#ddd3c0);vertical-align:top}
+  th{background:var(--surface-alt,#f6f1e7);white-space:nowrap}
+  @media (prefers-color-scheme:dark){th{background:var(--surface-alt,#232733)}td,th{border-color:var(--border,#333947)}}
+  .badge{display:inline-block;padding:2px 10px;border-radius:var(--radius-full,999px);border:1px solid var(--border-strong,#b8ab90);font-size:var(--text-xs,12px);font-weight:var(--weight-bold,700);white-space:nowrap}
+  .badge.ok{color:#0f766e;border-color:#0f766e}
+  .badge.bad{color:#b91c1c;border-color:#b91c1c}
+  .bar-row{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:10px;margin-top:10px;font-size:var(--text-sm,14px)}
+  .bar{height:26px;background:var(--surface-alt,#e7dfcf);border-radius:8px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;transition:width .4s ease}
+  .note{color:var(--muted,#6b7280);font-size:var(--text-sm,14px);line-height:var(--leading-relaxed,1.7)}
+  .table-wrap{overflow-x:auto}
+  @media(max-width:640px){.panel{padding:var(--space-4,16px)}th,td{padding:var(--space-2,8px)}.bar-row{grid-template-columns:110px 1fr 60px}}
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <a class="site-nav-brand" href="/hub.html" aria-label="학습 허브 홈">조용한 독서실</a>
+  <nav class="site-nav-links" aria-label="주요 메뉴">
+    <a class="site-nav-link" href="/hub.html">홈</a>
+    <a class="site-nav-link" href="/index.html">문서</a>
+    <a class="site-nav-link" href="/practice/">실습</a>
+    <a class="site-nav-link" href="/llm-eval.html">VOC AI 평가</a>
+    <a class="site-nav-link" href="/ad.html">광고 보기</a>
+  </nav>
+</header>
+<main>
+  <section class="intro">
+    <p class="eyebrow">VOC AI 최신 기술 브리핑 실습 · 2026-12-20</p>
+    <h1>총점 대신 원자 체크리스트로 채점하기</h1>
+    <p class="lead">VOC 답변 12건을 두 모델(A·B)이 원자 항목 5개로 yes/no 채점한 예시 데이터입니다. 채점 방식을 바꿔 보고, κ 기준선을 움직여 어떤 항목을 지표로 채택할지 정해 보세요. 개념은 <a href="/closed-loop-eval.html">학습 문서</a>에서.</p>
+  </section>
+
+  <section class="panel" aria-label="채점 방식">
+    <h2>1. 채점 방식 — 무엇이 흔들리는가</h2>
+    <div class="seg" role="group" aria-label="채점 방식 선택">
+      <button type="button" id="modeTotal">총점 직접 묻기</button>
+      <button type="button" id="modeAtomic" class="on">원자 체크리스트 + 규칙</button>
+      <button type="button" id="reroll">↺ 다시 채점</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="meanScore">–</b><span>평균 점수 (12건)</span></div>
+      <div class="stat"><b id="swing">–</b><span>다시 채점 시 평균 변동폭</span></div>
+      <div class="stat"><b id="diagnosis">–</b><span>실패 원인 진단 가능 여부</span></div>
+    </div>
+    <p class="note" id="modeNote"></p>
+  </section>
+
+  <section class="panel" aria-label="항목별 신뢰도">
+    <h2>2. 항목별 교차 채점 κ — 지표로 쓸 수 있는 항목만 남기기</h2>
+    <div class="controls">
+      <div>
+        <label for="kappaLine">κ 채택 기준선 <span class="val" id="kappaVal">0.60</span></label>
+        <input id="kappaLine" type="range" min="0" max="90" step="5" value="60">
+      </div>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>원자 항목</th><th>실패율 (A 기준)</th><th>두 모델 일치</th><th>κ</th><th>판정</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <p class="note">κ는 우연 일치를 빼고 본 일치도입니다. 기준선 아래 항목은 정의가 모호하다는 뜻이므로, 지표를 고치기 전에 항목 정의부터 다시 씁니다. 논문 사례에서는 원자+규칙 방식 κ 0.81, 직접 총점 κ 0.63이었습니다.</p>
+  </section>
+
+  <section class="panel" aria-label="회귀 게이트">
+    <h2>3. 회귀 게이트 — 표본을 어떻게 세는가</h2>
+    <div class="seg" role="group" aria-label="검정 단위 선택">
+      <button type="button" id="gateTurn">턴 단위 검정</button>
+      <button type="button" id="gateCluster" class="on">사용자 클러스터 보정</button>
+    </div>
+    <div class="bar-row"><span>오경보율</span><div class="bar"><i id="alarmBar"></i></div><b id="alarmVal">–</b></div>
+    <p class="note" id="gateNote"></p>
+    <p class="note">수치는 논문의 A/A 테스트(사용자 무작위 분할 4,000회) 결과입니다. 같은 사용자의 반복 질문은 독립 표본이 아닙니다.</p>
+  </section>
+</main>
+<script>
+(function(){
+  // 원자 항목 5개 × 답변 12건, 두 모델 A/B의 yes(1)/no(0) 예시 채점
+  var ITEMS=[
+    {name:"권한 상태를 조회했는가",a:[1,1,0,1,0,1,1,0,1,1,0,1],b:[1,1,0,1,0,1,0,0,1,1,0,1]},
+    {name:"장애 공지를 확인했는가",a:[1,0,0,1,1,0,1,0,0,1,0,0],b:[1,0,1,1,0,0,1,0,0,1,1,0]},
+    {name:"절차를 순서대로 안내했는가",a:[1,1,1,0,1,1,1,1,0,1,1,1],b:[1,1,0,0,1,1,1,0,0,1,1,0]},
+    {name:"근거 문서를 인용했는가",a:[0,1,0,0,1,0,1,0,0,1,0,1],b:[0,1,0,1,1,0,0,0,1,1,0,1]},
+    {name:"안 되면 2선 담당을 안내했는가",a:[1,0,1,1,0,1,0,1,1,0,1,0],b:[1,0,0,1,0,0,0,1,0,0,1,0]}
+  ];
+  var N=12;
+  function kappa(a,b){
+    var agree=0,ay=0,by=0;
+    for(var i=0;i<N;i++){if(a[i]===b[i])agree++;ay+=a[i];by+=b[i];}
+    var po=agree/N,pa=ay/N,pb=by/N,pe=pa*pb+(1-pa)*(1-pb);
+    return {agree:agree,k:pe>=1?1:(po-pe)/(1-pe)};
+  }
+  // 규칙 점수: 항목 가중치 합산 (버전 관리되는 결정적 규칙)
+  var W=[25,20,25,20,10];
+  function ruleScores(){
+    var s=[];
+    for(var i=0;i<N;i++){var t=0;ITEMS.forEach(function(it,j){t+=it.a[i]*W[j];});s.push(t);}
+    return s;
+  }
+  var mode="atomic",rolls=[];
+  function totalScores(){
+    // 총점 직접 채점 흉내: 같은 답변도 다시 채점하면 흔들린다
+    return ruleScores().map(function(s){return Math.max(0,Math.min(100,Math.round(s+(Math.random()*36-18))));});
+  }
+  function mean(arr){return arr.reduce(function(x,y){return x+y;},0)/arr.length;}
+  function renderMode(){
+    var scores=mode==="atomic"?ruleScores():totalScores();
+    rolls.push(mean(scores));if(rolls.length>8)rolls.shift();
+    document.getElementById("meanScore").textContent=mean(scores).toFixed(1)+"점";
+    var swing=rolls.length>1?(Math.max.apply(null,rolls)-Math.min.apply(null,rolls)):0;
+    document.getElementById("swing").textContent="±"+(swing/2).toFixed(1)+"점";
+    document.getElementById("diagnosis").textContent=mode==="atomic"?"가능 — 항목별 실패율":"불가 — 총점뿐";
+    document.getElementById("modeNote").textContent=mode==="atomic"
+      ?"원자+규칙: LLM은 yes/no만 수집하고 합산은 규칙(가중치 25/20/25/20/10)이 합니다. 다시 채점해도 같은 데이터면 같은 결론이고, 어느 항목이 실패했는지 바로 보입니다."
+      :"총점 직접: 같은 답변 12건인데 다시 채점할 때마다 평균이 흔들립니다. 점수가 떨어져도 무엇을 고칠지 알 수 없습니다. ‘다시 채점’을 눌러 보세요.";
+    document.getElementById("modeTotal").classList.toggle("on",mode==="total");
+    document.getElementById("modeAtomic").classList.toggle("on",mode==="atomic");
+  }
+  function renderKappa(){
+    var line=+document.getElementById("kappaLine").value/100;
+    document.getElementById("kappaVal").textContent=line.toFixed(2);
+    document.getElementById("rows").innerHTML=ITEMS.map(function(it){
+      var r=kappa(it.a,it.b);
+      var fail=it.a.filter(function(x){return x===0;}).length;
+      var ok=r.k>=line;
+      return "<tr><td>"+it.name+"</td><td>"+Math.round(fail/N*100)+"% ("+fail+"/"+N+")</td>"+
+        "<td>"+r.agree+"/"+N+"</td><td>"+r.k.toFixed(2)+"</td>"+
+        "<td><span class=\"badge "+(ok?"ok":"bad")+"\">"+(ok?"지표 채택":"정의 재작성")+"</span></td></tr>";
+    }).join("");
+  }
+  var gate="cluster";
+  function renderGate(){
+    var alarm=gate==="turn"?98:4.5;
+    var bar=document.getElementById("alarmBar");
+    bar.style.width=alarm+"%";
+    bar.style.background=gate==="turn"?"#b91c1c":"#0f766e";
+    document.getElementById("alarmVal").textContent=alarm+"%";
+    document.getElementById("gateNote").textContent=gate==="turn"
+      ?"턴 단위: 변화가 없는데도 98% 확률로 ‘회귀’ 경보가 울립니다. 게이트가 아니라 소음입니다."
+      :"사용자 클러스터 보정: 오경보 4.5%로 목표 5% 이내. 단, 논문 트래픽에서는 실패율 +3.2%p 같은 큰 회귀만 탐지할 수 있었습니다.";
+    document.getElementById("gateTurn").classList.toggle("on",gate==="turn");
+    document.getElementById("gateCluster").classList.toggle("on",gate==="cluster");
+  }
+  document.getElementById("modeTotal").addEventListener("click",function(){mode="total";rolls=[];renderMode();});
+  document.getElementById("modeAtomic").addEventListener("click",function(){mode="atomic";rolls=[];renderMode();});
+  document.getElementById("reroll").addEventListener("click",renderMode);
+  document.getElementById("kappaLine").addEventListener("input",renderKappa);
+  document.getElementById("gateTurn").addEventListener("click",function(){gate="turn";renderGate();});
+  document.getElementById("gateCluster").addEventListener("click",function(){gate="cluster";renderGate();});
+  renderMode();renderKappa();renderGate();
+})();
+</script>
+</body>
+</html>

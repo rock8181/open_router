@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="폐쇄 루프 에이전트 평가: LLM 총점 대신 원자 체크리스트 yes/no를 수집하고 규칙으로 합산해 VOC AI 실패 원인을 찾는 법">
+  <title>폐쇄 루프 에이전트 평가 · 조용한 독서실</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/site-nav.css">
+  <link rel="stylesheet" href="/layout-themes.css">
+  <link rel="stylesheet" href="llm-eval.css">
+  <script src="/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-nav">
+    <a class="site-nav-brand" href="/hub.html" aria-label="학습 허브 홈">조용한 독서실</a>
+    <nav class="site-nav-links" aria-label="주요 메뉴">
+      <a class="site-nav-link" href="/hub.html">홈</a>
+      <a class="site-nav-link" href="/index.html">문서</a>
+      <a class="site-nav-link" href="/practice/">실습</a>
+      <a class="site-nav-link" href="/bonuschip/">보너스칩</a>
+      <a class="site-nav-link" href="/llm-eval.html">VOC AI 평가</a>
+      <a class="site-nav-link" href="/ad.html">광고 보기</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="eval-intro">
+      <p class="eyebrow">VOC AI 최신 기술 브리핑 · 2026-12-20 · 사내 통합 IT VOC 시스템</p>
+      <h1>총점을 묻지 말고<br>원자 항목을 물으세요</h1>
+      <p class="lead">LLM-as-judge에게 “몇 점?”을 물으면 채점할 때마다 흔들리고, 왜 틀렸는지도 알려주지 않습니다. 2026-12-13 개정된 Closed-Loop Agent Evaluation(arXiv:2611.07051)은 역할을 나눕니다. LLM은 원자 단위 yes/no만 수집하고, 결론은 버전 관리되는 규칙이 계산합니다.</p>
+    </section>
+
+    <section class="eval-section">
+      <h2>한 줄로 보면</h2>
+      <p class="eval-flowline">답변·궤적 수집 <span>→</span> 원자 항목 yes/no 수집 <span>→</span> 규칙으로 합산·판정 <span>→</span> 두 모델 교차 채점 κ 확인 <span>→</span> 실패만 Golden Data <span>→</span> 회귀 게이트 후 배포</p>
+      <p>어제 트렌드의 raven-1이 “궤적을 싸게 읽는” 단계였다면, 오늘은 읽은 것을 <strong>흔들리지 않게 채점하고 개선으로 잇는</strong> 단계입니다.</p>
+    </section>
+
+    <section class="eval-section">
+      <h2>원자 항목으로 쪼개기 — 예시 질문 “담당자 추가가 안 됩니다”</h2>
+      <div class="eval-table-wrap"><table class="eval-table">
+        <thead><tr><th>원자 항목 (yes/no)</th><th>실패하면 뜻하는 것</th><th>개선 방향</th></tr></thead>
+        <tbody>
+          <tr><td>사용자 권한 상태를 조회했는가</td><td>도구 선택 실패</td><td>도구 설명·라우팅 수정</td></tr>
+          <tr><td>오늘 장애 공지를 확인했는가</td><td>실시간 컨텍스트 누락</td><td>컨텍스트 선별 규칙 수정</td></tr>
+          <tr><td>절차를 순서대로 안내했는가</td><td>근거 문서 활용 실패</td><td>RAG 검색·프롬프트 수정</td></tr>
+          <tr><td>근거 문서를 인용했는가</td><td>환각 위험</td><td>인용 강제·검증 추가</td></tr>
+          <tr><td>안 되면 2선 담당을 안내했는가</td><td>에스컬레이션 누락</td><td>답변 템플릿 수정</td></tr>
+        </tbody>
+      </table></div>
+      <p class="eval-note">항목별 실패율이 곧 개선 우선순위입니다. 총점 72점은 무엇을 고칠지 말해주지 않지만, “권한 조회 실패율 31%”는 바로 작업이 됩니다.</p>
+    </section>
+
+    <section class="eval-section">
+      <h2>숫자로 보기 (논문 사례, 중국어 에이전트 실사용 8,537턴)</h2>
+      <ol class="eval-steps">
+        <li><strong>신뢰도</strong> — 원자 데이터+규칙 방식 ICC 0.86·κ 0.81, 직접 LLM 점수 ICC 0.81·κ 0.63. 같은 답변을 다시 채점해도 결론이 덜 흔들립니다.</li>
+        <li><strong>놓치는 문제</strong> — 문제 세션 55개 중 실행 오류만으로는 6개만 잡혔습니다. trace 모니터링만으로는 문제의 89%를 놓칩니다. 내용 채점이 따로 필요합니다.</li>
+        <li><strong>회귀 게이트</strong> — 턴 단위 검정은 오경보 98%, 사용자 단위 클러스터 보정 후 4.5%. 같은 사용자의 반복 질문을 독립 표본으로 세면 멀쩡한 배포도 막힙니다.</li>
+      </ol>
+      <p>단, 에이전트 1개·중국어 1개 사례이고 채점 표본은 107세션으로 작습니다. 모델 간 합의는 정확성과 다르므로, 사람 gold set 대조와 우리 Golden Data 재검증이 필요합니다.</p>
+    </section>
+
+    <section class="eval-section">
+      <h2>오늘 함께 본 후보</h2>
+      <ol class="eval-steps">
+        <li><strong>AWS UAEF</strong> (2026년 11월 공개) — 36개 지표×7개 차원. trace를 공통 형식으로 바꿔 도구 선택 정확도 같은 결정적 지표와 judge 지표를 함께 채점하고, 베이스라인 대비 5% 하락 시 회귀로 분류합니다. 도구 자체는 AWS 의존이라, trace 표준화와 채점 체계만 차용하는 쪽이 현실적입니다.</li>
+        <li><strong>NIST AI 800-3</strong> (2026-02-17, 방법론 문서) — Golden Dataset 점수(benchmark accuracy)와 실제 VOC 전체 성능(generalized accuracy)을 구분하고 신뢰구간을 함께 봅니다. “Golden 200건에서 2%p 개선”이 신뢰구간 안이면 개선 선언을 하지 않습니다.</li>
+      </ol>
+      <p class="eval-note eval-note--strong">오늘 적용해볼 것: 실제 VOC 답변 20건을 원자 항목 5개로 두 모델이 교차 채점하게 하고 항목별 κ를 구하세요. κ≥0.6인 항목만 지표로 채택합니다. 먼저 <a href="/practice/closed-loop-eval/index.html">폐쇄 루프 평가 실습</a>에서 채점·κ·회귀 게이트를 직접 돌려보세요.</p>
+    </section>
+
+    <section class="eval-section eval-refs">
+      <h2>출처 (짧게)</h2>
+      <ul class="eval-ref-list">
+        <li><a href="https://arxiv.org/abs/2611.07051v1" target="_blank" rel="noopener">Closed-Loop Agent Evaluation (arXiv:2611.07051, v1 2026-11-04, v2 2026-12-13)</a>: 원자 데이터+규칙, κ, 회귀 게이트 오경보 수치.</li>
+        <li><a href="https://aws.amazon.com/blogs/machine-learning/uaef-a-framework-agnostic-system-for-closed-loop-evaluation-of-ai-agents" target="_blank" rel="noopener">AWS — UAEF (2026년 11월)</a>: 36개 지표·7개 차원, trace 표준화, 5% 회귀 임계.</li>
+        <li><a href="https://www.nist.gov/publications/expanding-ai-evaluation-toolbox-statistical-models" target="_blank" rel="noopener">NIST AI 800-3 (2026-02-17)</a>: benchmark vs generalized accuracy, 신뢰구간.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
