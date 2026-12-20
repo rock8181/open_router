@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>GitHub 트렌딩 TOP 10을 VOC AI에 적용하기 — 90초 설명</title>
+<style>
+:root{--bg:#f6f1e7;--ink:#20242b;--muted:#6b7280;--card:#fffdf8;--line:#ddd3c0;--accent:#c2410c;--accent2:#0f766e;--warn:#b91c1c;--bar:#e7dfcf;--bubble:#fff7ea}
+@media (prefers-color-scheme:dark){:root{--bg:#14161c;--ink:#ece7db;--muted:#9aa3b2;--card:#1d2029;--line:#333947;--accent:#fb923c;--accent2:#2dd4bf;--warn:#f87171;--bar:#2a2f3d;--bubble:#262a36}}
+*{box-sizing:border-box}html,body{height:100%;overflow:hidden}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:980px;height:100dvh;margin:0 auto;padding:12px 16px;display:flex;flex-direction:column;overflow:hidden}
+.stage{position:relative;flex:1 1 auto;min-height:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.scene{position:absolute;inset:0;padding:4% 5% 34px;opacity:0;pointer-events:none;transition:opacity .6s ease;transform:translateY(8px);overflow:hidden}
+.scene.on{opacity:1;pointer-events:auto;transform:none}
+.kicker{font-size:clamp(11px,1.6vw,15px);letter-spacing:.12em;color:var(--accent);font-weight:700;margin:0 0 6px}
+h1{font-size:clamp(20px,3.6vw,38px);margin:0 0 10px;line-height:1.25}
+.sub{color:var(--muted);font-size:clamp(13px,2vw,19px);margin:0 0 14px;line-height:1.5}
+.caption{flex:0 0 auto;min-height:76px;margin-top:10px;border-radius:14px;background:rgba(10,10,14,.92);color:#fff;padding:12px 5%;font-size:clamp(14px,2.3vw,22px);line-height:1.45;font-weight:600;display:flex;align-items:center}
+.source{position:absolute;left:5%;bottom:10px;font-size:12px;color:var(--muted)}
+.diagram{display:flex;gap:14px;align-items:stretch;margin-top:8px}
+.box{flex:1;border:1.5px solid var(--line);border-radius:14px;padding:12px;background:var(--bg)}
+.box h3{margin:0 0 8px;font-size:clamp(13px,2vw,19px)}
+.box p{margin:0;color:var(--muted);line-height:1.55;font-size:clamp(12px,1.9vw,17px)}
+.arrow{align-self:center;font-size:clamp(18px,3vw,30px);color:var(--accent);font-weight:800}
+.chat{display:grid;gap:10px;margin-top:6px}
+.msg{max-width:82%;border:1.5px solid var(--line);border-radius:16px;padding:10px 14px;background:var(--bubble);opacity:.15;transform:translateY(6px);transition:all .45s ease;font-size:clamp(13px,2vw,18px);line-height:1.45}
+.msg b{display:block;font-size:.82em;color:var(--accent);margin-bottom:2px}
+.msg.right{justify-self:end;border-color:var(--accent2)}
+.msg.right b{color:var(--accent2)}
+.msg.show{opacity:1;transform:none}
+.net{border:2px dashed var(--accent2);border-radius:16px;padding:14px;margin-top:6px}
+.net .netlabel{font-weight:800;color:var(--accent2);margin-bottom:10px;font-size:clamp(13px,2vw,18px)}
+.outside{margin-top:12px;color:var(--warn);font-weight:700;font-size:clamp(12px,1.9vw,17px)}
+.roles{display:flex;gap:14px;margin-top:8px}
+.role{flex:1;border:1.5px solid var(--line);border-radius:14px;padding:14px;background:var(--bg);opacity:.2;transition:all .45s ease}
+.role.on{opacity:1;border-color:var(--accent)}
+.role .face{font-size:clamp(26px,4.5vw,44px)}
+.role h3{margin:6px 0;font-size:clamp(15px,2.4vw,22px)}
+.role p{margin:0;color:var(--muted);line-height:1.5;font-size:clamp(12px,1.9vw,16px)}
+.role .spec{margin-top:8px;font-weight:700;color:var(--accent2);font-size:clamp(11px,1.7vw,15px)}
+.steps{display:grid;gap:8px;margin-top:6px}
+.step{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;background:var(--bg);opacity:.35;transition:all .4s ease;font-size:clamp(13px,2vw,18px)}
+.step.on{opacity:1;border-color:var(--accent);box-shadow:0 4px 18px rgba(0,0,0,.08)}
+.step .tag{margin-left:auto;font-weight:800;white-space:nowrap}
+.step .tag.yes{color:var(--accent2)}.step .tag.no{color:var(--warn)}
+.gate{display:flex;gap:16px;align-items:center;margin-top:8px}
+.gate .icon{font-size:clamp(40px,8vw,80px)}
+.checks{display:grid;gap:8px;flex:1}
+.check{border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;background:var(--bg);opacity:.3;transition:all .4s ease;font-size:clamp(13px,2vw,18px)}
+.check.on{opacity:1;border-color:var(--accent2)}
+.road{display:flex;gap:10px;margin-top:14px}
+.road .r{flex:1;text-align:center;border:1.5px solid var(--line);border-radius:14px;padding:12px 6px;background:var(--bg);opacity:.3;transition:all .4s ease}
+.road .r.on{opacity:1;border-color:var(--accent)}
+.road .n{font-size:clamp(20px,3.5vw,34px);font-weight:800;color:var(--accent)}
+.road p{margin:4px 0 0;font-size:clamp(11px,1.8vw,16px);line-height:1.4}
+.controls{flex:0 0 auto;display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;font-size:15px;cursor:pointer;font-weight:600}
+button:hover{border-color:var(--accent)}button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.progress{flex:1;min-width:140px;height:10px;background:var(--bar);border-radius:999px;cursor:pointer;position:relative}
+.progress>i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--accent);border-radius:999px}
+.time{color:var(--muted);font-variant-numeric:tabular-nums}
+.vol{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;font-weight:600}
+.vol input[type=range]{width:110px;min-height:32px;accent-color:var(--accent);cursor:pointer;touch-action:pan-y}
+.chapters{flex:0 0 auto;display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chapters button{font-size:13px;padding:6px 12px}.chapters button.on{border-color:var(--accent);color:var(--accent)}
+@media(max-width:640px){.wrap{padding:10px}.caption{min-height:88px;font-size:15px}.scene{padding:14px 14px 30px}h1{font-size:20px}.sub{font-size:13px;margin-bottom:8px}.box{padding:8px}.step{padding:6px 8px;font-size:13px}.msg{font-size:13px;padding:8px 10px}.roles{gap:8px}.role{padding:9px}.diagram{gap:8px}.road{gap:6px}.road .r{padding:8px 3px}button{padding:8px 12px;font-size:14px}.vol input[type=range]{width:90px}.gate{gap:10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="stage" id="stage" data-composition-id="github-trending-voc" data-duration="90">
+<section class="scene" data-start="0" data-duration="15">
+<p class="kicker">장면 1 · 트렌딩 지도</p>
+<h1>10개를 결대로 묶으면 네 갈래</h1>
+<div class="steps" id="mapSteps">
+<div class="step"><span>①</span> 로컬 대형 모델 엔진 — magnitude·basalt·Strata<span class="tag">실험용</span></div>
+<div class="step"><span>②</span> 에이전트 하네스 — Decepticon·OpenWorker·Orca<span class="tag">개발 업무</span></div>
+<div class="step"><span>③</span> 연결 — LangBot·OpenUI·Infisical<span class="tag yes">VOC 직결</span></div>
+<div class="step"><span>④</span> 컨텍스트 절약 — context-mode<span class="tag yes">최우선</span></div>
+</div>
+<p class="sub" style="margin-top:14px">사내 LLM API가 이미 있으니, 본선은 ④와 ③입니다.</p>
+</section>
+
+<section class="scene" data-start="15" data-duration="15">
+<p class="kicker">장면 2 · 컨텍스트 문제</p>
+<h1>도구 출력이 컨텍스트를 채웁니다</h1>
+<div class="diagram">
+<div class="box"><h3>🔧 deepagent 도구</h3><p>RAG 문서 · 실시간 VOC DB<br>시스템 이슈 로그</p></div>
+<div class="arrow">→</div>
+<div class="box"><h3>🧠 컨텍스트</h3><p>긴 출력이 그대로 쌓여<br>정작 중요한 근거가 묻힘</p></div>
+<div class="arrow">→</div>
+<div class="box"><h3>💬 답변</h3><p>토큰 비용 ↑<br>정확도 ↓</p></div>
+</div>
+<p class="outside">도구를 잘 고르는 것만으로는 부족합니다. 출력의 양도 다뤄야 합니다.</p>
+</section>
+
+<section class="scene" data-start="30" data-duration="15">
+<p class="kicker">장면 3 · context-mode 해법</p>
+<h1>다 넣지 말고, 인덱싱해서 꺼내 쓰기</h1>
+<div class="net">
+<div class="netlabel">🗄️ 샌드박스 + SQLite FTS5 인덱스</div>
+<div class="diagram" style="margin-top:0">
+<div class="box"><h3>📥 도구 출력 저장</h3><p>원본은 밖에 보관<br>ID·링크만 남김</p></div>
+<div class="arrow">→</div>
+<div class="box"><h3>🔎 질의로 검색</h3><p>질문과 맞는 조각만<br>골라 반환</p></div>
+<div class="arrow">→</div>
+<div class="box"><h3>🧠 가벼운 컨텍스트</h3><p>근거에 집중한 답변</p></div>
+</div>
+</div>
+<p class="sub" style="margin-top:14px">절감 수치는 자체 벤치마크입니다. 우리 케이스로 직접 재야 합니다.</p>
+</section>
+
+<section class="scene" data-start="45" data-duration="15">
+<p class="kicker">장면 4 · 답변 UI (OpenUI)</p>
+<h1>답변은 문단이 아니라 카드로</h1>
+<div class="chat" id="uiCards">
+<div class="msg"><b>📌 상태 카드</b>원인 추정 · 영향 범위 · 현재 상태 · 근거 링크</div>
+<div class="msg"><b>🧑 담당자 지정 폼</b>추천 부서 · 우선순위 · 기한을 바로 확정</div>
+<div class="msg"><b>📊 표</b>유사 VOC 이력 · 처리 시간 비교</div>
+</div>
+<p class="sub" style="margin-top:12px">스키마를 먼저 고정하고, 모델은 그 안에서만 채웁니다.</p>
+</section>
+
+<section class="scene" data-start="60" data-duration="15">
+<p class="kicker">장면 5 · 채널과 보안</p>
+<h1>넓히되, 안전하게</h1>
+<div class="gate">
+<div class="icon">🛡️</div>
+<div class="checks" id="secChecks">
+<div class="check">💬 LangBot — 사내 메신저 접수 확장, 셀프호스팅 + 텔레메트리 끄기</div>
+<div class="check">🔑 Infisical — 도구별 최소 권한 자격증명, 발급·회수·기록</div>
+<div class="check">🤖 OpenWorker·Orca — 개발 업무 병렬 에이전트, 승인 게이트</div>
+<div class="check">⚔️ Decepticon — 적대적 테스트 전용, 격리 환경·승인 범위 안에서만</div>
+</div>
+</div>
+</section>
+
+<section class="scene" data-start="75" data-duration="15">
+<p class="kicker">장면 6 · 바로 해볼 실험 3개</p>
+<h1>읽었으면, 재어 봅니다</h1>
+<div class="steps" id="expSteps">
+<div class="step"><span>1</span> 컨텍스트 절감 측정 — 원본 vs 인덱싱 토큰, 정확도 동시 확인<span class="tag yes">측정</span></div>
+<div class="step"><span>2</span> 답변 UI 카드 프로토타입 — 텍스트판 vs 카드판 읽기 시간<span class="tag yes">비교</span></div>
+<div class="step"><span>3</span> 적대적 테스트 10건 — 뚫린 케이스는 Golden Data로<span class="tag yes">개선 루프</span></div>
+</div>
+<p class="sub" style="margin-top:16px"><b style="color:var(--ink)">실습 데모에서 직접 눌러 보세요</b> — 컨텍스트 비교와 답변 카드가 한 화면에 있습니다.</p>
+</section>
+</div>
+<div class="caption" id="caption"></div>
+
+<div class="controls">
+<button class="primary" id="playBtn" type="button">▶ 재생</button>
+<button id="restartBtn" type="button">↺ 처음으로</button>
+<button id="voiceBtn" type="button" aria-pressed="true">🔊 음성 켜짐</button>
+<button id="musicBtn" type="button" aria-pressed="true">🎻 음악 켜짐</button>
+<label class="vol" for="musicVol">음악 볼륨 <input id="musicVol" type="range" min="0" max="100" value="50" step="1" aria-label="배경음악 볼륨"><span id="musicVolLabel">50%</span></label>
+<div class="progress" id="progress"><i id="progressBar"></i></div>
+<span class="time" id="timeLabel">0:00 / 1:30</span>
+</div>
+<div class="chapters" id="chapters"></div>
+</div>
+
+<script>
+(function(){
+var DURATION=90;
+var scenes=[].slice.call(document.querySelectorAll(".scene"));
+var captions=[
+"이번 주 GitHub 트렌딩 열 개를 결대로 묶으면 네 갈래입니다. 로컬 엔진, 에이전트 하네스, 연결, 그리고 컨텍스트 절약입니다.",
+"VOC 에이전트는 RAG 문서와 VOC 데이터베이스, 로그를 도구로 가져오는데, 그 긴 출력이 컨텍스트를 채워 근거를 묻어 버립니다.",
+"context-mode의 해법은 도구 출력을 샌드박스에 인덱싱하고, 질문과 맞는 조각만 꺼내 주는 것입니다. 절감 수치는 우리 케이스로 직접 재야 합니다.",
+"답변은 문단보다 카드가 먼저 읽힙니다. 상태 카드, 담당자 지정 폼, 표로 보여주되 스키마는 먼저 고정합니다.",
+"채널은 LangBot으로 넓히되 셀프호스팅과 텔레메트리 끄기가 전제이고, 자격증명은 Infisical로 도구별 최소 권한을 줍니다.",
+"실험은 세 가지입니다. 컨텍스트 절감 측정, 답변 카드 비교, 적대적 테스트 케이스를 Golden Data로 돌리는 것입니다."
+];
+var chapterLabels=["트렌딩 지도","컨텍스트 문제","context-mode","답변 UI","채널·보안","실험 3개"];
+var t=0,playing=false,last=null,raf=null;
+window.__timelines=window.__timelines||{};
+window.__timelines["github-trending-voc"]={duration:DURATION,seek:function(x){t=Math.max(0,Math.min(DURATION,x));render();}};
+var chaptersBox=document.getElementById("chapters");
+scenes.forEach(function(sc,i){
+  var b=document.createElement("button");b.type="button";
+  b.textContent=(i+1)+". "+chapterLabels[i];
+  b.addEventListener("click",function(){t=parseFloat(sc.dataset.start)+0.01;forceAudio=true;if(playing)startMusic();render();});
+  chaptersBox.appendChild(b);
+});
+
+// 내레이션: mp3를 먼저 시도하고, 없으면 같은 이름의 .mp3.b64 텍스트를 디코딩해 재생한다.
+var audios=[1,2,3,4,5,6].map(function(n){
+  var a=new Audio();a.preload="auto";
+  var mp3="github-trending-voc-scene"+n+".mp3";
+  a.src=mp3;
+  a.addEventListener("error",function(){
+    if(a.dataset.fallback)return;a.dataset.fallback="1";
+    fetch(mp3+".b64").then(function(r){return r.ok?r.text():Promise.reject();}).then(function(b64){
+      var bin=atob(b64.replace(/\s/g,"")),bytes=new Uint8Array(bin.length);
+      for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+      a.src=URL.createObjectURL(new Blob([bytes],{type:"audio/mpeg"}));
+    }).catch(function(){});
+  });
+  return a;
+});
+var voiceOn=true,lastIdx=-1,forceAudio=false;
+function stopAudio(){audios.forEach(function(a){a.pause();});}
+function syncAudio(idx){
+  if(!playing||!voiceOn){stopAudio();lastIdx=idx;return;}
+  if(idx!==lastIdx||forceAudio){
+    stopAudio();
+    var start=parseFloat(scenes[idx].dataset.start);
+    var off=Math.max(0,t-start);
+    var a=audios[idx];
+    try{a.currentTime=Math.min(off,Math.max(0,(a.duration||off)-0.1));}catch(e){}
+    var pr=a.play();if(pr&&pr.catch)pr.catch(function(){});
+    forceAudio=false;
+  }
+  lastIdx=idx;
+}
+function fmt(x){var m=Math.floor(x/60),s=Math.floor(x%60);return m+":"+(s<10?"0":"")+s;}
+function stageOn(selector,start,step){
+  [].forEach.call(document.querySelectorAll(selector),function(el,i){
+    el.classList.toggle(el.classList.contains("msg")?"show":"on",t>=start+i*step);
+  });
+}
+function render(){
+  var idx=0;
+  scenes.forEach(function(sc,i){
+    var start=parseFloat(sc.dataset.start),dur=parseFloat(sc.dataset.duration);
+    var on=t>=start&&t<start+dur;
+    sc.classList.toggle("on",on);
+    if(on)idx=i;
+  });
+  if(t>=DURATION){idx=scenes.length-1;scenes[idx].classList.add("on");}
+  document.getElementById("caption").textContent=captions[idx];
+  syncAudio(idx);
+  [].forEach.call(chaptersBox.children,function(b,i){b.classList.toggle("on",i===idx);});
+  document.getElementById("progressBar").style.width=(t/DURATION*100)+"%";
+  document.getElementById("timeLabel").textContent=fmt(t)+" / "+fmt(DURATION);
+  stageOn("#mapSteps .step",0.5,2.8);
+  stageOn("#uiCards .msg",45.5,2.8);
+  stageOn("#secChecks .check",60.5,3);
+  stageOn("#expSteps .step",75.5,2.8);
+}
+function tick(ts){
+  if(!playing)return;
+  if(last===null)last=ts;
+  t+=(ts-last)/1000;last=ts;
+  if(t>=DURATION){t=DURATION;playing=false;stopMusic();document.getElementById("playBtn").textContent="▶ 다시 재생";}
+  render();
+  if(playing)raf=requestAnimationFrame(tick);
+}
+var playBtn=document.getElementById("playBtn");
+playBtn.addEventListener("click",function(){
+  if(t>=DURATION)t=0;
+  playing=!playing;last=null;
+  playBtn.textContent=playing?"⏸ 일시정지":"▶ 재생";
+  if(playing){forceAudio=true;startMusic();render();raf=requestAnimationFrame(tick);}else{if(raf)cancelAnimationFrame(raf);stopAudio();stopMusic();}
+});
+document.getElementById("restartBtn").addEventListener("click",function(){t=0;forceAudio=true;if(playing)startMusic();render();});
+document.getElementById("progress").addEventListener("click",function(e){
+  var r=this.getBoundingClientRect();
+  t=DURATION*Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));forceAudio=true;render();
+});
+var voiceBtn=document.getElementById("voiceBtn");
+voiceBtn.addEventListener("click",function(){
+  voiceOn=!voiceOn;
+  voiceBtn.textContent=voiceOn?"🔊 음성 켜짐":"🔇 음성 꺼짐";
+  voiceBtn.setAttribute("aria-pressed",voiceOn?"true":"false");
+  if(!voiceOn)stopAudio();else{forceAudio=true;render();}
+});
+
+// 조용한 클래식 배경음악: Web Audio 합성 아르페지오 (저작권 음원 없음)
+var musicOn=true,musicCtx=null,musicMaster=null,musicTimer=null,musicStep=0,musicVolume=0.09;
+var chords=[[48,52,55,60],[43,47,50,55],[45,48,52,57],[40,43,47,52],[41,45,48,53],[48,52,55,60],[41,45,48,53],[43,47,50,55]];
+var arpIdx=[0,1,2,3,2,1,2,3];
+function noteFreq(m){return 440*Math.pow(2,(m-69)/12);}
+function playNote(midi,when,vol,dur){
+  var o=musicCtx.createOscillator(),g=musicCtx.createGain(),f=musicCtx.createBiquadFilter();
+  o.type="triangle";o.frequency.value=noteFreq(midi);
+  f.type="lowpass";f.frequency.value=1400;
+  g.gain.setValueAtTime(0,when);
+  g.gain.linearRampToValueAtTime(vol,when+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,when+dur);
+  o.connect(f);f.connect(g);g.connect(musicMaster);
+  o.start(when);o.stop(when+dur+0.05);
+}
+function musicTick(){
+  if(!musicCtx)return;
+  var bar=Math.floor(musicStep/8)%chords.length,pos=musicStep%8,now=musicCtx.currentTime+0.05;
+  if(pos===0)playNote(chords[bar][0]-12,now,0.5,2.8);
+  playNote(chords[bar][arpIdx[pos]],now,0.32,1.6);
+  musicStep++;
+}
+function startMusic(){
+  if(!musicOn||musicTimer)return;
+  try{
+    if(!musicCtx){
+      var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+      musicCtx=new AC();musicMaster=musicCtx.createGain();musicMaster.gain.value=musicVolume;musicMaster.connect(musicCtx.destination);
+    }
+    if(musicCtx.state==="suspended")musicCtx.resume();
+    musicTick();musicTimer=setInterval(musicTick,430);
+  }catch(e){}
+}
+function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null;}}
+var musicBtn=document.getElementById("musicBtn");
+var musicVol=document.getElementById("musicVol"),musicVolLabel=document.getElementById("musicVolLabel");
+musicVol.addEventListener("input",function(){
+  musicVolume=parseInt(musicVol.value,10)*0.0018;
+  musicVolLabel.textContent=musicVol.value+"%";
+  if(musicMaster)musicMaster.gain.setTargetAtTime(musicVolume,musicCtx.currentTime,0.03);
+});
+musicBtn.addEventListener("click",function(){
+  musicOn=!musicOn;
+  musicBtn.textContent=musicOn?"🎻 음악 켜짐":"🎻 음악 꺼짐";
+  musicBtn.setAttribute("aria-pressed",musicOn?"true":"false");
+  if(musicOn&&playing)startMusic();else stopMusic();
+});
+render();
+})();
+</script>
+</body>
+</html>
