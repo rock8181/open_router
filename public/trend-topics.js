@@ -83,6 +83,25 @@ window.TREND_TOPICS = [
       "root": "study",
       "path": "49_오늘의이슈트렌드-2026-12-20/index.md"
     }
+  },
+  {
+    "date": "2026-12-21",
+    "title": "judge 점수 보정 — 통과율 82%의 진실",
+    "headline": "통과율을 보고하기 전에 채점자부터 채점하세요. 보정하면 82%가 73.7%가 됩니다.",
+    "html": "/trend/2026-12-21.html",
+    "chapters": [
+      {"time": "0:00", "label": "문제 제기 — 통과율 82%의 함정"},
+      {"time": "0:18", "label": "사람 라벨로 재서 보정"},
+      {"time": "0:36", "label": "숫자로 보기 — 34.0%에서 27.0%로"},
+      {"time": "0:54", "label": "VOC 적용 — 구간 하한으로 판단"},
+      {"time": "1:12", "label": "후보·결론"}
+    ],
+    "sources": [
+      {"label": "From Judge Scores to Assurance Evidence (arXiv:2612.25066, 12월 15일)", "url": "https://arxiv.org/abs/2612.25066"},
+      {"label": "Criterion-Level LLM Judging (arXiv:2612.24087, 12월 15일)", "url": "https://arxiv.org/abs/2612.24087"},
+      {"label": "Hierarchical LLM-as-a-Judge (arXiv:2612.22542, 12월 14일)", "url": "https://arxiv.org/abs/2612.22542"}
+    ],
+    "supabase": {"root": "study", "path": "55_오늘의이슈트렌드-2026-12-21/index.md"}
   }
 ];
 (function () {

@@ -26,3 +26,4 @@
 | 13 | [rag-hybrid-search](./rag-hybrid-search/): BM25+의미 검색 RRF 융합·리랭킹 실습 | 2026-12-18 | 코드 실행/실습 | 완료 | [바로가기](./rag-hybrid-search/index.html) |
 | 14 | [context-budget](./context-budget/): 컨텍스트 예산 선별·비우기·압축 실습 | 2026-12-19 | 코드 실행/실습 | 완료 | [바로가기](./context-budget/index.html) |
 | 15 | [closed-loop-eval](./closed-loop-eval/): 원자 체크리스트 채점·κ·회귀 게이트 실습 | 2026-12-20 | 코드 실행/실습 | 완료 | [바로가기](./closed-loop-eval/index.html) |
+| 16 | [judge-calibration](./judge-calibration/): judge 통과율 보정·신뢰구간 계산 실습 | 2026-12-21 | 코드 실행/실습 | 완료 | [바로가기](./judge-calibration/index.html) |

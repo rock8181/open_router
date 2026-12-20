@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
+<meta name="description" content="LLM-as-judge 통과율을 judge의 민감도·특이도로 보정하고 신뢰구간까지 계산해 배포 기준선과 비교하는 실습">
+<title>judge 점수 보정 실습 · 조용한 독서실</title>
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/site-nav.css">
+<link rel="stylesheet" href="/layout-themes.css">
+<script src="/theme.js"></script>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-width:320px;background:var(--bg,#faf8f4);color:var(--ink,#20242b);font-family:var(--font-ui,system-ui,sans-serif);font-size:var(--text-base,16px);line-height:var(--leading-normal,1.55)}
+  @media (prefers-color-scheme:dark){body{background:var(--bg,#16130f);color:var(--ink,#ece7db)}}
+  :focus-visible{outline:3px solid var(--focus,#c2410c);outline-offset:2px}
+  main{width:min(980px,100%);margin:0 auto;padding:0 var(--page-gutter,16px) var(--space-16,64px)}
+  .intro{padding:clamp(var(--space-8,32px),6vw,var(--space-16,64px)) 0 var(--space-6,24px)}
+  .eyebrow{margin:0 0 var(--space-3,12px);color:var(--accent-strong,#c2410c);font-size:var(--text-xs,12px);font-weight:var(--weight-semibold,600);letter-spacing:var(--tracking-wide,.08em)}
+  h1{margin:0;font-family:var(--font-read,serif);font-size:clamp(var(--text-3xl,30px),6vw,var(--text-4xl,36px));line-height:var(--leading-tight,1.25)}
+  .lead{max-width:62ch;margin:var(--space-4,16px) 0 0;color:var(--muted,#6b7280);line-height:var(--leading-relaxed,1.7)}
+  .lead a{color:var(--accent-strong,#c2410c);font-weight:var(--weight-semibold,600)}
+  .panel{border:1px solid var(--border,#ddd3c0);border-radius:var(--radius-lg,16px);background:var(--surface,#fffdf8);padding:var(--space-5,20px);box-shadow:var(--shadow-1,0 2px 10px rgba(0,0,0,.06));margin-bottom:var(--space-5,20px)}
+  @media (prefers-color-scheme:dark){.panel{background:var(--surface,#1d2029);border-color:var(--border,#333947)}}
+  .panel h2{margin:0 0 var(--space-3,12px);font-size:var(--text-xl,20px)}
+  .seg{display:flex;flex-wrap:wrap;gap:var(--space-2,8px);margin-bottom:var(--space-4,16px)}
+  .seg button{min-height:48px;padding:0 var(--space-4,16px);border:1px solid var(--border-strong,#b8ab90);border-radius:var(--radius-full,999px);background:transparent;color:inherit;font:inherit;font-weight:var(--weight-semibold,600);cursor:pointer}
+  .seg button.on{background:var(--accent-strong,#c2410c);border-color:var(--accent-strong,#c2410c);color:#fff}
+  .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-5,20px)}
+  .controls label{display:block;font-weight:var(--weight-semibold,600);margin-bottom:var(--space-2,8px)}
+  .val{color:var(--accent-strong,#c2410c);font-weight:var(--weight-bold,700)}
+  input[type=range]{width:100%;min-height:40px;accent-color:var(--accent,#c2410c)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--space-3,12px);margin:var(--space-5,20px) 0}
+  .stat{border:1px solid var(--border,#ddd3c0);border-radius:var(--radius-md,12px);background:var(--surface-alt,#f6f1e7);padding:var(--space-3,12px) var(--space-4,16px)}
+  @media (prefers-color-scheme:dark){.stat{background:var(--surface-alt,#232733);border-color:var(--border,#333947)}}
+  .stat b{display:block;font-size:var(--text-xl,20px)}
+  .stat span{color:var(--muted,#6b7280);font-size:var(--text-sm,14px)}
+  .badge{display:inline-block;padding:2px 10px;border-radius:var(--radius-full,999px);border:1px solid var(--border-strong,#b8ab90);font-size:var(--text-xs,12px);font-weight:var(--weight-bold,700);white-space:nowrap}
+  .badge.ok{color:#0f766e;border-color:#0f766e}
+  .badge.bad{color:#b91c1c;border-color:#b91c1c}
+  .gauge{position:relative;height:34px;background:var(--surface-alt,#e7dfcf);border-radius:10px;margin:14px 0 6px;overflow:hidden}
+  @media (prefers-color-scheme:dark){.gauge{background:var(--surface-alt,#232733)}}
+  .gauge .ci{position:absolute;top:0;bottom:0;background:rgba(194,65,12,.35)}
+  .gauge .pt{position:absolute;top:0;bottom:0;width:3px;background:#c2410c}
+  .gauge .raw{position:absolute;top:0;bottom:0;width:3px;background:#0f766e}
+  .gauge .line{position:absolute;top:0;bottom:0;width:2px;background:#b91c1c}
+  .gauge-labels{display:flex;justify-content:space-between;color:var(--muted,#6b7280);font-size:var(--text-sm,14px)}
+  .note{color:var(--muted,#6b7280);font-size:var(--text-sm,14px);line-height:var(--leading-relaxed,1.7)}
+  @media(max-width:640px){.panel{padding:var(--space-4,16px)}}
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <a class="site-nav-brand" href="/hub.html" aria-label="학습 허브 홈">조용한 독서실</a>
+  <nav class="site-nav-links" aria-label="주요 메뉴">
+    <a class="site-nav-link" href="/hub.html">홈</a>
+    <a class="site-nav-link" href="/index.html">문서</a>
+    <a class="site-nav-link" href="/practice/">실습</a>
+    <a class="site-nav-link" href="/llm-eval.html">VOC AI 평가</a>
+    <a class="site-nav-link" href="/ad.html">광고 보기</a>
+  </nav>
+</header>
+<main>
+  <section class="intro">
+    <p class="eyebrow">VOC AI 최신 기술 브리핑 실습 · 2026-12-21</p>
+    <h1>judge 통과율을 보정해 보기</h1>
+    <p class="lead">judge가 매긴 통과율에는 judge 자신의 오류가 섞여 있습니다. 사람 라벨로 잰 민감도·특이도를 움직여 보정 통과율과 신뢰구간이 어떻게 바뀌는지, 배포 기준선을 정말 넘는지 확인해 보세요. 개념은 <a href="/judge-calibration.html">학습 문서</a>에서.</p>
+  </section>
+
+  <section class="panel" aria-label="시나리오">
+    <h2>1. 시나리오 고르기</h2>
+    <div class="seg" role="group" aria-label="시나리오 선택">
+      <button type="button" id="presetVoc" class="on">VOC 예시 — 실패를 봐주는 judge</button>
+      <button type="button" id="presetSmall">보정 표본 부족</button>
+      <button type="button" id="presetGood">잘 맞는 judge</button>
+    </div>
+    <p class="note" id="presetNote"></p>
+  </section>
+
+  <section class="panel" aria-label="보정 계산">
+    <h2>2. 입력 움직여 보기</h2>
+    <div class="controls">
+      <div>
+        <label for="obs">judge 통과율 <span class="val" id="obsVal">82%</span></label>
+        <input id="obs" type="range" min="30" max="99" step="1" value="82">
+      </div>
+      <div>
+        <label for="se">민감도 (실제 통과를 통과로) <span class="val" id="seVal">97%</span></label>
+        <input id="se" type="range" min="55" max="100" step="1" value="97">
+      </div>
+      <div>
+        <label for="sp">특이도 (실제 실패를 실패로) <span class="val" id="spVal">60%</span></label>
+        <input id="sp" type="range" min="40" max="100" step="1" value="60">
+      </div>
+      <div>
+        <label for="nEval">평가 표본 수 <span class="val" id="nEvalVal">500건</span></label>
+        <input id="nEval" type="range" min="50" max="3000" step="50" value="500">
+      </div>
+      <div>
+        <label for="nCal">사람 라벨 보정 표본 <span class="val" id="nCalVal">100건</span></label>
+        <input id="nCal" type="range" min="20" max="1000" step="20" value="100">
+      </div>
+      <div>
+        <label for="base">배포 기준선 <span class="val" id="baseVal">80%</span></label>
+        <input id="base" type="range" min="50" max="95" step="1" value="80">
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="rawCi">–</b><span>원시 신뢰구간 (judge 무오류 가정)</span></div>
+      <div class="stat"><b id="corrPt">–</b><span>보정 통과율</span></div>
+      <div class="stat"><b id="corrCi">–</b><span>보정 신뢰구간 (95%)</span></div>
+      <div class="stat"><b id="verdict">–</b><span>기준선 판정 (구간 하한 기준)</span></div>
+    </div>
+    <div class="gauge" aria-hidden="true">
+      <div class="ci" id="gCi"></div>
+      <div class="raw" id="gRaw"></div>
+      <div class="pt" id="gPt"></div>
+      <div class="line" id="gLine"></div>
+    </div>
+    <div class="gauge-labels"><span>0%</span><span>초록: judge 통과율 · 주황: 보정값과 구간 · 빨강: 기준선</span><span>100%</span></div>
+    <p class="note" id="calcNote"></p>
+    <p class="note">보정식: 진짜 통과율 = (judge 통과율 + 특이도 − 1) / (민감도 + 특이도 − 1) (Rogan–Gladen). 구간은 델타법 근사로, 평가 표본과 보정 표본(통과·실패 절반씩 가정)의 불확실성을 함께 넣었습니다. 논문 사례에서는 judge 보고 34.0%가 보정 후 27.0%(95% CI 15.1~39.0%)였습니다 (arXiv:2612.25066, 2026-12-15).</p>
+  </section>
+</main>
+<script>
+(function(){
+  var PRESETS={
+    voc:{obs:82,se:97,sp:60,nEval:500,nCal:100,base:80,
+      note:"VOC 예시: judge가 실패 답변의 40%를 통과로 봐줍니다(특이도 60%). 통과율 82%는 보정하면 73.7%, 구간은 63.1~84.2%로 넓어져 기준선 80% 충족을 선언할 수 없습니다."},
+    small:{obs:82,se:97,sp:60,nEval:500,nCal:20,base:80,
+      note:"보정 표본 부족: 사람 라벨이 20건뿐이면 judge 오류율 자체를 모르는 셈이라 구간이 크게 넓어집니다. 평가 표본을 늘려도 이 구간은 줄지 않습니다 — 보정 표본부터 늘려야 합니다."},
+    good:{obs:84,se:96,sp:94,nEval:500,nCal:200,base:80,
+      note:"잘 맞는 judge: 민감도·특이도가 모두 높고 보정 표본도 충분하면 보정값이 원시 통과율과 가깝고 구간도 좁습니다. 이럴 때만 원시 숫자를 대략 믿을 수 있습니다."}
+  };
+  var ids=["obs","se","sp","nEval","nCal","base"];
+  function pct(x){return (x*100).toFixed(1)+"%";}
+  function render(){
+    var v={};
+    ids.forEach(function(id){v[id]=+document.getElementById(id).value;});
+    document.getElementById("obsVal").textContent=v.obs+"%";
+    document.getElementById("seVal").textContent=v.se+"%";
+    document.getElementById("spVal").textContent=v.sp+"%";
+    document.getElementById("nEvalVal").textContent=v.nEval.toLocaleString()+"건";
+    document.getElementById("nCalVal").textContent=v.nCal.toLocaleString()+"건";
+    document.getElementById("baseVal").textContent=v.base+"%";
+    var po=v.obs/100,se=v.se/100,sp=v.sp/100,base=v.base/100;
+    var rawHalf=1.96*Math.sqrt(po*(1-po)/v.nEval);
+    document.getElementById("rawCi").textContent=pct(Math.max(0,po-rawHalf))+" ~ "+pct(Math.min(1,po+rawHalf));
+    var d=se+sp-1;
+    var ptEl=document.getElementById("corrPt"),ciEl=document.getElementById("corrCi"),
+        verdictEl=document.getElementById("verdict"),noteEl=document.getElementById("calcNote");
+    if(d<=0.05){
+      ptEl.textContent="보정 불가";ciEl.textContent="–";verdictEl.textContent="판정 불가";
+      noteEl.textContent="민감도+특이도가 1에 가까우면 judge가 동전 던지기와 다를 바 없어 보정식이 폭발합니다. judge부터 교체하거나 기준을 다시 써야 합니다.";
+      return;
+    }
+    var pt=(po+sp-1)/d;
+    var mp=v.nCal/2,mn=v.nCal/2;
+    var variance=(po*(1-po)/v.nEval + pt*pt*se*(1-se)/mp + (1-pt)*(1-pt)*sp*(1-sp)/mn)/(d*d);
+    var half=1.96*Math.sqrt(variance);
+    var lo=pt-half,hi=pt+half;
+    ptEl.textContent=pct(pt);
+    ciEl.textContent=pct(lo)+" ~ "+pct(hi);
+    var pass=lo>=base;
+    verdictEl.innerHTML="<span class=\"badge "+(pass?"ok":"bad")+"\">"+(pass?"기준 충족":"충족 선언 불가")+"</span>";
+    document.getElementById("gCi").style.left=Math.max(0,lo*100)+"%";
+    document.getElementById("gCi").style.width=Math.max(0,(Math.min(1,hi)-Math.max(0,lo))*100)+"%";
+    document.getElementById("gPt").style.left=(Math.max(0,Math.min(1,pt))*100)+"%";
+    document.getElementById("gRaw").style.left=(po*100)+"%";
+    document.getElementById("gLine").style.left=(base*100)+"%";
+    var width=(hi-lo)*100,rawWidth=rawHalf*200;
+    noteEl.textContent="구간 폭 "+width.toFixed(1)+"%p (원시 구간 "+rawWidth.toFixed(1)+"%p의 "+(width/rawWidth).toFixed(1)+"배). "+
+      (pass?"구간 하한이 기준선을 넘어 기준 충족으로 보고할 수 있습니다."
+           :"보정값이 기준선을 넘어 보여도 구간 하한이 아래면 충족을 선언하지 않습니다. 보정 표본을 늘리거나 judge 특이도를 올리는 쪽이 먼저입니다.");
+  }
+  function applyPreset(name){
+    var p=PRESETS[name];
+    ids.forEach(function(id){document.getElementById(id).value=p[id];});
+    document.getElementById("presetNote").textContent=p.note;
+    ["presetVoc","presetSmall","presetGood"].forEach(function(id){
+      document.getElementById(id).classList.toggle("on",
+        (name==="voc"&&id==="presetVoc")||(name==="small"&&id==="presetSmall")||(name==="good"&&id==="presetGood"));
+    });
+    render();
+  }
+  document.getElementById("presetVoc").addEventListener("click",function(){applyPreset("voc");});
+  document.getElementById("presetSmall").addEventListener("click",function(){applyPreset("small");});
+  document.getElementById("presetGood").addEventListener("click",function(){applyPreset("good");});
+  ids.forEach(function(id){document.getElementById(id).addEventListener("input",render);});
+  applyPreset("voc");
+})();
+</script>
+</body>
+</html>

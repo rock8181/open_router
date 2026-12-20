@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="LLM-as-judge 통과율은 judge 자신의 오류까지 섞인 숫자다. 사람 라벨로 민감도·특이도를 재서 보정 통과율과 신뢰구간으로 보고하는 법">
+  <title>judge 점수 보정 · 조용한 독서실</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/site-nav.css">
+  <link rel="stylesheet" href="/layout-themes.css">
+  <link rel="stylesheet" href="llm-eval.css">
+  <script src="/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-nav">
+    <a class="site-nav-brand" href="/hub.html" aria-label="학습 허브 홈">조용한 독서실</a>
+    <nav class="site-nav-links" aria-label="주요 메뉴">
+      <a class="site-nav-link" href="/hub.html">홈</a>
+      <a class="site-nav-link" href="/index.html">문서</a>
+      <a class="site-nav-link" href="/practice/">실습</a>
+      <a class="site-nav-link" href="/bonuschip/">보너스칩</a>
+      <a class="site-nav-link" href="/llm-eval.html">VOC AI 평가</a>
+      <a class="site-nav-link" href="/second-brain.html">세컨드 브레인</a>
+      <a class="site-nav-link" href="/ad.html">광고 보기</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="eval-intro">
+      <p class="eyebrow">VOC AI 최신 기술 브리핑 · 2026-12-21 · 사내 통합 IT VOC 시스템</p>
+      <h1>통과율 82%는<br>진짜 82%가 아닙니다</h1>
+      <p class="lead">어제는 judge에게 총점 대신 원자 항목 yes/no를 묻는 법이었습니다. 오늘은 그 다음 질문입니다. 채점자(judge) 자체가 틀리는데, judge가 매긴 통과율을 그대로 보고해도 될까요? 2026-12-15 제출된 논문 From Judge Scores to Assurance Evidence(arXiv:2612.25066)의 답은 “안 된다”입니다. 그 숫자는 시스템 성능만이 아니라 judge의 오류까지 섞인 값이기 때문입니다.</p>
+    </section>
+
+    <section class="eval-section">
+      <h2>한 줄로 보면</h2>
+      <p class="eval-flowline">judge 통과율 수집 <span>→</span> 사람 라벨로 judge 오류율 측정 <span>→</span> 통과율 보정 <span>→</span> 보정 불확실성 포함 신뢰구간 <span>→</span> 기준선 하한으로 배포 판단</p>
+      <p>보정식은 역학에서 오래 쓰인 Rogan–Gladen 추정량입니다. <strong>진짜 통과율 = (judge 통과율 + 특이도 − 1) / (민감도 + 특이도 − 1)</strong>. 민감도는 실제 통과를 통과로 본 비율, 특이도는 실제 실패를 실패로 본 비율입니다.</p>
+    </section>
+
+    <section class="eval-section">
+      <h2>VOC 예시 — 통과율 82%의 진실</h2>
+      <div class="eval-table-wrap"><table class="eval-table">
+        <thead><tr><th>항목</th><th>값</th><th>뜻</th></tr></thead>
+        <tbody>
+          <tr><td>judge 통과율 (평가 500건)</td><td>82.0%</td><td>대시보드에 그대로 올리는 숫자</td></tr>
+          <tr><td>민감도 (사람 라벨 100건)</td><td>97%</td><td>실제 통과는 거의 다 통과로 봄</td></tr>
+          <tr><td>특이도 (사람 라벨 100건)</td><td>60%</td><td>실패 답변의 40%를 통과로 봐줌</td></tr>
+          <tr><td>보정 통과율</td><td>73.7%</td><td>(0.82+0.60−1)/(0.97+0.60−1)</td></tr>
+          <tr><td>신뢰구간</td><td>63.1~84.2%</td><td>원시 구간 78.6~85.4%보다 약 3배 넓음</td></tr>
+        </tbody>
+      </table></div>
+      <p class="eval-note">배포 기준이 80%라면 원시 숫자는 통과처럼 보이지만, 보정 하한 63.1%는 한참 아래입니다. judge가 실패를 잘 못 잡을수록 통과율은 부풀려집니다.</p>
+    </section>
+
+    <section class="eval-section">
+      <h2>숫자로 보기 (논문 사례)</h2>
+      <ol class="eval-steps">
+        <li><strong>JailbreakBench 재분석</strong> — judge 보고 공격 성공률 34.0%가 보정 후 27.0%(95% CI 15.1~39.0%)로 바뀌었습니다. 전체 일치율만으로는 보정값이 22.6~45.6% 어디든 될 수 있어, 클래스별 오류율이 없으면 보정 자체가 불가능합니다.</li>
+        <li><strong>기준선을 넘는 보정</strong> — 논문의 worked example에서는 보정이 결과를 배포 기준선 반대편으로 넘기고 신뢰구간을 거의 6배 넓혔습니다. 보정 표본이 적을수록 judge 오류율 추정의 불확실성이 전체를 지배합니다.</li>
+        <li><strong>보고 실태</strong> — 공개된 judge 평가 7건 대부분이 클래스별 오류율을 보고하지 않았습니다. 논문은 최소 보고 표준 6요소를 제안하며, 그게 없는 지표는 시스템 행동의 증거로 부족하다고 봅니다.</li>
+      </ol>
+      <p>주의할 점도 있습니다. 보정은 judge 오류율이 평가 구간에서 일정하다는 가정에 기대고, 어제 본 κ(모델 간 합의)와는 다릅니다. 합의는 정확성이 아니고, 보정에는 사람 라벨이라는 기준이 필요합니다. Golden Data가 채점 기준만이 아니라 judge 보정 표본으로도 쓰이는 이유입니다.</p>
+    </section>
+
+    <section class="eval-section">
+      <h2>오늘 함께 본 후보</h2>
+      <ol class="eval-steps">
+        <li><strong>Criterion-Level LLM Judging</strong> (arXiv:2612.24087, 2026-12-15) — Ocado 운영 품질 게이트 데이터(질문-답변 63쌍, 전문가 이진 기준 182개)에서 체크리스트 채점 4방식을 비교하니, 기준마다 따로 호출하는 방식이 두 judge 모두에서 사람 판단과 가장 일치했습니다. 오류는 182개 기준 중 12~16개에만 집중됐습니다. 단, 기준 수만큼 호출이 늘어 비용·지연이 커집니다.</li>
+        <li><strong>Hierarchical LLM-as-a-Judge</strong> (arXiv:2612.22542, 2026-12-14) — 모델당 약 1,000개 신호를 스코어카드로 압축하고 LLM 3단계가 Go/No-Go를 권고하는 산업 배포 사례. Go 정밀도 57%→96%를 보고하지만, 여러 변경이 동시에 들어가 비교가 교란됐다는 지적이 있어 수치는 액면 그대로 믿지 않는 편이 좋습니다.</li>
+      </ol>
+      <p class="eval-note eval-note--strong">오늘 적용해볼 것: judge 통과/실패가 섞인 VOC 답변 100건을 사람이 라벨링해 민감도·특이도를 구하고 지난주 통과율을 보정해 보세요. 보정 구간 하한이 기준선을 넘을 때만 “기준 충족”으로 보고합니다. 먼저 <a href="/practice/judge-calibration/index.html">judge 점수 보정 실습</a>에서 계산기를 돌려보세요.</p>
+    </section>
+
+    <section class="eval-section eval-refs">
+      <h2>출처 (짧게)</h2>
+      <ul class="eval-ref-list">
+        <li><a href="https://arxiv.org/abs/2612.25066" target="_blank" rel="noopener">From Judge Scores to Assurance Evidence (arXiv:2612.25066, 2026-12-15)</a>: 보정식, JailbreakBench 34.0%→27.0%, 구간 약 6배, 보고 표준 6요소.</li>
+        <li><a href="https://arxiv.org/abs/2612.24087" target="_blank" rel="noopener">Criterion-Level LLM Judging (arXiv:2612.24087, 2026-12-15)</a>: Ocado 63쌍·기준 182개, 기준별 개별 호출 우위.</li>
+        <li><a href="https://arxiv.org/abs/2612.22542" target="_blank" rel="noopener">Hierarchical LLM-as-a-Judge (arXiv:2612.22542, 2026-12-14)</a>: 신호 스코어카드, Go 정밀도 57%→96% 보고와 그 한계.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

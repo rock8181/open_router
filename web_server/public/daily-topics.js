@@ -32,5 +32,16 @@ window.DAILY_TOPICS = [
       "root": "study",
       "path": "48_폐쇄루프-에이전트평가-원자체크리스트/index.md"
     }
+  },
+  {
+    "date": "2026-12-21",
+    "title": "judge 점수 보정 — 통과율 82%는 진짜 82%가 아니다",
+    "summary": "judge 통과율에는 채점자 자신의 오류가 섞여 있다. 사람 라벨로 민감도·특이도를 재서 보정 통과율과 신뢰구간으로 보고하는 법.",
+    "doc": "/judge-calibration.html",
+    "practice": "/practice/judge-calibration/index.html",
+    "supabase": {
+      "root": "study",
+      "path": "54_저지점수-보정-신뢰구간/index.md"
+    }
   }
 ];
