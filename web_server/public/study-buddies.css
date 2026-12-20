@@ -30,6 +30,21 @@
   transform-origin: 50% 100%;
 }
 
+.study-buddies__hit {
+  position: absolute;
+  z-index: 2;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.study-buddies__hit.is-dragging {
+  cursor: grabbing;
+}
+
 .study-buddies__particles {
   position: absolute;
   inset: 0;
@@ -85,6 +100,7 @@
 
 .study-buddies__scale {
   position: absolute;
+  z-index: 3;
   right: 10px;
   bottom: 10px;
   width: 28px;

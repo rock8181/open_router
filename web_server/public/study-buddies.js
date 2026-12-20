@@ -14,7 +14,9 @@
   const EDGE = 4;
   const JUMP_HEIGHT = 14;
   const MAX_PARTICLES = 80;
-  const ACTION_NAMES = ['walk', 'idle', 'dash', 'jump', 'flip', 'emote', 'talk'];
+  const ACTION_NAMES = ['walk', 'idle', 'dash', 'jump', 'flip', 'emote', 'talk', 'drag', 'fall'];
+  const HIT_PAD = 14;
+  const DRAG_LIFT = 10;
   const ACTION_POOL = ['idle', 'idle', 'dash', 'jump', 'jump', 'flip', 'emote', 'emote'];
   const ACTION_DURATION = {
     idle: [900, 1800],
@@ -557,9 +559,23 @@
         placed: false,
         enabled: true,
         index,
+        dragging: false,
+        falling: false,
+        fallVy: 0,
+        dragPointerId: null,
+        dragGrabDX: 0,
+        dragStartY: 0,
+        dragStartLift: 0,
+        dragLastX: 0,
+        hit: null,
       };
       runtime.ctx.imageSmoothingEnabled = false;
+      const hit = document.createElement('div');
+      hit.className = 'study-buddies__hit';
+      hit.setAttribute('aria-hidden', 'true');
+      runtime.hit = hit;
       stage.appendChild(canvas);
+      stage.appendChild(hit);
       list.push(runtime);
     }
     return list;
@@ -617,6 +633,16 @@
     };
   }
 
+  function syncHit(character) {
+    if (!character.hit) return;
+    const size = canvasSize();
+    character.hit.style.left = (character.x - HIT_PAD).toFixed(1) + 'px';
+    character.hit.style.top = (charTop() - HIT_PAD - character.offsetY).toFixed(1) + 'px';
+    character.hit.style.display = character.enabled ? 'block' : 'none';
+    character.hit.style.width = (size + HIT_PAD * 2) + 'px';
+    character.hit.style.height = (size + HIT_PAD * 2) + 'px';
+  }
+
   function applyScale() {
     const size = canvasSize();
     for (const character of characters) {
@@ -626,6 +652,7 @@
       character.canvas.style.height = size + 'px';
       character.ctx.imageSmoothingEnabled = false;
       character.canvas.style.top = charTop() + 'px';
+      syncHit(character);
       character.x = clamp(character.x, EDGE, Math.max(EDGE, window.innerWidth - size - EDGE));
       character.lastKey = '';
     }
@@ -647,6 +674,7 @@
       }
       character.x = clamp(character.x, EDGE, Math.max(EDGE, width - size - EDGE));
       character.canvas.style.left = character.x.toFixed(1) + 'px';
+      syncHit(character);
     }
   }
 
@@ -665,6 +693,7 @@
     if (!third) return;
     third.enabled = !isMobile;
     third.canvas.style.display = third.enabled ? 'block' : 'none';
+    if (third.hit) third.hit.style.display = third.enabled ? 'block' : 'none';
     if (!third.enabled && bubble && bubble.speakers.indexOf(third) !== -1) {
       hideBubble();
       scheduleExchange(performance.now());
@@ -676,6 +705,7 @@
     if (character.blinkUntil && character.action !== 'jump' && character.action !== 'flip') {
       return 2;
     }
+    if (character.action === 'drag' || character.action === 'fall') return 3;
     if (character.action === 'jump') {
       return Math.floor((ts - character.actionStartedAt) / 130) % 2 === 0 ? 3 : 0;
     }
@@ -989,7 +1019,7 @@
   }
 
   function startTalk(character, ts, duration) {
-    if (!character || !character.enabled) return;
+    if (!character || !character.enabled || character.dragging || character.falling) return;
     if (character.meetupUntil > ts) return;
     character.action = 'talk';
     character.actionStartedAt = ts;
@@ -998,7 +1028,7 @@
   }
 
   function startAction(character, ts, forced) {
-    if (!character || !character.enabled) return;
+    if (!character || !character.enabled || character.dragging || character.falling) return;
     if (character.meetupUntil > ts) return;
     const name = forced || ACTION_POOL[Math.floor(Math.random() * ACTION_POOL.length)];
     const range = ACTION_DURATION[name] || [600, 900];
@@ -1033,7 +1063,7 @@
 
   function runMeetup(ts) {
     if (mqReduced.matches) return;
-    const active = characters.filter((character) => character.enabled);
+    const active = characters.filter((c) => c.enabled && !c.dragging && !c.falling);
     if (active.length < 2) return;
     let a = active[Math.floor(Math.random() * active.length)];
     let b = active[Math.floor(Math.random() * active.length)];
@@ -1064,7 +1094,7 @@
   }
 
   function startExchange(ts) {
-    const active = characters.filter((character) => character.enabled);
+    const active = characters.filter((c) => c.enabled && !c.dragging && !c.falling);
     if (!active.length) return;
     const dialogues = topicDialogues;
     let index = Math.floor(Math.random() * dialogues.length);
@@ -1133,12 +1163,52 @@
 
     if (reduced) {
       character.walkFrame = 0;
-      character.offsetY = 0;
+      if (character.falling) {
+        character.falling = false;
+        character.offsetY = 0;
+        character.action = 'walk';
+      }
+      if (!character.dragging) character.offsetY = 0;
       character.rotation = 0;
       character.squashX = 1;
       character.squashY = 1;
       character.canvas.style.left = character.x.toFixed(1) + 'px';
-      character.canvas.style.transform = '';
+      character.canvas.style.transform = character.offsetY > 0.05
+        ? 'translateY(' + (-character.offsetY).toFixed(1) + 'px)'
+        : '';
+      syncHit(character);
+      return;
+    }
+
+    if (character.dragging) {
+      character.rotation = 0;
+      character.squashY = 1.06;
+      character.squashX = 0.94;
+      character.canvas.style.left = character.x.toFixed(1) + 'px';
+      character.canvas.style.transform =
+        'translateY(' + (-character.offsetY).toFixed(1) + 'px) scale(1.08)';
+      syncHit(character);
+      return;
+    }
+
+    if (character.falling) {
+      character.fallVy += 1100 * dt;
+      character.offsetY -= character.fallVy * dt;
+      character.squashY = 1.08;
+      character.squashX = 0.93;
+      if (character.offsetY <= 0) {
+        character.offsetY = 0;
+        character.falling = false;
+        character.action = 'walk';
+        character.squashUntil = ts + 150;
+        character.nextActionAt = ts + 1400 + Math.random() * 1800;
+        spawnLand(character);
+      }
+      character.canvas.style.left = character.x.toFixed(1) + 'px';
+      character.canvas.style.transform = character.offsetY > 0.05
+        ? 'translateY(' + (-character.offsetY).toFixed(1) + 'px)'
+        : '';
+      syncHit(character);
       return;
     }
 
@@ -1217,6 +1287,7 @@
     character.canvas.style.transform = character.offsetY > 0.05
       ? 'translateY(' + (-character.offsetY).toFixed(1) + 'px)'
       : '';
+    syncHit(character);
   }
 
   function syncApi() {
@@ -1271,6 +1342,88 @@
   function stop() {
     if (rafId) window.cancelAnimationFrame(rafId);
     rafId = 0;
+  }
+
+  function endDrag(character, ts) {
+    character.dragging = false;
+    character.dragPointerId = null;
+    if (character.hit) character.hit.classList.remove('is-dragging');
+    character.squashX = 1;
+    character.squashY = 1;
+    if (character.offsetY > 2 && !mqReduced.matches) {
+      character.falling = true;
+      character.fallVy = 0;
+      character.action = 'fall';
+    } else {
+      character.offsetY = 0;
+      character.action = 'walk';
+      character.squashUntil = ts + 150;
+      character.nextActionAt = ts + 1400 + Math.random() * 1800;
+      spawnLand(character);
+    }
+    character.lastKey = '';
+  }
+
+  for (const character of characters) {
+    if (!character.hit) continue;
+    character.hit.addEventListener('pointerdown', (event) => {
+      if (!character.enabled || character.dragging) return;
+      if (characters.some((c) => c !== character && c.dragging)) return;
+      event.preventDefault();
+      const ts = performance.now();
+      character.dragging = true;
+      character.falling = false;
+      character.action = 'drag';
+      character.dragPointerId = event.pointerId;
+      character.dragGrabDX = event.clientX - character.x;
+      character.dragStartY = event.clientY;
+      character.dragStartLift = Math.max(character.offsetY, DRAG_LIFT);
+      character.offsetY = character.dragStartLift;
+      character.dragLastX = event.clientX;
+      character.meetupUntil = 0;
+      character.squashUntil = 0;
+      character.hit.classList.add('is-dragging');
+      if (bubble && bubble.speakers.indexOf(character) !== -1) {
+        hideBubble();
+        scheduleExchange(ts);
+      }
+      try {
+        character.hit.setPointerCapture(event.pointerId);
+      } catch {
+        // 캡처 실패 시에도 move/up 리스너는 동작한다
+      }
+      character.lastKey = '';
+      syncHit(character);
+    });
+    character.hit.addEventListener('pointermove', (event) => {
+      if (!character.dragging || event.pointerId !== character.dragPointerId) return;
+      event.preventDefault();
+      const size = canvasSize();
+      const maxX = Math.max(EDGE, window.innerWidth - size - EDGE);
+      character.x = clamp(event.clientX - character.dragGrabDX, EDGE, maxX);
+      const dx = event.clientX - character.dragLastX;
+      if (dx > 2) character.dir = 1;
+      else if (dx < -2) character.dir = -1;
+      if (Math.abs(dx) > 2) character.dragLastX = event.clientX;
+      const maxLift = Math.max(DRAG_LIFT, window.innerHeight * 0.45);
+      character.offsetY = clamp(
+        character.dragStartLift + (character.dragStartY - event.clientY),
+        DRAG_LIFT,
+        maxLift
+      );
+      character.canvas.style.left = character.x.toFixed(1) + 'px';
+      character.canvas.style.transform =
+        'translateY(' + (-character.offsetY).toFixed(1) + 'px)' +
+        (mqReduced.matches ? '' : ' scale(1.08)');
+      syncHit(character);
+    });
+    const release = (event) => {
+      if (!character.dragging || event.pointerId !== character.dragPointerId) return;
+      event.preventDefault();
+      endDrag(character, performance.now());
+    };
+    character.hit.addEventListener('pointerup', release);
+    character.hit.addEventListener('pointercancel', release);
   }
 
   scaleButton.addEventListener('click', () => {
