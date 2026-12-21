@@ -102,6 +102,25 @@ window.TREND_TOPICS = [
       {"label": "Hierarchical LLM-as-a-Judge (arXiv:2612.22542, 12월 14일)", "url": "https://arxiv.org/abs/2612.22542"}
     ],
     "supabase": {"root": "study", "path": "55_오늘의이슈트렌드-2026-12-21/index.md"}
+  },
+  {
+    "date": "2026-12-22",
+    "title": "근거 없음 게이트 — 충실하지만 틀린 답변",
+    "headline": "근거가 없으면 정답률은 2.3%로 무너져도 충실도는 71.3%로 남습니다. 답변 전에 근거부터 보세요.",
+    "html": "/trend/2026-12-22.html",
+    "chapters": [
+      {"time": "0:00", "label": "문제 제기 — 충실하지만 틀린 답변"},
+      {"time": "0:18", "label": "숫자로 보기 — 정답률 68.5% vs 2.3%"},
+      {"time": "0:36", "label": "답불가 테스트 — false-answer 12.4%에서 32.8%로"},
+      {"time": "0:54", "label": "VOC 적용 — 근거 없음 게이트"},
+      {"time": "1:12", "label": "후보·실험·결론"}
+    ],
+    "sources": [
+      {"label": "Faithful but Wrong (arXiv:2612.23682, 12월 15일)", "url": "https://arxiv.org/abs/2612.23682"},
+      {"label": "When Do Agents Go Wrong (arXiv:2612.10794, 12월 7일)", "url": "https://arxiv.org/abs/2612.10794"},
+      {"label": "RAGLynx Validate the Evaluator (arXiv:2612.19492, 12월 11일)", "url": "https://arxiv.org/abs/2612.19492"}
+    ],
+    "supabase": {"root": "study", "path": "61_오늘의이슈트렌드-2026-12-22/index.md"}
   }
 ];
 (function () {

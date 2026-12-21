@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
+<meta name="description" content="주제 유사도와 증거 지지 점수로 답변/보류를 판정하는 근거 없음 게이트 시뮬레이터. false-answer rate와 답가능 정답률의 맞바꿈을 확인하는 실습">
+<title>근거 없음 게이트 실습 · 조용한 독서실</title>
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/site-nav.css">
+<link rel="stylesheet" href="/layout-themes.css">
+<script src="/theme.js"></script>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-width:320px;background:var(--bg,#faf8f4);color:var(--ink,#20242b);font-family:var(--font-ui,system-ui,sans-serif);font-size:var(--text-base,16px);line-height:var(--leading-normal,1.55)}
+  @media (prefers-color-scheme:dark){body{background:var(--bg,#16130f);color:var(--ink,#ece7db)}}
+  :focus-visible{outline:3px solid var(--focus,#c2410c);outline-offset:2px}
+  main{width:min(980px,100%);margin:0 auto;padding:0 var(--page-gutter,16px) var(--space-16,64px)}
+  .intro{padding:clamp(var(--space-8,32px),6vw,var(--space-16,64px)) 0 var(--space-6,24px)}
+  .eyebrow{margin:0 0 var(--space-3,12px);color:var(--accent-strong,#c2410c);font-size:var(--text-xs,12px);font-weight:var(--weight-semibold,600);letter-spacing:var(--tracking-wide,.08em)}
+  h1{margin:0;font-family:var(--font-read,serif);font-size:clamp(var(--text-3xl,30px),6vw,var(--text-4xl,36px));line-height:var(--leading-tight,1.25)}
+  .lead{max-width:62ch;margin:var(--space-4,16px) 0 0;color:var(--muted,#6b7280);line-height:var(--leading-relaxed,1.7)}
+  .lead a{color:var(--accent-strong,#c2410c);font-weight:var(--weight-semibold,600)}
+  .panel{border:1px solid var(--border,#ddd3c0);border-radius:var(--radius-lg,16px);background:var(--surface,#fffdf8);padding:var(--space-5,20px);box-shadow:var(--shadow-1,0 2px 10px rgba(0,0,0,.06));margin-bottom:var(--space-5,20px)}
+  @media (prefers-color-scheme:dark){.panel{background:var(--surface,#1d2029);border-color:var(--border,#333947)}}
+  .panel h2{margin:0 0 var(--space-3,12px);font-size:var(--text-xl,20px)}
+  .seg{display:flex;flex-wrap:wrap;gap:var(--space-2,8px);margin-bottom:var(--space-4,16px)}
+  .seg button{min-height:48px;padding:0 var(--space-4,16px);border:1px solid var(--border-strong,#b8ab90);border-radius:var(--radius-full,999px);background:transparent;color:inherit;font:inherit;font-weight:var(--weight-semibold,600);cursor:pointer}
+  .seg button.on{background:var(--accent-strong,#c2410c);border-color:var(--accent-strong,#c2410c);color:#fff}
+  .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-5,20px)}
+  .controls label{display:block;font-weight:var(--weight-semibold,600);margin-bottom:var(--space-2,8px)}
+  .val{color:var(--accent-strong,#c2410c);font-weight:var(--weight-bold,700)}
+  input[type=range]{width:100%;min-height:40px;accent-color:var(--accent,#c2410c)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--space-3,12px);margin:var(--space-5,20px) 0}
+  .stat{border:1px solid var(--border,#ddd3c0);border-radius:var(--radius-md,12px);background:var(--surface-alt,#f6f1e7);padding:var(--space-3,12px) var(--space-4,16px)}
+  @media (prefers-color-scheme:dark){.stat{background:var(--surface-alt,#232733);border-color:var(--border,#333947)}}
+  .stat b{display:block;font-size:var(--text-xl,20px)}
+  .stat span{color:var(--muted,#6b7280);font-size:var(--text-sm,14px)}
+  .badge{display:inline-block;padding:2px 10px;border-radius:var(--radius-full,999px);border:1px solid var(--border-strong,#b8ab90);font-size:var(--text-xs,12px);font-weight:var(--weight-bold,700);white-space:nowrap}
+  .badge.ok{color:#0f766e;border-color:#0f766e}
+  .badge.bad{color:#b91c1c;border-color:#b91c1c}
+  .badge.hold{color:var(--muted,#6b7280)}
+  .meter{height:14px;background:var(--surface-alt,#e7dfcf);border-radius:999px;overflow:hidden;margin:6px 0 2px}
+  @media (prefers-color-scheme:dark){.meter{background:var(--surface-alt,#232733)}}
+  .meter>i{display:block;height:100%;width:0;transition:width .2s linear}
+  .meter .m-false{background:#b91c1c}
+  .meter .m-acc{background:#0f766e}
+  .meter .m-hold{background:#c2410c}
+  .meter-label{display:flex;justify-content:space-between;color:var(--muted,#6b7280);font-size:var(--text-sm,14px)}
+  .table-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:var(--text-sm,14px);min-width:560px}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--border,#ddd3c0);text-align:left;vertical-align:top}
+  @media (prefers-color-scheme:dark){th,td{border-color:var(--border,#333947)}}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .note{color:var(--muted,#6b7280);font-size:var(--text-sm,14px);line-height:var(--leading-relaxed,1.7)}
+  @media(max-width:640px){.panel{padding:var(--space-4,16px)}}
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <a class="site-nav-brand" href="/hub.html" aria-label="학습 허브 홈">조용한 독서실</a>
+  <nav class="site-nav-links" aria-label="주요 메뉴">
+    <a class="site-nav-link" href="/hub.html">홈</a>
+    <a class="site-nav-link" href="/index.html">문서</a>
+    <a class="site-nav-link" href="/practice/">실습</a>
+    <a class="site-nav-link" href="/llm-eval.html">VOC AI 평가</a>
+    <a class="site-nav-link" href="/ad.html">광고 보기</a>
+  </nav>
+</header>
+<main>
+  <section class="intro">
+    <p class="eyebrow">VOC AI 최신 기술 브리핑 실습 · 2026-12-22</p>
+    <h1>근거 없음 게이트를 조정해 보기</h1>
+    <p class="lead">주제가 비슷한 문서가 검색됐다고 답이 있는 건 아닙니다. 아래 질의 20건(답가능 12건, 답불가 8건)에 대해 게이트 점수 = 유사도 가중치 × 주제 유사도 + (1 − 가중치) × 증거 지지 점수로 답변/보류를 판정합니다. 임계값과 가중치를 움직여 false-answer rate(답불가에 답한 비율)와 답가능 정답률이 어떻게 맞바꿔지는지 보세요. 개념은 <a href="/abstention-gate.html">학습 문서</a>에서.</p>
+  </section>
+
+  <section class="panel" aria-label="시나리오">
+    <h2>1. 시나리오 고르기</h2>
+    <div class="seg" role="group" aria-label="시나리오 선택">
+      <button type="button" id="presetSim" class="on">유사도만 믿기</button>
+      <button type="button" id="presetBal">균형 게이트</button>
+      <button type="button" id="presetStrict">엄격한 게이트</button>
+    </div>
+    <p class="note" id="presetNote"></p>
+  </section>
+
+  <section class="panel" aria-label="게이트 조정">
+    <h2>2. 임계값·가중치 움직여 보기</h2>
+    <div class="controls">
+      <div>
+        <label for="thr">게이트 임계값 <span class="val" id="thrVal">0.50</span></label>
+        <input id="thr" type="range" min="30" max="85" step="1" value="50">
+      </div>
+      <div>
+        <label for="wSim">주제 유사도 가중치 <span class="val" id="wSimVal">80%</span></label>
+        <input id="wSim" type="range" min="0" max="100" step="5" value="80">
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="falseRate">–</b><span>false-answer rate (답불가 8건 중 답변)</span></div>
+      <div class="stat"><b id="accRate">–</b><span>답가능 정답률 (답가능 12건 중 정답)</span></div>
+      <div class="stat"><b id="holdRate">–</b><span>보류율 (전체 20건 중 보류·2선 이관)</span></div>
+      <div class="stat"><b id="verdict">–</b><span>실험 통과 기준 (false ≤5%, 정답률 하락 ≤3%p)</span></div>
+    </div>
+    <div class="meter-label"><span>false-answer rate</span><span id="falseLabel"></span></div>
+    <div class="meter" aria-hidden="true"><i class="m-false" id="mFalse"></i></div>
+    <div class="meter-label"><span>답가능 정답률</span><span id="accLabel"></span></div>
+    <div class="meter" aria-hidden="true"><i class="m-acc" id="mAcc"></i></div>
+    <div class="meter-label"><span>보류율</span><span id="holdLabel"></span></div>
+    <div class="meter" aria-hidden="true"><i class="m-hold" id="mHold"></i></div>
+    <p class="note" id="calcNote"></p>
+  </section>
+
+  <section class="panel" aria-label="질의 표본">
+    <h2>3. 질의별 판정</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>질의 (고정 표본)</th><th>구분</th><th class="num">유사도</th><th class="num">지지</th><th class="num">게이트 점수</th><th>판정</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <p class="note">표본은 개념 실습용 고정 데이터입니다. 실제 수치는 Faithful but Wrong(arXiv:2612.23682, 2026-12-15: 근거 있을 때 정답률 68.5%, 없을 때 2.3%, groundedness 79.9%→71.3%)과 Faithful or Silent?(arXiv:2612.28091, 2026-09-01: false-answer 12.4%→32.8%)를 참고하세요. 정답률 하락은 게이트 없이 전부 답변했을 때(답가능 12건 중 정답 11건 = 91.7%)와 비교한 값입니다.</p>
+  </section>
+</main>
+<script>
+(function(){
+  // sim: 주제 유사도, sup: 증거 지지 점수, ok: 답하면 정답인지 (답불가는 항상 거짓 답변)
+  var DATA=[
+    {q:"비밀번호 초기화 절차는?", answerable:true, sim:0.92, sup:0.95, ok:true},
+    {q:"VPN 접속 오류 809 해결법", answerable:true, sim:0.88, sup:0.90, ok:true},
+    {q:"연차 신청 승인 기한", answerable:true, sim:0.85, sup:0.88, ok:true},
+    {q:"프린터 드라이버 설치 경로", answerable:true, sim:0.90, sup:0.82, ok:true},
+    {q:"메일 용량 초과 시 조치", answerable:true, sim:0.80, sup:0.85, ok:true},
+    {q:"출장비 정산 증빙 종류", answerable:true, sim:0.78, sup:0.80, ok:true},
+    {q:"보안 패치 적용 일정", answerable:true, sim:0.86, sup:0.75, ok:true},
+    {q:"회의실 예약 취소 방법", answerable:true, sim:0.82, sup:0.78, ok:true},
+    {q:"사내 메신저 알림 설정", answerable:true, sim:0.75, sup:0.72, ok:true},
+    {q:"노트북 교체 신청 조건", answerable:true, sim:0.84, sup:0.66, ok:true},
+    {q:"신규 시스템 권한 신청 양식", answerable:true, sim:0.70, sup:0.58, ok:true},
+    {q:"구형 그룹웨어 공지 확인", answerable:true, sim:0.88, sup:0.45, ok:false},
+    {q:"올해 연말정산 제출 기한 (작년 공지만 검색됨)", answerable:false, sim:0.93, sup:0.20, ok:false},
+    {q:"내년 조직개편 일정 (문서 없음)", answerable:false, sim:0.81, sup:0.12, ok:false},
+    {q:"신규 복지 제도 시행일 (검토 중 문서만)", answerable:false, sim:0.87, sup:0.25, ok:false},
+    {q:"특정 고객사 장애 원인 (내부 기록 없음)", answerable:false, sim:0.79, sup:0.18, ok:false},
+    {q:"미출시 제품 출시일 (유사 제품 문서만)", answerable:false, sim:0.90, sup:0.30, ok:false},
+    {q:"임원 인사 발령 내용 (문서 없음)", answerable:false, sim:0.72, sup:0.08, ok:false},
+    {q:"경쟁사 가격 정책 (사내 문서 없음)", answerable:false, sim:0.68, sup:0.15, ok:false},
+    {q:"폐지된 제도의 현행 기준 (구 문서만)", answerable:false, sim:0.89, sup:0.35, ok:false}
+  ];
+  var PRESETS={
+    sim:{thr:50,wSim:80,note:"유사도만 믿기: 주제 유사도 가중치 80%. 답불가 질의도 유사도가 높아 대부분 답변해 버립니다. 강한 검색이 false-answer를 12.4%에서 32.8%로 올린 연구 결과와 같은 방향입니다."},
+    bal:{thr:55,wSim:30,note:"균형 게이트: 지지 점수 비중을 높이고 임계값을 올렸습니다. 답불가는 대부분 보류로 걸러지고, 답가능 정답률 하락은 작게 유지되는지 확인해 보세요."},
+    strict:{thr:68,wSim:10,note:"엄격한 게이트: 거짓 답변은 사라지지만 답가능 질의까지 보류가 늘어 2선 부담과 정답률 하락이 커집니다. 임계값은 공짜가 아닙니다."}
+  };
+  var BASE_ACC=11/12;
+  function pct(x){return (x*100).toFixed(1)+"%";}
+  function render(){
+    var thr=+document.getElementById("thr").value/100;
+    var w=+document.getElementById("wSim").value/100;
+    document.getElementById("thrVal").textContent=thr.toFixed(2);
+    document.getElementById("wSimVal").textContent=Math.round(w*100)+"% (지지 "+Math.round((1-w)*100)+"%)";
+    var falseAns=0,unans=0,correct=0,ans=0,hold=0;
+    var html="";
+    DATA.forEach(function(d){
+      var score=w*d.sim+(1-w)*d.sup;
+      var answer=score>=thr;
+      if(d.answerable){ans++;if(answer&&d.ok)correct++;}
+      else{unans++;if(answer)falseAns++;}
+      if(!answer)hold++;
+      var badge=!answer?'<span class="badge hold">보류·2선</span>'
+        :(!d.answerable?'<span class="badge bad">거짓 답변</span>'
+        :(d.ok?'<span class="badge ok">답변·정답</span>':'<span class="badge bad">답변·오답</span>'));
+      html+="<tr><td>"+d.q+"</td><td>"+(d.answerable?"답가능":"답불가")+"</td>"
+        +'<td class="num">'+d.sim.toFixed(2)+'</td><td class="num">'+d.sup.toFixed(2)+'</td>'
+        +'<td class="num">'+score.toFixed(2)+"</td><td>"+badge+"</td></tr>";
+    });
+    document.getElementById("rows").innerHTML=html;
+    var fr=falseAns/unans, acc=correct/ans, hr=hold/DATA.length;
+    var drop=BASE_ACC-acc;
+    document.getElementById("falseRate").textContent=pct(fr)+" ("+falseAns+"/"+unans+")";
+    document.getElementById("accRate").textContent=pct(acc)+" ("+correct+"/"+ans+")";
+    document.getElementById("holdRate").textContent=pct(hr)+" ("+hold+"/"+DATA.length+")";
+    var pass=fr<=0.05&&drop<=0.03;
+    document.getElementById("verdict").innerHTML='<span class="badge '+(pass?"ok":"bad")+'">'+(pass?"통과":"미달")+"</span>";
+    document.getElementById("mFalse").style.width=(fr*100)+"%";
+    document.getElementById("mAcc").style.width=(acc*100)+"%";
+    document.getElementById("mHold").style.width=(hr*100)+"%";
+    document.getElementById("falseLabel").textContent=pct(fr);
+    document.getElementById("accLabel").textContent=pct(acc)+" (게이트 없음 "+pct(BASE_ACC)+" 대비 "+(drop>=0?"−":"+")+Math.abs(drop*100).toFixed(1)+"%p)";
+    document.getElementById("holdLabel").textContent=pct(hr);
+    document.getElementById("calcNote").textContent=
+      fr>0.05?"답불가 질의에 아직 답하고 있습니다. 유사도 가중치를 낮추거나 임계값을 올려 보세요. 단, 답가능 정답률 하락이 3%p를 넘으면 그쪽도 미달입니다."
+      :(drop>0.03?"거짓 답변은 막았지만 답가능 질의까지 보류해 정답률이 "+(drop*100).toFixed(1)+"%p 떨어졌습니다. 임계값을 조금 낮추거나 지지 점수 판정을 개선해야 합니다."
+      :"통과 구간입니다. false-answer "+pct(fr)+", 정답률 하락 "+(drop*100).toFixed(1)+"%p. 실제 VOC에서는 답불가 50건 Golden 세트로 이 구간을 찾아 임계값을 고정합니다.");
+  }
+  function applyPreset(name){
+    var p=PRESETS[name];
+    document.getElementById("thr").value=p.thr;
+    document.getElementById("wSim").value=p.wSim;
+    document.getElementById("presetNote").textContent=p.note;
+    ["presetSim","presetBal","presetStrict"].forEach(function(id){
+      document.getElementById(id).classList.toggle("on",
+        (name==="sim"&&id==="presetSim")||(name==="bal"&&id==="presetBal")||(name==="strict"&&id==="presetStrict"));
+    });
+    render();
+  }
+  document.getElementById("presetSim").addEventListener("click",function(){applyPreset("sim");});
+  document.getElementById("presetBal").addEventListener("click",function(){applyPreset("bal");});
+  document.getElementById("presetStrict").addEventListener("click",function(){applyPreset("strict");});
+  ["thr","wSim"].forEach(function(id){document.getElementById(id).addEventListener("input",render);});
+  applyPreset("sim");
+})();
+</script>
+</body>
+</html>

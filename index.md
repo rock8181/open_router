@@ -75,6 +75,7 @@
 | 23 | [context-budget](./practice/context-budget/): 컨텍스트 예산 선별·비우기·압축 실습 | 2026-12-19 | 코드 실행/실습 | 완료 | [바로가기](./practice/context-budget/index.html) |
 | 24 | [closed-loop-eval](./practice/closed-loop-eval/): 원자 체크리스트 채점·κ·회귀 게이트 실습 | 2026-12-20 | 코드 실행/실습 | 완료 | [바로가기](./practice/closed-loop-eval/index.html) |
 | 25 | [judge-calibration](./practice/judge-calibration/): judge 통과율 보정·신뢰구간 계산 실습 | 2026-12-21 | 코드 실행/실습 | 완료 | [바로가기](./practice/judge-calibration/index.html) |
+| 26 | [abstention-gate](./practice/abstention-gate/): 근거 없음 게이트·답변 보류 시뮬레이터 실습 | 2026-12-22 | 코드 실행/실습 | 완료 | [바로가기](./practice/abstention-gate/index.html) |
 | 21 | [trend-dns-chase](./practice/trend-dns-chase/index.md): DNS 추적 — 1.1.1.1과 해석 과정 | 2026-12-14 | 네트워크 학습 실습 | 완료 | [바로가기](./practice/trend-dns-chase/index.html) |
 
 > `practice/` 폴더에는 실행 코드만 두고, 분석 문서와 빌드 캐시(`.next/`)·의존성(`node_modules/`)은 제외합니다. 자세한 내용은 [`practice/index.md`](./practice/index.md)를 참조하세요.

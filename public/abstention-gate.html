@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="검색 문서에 답이 없어도 충실도 지표는 안 떨어지고 모델은 답해 버린다. 증거 지지를 판정하는 근거 없음 게이트와 답변 보류 설계">
+  <title>근거 없음 게이트 · 조용한 독서실</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/site-nav.css">
+  <link rel="stylesheet" href="/layout-themes.css">
+  <link rel="stylesheet" href="llm-eval.css">
+  <script src="/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-nav">
+    <a class="site-nav-brand" href="/hub.html" aria-label="학습 허브 홈">조용한 독서실</a>
+    <nav class="site-nav-links" aria-label="주요 메뉴">
+      <a class="site-nav-link" href="/hub.html">홈</a>
+      <a class="site-nav-link" href="/index.html">문서</a>
+      <a class="site-nav-link" href="/practice/">실습</a>
+      <a class="site-nav-link" href="/bonuschip/">보너스칩</a>
+      <a class="site-nav-link" href="/llm-eval.html">VOC AI 평가</a>
+      <a class="site-nav-link" href="/second-brain.html">세컨드 브레인</a>
+      <a class="site-nav-link" href="/ad.html">광고 보기</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="eval-intro">
+      <p class="eyebrow">VOC AI 최신 기술 브리핑 · 2026-12-22 · 사내 통합 IT VOC 시스템</p>
+      <h1>충실하지만 틀린 답변,<br>그리고 답변 보류</h1>
+      <p class="lead">어제는 채점자(judge)의 오류를 보정하는 법이었습니다. 오늘은 그 앞 단계입니다. 검색된 문서에 답이 없을 때 우리 VOC AI는 모른다고 말할까요, 그럴듯하게 답할까요? 2026-12-15 제출된 Faithful but Wrong(arXiv:2612.23682)의 답은 불편합니다. 충실도 지표는 답이 없을 때도 거의 움직이지 않습니다.</p>
+    </section>
+
+    <section class="eval-section">
+      <h2>한 줄로 보면</h2>
+      <p class="eval-flowline">검색 근거 충분성 판정(유사도 ≠ 지지) <span>→</span> 게이트: 답변 / 보류·2선 이관 / 재검색 <span>→</span> 답불가 Golden 세트로 false-answer rate 측정 <span>→</span> 근거 존재 여부와 정답률을 함께 모니터링</p>
+      <p>핵심은 <strong>주제 유사도와 증거 지지를 구분</strong>하는 것입니다. 주제가 비슷한 문서가 검색됐다는 것과, 그 문서가 답을 지지한다는 것은 다른 말입니다. 근거에 답이 없으면 충실한 답변은 충실하게 틀린 답변이 됩니다.</p>
+    </section>
+
+    <section class="eval-section">
+      <h2>숫자로 보기 — 충실도는 안 떨어진다</h2>
+      <div class="eval-table-wrap"><table class="eval-table">
+        <thead><tr><th>상황 (Faithful but Wrong, 421개 질의)</th><th>정답률</th><th>groundedness</th></tr></thead>
+        <tbody>
+          <tr><td>답이 검색 컨텍스트에 있음</td><td>68.5%</td><td>79.9%</td></tr>
+          <tr><td>답이 검색 컨텍스트에 없음</td><td>2.3%</td><td>71.3%</td></tr>
+          <tr><td>로마자 표기 질의 (영어 질의 대비)</td><td>−21.6%p</td><td>어휘 기준 −1.0%p</td></tr>
+        </tbody>
+      </table></div>
+      <p class="eval-note">정답률이 68.5%에서 2.3%로 무너져도 groundedness는 79.9%→71.3%만 움직입니다. entailment 충실도도 정답률보다 5.2배/3.3배 둔감했습니다(구간이 넓어 방향만 견고합니다). 충실도 대시보드만 보면 초록불인데 사용자는 틀린 답을 받는 상태가 됩니다. 질의+음역+LLM 재작성의 rank fusion으로 격차의 34.4%를 회복했다는 결과는 재검색 갈래의 근거입니다.</p>
+    </section>
+
+    <section class="eval-section">
+      <h2>답불가 테스트 — 검색이 거짓 답변을 만든다</h2>
+      <ol class="eval-steps">
+        <li><strong>Faithful or Silent?</strong> (arXiv:2612.28091, 2026-09-01 제출 — 최신 논문은 아닙니다) — 근거를 뺀 답불가 250문항, 답가능 400문항, 검색 구성 13개, 모델 3계열, 25,350 completions로 측정했습니다.</li>
+        <li><strong>검색이 강할수록 더 답한다</strong> — 한 계열에서 false-answer rate가 BM25 12.4%에서 강한 dense 검색 32.8%로 올랐습니다. 주제 유사한 문서를 잘 찾아올수록 모델은 그걸 근거로 착각합니다. closed-book에서는 전부 거부했으니 거짓 답변은 검색이 유발한 것입니다.</li>
+        <li><strong>프롬프트만으로는 못 막는다</strong> — reason-first 프롬프트가 한 계열에서는 false-answer를 절반으로, 다른 계열에서는 무효, 또 다른 계열에서는 2배로 만들었습니다. 모델을 바꾸면 효과가 뒤집히므로 게이트는 측정 가능한 판정 단계로 따로 둬야 합니다. 인증된 답불가 244문항이 공개돼 있습니다.</li>
+      </ol>
+      <p>VOC 예시로 보면, “연말 정산 간소화 자료 제출 기한” 질의에 작년 공지(유사도 높음)가 검색됐지만 올해 기한은 문서에 없는 경우입니다. 유사도만 보면 답변, 증거 지지를 보면 보류·2선 이관 또는 재검색입니다.</p>
+    </section>
+
+    <section class="eval-section">
+      <h2>오늘 함께 본 후보</h2>
+      <ol class="eval-steps">
+        <li><strong>When Do Agents Go Wrong</strong> (arXiv:2612.10794, 2026-12-07) — 에이전트 궤적 메타지표 TUE/PDD/RAC와 7종 실패 분류, GAIA+WebVoyager에서 사람 평가와 강한 정렬을 보고합니다(추록 기준, 세부 수치는 미확인). deepagent 실패 궤적을 과정 지표로 잡아 2선 이관 신호로 쓰는 실험 후보입니다.</li>
+        <li><strong>RAGLynx: Validate the Evaluator</strong> (arXiv:2612.19492, 2026-12-11) — 300 QA, κ=0.88 judge 기준 평가자 정확도 90.7% vs RAGChecker 66.3% vs RAGAS 46.0%, 답불가·객관식에서 격차가 컸습니다. held-out 정답률 53.3→72.0%, 자신 있는 환각 12.7→5.3%. 단, 자기 rubric에 유리한 설계일 수 있습니다.</li>
+      </ol>
+      <p class="eval-note eval-note--strong">오늘 적용해볼 것: 답불가 VOC 질의 50건(근거 문서 제거/없는 주제)을 만들어 false-answer rate를 측정하고 게이트 임계값을 조정해 보세요. 통과 기준은 false-answer ≤5%이면서 답가능 정답률 하락 ≤3%p입니다. 먼저 <a href="/practice/abstention-gate/index.html">근거 없음 게이트 실습</a>에서 임계값을 움직여 보세요.</p>
+    </section>
+
+    <section class="eval-section eval-refs">
+      <h2>출처 (짧게)</h2>
+      <ul class="eval-ref-list">
+        <li><a href="https://arxiv.org/abs/2612.23682" target="_blank" rel="noopener">Faithful but Wrong (arXiv:2612.23682, 2026-12-15)</a>: 정답률 68.5% vs 2.3%, groundedness 79.9%→71.3%, rank fusion 격차 34.4% 회복.</li>
+        <li><a href="https://arxiv.org/abs/2612.28091" target="_blank" rel="noopener">Faithful or Silent? (arXiv:2612.28091, 2026-09-01)</a>: 답불가 250문항, false-answer 12.4%→32.8%, reason-first 효과 계열별 상반.</li>
+        <li><a href="https://arxiv.org/abs/2612.10794" target="_blank" rel="noopener">When Do Agents Go Wrong (arXiv:2612.10794, 2026-12-07)</a>: 궤적 메타지표 TUE/PDD/RAC, 7종 실패 분류.</li>
+        <li><a href="https://arxiv.org/abs/2612.19492" target="_blank" rel="noopener">RAGLynx Validate the Evaluator (arXiv:2612.19492, 2026-12-11)</a>: 평가자 정확도 90.7%, 자신 있는 환각 12.7→5.3%.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

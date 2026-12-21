@@ -43,5 +43,16 @@ window.DAILY_TOPICS = [
       "root": "study",
       "path": "54_저지점수-보정-신뢰구간/index.md"
     }
+  },
+  {
+    "date": "2026-12-22",
+    "title": "근거 없음 게이트 — 충실하지만 틀린 답변, 그리고 답변 보류",
+    "summary": "근거 문서에 답이 없어도 충실도는 안 떨어지고 모델은 답해 버린다. 증거 지지를 판정하는 게이트와 답불가 Golden 세트로 false-answer rate를 재는 법.",
+    "doc": "/abstention-gate.html",
+    "practice": "/practice/abstention-gate/index.html",
+    "supabase": {
+      "root": "study",
+      "path": "60_근거없음-게이트-답변보류/index.md"
+    }
   }
 ];
