@@ -124,16 +124,17 @@ window.TREND_TOPICS = [
   }
 ];
 (function () {
-  var list = (window.TREND_TOPICS || []).slice().sort(function (a, b) { return b.date < a.date ? -1 : 1; });
-  if (!list.length) return;
+  /* 매일 갱신은 Supabase 매니페스트(_daily/manifest/index.md의 trend 배열)가 가리킨다.
+     GitHub 푸시 없이 문서만 바꾸면 오늘 트렌드가 바뀐다. 실패하면 위 정적 목록 폴백. */
+  var staticList = (window.TREND_TOPICS || []).slice();
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
   function render(item) {
     var box = document.getElementById("trendToday");
-    if (!box) return;
-    var chapters = item.chapters.map(function (c) {
+    if (!box || !item) return;
+    var chapters = (item.chapters || []).map(function (c) {
       return '<li><span class="trend-time">' + esc(c.time) + '</span> ' + esc(c.label) + '</li>';
     }).join("");
-    var sources = item.sources.map(function (s) {
+    var sources = (item.sources || []).map(function (s) {
       return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + '</a>';
     }).join(" · ");
     box.innerHTML =
@@ -144,18 +145,36 @@ window.TREND_TOPICS = [
       '<ul class="trend-chapters">' + chapters + '</ul>' +
       '<p class="trend-sources">출처: ' + sources + '</p>';
   }
-  render(list[0]);
-  var archive = document.getElementById("trendArchive");
-  var empty = document.getElementById("trendArchiveEmpty");
-  if (archive) {
-    list.slice(1).forEach(function (item) {
-      var li = document.createElement("li");
-      var btn = document.createElement("button");
-      btn.type = "button"; btn.className = "trend-archive-btn";
-      btn.textContent = item.date + " · " + item.title;
-      btn.addEventListener("click", function () { render(item); document.getElementById("trendTitle").scrollIntoView({behavior:"smooth"}); });
-      li.appendChild(btn); archive.appendChild(li);
-    });
-    if (empty) empty.hidden = list.length > 1;
+  function renderAll(list) {
+    list = list.slice().sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+    if (!list.length) return;
+    render(list[0]);
+    var archive = document.getElementById("trendArchive");
+    var empty = document.getElementById("trendArchiveEmpty");
+    if (archive) {
+      archive.innerHTML = "";
+      list.slice(1).forEach(function (item) {
+        var li = document.createElement("li");
+        var btn = document.createElement("button");
+        btn.type = "button"; btn.className = "trend-archive-btn";
+        btn.textContent = item.date + " · " + item.title;
+        btn.addEventListener("click", function () { render(item); document.getElementById("trendTitle").scrollIntoView({behavior:"smooth"}); });
+        li.appendChild(btn); archive.appendChild(li);
+      });
+      if (empty) empty.hidden = list.length > 1;
+    }
   }
+  renderAll(staticList);
+  fetch('/api/view?root=study&file=' + encodeURIComponent('_daily/manifest/index.md'), { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+    .then(function (manifest) {
+      var parsed = JSON.parse(manifest.content || '{}');
+      var live = Array.isArray(parsed.trend) ? parsed.trend : [];
+      if (!live.length) return;
+      var byDate = {};
+      staticList.forEach(function (t) { byDate[t.date] = t; });
+      live.forEach(function (t) { if (t && t.date) byDate[t.date] = t; });
+      renderAll(Object.keys(byDate).map(function (k) { return byDate[k]; }));
+    })
+    .catch(function () { /* 정적 폴백 유지 */ });
 })();

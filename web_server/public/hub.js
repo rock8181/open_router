@@ -105,15 +105,24 @@
 
   Promise.all([checkServer(), checkDocs(), checkTrends(), checkBonuschip()]);
 
-  /* 오늘의 트렌드 공부: daily-topics.js(매일 한 항목 누적) + Supabase 등록 상태 */
+  /* 오늘의 트렌드 공부: Supabase 매니페스트 우선, daily-topics.js는 폴백 */
   async function renderDaily() {
     const todayBox = document.getElementById('dailyToday');
     const archive = document.getElementById('dailyArchive');
     const empty = document.getElementById('dailyArchiveEmpty');
     if (!todayBox || !archive) return;
-    let topics = [];
-    topics = Array.isArray(window.DAILY_TOPICS) ? window.DAILY_TOPICS : [];
-    topics = (Array.isArray(topics) ? topics : []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    let topics = Array.isArray(window.DAILY_TOPICS) ? window.DAILY_TOPICS.slice() : [];
+    /* 매일 갱신은 Supabase 매니페스트(_daily/manifest/index.md, JSON)가 가리킨다.
+       GitHub 푸시 없이 문서만 바꾸면 오늘 박스가 바뀐다. 실패하면 정적 목록 폴백. */
+    try {
+      const manifest = await getJson('/api/view?root=study&file=' + encodeURIComponent('_daily/manifest/index.md'));
+      const parsed = JSON.parse(manifest.content || '{}');
+      const live = Array.isArray(parsed.daily) ? parsed.daily : [];
+      const byDate = new Map(topics.map((t) => [t.date, t]));
+      for (const t of live) if (t && t.date) byDate.set(t.date, t);
+      topics = Array.from(byDate.values());
+    } catch { /* 정적 폴백 유지 */ }
+    topics = topics.slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
     if (!topics.length) { todayBox.innerHTML = '<p class="daily-loading">등록된 주제가 없어요.</p>'; if (empty) empty.hidden = false; return; }
 
     let registered = new Set();
