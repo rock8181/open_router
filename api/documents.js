@@ -12,7 +12,9 @@ function summarize(content = '') {
 }
 
 function buildItems(data = []) {
-  return data.map(d => ({
+  // _daily/*(실습·트렌드 HTML, 매니페스트)는 내부 저장물이라 문서 목록에서 제외한다.
+  // 본문이 html 필드에 있어 뷰어로 열면 제목만 보이는 빈 카드가 된다.
+  return data.filter(d => !String(d.path || '').startsWith('_daily/')).map(d => ({
     name: (d.path || '').split('/').pop(),
     type: 'file',
     path: d.path || '',

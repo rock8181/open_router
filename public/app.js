@@ -18,6 +18,13 @@ const LS_CHECKLIST = 'workspace:checklist';
 
 const ROOTS = ['doc', 'study', 'open_router'];
 
+// _daily/*는 매일 루프 내부 저장물(실습·트렌드 HTML, 오늘 박스 매니페스트)이다.
+// 본문이 html 필드에 있어 문서 뷰어로 열면 제목만 보이므로 목록에서 숨기고,
+// 직접 링크로 들어오면 실제 페이지(/api/daily-page)로 보낸다.
+function isInternalDailyPath(path) {
+  return String(path || '').startsWith('_daily/');
+}
+
 // 카테고리는 저장 구조(root/폴더)가 아니라 읽는 목적 기준으로 나눈다.
 const CATEGORIES = [
   { key: 'all', label: '전체 문서', desc: '모든 문서를 최신순으로 모아 봅니다.' },
@@ -339,7 +346,7 @@ function renderTags() {
 
 function renderRecent() {
   recentList.innerHTML = '';
-  const recentItems = recent.slice(0, 5);
+  const recentItems = recent.filter((r) => !isInternalDailyPath(r.file || r.path)).slice(0, 5);
   
   if (recentItems.length === 0) {
     const empty = document.createElement('p');
@@ -516,7 +523,7 @@ async function loadDocuments() {
     dailyDocKeys = new Set((Array.isArray(dailyTopics) ? dailyTopics : [])
       .filter((t) => t.supabase && t.supabase.root && t.supabase.path)
       .map((t) => `${t.supabase.root}|${t.supabase.path}`));
-    items = results.flatMap((d) => d.items || []);
+    items = results.flatMap((d) => d.items || []).filter((i) => !isInternalDailyPath(i.path));
     if (!items.length) throw new Error('no documents');
     const cat = CATEGORIES.find((c) => c.key === currentCategory) || CATEGORIES[0];
     docsTitle.textContent = cat.label;
@@ -540,6 +547,12 @@ function showErrorState(title, desc) {
 }
 
 async function openDocument(root, file, pushHistory = true) {
+  if (isInternalDailyPath(file)) {
+    window.location.replace(/\.html$/i.test(file)
+      ? `/api/daily-page?file=${encodeURIComponent(file)}`
+      : '/hub.html');
+    return;
+  }
   currentFile = { root, file };
   const key = `${root}|${file}`;
   document.body.dataset.mode = 'reader';
