@@ -8,17 +8,18 @@
 <style>
 :root{--bg:#f6f1e7;--ink:#20242b;--muted:#6b7280;--card:#fffdf8;--line:#ddd3c0;--accent:#c2410c;--accent2:#0f766e;--warn:#b91c1c;--bar:#e7dfcf}
 @media (prefers-color-scheme:dark){:root{--bg:#14161c;--ink:#ece7db;--muted:#9aa3b2;--card:#1d2029;--line:#333947;--accent:#fb923c;--accent2:#2dd4bf;--warn:#f87171;--bar:#2a2f3d}}
-*{box-sizing:border-box}html,body{height:100%;overflow:hidden}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-.wrap{max-width:980px;height:100dvh;margin:0 auto;padding:12px 16px;display:flex;flex-direction:column;overflow:hidden}
-.stage{position:relative;flex:1 1 auto;min-height:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.scene{position:absolute;inset:0;padding:4% 5% 34px;opacity:0;pointer-events:none;transition:opacity .6s ease;transform:translateY(8px);overflow:hidden}
+*{box-sizing:border-box}html,body{overflow-x:hidden}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:12px 16px 16px;display:flex;flex-direction:column}
+.stage{position:relative;flex:0 0 auto;min-height:460px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.scene{position:absolute;inset:0;padding:4% 5% 18px;opacity:0;pointer-events:none;transition:opacity .6s ease;transform:translateY(8px);overflow:hidden}
 .scene.on{opacity:1;pointer-events:auto;transform:none}
 .kicker{font-size:clamp(11px,1.6vw,15px);letter-spacing:.12em;color:var(--accent);font-weight:700;margin:0 0 6px}
 h1{font-size:clamp(20px,3.6vw,38px);margin:0 0 10px;line-height:1.25}
 .sub{color:var(--muted);font-size:clamp(13px,2vw,19px);margin:0 0 14px;line-height:1.5}
 .caption{flex:0 0 auto;min-height:76px;margin-top:10px;border-radius:14px;background:rgba(10,10,14,.92);color:#fff;padding:12px 5%;font-size:clamp(14px,2.3vw,22px);line-height:1.45;font-weight:600;display:flex;align-items:center}
-.source{position:absolute;left:5%;bottom:10px;font-size:12px;color:var(--muted)}
-@media(max-width:640px){.wrap{padding:10px}.caption{min-height:88px;font-size:15px}.scene{padding:14px 14px 30px}h1{font-size:20px}.sub{font-size:13px;margin-bottom:8px}.box{padding:8px}.chip{font-size:11px;padding:2px 7px}.step{padding:6px 8px;font-size:13px}.bar{height:22px}.bars{gap:8px;margin-top:8px}.big{font-size:32px}.diagram{gap:8px}.compare{gap:8px}.gauge{margin:6px 0 4px}button{padding:8px 12px;font-size:14px}}
+.source{flex:0 0 auto;margin-top:8px;padding:0 4px;font-size:12px;line-height:1.55;color:var(--muted);overflow-wrap:anywhere;word-break:keep-all}
+.box{min-width:0;overflow-wrap:break-word;word-break:keep-all}
+@media(max-width:640px){.wrap{padding:10px}.caption{min-height:88px;font-size:15px}.scene{padding:14px 14px 16px}.stage{min-height:340px}h1{font-size:20px}.sub{font-size:13px;margin-bottom:8px}.box{padding:8px}.chip{font-size:11px;padding:2px 7px}.step{padding:6px 8px;font-size:13px}.bar{height:22px}.bars{gap:8px;margin-top:8px}.big{font-size:32px}.diagram{gap:8px}.compare{gap:8px}.gauge{margin:6px 0 4px}button{padding:8px 12px;font-size:14px}}
 .diagram{display:flex;gap:14px;align-items:stretch;margin-top:8px}
 .box{flex:1;border:1.5px solid var(--line);border-radius:14px;padding:12px;background:var(--bg)}
 .box h3{margin:0 0 8px;font-size:clamp(13px,2vw,19px)}
@@ -124,8 +125,8 @@ button:hover{border-color:var(--accent)}button.primary{background:var(--accent);
 </div>
 </section>
 
-<div class="source">출처 · arXiv:2612.23682 (2026-12-15) · arXiv:2612.28091 (2026-09-01) · arXiv:2612.10794 · arXiv:2612.19492</div>
 </div>
+<div class="source">출처 · arXiv:2612.23682 (2026-12-15) · arXiv:2612.28091 (2026-09-01) · arXiv:2612.10794 · arXiv:2612.19492</div>
 <div class="caption" id="caption"></div>
 
 
@@ -303,6 +304,38 @@ musicBtn.addEventListener("click",function(){
   if(musicOn&&playing)startMusic();else stopMusic();
 });
 render();
+})();
+</script>
+
+<script>
+/* 폰트 확대(삼성브라우저 등)에서도 장면이 잘리거나 출처와 겹치지 않게
+   무대 높이를 가장 긴 장면 내용에 맞추고, 허브 iframe 높이를 알린다. */
+(function(){
+  var stage=document.getElementById('stage');
+  function fit(){
+    if(stage){
+      var scenes=stage.querySelectorAll('.scene');
+      if(scenes.length){
+        stage.style.height='0px';
+        var need=0;
+        scenes.forEach(function(s){ need=Math.max(need,s.scrollHeight); });
+        var minH = window.innerWidth<=640 ? 340 : 460;
+        stage.style.height=Math.max(minH,need+8)+'px';
+      }
+    }
+    if(window.parent!==window){
+      var h=Math.ceil(document.documentElement.scrollHeight);
+      window.parent.postMessage({type:'trend-frame-height',height:h},window.location.origin);
+    }
+  }
+  window.addEventListener('load',fit);
+  window.addEventListener('resize',fit);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+  var cap=document.getElementById('caption')||document.getElementById('subtitle');
+  if(cap&&window.MutationObserver)new MutationObserver(fit).observe(cap,{childList:true,characterData:true,subtree:true});
+  if(stage&&window.MutationObserver&&!stage.querySelector('.scene'))
+    new MutationObserver(fit).observe(stage,{childList:true,subtree:true});
+  fit();
 })();
 </script>
 </body>

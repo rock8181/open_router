@@ -262,7 +262,8 @@ a.is-disabled { opacity: 0.55; cursor: not-allowed; }
 .more-links a:hover { color: var(--accent-strong); }
 
 .footer {
-  padding: var(--space-6) var(--page-gutter);
+  /* 하단 고정 캐릭터·말풍선이 마지막 조작 요소를 덮지 않게 여백 확보 */
+  padding: var(--space-6) var(--page-gutter) calc(120px + env(safe-area-inset-bottom, 0px));
   border-top: 1px solid var(--border);
   color: var(--muted);
   font-size: var(--text-xs);
@@ -299,5 +300,5 @@ a.is-disabled { opacity: 0.55; cursor: not-allowed; }
 .trend-time{font-variant-numeric:tabular-nums;color:var(--muted,#777);margin-right:6px}
 .trend-sources{font-size:.9rem;color:var(--muted,#777)}
 .trend-archive-btn{background:none;border:0;padding:8px 0;font:inherit;color:inherit;cursor:pointer;text-align:left}
-.trend-frame{width:100%;height:720px;border:0;border-radius:14px;display:block;overflow:hidden;background:transparent}
-@media(max-width:640px){.trend-frame{height:660px}}
+.trend-frame{width:100%;height:780px;border:0;border-radius:14px;display:block;overflow:hidden;background:transparent}
+@media(max-width:640px){.trend-frame{height:820px}}

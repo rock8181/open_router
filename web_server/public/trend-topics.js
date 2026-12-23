@@ -164,6 +164,13 @@ window.TREND_TOPICS = [
       if (empty) empty.hidden = list.length > 1;
     }
   }
+  window.addEventListener("message", function (e) {
+    if (e.origin !== window.location.origin) return;
+    var d = e.data || {};
+    if (d.type !== "trend-frame-height" || !(d.height > 0)) return;
+    var frame = document.querySelector(".trend-frame");
+    if (frame) frame.style.height = Math.min(Math.max(d.height, 480), 1600) + "px";
+  });
   renderAll(staticList);
   fetch('/api/view?root=study&file=' + encodeURIComponent('_daily/manifest/index.md'), { cache: 'no-store' })
     .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
